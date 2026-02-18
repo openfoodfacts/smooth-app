@@ -12214,6 +12214,30 @@ abstract class AppLocalizations {
   /// **'{percent}%'**
   String percent_value(String percent);
 
+  /// No description provided for @greet_good_morning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get greet_good_morning;
+
+  /// No description provided for @greet_good_afternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get greet_good_afternoon;
+
+  /// No description provided for @greet_good_evening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get greet_good_evening;
+
+  /// No description provided for @greet_good_night.
+  ///
+  /// In en, this message translates to:
+  /// **'Good night'**
+  String get greet_good_night;
+
   /// Headline at the top of the donation page
   ///
   /// In en, this message translates to:
