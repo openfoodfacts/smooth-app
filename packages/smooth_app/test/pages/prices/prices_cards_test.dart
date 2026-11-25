@@ -1,11 +1,12 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:smooth_app/data_models/preferences/user_preferences.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/generic_lib/widgets/smooth_card.dart';
+import 'package:smooth_app/helpers/app_localizations_delegates.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/prices/price_header_container.dart';
 import 'package:smooth_app/pages/prices/price_image_container.dart';
@@ -20,7 +21,7 @@ import 'package:smooth_app/themes/theme_provider.dart';
 
 Widget _wrapWithApp(Widget child) {
   return MaterialApp(
-    localizationsDelegates: AppLocalizations.localizationsDelegates,
+    localizationsDelegates: appLocalizationsDelegates,
     supportedLocales: AppLocalizations.supportedLocales,
     home: Scaffold(body: child),
   );
@@ -59,7 +60,7 @@ Future<Widget> _wrapWithSmoothApp({
   return ChangeNotifierProvider<ThemeProvider>.value(
     value: themeProvider,
     child: MaterialApp(
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      localizationsDelegates: appLocalizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       theme: lightTheme,
       darkTheme: darkTheme,
@@ -452,7 +453,7 @@ void main() {
         ..code = '1234567890123'
         ..name = 'Organic Milk'
         ..brands = 'Lactel'
-        ..quantity = 1
+        ..productQuantity = 1
         ..quantityUnit = 'L'
         ..priceCount = 8;
 
@@ -475,7 +476,7 @@ void main() {
         ..code = '9876543210987'
         ..name = 'Oat Milk'
         ..brands = 'Oatly'
-        ..quantity = 1
+        ..productQuantity = 1
         ..quantityUnit = 'L'
         ..priceCount = 1;
 
