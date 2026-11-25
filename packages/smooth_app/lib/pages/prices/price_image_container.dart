@@ -38,37 +38,39 @@ class PriceImageContainer extends StatelessWidget {
                 : Colors.black54,
           ),
         ),
-        child: ClipRRect(
-          borderRadius: effectiveBorderRadius,
-          clipBehavior: Clip.antiAlias,
-          child: Stack(
-            children: <Widget>[
-              if (imageProvider != null)
-                ProductPicture.fromImageProvider(
-                  imageProvider: imageProvider!,
-                  size: size,
-                  borderRadius: effectiveBorderRadius,
-                )
-              else if (placeholder != null)
-                Center(child: placeholder)
-              else
-                PictureNotFound.ink(
-                  backgroundDecoration: BoxDecoration(
-                    borderRadius: effectiveBorderRadius,
+        child: Stack(
+          clipBehavior: Clip.none,
+          children: <Widget>[
+            Positioned.fill(
+              child: ClipRRect(
+                borderRadius: effectiveBorderRadius,
+                clipBehavior: Clip.antiAlias,
+                child: imageProvider != null
+                    ? ProductPicture.fromImageProvider(
+                        imageProvider: imageProvider!,
+                        size: size,
+                        borderRadius: effectiveBorderRadius,
+                      )
+                    : placeholder != null
+                    ? Center(child: placeholder)
+                    : PictureNotFound.ink(
+                        backgroundDecoration: BoxDecoration(
+                          borderRadius: effectiveBorderRadius,
+                        ),
+                      ),
+              ),
+            ),
+            if (count != null)
+              Align(
+                alignment: AlignmentDirectional.bottomCenter,
+                child: _PriceCountBadge(
+                  count: count!,
+                  bottomBorderRadius: Radius.circular(
+                    effectiveBorderRadius.bottomLeft.x,
                   ),
                 ),
-              if (count != null)
-                Align(
-                  alignment: AlignmentDirectional.bottomCenter,
-                  child: _PriceCountBadge(
-                    count: count!,
-                    bottomBorderRadius: Radius.circular(
-                      effectiveBorderRadius.bottomLeft.x,
-                    ),
-                  ),
-                ),
-            ],
-          ),
+              ),
+          ],
         ),
       ),
     );
@@ -100,22 +102,25 @@ class _PriceCountBadge extends StatelessWidget {
       ),
       child: Padding(
         padding: const EdgeInsetsDirectional.symmetric(
-          horizontal: MEDIUM_SPACE,
+          horizontal: SMALL_SPACE,
           vertical: VERY_SMALL_SPACE,
         ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          spacing: SMALL_SPACE,
-          children: <Widget>[
-            const icons.PriceTag(color: Colors.white, size: 16.0),
-            Text(
-              count.toString(),
-              style: const TextStyle(
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: VERY_SMALL_SPACE,
+            children: <Widget>[
+              const icons.PriceTag(color: Colors.white, size: 16.0),
+              Text(
+                count.toString(),
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

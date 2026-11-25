@@ -132,6 +132,86 @@ void main() {
         );
       },
     );
+
+    testWidgets(
+      'separates image clipping from badge overlay so badge is not clipped',
+      (WidgetTester tester) async {
+        await tester.pumpWidget(
+          _wrapWithApp(
+            const PriceImageContainer(
+              size: Size.square(80.0),
+              placeholder: icons.Shop(size: 32.0),
+              count: 42,
+            ),
+          ),
+        );
+
+        final Finder clipRRectFinder = find.descendant(
+          of: find.byType(PriceImageContainer),
+          matching: find.byType(ClipRRect),
+        );
+        expect(clipRRectFinder, findsOneWidget);
+
+        // Badge icon and text should NOT be inside ClipRRect
+        expect(
+          find.descendant(
+            of: clipRRectFinder,
+            matching: find.byType(icons.PriceTag),
+          ),
+          findsNothing,
+        );
+        expect(
+          find.descendant(of: clipRRectFinder, matching: find.text('42')),
+          findsNothing,
+        );
+
+        // But they should be present in PriceImageContainer
+        expect(find.byType(icons.PriceTag), findsOneWidget);
+        expect(find.text('42'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
+      'renders large count without overflow or clipping',
+      (WidgetTester tester) async {
+        await tester.pumpWidget(
+          _wrapWithApp(
+            const PriceImageContainer(
+              size: Size.square(80.0),
+              placeholder: icons.Shop(size: 32.0),
+              count: 10000,
+            ),
+          ),
+        );
+
+        expect(find.text('10000'), findsOneWidget);
+        expect(find.byType(icons.PriceTag), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets(
+      'renders large count with increased accessibility text scaling without overflow',
+      (WidgetTester tester) async {
+        await tester.pumpWidget(
+          _wrapWithApp(
+            const MediaQuery(
+              data: MediaQueryData(textScaler: TextScaler.linear(2.0)),
+              child: PriceImageContainer(
+                size: Size.square(80.0),
+                placeholder: icons.Shop(size: 32.0),
+                count: 10000,
+              ),
+            ),
+          ),
+        );
+
+        expect(find.text('10000'), findsOneWidget);
+        expect(find.byType(icons.PriceTag), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      },
+    );
   });
 
   group('PriceHeaderContainer tests', () {
