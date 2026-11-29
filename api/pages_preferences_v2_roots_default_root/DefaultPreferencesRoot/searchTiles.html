@@ -74,12 +74,20 @@
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">@override
-List&lt;PreferenceTile&gt; searchTiles(BuildContext context, String query) =&gt;
-    &lt;PreferenceTile&gt;[
-      ...super.searchTiles(context, query),
-      for (final PreferencesRoot root in searchRoots)
-        ...root.searchTiles(context, query),
-    ];</code></pre>
+List&lt;PreferenceTile&gt; searchTiles(BuildContext context, String query) {
+  final List&lt;PreferenceTile&gt; tiles = &lt;PreferenceTile&gt;[
+    ...super.searchTiles(context, query),
+    for (final PreferencesRoot root in searchRoots)
+      ...root.searchTiles(context, query),
+  ];
+  final Set&lt;Key&gt; seenKeys = &lt;Key&gt;{};
+  return tiles.where((PreferenceTile tile) {
+    if (tile.key != null) {
+      return seenKeys.add(tile.key!);
+    }
+    return true;
+  }).toList();
+}</code></pre>
 </section>
 
 

@@ -99,6 +99,7 @@ List&lt;PreferenceCard&gt; getCards(BuildContext context) {
     PreferenceCard(
       title: appLocalizations.prices_generic_title,
       tiles: &lt;PreferenceTile&gt;[
+        _buildOpenPricesGuideTile(context, appLocalizations),
         _buildNewestPricesTile(context, appLocalizations),
         _buildTopContributorsTile(context, appLocalizations),
         _buildTopLocationsTile(context, appLocalizations),
