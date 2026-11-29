@@ -78,6 +78,8 @@
 }) : assert(radius &gt; 0.0),
      super(
        alignment: PlaceholderAlignment.middle,
+       &#47;&#47; Scaled at the bubble&#39;s own size, not the paragraph&#39;s.
+       style: TextStyle(fontSize: textStyle.fontSize),
        child: Container(
          decoration: BoxDecoration(
            color: backgroundColor,
@@ -85,7 +87,12 @@
          ),
          margin: margin,
          padding: padding,
-         child: Text(text, style: textStyle),
+         &#47;&#47; The enclosing paragraph already scales its WidgetSpans.
+         child: Text(
+           text,
+           style: textStyle,
+           textScaler: TextScaler.noScaling,
+         ),
        ),
      );</code></pre>
 </section>
