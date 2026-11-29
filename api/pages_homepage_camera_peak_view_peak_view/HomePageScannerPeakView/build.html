@@ -109,7 +109,7 @@ and</li>
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">@override
 Widget build(BuildContext context) {
-  final Size size = MediaQuery.of(context).size;
+  final double height = MediaQuery.heightOf(context);
   return Offstage(
     offstage: progress == 1.0 || progress == 0.0,
     child: Opacity(
@@ -117,7 +117,7 @@ Widget build(BuildContext context) {
       child: InkWell(
         onTap: opacity &gt; 0.0 ? onTap : null,
         child: SizedBox(
-          height: size.height * HomePage.CAMERA_PEAK,
+          height: height * HomePage.CAMERA_PEAK,
           child: SafeArea(
             bottom: false,
             child: Column(

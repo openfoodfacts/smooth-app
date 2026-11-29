@@ -109,15 +109,20 @@ and</li>
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">@override
 Widget build(BuildContext context) {
-  if (largeDeviceBuilder != null &amp;&amp; context.isLargeDevice()) {
-    return largeDeviceBuilder!(context);
-  } else if (tabletDeviceBuilder != null &amp;&amp; context.isTabletDevice()) {
-    return tabletDeviceBuilder!(context);
-  } else if (smallDeviceBuilder != null &amp;&amp; context.isSmallDevice()) {
-    return smallDeviceBuilder!(context);
-  } else {
-    return defaultDeviceBuilder(context);
-  }
+  final SmoothResponsive responsive = SmoothResponsive(context);
+
+  return switch (responsive.deviceType) {
+    DeviceType.small =&gt;
+      smallDeviceBuilder?.call(context) ?? defaultDeviceBuilder(context),
+
+    DeviceType.smartphone =&gt; defaultDeviceBuilder(context),
+
+    DeviceType.tablet =&gt;
+      tabletDeviceBuilder?.call(context) ?? defaultDeviceBuilder(context),
+
+    DeviceType.large =&gt;
+      largeDeviceBuilder?.call(context) ?? defaultDeviceBuilder(context),
+  };
 }</code></pre>
 </section>
 

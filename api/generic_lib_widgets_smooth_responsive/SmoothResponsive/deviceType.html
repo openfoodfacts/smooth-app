@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1, user-scalable=no">
-  <meta name="description" content="API docs for the isSmartphoneDevice method from the MediaQueryResponsiveExtensions extension, for the Dart programming language.">
-  <title>isSmartphoneDevice method - MediaQueryResponsiveExtensions extension - smooth_responsive library - Dart API</title>
+  <meta name="description" content="API docs for the deviceType property from the SmoothResponsive class, for the Dart programming language.">
+  <title>deviceType property - SmoothResponsive class - smooth_responsive library - Dart API</title>
 
 
   
@@ -26,10 +26,10 @@
   <ol class="breadcrumbs gt-separated dark hidden-xs">
     <li><a href="../../index.html">smooth_app</a></li>
     <li><a href="../../generic_lib_widgets_smooth_responsive/">generic_lib&#47;widgets&#47;smooth_responsive.dart</a></li>
-    <li><a href="../../generic_lib_widgets_smooth_responsive/MediaQueryResponsiveExtensions.html">MediaQueryResponsiveExtensions</a></li>
-    <li class="self-crumb">isSmartphoneDevice method</li>
+    <li><a href="../../generic_lib_widgets_smooth_responsive/SmoothResponsive-class.html">SmoothResponsive</a></li>
+    <li class="self-crumb">deviceType property</li>
   </ol>
-  <div class="self-name">isSmartphoneDevice</div>
+  <div class="self-name">deviceType</div>
   <form class="search navbar-right" role="search">
     <input type="text" id="search-box" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
   </form>
@@ -46,35 +46,49 @@
 <div
     id="dartdoc-main-content"
     class="main-content"
-    data-above-sidebar="generic_lib_widgets_smooth_responsive&#47;MediaQueryResponsiveExtensions-extension-sidebar.html"
+    data-above-sidebar="generic_lib_widgets_smooth_responsive&#47;SmoothResponsive-class-sidebar.html"
     data-below-sidebar="">
     <div>
-<h1><span class="kind-method">isSmartphoneDevice</span> method 
+<h1><span class="kind-property">deviceType</span> property 
 </h1></div>
 
+    
+
+    
+        
+  <section id="getter">
     <section class="multi-line-signature">
       
-<span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
-<span class="name ">isSmartphoneDevice</span>(<wbr>)
-
+      <span class="returntype"><a href="../../generic_lib_widgets_smooth_responsive/DeviceType.html">DeviceType</a></span>
+      get
+      <span class="name ">deviceType</span>
       
 
     </section>
     
 
-
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">bool isSmartphoneDevice() {
-  return size.width &lt;= _MAX_SMARTPHONE_WIDTH;
+  <pre class="language-dart"><code class="language-dart">DeviceType get deviceType {
+  if (width &lt;= DeviceType.small.maxWidth) {
+    return DeviceType.small;
+  } else if (width &lt;= DeviceType.smartphone.maxWidth) {
+    return DeviceType.smartphone;
+  } else if (width &lt;= DeviceType.tablet.maxWidth) {
+    return DeviceType.tablet;
+  } else {
+    return DeviceType.large;
+  }
 }</code></pre>
 </section>
 
+  </section>
 
-  </div> <!-- /.main-content -->
-  <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
-    <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
+
+</div> <!-- /.main-content -->
+<div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
+  <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->
 <header id="header-search-sidebar" class="hidden-l">
   <form class="search-sidebar" role="search">
     <input type="text" id="search-sidebar" autocomplete="off" disabled class="form-control typeahead" placeholder="Loading search...">
@@ -83,14 +97,14 @@
 <ol class="breadcrumbs gt-separated dark hidden-l" id="sidebar-nav">
     <li><a href="../../index.html">smooth_app</a></li>
     <li><a href="../../generic_lib_widgets_smooth_responsive/">smooth_responsive</a></li>
-    <li><a href="../../generic_lib_widgets_smooth_responsive/MediaQueryResponsiveExtensions.html">MediaQueryResponsiveExtensions</a></li>
-    <li class="self-crumb">isSmartphoneDevice method</li>
+    <li><a href="../../generic_lib_widgets_smooth_responsive/SmoothResponsive-class.html">SmoothResponsive</a></li>
+    <li class="self-crumb">deviceType property</li>
 </ol>
 
-    <h5>MediaQueryResponsiveExtensions extension on <a href="https://api.flutter.dev/flutter/widgets/MediaQueryData-class.html">MediaQueryData</a></h5>
-    <div id="dartdoc-sidebar-left-content"></div>
-  </div><!--/.sidebar-offcanvas-->
-  <div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
+  <h5>SmoothResponsive class</h5>
+  <div id="dartdoc-sidebar-left-content"></div>
+</div><!--/.sidebar-offcanvas-->
+<div id="dartdoc-sidebar-right" class="sidebar sidebar-offcanvas-right">
 </div><!--/.sidebar-offcanvas-->
 </main>
 <footer>

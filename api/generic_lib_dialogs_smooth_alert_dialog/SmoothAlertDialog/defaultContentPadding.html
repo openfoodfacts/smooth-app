@@ -67,9 +67,11 @@
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">static EdgeInsetsDirectional defaultContentPadding(BuildContext context) {
-  return (context.isSmallDevice() ? _smallContentPadding : _contentPadding);
-}</code></pre>
+  <pre class="language-dart"><code class="language-dart">static EdgeInsetsDirectional defaultContentPadding(BuildContext context) =&gt;
+    switch (SmoothResponsive(context).deviceType) {
+      DeviceType.small =&gt; _smallContentPadding,
+      _ =&gt; _contentPadding,
+    };</code></pre>
 </section>
 
 

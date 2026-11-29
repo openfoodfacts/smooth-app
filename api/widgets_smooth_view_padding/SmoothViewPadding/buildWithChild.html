@@ -83,7 +83,7 @@ being recreated.</p>
   <pre class="language-dart"><code class="language-dart">@override
 Widget buildWithChild(BuildContext context, Widget? child) {
   return Provider&lt;_ViewPadding&gt;.value(
-    value: _ViewPadding.fromEdgeInsets(MediaQuery.of(context).viewPadding),
+    value: _ViewPadding.fromEdgeInsets(MediaQuery.viewPaddingOf(context)),
     child: child,
   );
 }</code></pre>
