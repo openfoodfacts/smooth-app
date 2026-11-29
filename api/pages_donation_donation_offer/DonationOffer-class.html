@@ -74,7 +74,7 @@ app shows, the campaign says what the donor is charged.</p>
             <div class="constructor-modifier features">const</div>
         </dd>
         <dt id="DonationOffer.fromNews" class="callable">
-          <span class="name"><a href="../pages_donation_donation_offer/DonationOffer/DonationOffer.fromNews.html">DonationOffer.fromNews</a></span><span class="signature">(<span class="parameter" id="fromNews-param-item"><span class="type-annotation"><a href="../data_models_news_feed_newsfeed_model/AppNewsItem-class.html">AppNewsItem</a>?</span> <span class="parameter-name">item</span></span>)</span>
+          <span class="name"><a href="../pages_donation_donation_offer/DonationOffer/DonationOffer.fromNews.html">DonationOffer.fromNews</a></span><span class="signature">(<span class="parameter" id="fromNews-param-item"><span class="type-annotation"><a href="../data_models_news_feed_newsfeed_model/AppNewsItem-class.html">AppNewsItem</a>?</span> <span class="parameter-name">item</span>, {</span><span class="parameter" id="fromNews-param-userCurrencyCode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">userCurrencyCode</span></span>})</span>
         </dt>
         <dd>
           Falls back field by field, so a feed carrying none of this renders the
@@ -413,6 +413,19 @@ one-time default.
   Tolerant of the container, not only of its elements: a cast in front of
 <code>whereType</code> throws on <code>"donation_amounts": 5</code>, and the news parser answers
 any throw with an empty feed for every user.
+  
+
+</dd>
+
+        <dt id="ladder" class="callable">
+  <span class="name"><a href="../pages_donation_donation_offer/DonationOffer/ladder.html">ladder</a></span><span class="signature">(<wbr><span class="parameter" id="ladder-param-amounts"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/num-class.html">num</a></span>&gt;</span>?</span> <span class="parameter-name">amounts</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/int-class.html">int</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Public accessor for ladder sorting and deduplication.
   
 
 </dd>

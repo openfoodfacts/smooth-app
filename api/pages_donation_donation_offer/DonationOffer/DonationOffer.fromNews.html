@@ -54,8 +54,9 @@
 
     <section class="multi-line-signature">
       
-      <span class="name ">DonationOffer.fromNews</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="fromNews-param-item"><span class="type-annotation"><a href="../../data_models_news_feed_newsfeed_model/AppNewsItem-class.html">AppNewsItem</a>?</span> <span class="parameter-name">item</span></span></li>
-</ol>)
+      <span class="name ">DonationOffer.fromNews</span>(<wbr><ol class="parameter-list"> <li><span class="parameter" id="fromNews-param-item"><span class="type-annotation"><a href="../../data_models_news_feed_newsfeed_model/AppNewsItem-class.html">AppNewsItem</a>?</span> <span class="parameter-name">item</span>, {</span></li>
+<li><span class="parameter" id="fromNews-param-userCurrencyCode"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span> <span class="parameter-name">userCurrencyCode</span>, </span></li>
+</ol>})
     </section>
     
 <section class="desc markdown">
@@ -67,39 +68,89 @@ screen exactly as it shipped.</p>
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">factory DonationOffer.fromNews(AppNewsItem? item) {
-  final String? currency = item?.currency;
-  final List&lt;int&gt; amounts = _ladder(item?.donationAmounts);
-  final num? scansPerUnit = item?.donationScansPerUnit;
-  final num? reminderEvery = item?.donationReminderEvery;
-  final num? donorCount = item?.count;
-  final num? newArmPercent = item?.donationAbNewPercent;
-  final num? stripHideDays = item?.donationStripHideDays;
+  <pre class="language-dart"><code class="language-dart">factory DonationOffer.fromNews(
+  AppNewsItem? item, {
+  String? userCurrencyCode,
+}) {
+  final String? normalizedUserCurrency =
+      userCurrencyCode != null &amp;&amp; userCurrencyCode.trim().length == 3
+      ? userCurrencyCode.trim().toUpperCase()
+      : null;
 
+  final String? feedCurrency = item?.currency;
+  final List&lt;int&gt; feedAmounts = _ladder(item?.donationAmounts);
+  final num? feedScansPerUnit = item?.donationScansPerUnit;
+
+  final int reminderEvery =
+      item?.donationReminderEvery != null &amp;&amp;
+          _isUsableCount(item!.donationReminderEvery!)
+      ? item.donationReminderEvery!.toInt()
+      : _fallbackReminderEvery;
+  final int newArmPercent =
+      item?.donationAbNewPercent != null &amp;&amp;
+          item!.donationAbNewPercent!.isFinite
+      ? item.donationAbNewPercent!.toInt()
+      : 0;
+  final int stripHideDays =
+      item?.donationStripHideDays != null &amp;&amp;
+          _isUsableCount(item!.donationStripHideDays!) &amp;&amp;
+          item.donationStripHideDays! &lt;= 365
+      ? item.donationStripHideDays!.toInt()
+      : _fallbackStripHideDays;
+  final int? donorCount = item?.count != null &amp;&amp; _isUsableCount(item!.count!)
+      ? item.count!.toInt()
+      : null;
+  final List&lt;String&gt; whereItGoes =
+      item?.donationWhereItGoes ?? const &lt;String&gt;[];
+
+  final String? lookupCurrency =
+      normalizedUserCurrency ??
+      (feedCurrency != null &amp;&amp; feedCurrency.length == 3
+          ? feedCurrency
+          : null);
+
+  &#47;&#47; 1. If the remote feed provides explicit donation_offers for the target currency
+  &#47;&#47; and a matching usable feed anchor exists:
+  if (lookupCurrency != null &amp;&amp; item?.donationOffers != null) {
+    final List&lt;int&gt;? customAmounts = item!.donationOffers![lookupCurrency];
+    if (customAmounts != null &amp;&amp; customAmounts.isNotEmpty) {
+      final int? anchor =
+          feedCurrency == lookupCurrency &amp;&amp;
+              feedScansPerUnit != null &amp;&amp;
+              _isUsableCount(feedScansPerUnit)
+          ? feedScansPerUnit.toInt()
+          : null;
+      if (anchor != null) {
+        return DonationOffer(
+          currency: lookupCurrency,
+          amounts: customAmounts,
+          scansPerUnit: anchor,
+          whereItGoes: whereItGoes,
+          reminderEvery: reminderEvery,
+          newArmPercent: newArmPercent,
+          stripHideDays: stripHideDays,
+          donorCount: donorCount,
+          funding: item.funding,
+          monthsLeft: item.monthsLeft,
+        );
+      }
+    }
+  }
+
+  &#47;&#47; 2. Fallback: use feed-declared currency or fallback EUR
   return DonationOffer(
-    currency: currency != null &amp;&amp; currency.length == 3
-        ? currency
+    currency: feedCurrency != null &amp;&amp; feedCurrency.length == 3
+        ? feedCurrency
         : _fallbackCurrency,
-    amounts: amounts.isEmpty ? _fallbackAmounts : amounts,
-    scansPerUnit: scansPerUnit != null &amp;&amp; _isUsable(scansPerUnit)
-        ? scansPerUnit.toInt()
+    amounts: feedAmounts.isEmpty ? _fallbackAmounts : feedAmounts,
+    scansPerUnit: feedScansPerUnit != null &amp;&amp; _isUsableCount(feedScansPerUnit)
+        ? feedScansPerUnit.toInt()
         : _fallbackScansPerUnit,
-    whereItGoes: item?.donationWhereItGoes ?? const &lt;String&gt;[],
-    reminderEvery: reminderEvery != null &amp;&amp; _isUsableCount(reminderEvery)
-        ? reminderEvery.toInt()
-        : _fallbackReminderEvery,
-    newArmPercent: newArmPercent != null &amp;&amp; newArmPercent.isFinite
-        ? newArmPercent.toInt()
-        : 0,
-    stripHideDays:
-        stripHideDays != null &amp;&amp;
-            _isUsableCount(stripHideDays) &amp;&amp;
-            stripHideDays &lt;= 365
-        ? stripHideDays.toInt()
-        : _fallbackStripHideDays,
-    donorCount: donorCount != null &amp;&amp; _isUsableCount(donorCount)
-        ? donorCount.toInt()
-        : null,
+    whereItGoes: whereItGoes,
+    reminderEvery: reminderEvery,
+    newArmPercent: newArmPercent,
+    stripHideDays: stripHideDays,
+    donorCount: donorCount,
     funding: item?.funding,
     monthsLeft: item?.monthsLeft,
   );

@@ -112,6 +112,14 @@ Widget build(BuildContext context) {
   final AppLocalizations appLocalizations = AppLocalizations.of(context);
   final TextStyle? small = Theme.of(context).textTheme.bodySmall;
   final int? months = monthsLeft;
+  final String locale = NumberFormat.localeExists(appLocalizations.localeName)
+      ? appLocalizations.localeName
+      : &#39;en&#39;;
+  final NumberFormat currencyFormat = NumberFormat.simpleCurrency(
+    locale: locale,
+    name: funding.currency,
+    decimalDigits: 0,
+  );
 
   return Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -125,8 +133,8 @@ Widget build(BuildContext context) {
         children: &lt;Widget&gt;[
           TextWithBoldParts(
             text: appLocalizations.donation_reminder_funding(
-              amountFormat.format(funding.raised),
-              amountFormat.format(funding.goal),
+              currencyFormat.format(funding.raised),
+              currencyFormat.format(funding.goal),
             ),
             textStyle: small,
             boldTextStyle: Theme.of(
