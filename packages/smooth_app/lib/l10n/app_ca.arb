@@ -360,7 +360,7 @@
   "@sign_up_page_terms_text": {
     "description": "terms of use and contribution is preceded by sign_up_page_agree_text"
   },
-  "donate_url": "https://es-ca.openfoodfacts.org/donate-to-open-food-facts",
+  "donate_url": "https://donate.openfoodfacts.org/",
   "@donate_url": {
     "description": "Please insert the right url from the website here."
   },
