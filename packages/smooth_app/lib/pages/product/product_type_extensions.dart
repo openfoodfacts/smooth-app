@@ -74,4 +74,137 @@ extension ProductTypeExtension on ProductType {
     ProductType.petFood => appLocalizations.share_product_text_pet_food(url),
     ProductType.product => appLocalizations.share_product_text_product(url),
   };
+
+  String getProductNameHint(AppLocalizations appLocalizations) =>
+      switch (this) {
+        ProductType.food =>
+          appLocalizations.add_basic_details_product_name_hint,
+        ProductType.beauty =>
+          appLocalizations.add_basic_details_product_name_hint_beauty,
+        ProductType.petFood =>
+          appLocalizations.add_basic_details_product_name_hint_pet_food,
+        ProductType.product =>
+          appLocalizations.add_basic_details_product_name_hint_product,
+      };
+
+  String getProductNameHelpGoodExamples1(AppLocalizations appLocalizations) =>
+      switch (this) {
+        ProductType.food =>
+          appLocalizations.add_basic_details_product_name_help_good_examples_1,
+        ProductType.beauty =>
+          appLocalizations
+              .add_basic_details_product_name_help_good_examples_1_beauty,
+        ProductType.petFood =>
+          appLocalizations
+              .add_basic_details_product_name_help_good_examples_1_pet_food,
+        ProductType.product =>
+          appLocalizations
+              .add_basic_details_product_name_help_good_examples_1_product,
+      };
+
+  String getProductNameHelpGoodExamples2(AppLocalizations appLocalizations) =>
+      switch (this) {
+        ProductType.food =>
+          appLocalizations.add_basic_details_product_name_help_good_examples_2,
+        ProductType.beauty =>
+          appLocalizations
+              .add_basic_details_product_name_help_good_examples_2_beauty,
+        ProductType.petFood =>
+          appLocalizations
+              .add_basic_details_product_name_help_good_examples_2_pet_food,
+        ProductType.product =>
+          appLocalizations
+              .add_basic_details_product_name_help_good_examples_2_product,
+      };
+
+  String getProductNameHelpBadExamples1Example(
+    AppLocalizations appLocalizations,
+  ) => switch (this) {
+    ProductType.food =>
+      appLocalizations
+          .add_basic_details_product_name_help_bad_examples_1_example,
+    ProductType.beauty =>
+      appLocalizations
+          .add_basic_details_product_name_help_bad_examples_1_example_beauty,
+    ProductType.petFood =>
+      appLocalizations
+          .add_basic_details_product_name_help_bad_examples_1_example_pet_food,
+    ProductType.product =>
+      appLocalizations
+          .add_basic_details_product_name_help_bad_examples_1_example_product,
+  };
+
+  String getProductNameHelpBadExamples2Example(
+    AppLocalizations appLocalizations,
+  ) => switch (this) {
+    ProductType.food =>
+      appLocalizations
+          .add_basic_details_product_name_help_bad_examples_2_example,
+    ProductType.beauty =>
+      appLocalizations
+          .add_basic_details_product_name_help_bad_examples_2_example_beauty,
+    ProductType.petFood =>
+      appLocalizations
+          .add_basic_details_product_name_help_bad_examples_2_example_pet_food,
+    ProductType.product =>
+      appLocalizations
+          .add_basic_details_product_name_help_bad_examples_2_example_product,
+  };
+
+  String getBrandNameHint(AppLocalizations appLocalizations) => switch (this) {
+    ProductType.food => appLocalizations.add_basic_details_brand_names_hint,
+    ProductType.beauty =>
+      appLocalizations.add_basic_details_brand_names_hint_beauty,
+    ProductType.petFood =>
+      appLocalizations.add_basic_details_brand_names_hint_pet_food,
+    ProductType.product =>
+      appLocalizations.add_basic_details_brand_names_hint_product,
+  };
+
+  String getBrandHelpInfo3Item1Explanation(
+    AppLocalizations appLocalizations,
+  ) => switch (this) {
+    ProductType.food =>
+      appLocalizations
+          .add_basic_details_product_brand_help_info3_item1_explanation,
+    ProductType.beauty =>
+      appLocalizations
+          .add_basic_details_product_brand_help_info3_item1_explanation_beauty,
+    ProductType.petFood =>
+      appLocalizations
+          .add_basic_details_product_brand_help_info3_item1_explanation_pet_food,
+    ProductType.product =>
+      appLocalizations
+          .add_basic_details_product_brand_help_info3_item1_explanation_product,
+  };
+
+  String getBrandHelpGoodExamples1(AppLocalizations appLocalizations) =>
+      switch (this) {
+        ProductType.food =>
+          appLocalizations.add_basic_details_product_brand_help_good_examples_1,
+        ProductType.beauty =>
+          appLocalizations
+              .add_basic_details_product_brand_help_good_examples_1_beauty,
+        ProductType.petFood =>
+          appLocalizations
+              .add_basic_details_product_brand_help_good_examples_1_pet_food,
+        ProductType.product =>
+          appLocalizations
+              .add_basic_details_product_brand_help_good_examples_1_product,
+      };
+
+  String getBrandHelpGoodExamples2(AppLocalizations appLocalizations) =>
+      switch (this) {
+        ProductType.food =>
+          appLocalizations.add_basic_details_product_brand_help_good_examples_2,
+        ProductType.beauty =>
+          appLocalizations
+              .add_basic_details_product_brand_help_good_examples_2_beauty,
+        ProductType.petFood =>
+          appLocalizations
+              .add_basic_details_product_brand_help_good_examples_2_pet_food,
+        ProductType.product =>
+          appLocalizations
+              .add_basic_details_product_brand_help_good_examples_2_product,
+      };
 }
