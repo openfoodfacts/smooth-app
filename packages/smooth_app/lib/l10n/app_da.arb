@@ -824,7 +824,7 @@
   "@crop_page_action_server": {
     "description": "Action being performed on the crop page"
   },
-  "front_packaging_photo_title": "Emballageforsidefoto",
+  "front_packaging_photo_title": "Produktforsidefoto",
   "ingredients_photo_title": "Ingrediensfoto",
   "nutritional_facts_photo_title": "Næringsfaktafoto",
   "recycling_photo_title": "Genbrugsinstruktioner Foto",
