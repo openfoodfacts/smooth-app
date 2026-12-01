@@ -3059,19 +3059,43 @@ abstract class AppLocalizations {
   /// **'Please choose a currency'**
   String get currency_chooser_label;
 
-  /// Message stating the change of countries
+  /// Title of the sheet proposing to change the currency after the user changed the country
   ///
   /// In en, this message translates to:
-  /// **'You have just changed countries.'**
-  String get country_change_message;
+  /// **'Change currency?'**
+  String get currency_change_sheet_title;
 
-  /// Message asking to confirm the change of currencies
+  /// Message of the currency change sheet, stating the new country (shown in bold with the ** markers)
   ///
   /// In en, this message translates to:
-  /// **'Do you want to change the currency from {previousCurrency} to {possibleCurrency}?'**
-  String currency_auto_change_message(
-    String previousCurrency,
-    String possibleCurrency,
+  /// **'Your country is now set to **{country}**.'**
+  String currency_change_sheet_country(String country);
+
+  /// Question of the currency change sheet, shown above the current and the new currencies
+  ///
+  /// In en, this message translates to:
+  /// **'Would you like to change the default currency in the app:'**
+  String get currency_change_sheet_question;
+
+  /// Action of the currency change sheet to switch to the currency of the new country
+  ///
+  /// In en, this message translates to:
+  /// **'Use {newCurrency}'**
+  String currency_change_sheet_action_approve(String newCurrency);
+
+  /// Action of the currency change sheet to keep the current currency
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with {currency}'**
+  String currency_change_sheet_action_keep(String currency);
+
+  /// Screen reader label of the row showing the current and the new currencies in the currency change sheet
+  ///
+  /// In en, this message translates to:
+  /// **'From {currency} to {newCurrency}'**
+  String currency_change_sheet_summary_semantics(
+    String currency,
+    String newCurrency,
   );
 
   /// The label shown above a selector where the user can select their country (in the onboarding)
@@ -5633,7 +5657,7 @@ abstract class AppLocalizations {
   /// Short description of a discount type, under its name in the discount type menu
   ///
   /// In en, this message translates to:
-  /// **'Special offers, buy 1 get 1 free'**
+  /// **'Special offers'**
   String get prices_discount_type_sale_subtitle;
 
   /// Short description of a discount type, under its name in the discount type menu
@@ -5657,7 +5681,7 @@ abstract class AppLocalizations {
   /// Short description of a discount type, under its name in the discount type menu
   ///
   /// In en, this message translates to:
-  /// **'On-site harvest, direct from the producer'**
+  /// **'On-site harvest, direct from the producer, 5% off for pick-up (click & collect)'**
   String get prices_discount_type_pick_it_yourself_subtitle;
 
   /// Short description of a discount type, under its name in the discount type menu
@@ -9461,7 +9485,7 @@ abstract class AppLocalizations {
   /// No description provided for @guide_open_pet_food_facts_features_arg1_paragraph1.
   ///
   /// In en, this message translates to:
-  /// **'Is your pet allergic to any ingredients? You can set a list of cosmetic ingredients to avoid, right in the app!'**
+  /// **'Is your pet allergic to any ingredients? You can set a list of pet food ingredients to avoid, right in the app!'**
   String get guide_open_pet_food_facts_features_arg1_paragraph1;
 
   /// No description provided for @guide_open_pet_food_facts_tips_title.
@@ -9587,7 +9611,7 @@ abstract class AppLocalizations {
   /// No description provided for @guide_open_beauty_facts_features_arg1_paragraph1.
   ///
   /// In en, this message translates to:
-  /// **'Are you allergic to any ingredients? Want to avoid comedogen substances? Want to steer away from controversial components ? You can set a list of cosmetic ingredients to avoid, right in the app!'**
+  /// **'Are you allergic to any ingredients? Want to avoid comedogenic substances? Want to steer away from controversial components? You can set a list of cosmetic ingredients to avoid, right in the app!'**
   String get guide_open_beauty_facts_features_arg1_paragraph1;
 
   /// No description provided for @guide_open_beauty_facts_tips_title.
@@ -9991,24 +10015,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Details of this photo'**
   String get photo_viewer_details_button_accessibility_label;
-
-  /// Tooltip of the button that opens the full size photo, to zoom in on it
-  ///
-  /// In en, this message translates to:
-  /// **'Zoom in on the full size photo'**
-  String get photo_viewer_zoom_button;
-
-  /// Tooltip of the button on the full size photo page that copies the URL of the full size photo to the clipboard
-  ///
-  /// In en, this message translates to:
-  /// **'Copy the photo URL'**
-  String get photo_viewer_copy_url;
-
-  /// Snackbar message shown after copying the URL of the full size photo to the clipboard
-  ///
-  /// In en, this message translates to:
-  /// **'Photo URL copied to the clipboard!'**
-  String get photo_viewer_url_copied;
 
   /// Title of the photo details dialog
   ///
@@ -11390,6 +11396,12 @@ abstract class AppLocalizations {
   /// **'Product list import'**
   String get preferences_dev_mode_product_list_import_title;
 
+  /// Title for enabling the new home page feature
+  ///
+  /// In en, this message translates to:
+  /// **'Enable new Home Page'**
+  String get preferences_dev_mode_new_home_page_title;
+
   /// Title for scores and methodologies card in FAQ
   ///
   /// In en, this message translates to:
@@ -11407,6 +11419,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Discover the main changes to the methodology'**
   String get preferences_faq_nutriscore_v2_subtitle;
+
+  /// Subtitle for Traffic Lights in FAQ
+  ///
+  /// In en, this message translates to:
+  /// **'Discover the UK FSA methodology'**
+  String get preferences_faq_traffic_lights_subtitle;
 
   /// Title for discover the project card in FAQ
   ///
