@@ -870,7 +870,7 @@
   },
   "hey_incomplete_product_message": "¡Toque para responder 3 preguntas AHORA para calcular Nutri-Score, Green-Score y Ultraprocesado (NOVA)!",
   "hey_incomplete_product_message_beauty": "¡Toca aquí para responder 2 preguntas para ayudarnos a analizar este cosmético!",
-  "hey_incomplete_product_message_pet_food": "",
+  "hey_incomplete_product_message_pet_food": "¡Toca ahora para responder 3 preguntas y ayudar a analizar este producto de comida para mascotas!",
   "hey_incomplete_product_message_product": "¡Toca ahora para ayudarnos a completar este producto!",
   "nutritional_facts_photo_uploaded": "Imagen sobre información nutricional subida",
   "@nutritional_facts_photo_uploaded": {},
@@ -4735,11 +4735,11 @@
   "nutriscore_not_applicable": "No es posible aplicar el Nutri-Score",
   "nutriscore_not_applicable_new_formula": "El Nutri-Score no es aplicable (Nuevo cálculo)",
   "environmental_score_generic_new": "Green-Score",
-  "environmental_score_a_new": "Puntuación verde A",
-  "environmental_score_b_new": "Puntuación verde B",
-  "environmental_score_c_new": "Puntuación verde C",
-  "environmental_score_d_new": "Puntuación verde D",
-  "environmental_score_e_new": "Puntuación verde E",
+  "environmental_score_a_new": "Green-Score A",
+  "environmental_score_b_new": "Green-Score B",
+  "environmental_score_c_new": "Green-Score C",
+  "environmental_score_d_new": "Green-Score D",
+  "environmental_score_e_new": "Green-Score E",
   "environmental_score_unknown_new": "Green-Score desconocida",
   "environmental_score_not_applicable_new": "El Green-Score no es aplicable",
   "nova_group_generic_new": "Alimentos ultraprocesados - Grupos NOVA",
@@ -6531,7 +6531,7 @@
   "@preferences_about_app_development_title": {
     "description": "Title for the development preferences card in about app section"
   },
-  "preferences_page_open_food_facts_labs_title": "Laboratorios abiertos de datos alimentarios",
+  "preferences_page_open_food_facts_labs_title": "Open Food Facts Labs",
   "@preferences_page_open_food_facts_labs_title": {
     "description": "Title for the Open Food Facts Labs navigation tile in preferences page"
   },
