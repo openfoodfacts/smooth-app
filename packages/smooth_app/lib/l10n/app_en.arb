@@ -1170,7 +1170,7 @@
       }
     }
   },
-  "tagline_feed_funding_months_left": "{months,plural, one {{months}</span> months left} =1{one month left} other{{months}</span> months left}}",
+  "tagline_feed_funding_months_left": "{months,plural, one {{months} months left} =1{one month left} other{{months} months left}}",
   "@tagline_feed_funding_months_left": {
     "description": "How long a funding campaign still runs, shown on the home news card next to the missing amount.",
     "placeholders": {
@@ -6694,7 +6694,7 @@
   "@donation_already_donated_thanks": {
     "description": "Confirmation shown after tapping 'I already donated'"
   },
-  "donation_reminder_title": "{count, plural, one{Join the {count}</span></span> person keeping Open Food Facts free.} other{Join the {count} people keeping Open Food Facts free.}}",
+  "donation_reminder_title": "{count, plural, one{Join the {count} person keeping Open Food Facts free.} other{Join the {count} people keeping Open Food Facts free.}}",
   "@donation_reminder_title": {
     "description": "Headline of the donation reminder sheet, with the number of donors from the feed",
     "placeholders": {
