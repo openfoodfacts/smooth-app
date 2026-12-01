@@ -5058,7 +5058,7 @@
   "guide_open_prices_scrapping_paragraph2": "Open Prices இன் எதிர்கால பதிப்பில் விலை ஸ்க்ராப்பிங் ஒரு கருதப்படும் விருப்பமாகும், ஆனால் இது Open Prices ஆல் செய்யப்படும், இதனால் HTML பக்கத்தின் அடிப்படையில் விலைக்கான ஆதாரத்தை நாம் பெற முடியும்.",
   "guide_open_prices_retailers_title": "நான் ஒரு சில்லறை விற்பனையாளர், விலைகளைப் பங்களிக்க விரும்புகிறேன். அதை நான் எப்படி செய்வது?",
   "guide_open_prices_retailers_paragraph1": "எங்கள் API ஐப் பயன்படுத்தி நீங்கள் விலைகளைப் பங்களிக்கலாம்.\nநீங்கள் அளவில் விலைகளைப் பங்களிக்க விரும்பினால், தயவுசெய்து prices@openfoodfacts.org என்ற மின்னஞ்சல் முகவரியில் எங்களைத் தொடர்பு கொள்ளவும்.",
-  "guide_open_prices_share_link": "https://prices.openfoodfacts.org/about பற்றி",
+  "guide_open_prices_share_link": "https://prices.openfoodfacts.org/about",
   "guide_open_products_facts_title": "திறந்த தயாரிப்புகள் உண்மைகளுக்கு வருக!",
   "@guide_open_products_facts_title": {
     "description": "The title of the guide (please don't forget the use of non-breaking spaces)"
@@ -5086,7 +5086,7 @@
   "guide_open_products_facts_folksonomy_paragraph1": "ஃபோக்சோனமி எஞ்சின் என்பது தொடர்புடைய பண்புகளுடன் தயாரிப்புகளை முடிக்க உதவும் ஒரு கருவியாகும். இது தேடல் மற்றும் கண்டறியும் தன்மையை மேம்படுத்த உதவுகிறது, ஆனால் எதிர்காலத்தில் சுவாரஸ்யமான விஷயங்களைக் கணக்கிட்டு காண்பிக்கவும் உதவுகிறது.",
   "guide_open_products_facts_folksonomy_paragraph2": "நீங்கள் எந்த விசைகளையும் மதிப்புகளையும் சேர்க்கலாம், எடுத்துக்காட்டாக: **5G_mobile_network உடன்_compatibility: ஆம்**",
   "guide_open_products_facts_folksonomy_paragraph3": "சாத்தியமான சொத்துக்களின் தானியங்கி பரிந்துரையைப் பெறுவீர்கள், மேலும் உங்களுக்குப் பிடித்த வகையான தயாரிப்புகளில் புதியவற்றைச் சேர்த்து ஆவணப்படுத்த உங்களை வரவேற்கிறோம்.",
-  "guide_open_products_facts_share_link": "https://world-ta.openproductsfacts.org/discover பற்றிய தகவல்",
+  "guide_open_products_facts_share_link": "https://world-ta.openproductsfacts.org/discover",
   "guide_open_preferences_button_title": "திறந்த உணவு விருப்பத்தேர்வுகள்",
   "guide_coming_soon_button_title": "விரைவில் வருகிறது",
   "guide_learn_more_subtitle": "மேலும் அறிய தட்டவும்",
