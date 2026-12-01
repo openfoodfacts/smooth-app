@@ -46,7 +46,7 @@ void main() {
     userPreferences = await UserPreferences.getUserPreferences();
   });
 
-  testWidgets('uses the initial query supplied through SearchPageExtra', (
+  testWidgets('uses the initial query supplied through SearchPage', (
     WidgetTester tester,
   ) async {
     final ProductPreferences productPreferences = ProductPreferences(
@@ -69,12 +69,10 @@ void main() {
           themeProvider,
           TextContrastProvider(userPreferences),
           ColorProvider(userPreferences),
-          SearchPage.fromExtra(
-            SearchPageExtra(
-              searchHelper: _SearchHelper(),
-              initialQuery: 'Paris',
-              autofocus: false,
-            ),
+          SearchPage(
+            _SearchHelper(),
+            initialQuery: 'Paris',
+            autofocus: false,
           ),
           localDatabase: MockLocalDatabase(),
         ),
