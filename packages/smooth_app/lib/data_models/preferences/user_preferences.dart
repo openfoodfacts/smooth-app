@@ -74,8 +74,8 @@ class UserPreferences extends ChangeNotifier {
   static const int _PREFS_CURRENT_VERSION = 4;
   static const String _TAG_APP_LAUNCHES = 'appLaunches';
   static const String _TAG_PREFIX_IMPORTANCE = 'IMPORTANCE_AS_STRING';
-  static const String _TAG_FOOD_PREFERENCES_WIZARD_COMPLETED =
-      'preferences_wizard_completed_food';
+  static const String _TAG_PREFIX_PREFERENCES_WIZARD_COMPLETED =
+      'preferences_wizard_completed_';
   static const String _TAG_CURRENT_THEME_MODE = 'currentThemeMode';
   static const String _TAG_CURRENT_COLOR_SCHEME = 'currentColorScheme';
   static const String _TAG_CURRENT_CONTRAST_MODE = 'contrastMode';
@@ -232,10 +232,13 @@ class UserPreferences extends ChangeNotifier {
     String importanceId,
     PreferencesPageProjects project,
   ) async {
-    await _sharedPreferences.setString(
+    final bool saved = await _sharedPreferences.setString(
       _getImportanceTagForProject(attributeId, project),
       importanceId,
     );
+    if (!saved) {
+      throw StateError('Could not save project preference');
+    }
     notifyListeners();
   }
 
@@ -265,21 +268,30 @@ class UserPreferences extends ChangeNotifier {
     return false;
   }
 
-  /// Whether the food preference wizard has been validated
-  bool get hasCompletedFoodPreferencesWizard =>
+  bool hasCompletedPreferencesWizard(PreferencesPageProjects project) =>
       _sharedPreferences.getBool(
-        _TAG_FOOD_PREFERENCES_WIZARD_COMPLETED,
+        '$_TAG_PREFIX_PREFERENCES_WIZARD_COMPLETED${project.projectKey}',
       ) ??
-      // Earlier versions saved project preferences only when validating
-      arePreferencesSetForProject(PreferencesPageProjects.food);
+      // Older app versions had no wizard completion flag so infer it from existing preferences
+      arePreferencesSetForProject(project);
 
-  Future<void> setFoodPreferencesWizardCompleted({
-    required bool completed,
-  }) async {
-    await _sharedPreferences.setBool(
-      _TAG_FOOD_PREFERENCES_WIZARD_COMPLETED,
-      completed,
-    );
+  Future<void> setPreferencesWizardCompleted(
+    bool completed,
+    PreferencesPageProjects project,
+  ) async {
+    try {
+      final bool saved = await _sharedPreferences.setBool(
+        '$_TAG_PREFIX_PREFERENCES_WIZARD_COMPLETED${project.projectKey}',
+        completed,
+      );
+      if (!saved) {
+        throw StateError('Could not save wizard completion');
+      }
+    } catch (_) {
+      // SharedPreferences updates its cache before writing to storage
+      await _sharedPreferences.reload();
+      rethrow;
+    }
   }
 
   Future<void> setTheme(String theme) async {
@@ -592,10 +604,13 @@ class UserPreferences extends ChangeNotifier {
     Map<String, String> ingredientsMap,
     PreferencesPageProjects project,
   ) async {
-    await _sharedPreferences.setString(
+    final bool saved = await _sharedPreferences.setString(
       '${_TAG_UNWANTED_INGREDIENTS}_${project.projectKey}',
       jsonEncode(ingredientsMap),
     );
+    if (!saved) {
+      throw StateError('Could not save unwanted ingredients');
+    }
     notifyListeners();
   }
 

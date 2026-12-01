@@ -11,12 +11,14 @@ class FoodPreferencesNavigationBar extends StatelessWidget {
     required this.onFinish,
     required this.onLater,
     this.isSummaryPage = false,
+    this.isSaving = false,
     super.key,
   });
 
   final bool isFirstPage;
   final bool isLastPage;
   final bool isSummaryPage;
+  final bool isSaving;
 
   final VoidCallback onPrevious;
   final VoidCallback onNext;
@@ -33,7 +35,7 @@ class FoodPreferencesNavigationBar extends StatelessWidget {
       positiveButton: SmoothActionButton2(
         key: positiveButtonKey,
         text: _getPositiveButtonText(appLocalizations),
-        onPressed: _getPositiveButtonAction(),
+        onPressed: isSaving ? null : _getPositiveButtonAction(), // if save is in progress, button is not tappable
       ),
       negativeButton: _getNegativeButton(appLocalizations),
     );
