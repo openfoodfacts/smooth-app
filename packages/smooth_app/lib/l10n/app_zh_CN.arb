@@ -4997,7 +4997,7 @@
   "guide_open_pet_food_facts_tips_arg2_text4": "请将产品放置在平坦的表面上。",
   "guide_open_pet_food_facts_scores_title": "关于评分的说明",
   "guide_open_pet_food_facts_scores_paragraph1": "目前，开发宠物食品评分系统**并非当务之急**。因为不同物种、年龄和健康状况的宠物营养需求差异很大，所以评分方法会非常复杂。我们尚未找到任何能够开发此类评分系统的独立科研团队。",
-  "guide_open_pet_food_facts_share_link": "https://world-en.openpetfoodfacts.org/discover",
+  "guide_open_pet_food_facts_share_link": "https://world-zh.openpetfoodfacts.org/discover",
   "guide_open_beauty_facts_title": "欢迎来到Open Beauty Facts！",
   "@guide_open_beauty_facts_title": {
     "description": "The title of the guide (please don't forget the use of non-breaking spaces)"
@@ -5029,7 +5029,7 @@
   "guide_open_beauty_facts_tips_arg2_text6": "请将产品放置在平坦的表面上。",
   "guide_open_beauty_facts_scores_title": "关于评分的说明",
   "guide_open_beauty_facts_scores_paragraph1": "与食品不同，化妆品领域**没有像Nutri-Score那样被普遍认可、政府支持的评分系统**。成分的效果因人而异，取决于肤质、过敏史和个人需求。",
-  "guide_open_beauty_facts_share_link": "https://world-en.openbeautyfacts.org/discover",
+  "guide_open_beauty_facts_share_link": "https://world-zh.openbeautyfacts.org/discover",
   "guide_open_prices_title": "欢迎来到Open Prices！",
   "@guide_open_prices_title": {
     "description": "The title of the guide (please don't forget the use of non-breaking spaces)"
@@ -5086,7 +5086,7 @@
   "guide_open_products_facts_folksonomy_paragraph1": "民间分类引擎是一款帮助您完善产品相关属性的工具。这不仅有助于提升搜索和发现率，还能在未来计算并展示更多有趣的内容。",
   "guide_open_products_facts_folksonomy_paragraph2": "您可以添加任何键和值，例如：**compatibility_with_5G_mobile_network: yes**",
   "guide_open_products_facts_folksonomy_paragraph3": "系统会自动提供可能的属性建议，我们也非常欢迎您添加和记录您喜欢的产品类型的新属性。",
-  "guide_open_products_facts_share_link": "https://world-en.openproductsfacts.org/discover",
+  "guide_open_products_facts_share_link": "https://world-zh.openproductsfacts.org/discover",
   "guide_open_preferences_button_title": "开放的食物偏好",
   "guide_coming_soon_button_title": "即将推出",
   "guide_learn_more_subtitle": "点击了解更多",
