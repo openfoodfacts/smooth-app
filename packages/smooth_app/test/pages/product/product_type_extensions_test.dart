@@ -1,3 +1,6 @@
+// AppLocalizations getters must match generated arb key names (snake_case).
+// ignore_for_file: non_constant_identifier_names
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/mockito.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
