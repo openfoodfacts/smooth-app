@@ -294,7 +294,7 @@ void main() {
     expect(
       find.descendant(
         of: find.byType(PricesRoot),
-        matching: find.byType(SmoothPopupMenuButton),
+        matching: find.byType(SmoothPopupMenuButton<dynamic>),
       ),
       findsNothing,
     );
