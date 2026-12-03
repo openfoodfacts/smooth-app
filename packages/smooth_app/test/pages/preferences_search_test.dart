@@ -288,7 +288,7 @@ void main() {
     );
     expect(pricesContext.read<PreferencesRootSearchController>().query, isNull);
     expect(
-      tileWithTitle(AppLocalizations.of(pricesContext).prices_menu_know_more),
+      tileWithTitle(localizations(tester).prices_menu_know_more),
       findsOneWidget,
     );
     expect(
