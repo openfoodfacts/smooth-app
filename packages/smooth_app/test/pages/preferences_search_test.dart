@@ -288,13 +288,13 @@ void main() {
     );
     expect(pricesContext.read<PreferencesRootSearchController>().query, isNull);
     expect(
-      tileWithTitle(localizations(tester).prices_menu_know_more),
+      tileWithTitle(AppLocalizations.of(pricesContext).prices_menu_know_more),
       findsOneWidget,
     );
     expect(
       find.descendant(
         of: find.byType(PricesRoot),
-        matching: find.byType(SmoothPopupMenuButton),
+        matching: find.byType(SmoothPopupMenuButton<dynamic>),
       ),
       findsNothing,
     );
