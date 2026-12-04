@@ -16,10 +16,10 @@ for each target from the matching GitHub release on the first build and checks
 it against the checksums shipped in the package. No Rust or NDK setup is needed.
 To build the library from source instead (for example for F-Droid), set
 `source_dir` to a Tapirscan checkout, see the package's
-[setup](https://github.com/kleinicke/tapirscan/tree/v1.5.0/bindings/flutter#setup).
+[setup](https://github.com/kleinicke/tapirscan/tree/v1.6.0/bindings/flutter#setup).
 
-Supported: 64-bit Android (arm64-v8a, x86_64). On 32-bit Android there is no
-Tapirscan library: the camera view stays empty and the error is logged.
+Android only. Tapirscan has libraries for all Android ABIs; it has been tested
+on 64-bit devices, not on 32-bit ones.
 
 ## Build the app with Tapirscan
 
@@ -29,7 +29,7 @@ From the repository root:
 ./ci/dependencies/scanner/enable_tapirscan_dependency.sh
 cd packages/smooth_app
 fvm flutter pub get
-fvm flutter build apk --debug --target-platform android-arm64,android-x64 --target lib/entrypoints/android/main_tapirscan.dart
+fvm flutter build apk --debug --target lib/entrypoints/android/main_tapirscan.dart
 ```
 
 The script disables ML Kit and ZXing, enables this package and writes the

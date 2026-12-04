@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:camera/camera.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:scanner_shared/scanner_shared.dart';
 import 'package:tapirscan/tapirscan.dart' as ts;
 import 'package:visibility_detector/visibility_detector.dart';
@@ -24,7 +24,7 @@ const ts.ScannerOptions tapirscanOptions = ts.ScannerOptions(
   },
 );
 
-/// Scanner implementation using Tapirscan (tested on 64-bit Android)
+/// Scanner implementation using Tapirscan (Android, tested on 64-bit devices)
 class ScannerTapirscan extends Scanner {
   const ScannerTapirscan();
 
@@ -40,7 +40,7 @@ class ScannerTapirscan extends Scanner {
         ? CameraLensDirection.front
         : CameraLensDirection.back;
     return (await availableCameras()).any(
-      (final CameraDescription camera) => camera.lensDirection == direction,
+      (CameraDescription camera) => camera.lensDirection == direction,
     );
   }
 
@@ -281,11 +281,11 @@ class _TapirscanCameraViewState extends State<_TapirscanCameraView>
           throw StateError('No camera available');
         }
         final CameraDescription description = cameras.firstWhere(
-          (final CameraDescription camera) =>
+          (CameraDescription camera) =>
               camera.lensDirection == widget.lensDirection,
           orElse: () => cameras.first,
         );
-        // Throws UnsupportedError where Tapirscan has no library (32-bit).
+        // Throws UnsupportedError where Tapirscan has no library.
         final ts.Scanner scanner = ts.Scanner(tapirscanOptions);
         _scanner = scanner;
         final CameraController camera = CameraController(
@@ -301,7 +301,7 @@ class _TapirscanCameraViewState extends State<_TapirscanCameraView>
           return;
         }
         await camera.startImageStream(
-          (final CameraImage image) => _onFrame(image, scanner, generation),
+          (CameraImage image) => _onFrame(image, scanner, generation),
         );
         if (mounted && generation == _generation) {
           widget.onCameraCreated(camera);
@@ -453,7 +453,7 @@ class _SmoothBarcodeScannerTapirscanState
   @override
   Widget build(BuildContext context) => VisibilityDetector(
     key: const ValueKey<String>('VisibilityDetector'),
-    onVisibilityChanged: (final VisibilityInfo info) {
+    onVisibilityChanged: (VisibilityInfo info) {
       if (!mounted) {
         return;
       }
@@ -466,7 +466,7 @@ class _SmoothBarcodeScannerTapirscanState
     child: Stack(
       children: <Widget>[
         _controller.buildCameraView(
-          onScan: (final String barcode) => unawaited(widget.onScan(barcode)),
+          onScan: (String barcode) => unawaited(widget.onScan(barcode)),
         ),
         Center(
           child: SmoothBarcodeScannerVisor(
