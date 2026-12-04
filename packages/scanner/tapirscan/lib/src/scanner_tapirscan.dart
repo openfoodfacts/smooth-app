@@ -315,7 +315,9 @@ class _TapirscanCameraViewState extends State<_TapirscanCameraView>
   }
 
   bool _busy = false;
-  DateTime _nextFrame = DateTime.now();
+
+  /// Time since the last scan ended, unaffected by changes of the device clock.
+  final Stopwatch _sinceScan = Stopwatch();
 
   Future<void> _onFrame(
     CameraImage image,
@@ -324,7 +326,7 @@ class _TapirscanCameraViewState extends State<_TapirscanCameraView>
   ) async {
     if (_busy ||
         generation != _generation ||
-        DateTime.now().isBefore(_nextFrame)) {
+        (_sinceScan.isRunning && _sinceScan.elapsed < _scanDelay)) {
       return;
     }
     _busy = true;
@@ -351,7 +353,9 @@ class _TapirscanCameraViewState extends State<_TapirscanCameraView>
       debugPrint('Tapirscan frame failed: $error');
     } finally {
       _busy = false;
-      _nextFrame = DateTime.now().add(_scanDelay);
+      _sinceScan
+        ..reset()
+        ..start();
     }
   }
 
