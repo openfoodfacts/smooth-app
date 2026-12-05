@@ -40,7 +40,9 @@ class UserPreferencesFood {
 
   String getTitleString() => appLocalizations.myPreferences_food_title;
 
-  String? getHeaderAsset() => 'assets/onboarding/preferences.svg';
+  String? getHeaderAsset() => themeData.brightness == Brightness.dark
+      ? 'assets/onboarding/preferences_dark.svg'
+      : 'assets/onboarding/preferences.svg';
 
   Color? getHeaderColor() => const Color(0xFFEBF1FF);
 
