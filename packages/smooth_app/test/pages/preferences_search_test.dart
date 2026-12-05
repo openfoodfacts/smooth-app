@@ -275,7 +275,8 @@ void main() {
     final PreferencesRootSearchController globalController = context
         .read<PreferencesRootSearchController>();
     final String title = localizations(tester).preferences_add_prices;
-    final String pricesMenuKnowMore = localizations(tester).prices_menu_know_more;
+    final String pricesMenuKnowMore = localizations(tester)
+        .prices_menu_know_more;
     final SquarePreferenceTile tile = tester.widget<SquarePreferenceTile>(
       tileWithTitle(title),
     );
