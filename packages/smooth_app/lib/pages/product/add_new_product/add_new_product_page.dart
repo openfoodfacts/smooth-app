@@ -606,11 +606,13 @@ class _AddNewProductPageState extends State<AddNewProductPage>
         ),
       ),
       const SizedBox(height: SMALL_SPACE),
-      AddNewProductTitle(
-        attribute?.descriptionShort ??
-            appLocalizations.new_product_desc_nova_unknown,
-        maxLines: 5,
-        textAlign: TextAlign.center,
+      Center(
+        child: AddNewProductTitle(
+          attribute?.descriptionShort ??
+              appLocalizations.new_product_desc_nova_unknown,
+          maxLines: 5,
+          textAlign: TextAlign.center,
+        ),
       ),
     ];
   }
