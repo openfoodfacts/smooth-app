@@ -9,24 +9,29 @@ class PriceImageContainer extends StatelessWidget {
   const PriceImageContainer({
     required this.size,
     this.imageProvider,
+    this.placeholder,
     this.borderRadius,
     this.count,
     super.key,
   });
 
   final ImageProvider? imageProvider;
+  final Widget? placeholder;
   final int? count;
   final BorderRadius? borderRadius;
   final Size size;
 
   @override
   Widget build(BuildContext context) {
+    final BorderRadius effectiveBorderRadius =
+        borderRadius ?? ANGULAR_BORDER_RADIUS;
+
     return SizedBox.fromSize(
       size: size,
       child: DecoratedBox(
         position: DecorationPosition.foreground,
         decoration: BoxDecoration(
-          borderRadius: borderRadius ?? ANGULAR_BORDER_RADIUS,
+          borderRadius: effectiveBorderRadius,
           border: Border.all(
             color: count != null
                 ? PriceCountWidget.getForegroundColor(count!)
@@ -34,23 +39,36 @@ class PriceImageContainer extends StatelessWidget {
           ),
         ),
         child: Stack(
+          clipBehavior: Clip.none,
           children: <Widget>[
-            if (imageProvider != null)
-              ProductPicture.fromImageProvider(
-                imageProvider: imageProvider!,
-                size: size,
-                borderRadius: ANGULAR_BORDER_RADIUS,
-              )
-            else
-              const PictureNotFound.ink(
-                backgroundDecoration: BoxDecoration(
-                  borderRadius: ANGULAR_BORDER_RADIUS,
-                ),
+            Positioned.fill(
+              child: ClipRRect(
+                borderRadius: effectiveBorderRadius,
+                clipBehavior: Clip.antiAlias,
+                child: imageProvider != null
+                    ? ProductPicture.fromImageProvider(
+                        imageProvider: imageProvider!,
+                        size: size,
+                        borderRadius: effectiveBorderRadius,
+                      )
+                    : placeholder != null
+                    ? Center(child: placeholder)
+                    : PictureNotFound.ink(
+                        backgroundDecoration: BoxDecoration(
+                          borderRadius: effectiveBorderRadius,
+                        ),
+                      ),
               ),
+            ),
             if (count != null)
               Align(
                 alignment: AlignmentDirectional.bottomCenter,
-                child: _PriceCountBadge(count: count!),
+                child: _PriceCountBadge(
+                  count: count!,
+                  bottomBorderRadius: Radius.circular(
+                    effectiveBorderRadius.bottomLeft.x,
+                  ),
+                ),
               ),
           ],
         ),
@@ -60,9 +78,13 @@ class PriceImageContainer extends StatelessWidget {
 }
 
 class _PriceCountBadge extends StatelessWidget {
-  const _PriceCountBadge({required this.count}) : assert(count >= 0);
+  const _PriceCountBadge({
+    required this.count,
+    this.bottomBorderRadius = Radius.zero,
+  }) : assert(count >= 0);
 
   final int count;
+  final Radius bottomBorderRadius;
 
   @override
   Widget build(BuildContext context) {
@@ -71,26 +93,34 @@ class _PriceCountBadge extends StatelessWidget {
         color: PriceCountWidget.getForegroundColor(
           count,
         ).withValues(alpha: 0.8),
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(12.0)),
+        borderRadius: BorderRadius.only(
+          topLeft: const Radius.circular(12.0),
+          topRight: const Radius.circular(12.0),
+          bottomLeft: bottomBorderRadius,
+          bottomRight: bottomBorderRadius,
+        ),
       ),
       child: Padding(
         padding: const EdgeInsetsDirectional.symmetric(
-          horizontal: MEDIUM_SPACE,
+          horizontal: SMALL_SPACE,
           vertical: VERY_SMALL_SPACE,
         ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          spacing: SMALL_SPACE,
-          children: <Widget>[
-            const icons.PriceTag(color: Colors.white, size: 16.0),
-            Text(
-              count.toString(),
-              style: const TextStyle(
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
+        child: FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            spacing: VERY_SMALL_SPACE,
+            children: <Widget>[
+              const icons.PriceTag(color: Colors.white, size: 16.0),
+              Text(
+                count.toString(),
+                style: const TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: Colors.white,
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
