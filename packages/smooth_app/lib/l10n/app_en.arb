@@ -3184,6 +3184,18 @@
   "@add_basic_details_product_name_hint": {
     "description": "Placeholder when the product name text-field is empty"
   },
+  "add_basic_details_product_name_hint_beauty": "Input the name of the product (eg: Micellar Water)",
+  "@add_basic_details_product_name_hint_beauty": {
+    "description": "Placeholder when the product name text-field is empty for cosmetics"
+  },
+  "add_basic_details_product_name_hint_pet_food": "Input the name of the product (eg: Dry Cat Food)",
+  "@add_basic_details_product_name_hint_pet_food": {
+    "description": "Placeholder when the product name text-field is empty for pet food"
+  },
+  "add_basic_details_product_name_hint_product": "Input the name of the product (eg: Ballpoint Pen)",
+  "@add_basic_details_product_name_hint_product": {
+    "description": "Placeholder when the product name text-field is empty for other products"
+  },
   "add_basic_details_product_name_change_main_language_title": "Change the default language?",
   "@add_basic_details_product_name_change_main_language_title": {
     "description": "Title of the dialog to change the main language of the product name"
@@ -3221,9 +3233,33 @@
   "@add_basic_details_product_name_help_good_examples_1": {
     "description": "A 1st good example for the product name (you can change it if necessary)"
   },
+  "add_basic_details_product_name_help_good_examples_1_beauty": "Nivea Soft",
+  "@add_basic_details_product_name_help_good_examples_1_beauty": {
+    "description": "A 1st good example for the product name (beauty)"
+  },
+  "add_basic_details_product_name_help_good_examples_1_pet_food": "Pedigree Dentastix",
+  "@add_basic_details_product_name_help_good_examples_1_pet_food": {
+    "description": "A 1st good example for the product name (pet food)"
+  },
+  "add_basic_details_product_name_help_good_examples_1_product": "BIC Cristal",
+  "@add_basic_details_product_name_help_good_examples_1_product": {
+    "description": "A 1st good example for the product name (other products)"
+  },
   "add_basic_details_product_name_help_good_examples_2": "Tomato Ketchup",
   "@add_basic_details_product_name_help_good_examples_2": {
     "description": "A 2nd good example for the product name (you can change it if necessary)"
+  },
+  "add_basic_details_product_name_help_good_examples_2_beauty": "Moisturizing Cream",
+  "@add_basic_details_product_name_help_good_examples_2_beauty": {
+    "description": "A 2nd good example for the product name (beauty)"
+  },
+  "add_basic_details_product_name_help_good_examples_2_pet_food": "Adult Salmon & Rice",
+  "@add_basic_details_product_name_help_good_examples_2_pet_food": {
+    "description": "A 2nd good example for the product name (pet food)"
+  },
+  "add_basic_details_product_name_help_good_examples_2_product": "AA Batteries",
+  "@add_basic_details_product_name_help_good_examples_2_product": {
+    "description": "A 2nd good example for the product name (other products)"
   },
   "add_basic_details_product_name_help_bad_examples_1_explanation": "Don't include the brand in the name",
   "@add_basic_details_product_name_help_bad_examples_1_explanation": {
@@ -3233,6 +3269,18 @@
   "@add_basic_details_product_name_help_bad_examples_1_example": {
     "description": "First bad example for the product name"
   },
+  "add_basic_details_product_name_help_bad_examples_1_example_beauty": "Moisturizing Cream **by Nivea**",
+  "@add_basic_details_product_name_help_bad_examples_1_example_beauty": {
+    "description": "First bad example for the product name (beauty)"
+  },
+  "add_basic_details_product_name_help_bad_examples_1_example_pet_food": "Adult Salmon & Rice **by Purina**",
+  "@add_basic_details_product_name_help_bad_examples_1_example_pet_food": {
+    "description": "First bad example for the product name (pet food)"
+  },
+  "add_basic_details_product_name_help_bad_examples_1_example_product": "AA Batteries **by Duracell**",
+  "@add_basic_details_product_name_help_bad_examples_1_example_product": {
+    "description": "First bad example for the product name (other products)"
+  },
   "add_basic_details_product_name_help_bad_examples_2_explanation": "Don't use symbols ®, ™, © or similar",
   "@add_basic_details_product_name_help_bad_examples_2_explanation": {
     "description": "Explanation for the second bad example"
@@ -3240,6 +3288,18 @@
   "add_basic_details_product_name_help_bad_examples_2_example": "Nesquik**®**",
   "@add_basic_details_product_name_help_bad_examples_2_example": {
     "description": "Second bad example for the product name"
+  },
+  "add_basic_details_product_name_help_bad_examples_2_example_beauty": "Nivea Soft**®**",
+  "@add_basic_details_product_name_help_bad_examples_2_example_beauty": {
+    "description": "Second bad example for the product name (beauty)"
+  },
+  "add_basic_details_product_name_help_bad_examples_2_example_pet_food": "Pedigree Dentastix**®**",
+  "@add_basic_details_product_name_help_bad_examples_2_example_pet_food": {
+    "description": "Second bad example for the product name (pet food)"
+  },
+  "add_basic_details_product_name_help_bad_examples_2_example_product": "BIC Cristal**®**",
+  "@add_basic_details_product_name_help_bad_examples_2_example_product": {
+    "description": "Second bad example for the product name (other products)"
   },
   "add_basic_details_product_name_other_translations": "{count,plural, one{{count} other translation} other{{count} other translations}}",
   "@add_basic_details_product_name_other_translations": {
@@ -3254,6 +3314,21 @@
   "brand_names": "Brand names",
   "add_basic_details_brand_name_error": "Please enter the brand name",
   "add_basic_details_brand_names_hint": "Input brands (eg: Ferrero)",
+  "@add_basic_details_brand_names_hint": {
+    "description": "Placeholder for the brand name input"
+  },
+  "add_basic_details_brand_names_hint_beauty": "Input brands (eg: L'Oréal, Nivea…)",
+  "@add_basic_details_brand_names_hint_beauty": {
+    "description": "Placeholder for the brand name input (beauty)"
+  },
+  "add_basic_details_brand_names_hint_pet_food": "Input brands (eg: Purina, Whiskas…)",
+  "@add_basic_details_brand_names_hint_pet_food": {
+    "description": "Placeholder for the brand name input (pet food)"
+  },
+  "add_basic_details_brand_names_hint_product": "Input brands (eg: BIC, Philips…)",
+  "@add_basic_details_brand_names_hint_product": {
+    "description": "Placeholder for the brand name input (other products)"
+  },
   "add_basic_details_product_brand_help_title": "Good practices: Brands",
   "@add_basic_details_product_brand_help_title": {
     "description": "Title for the help section about the product brands"
@@ -3282,6 +3357,18 @@
   "@add_basic_details_product_brand_help_info3_item1_explanation": {
     "description": "Text explaining how to write brands"
   },
+  "add_basic_details_product_brand_help_info3_item1_explanation_beauty": "**Garnier** is sold by **L'Oréal**",
+  "@add_basic_details_product_brand_help_info3_item1_explanation_beauty": {
+    "description": "Text explaining how to write brands (beauty)"
+  },
+  "add_basic_details_product_brand_help_info3_item1_explanation_pet_food": "**Felix** is sold by **Purina**",
+  "@add_basic_details_product_brand_help_info3_item1_explanation_pet_food": {
+    "description": "Text explaining how to write brands (pet food)"
+  },
+  "add_basic_details_product_brand_help_info3_item1_explanation_product": "**Duracell** is sold by **Berkshire Hathaway**",
+  "@add_basic_details_product_brand_help_info3_item1_explanation_product": {
+    "description": "Text explaining how to write brands (other products)"
+  },
   "add_basic_details_product_brand_help_info3_item2_text": "When sold with its brand **translated in multiple languages**:",
   "@add_basic_details_product_brand_help_info3_item2_text": {
     "description": "Text explaining how to write brands"
@@ -3294,9 +3381,33 @@
   "@add_basic_details_product_brand_help_good_examples_1": {
     "description": "A 1st good example for the brand name (you can change it if necessary)"
   },
+  "add_basic_details_product_brand_help_good_examples_1_beauty": "L'Oréal",
+  "@add_basic_details_product_brand_help_good_examples_1_beauty": {
+    "description": "A 1st good example for the brand name (beauty)"
+  },
+  "add_basic_details_product_brand_help_good_examples_1_pet_food": "Purina",
+  "@add_basic_details_product_brand_help_good_examples_1_pet_food": {
+    "description": "A 1st good example for the brand name (pet food)"
+  },
+  "add_basic_details_product_brand_help_good_examples_1_product": "BIC",
+  "@add_basic_details_product_brand_help_good_examples_1_product": {
+    "description": "A 1st good example for the brand name (other products)"
+  },
   "add_basic_details_product_brand_help_good_examples_2": "Oreo, Mondelez",
   "@add_basic_details_product_brand_help_good_examples_2": {
     "description": "A 2nd good example for the brand name (you can change it if necessary)"
+  },
+  "add_basic_details_product_brand_help_good_examples_2_beauty": "Garnier, L'Oréal",
+  "@add_basic_details_product_brand_help_good_examples_2_beauty": {
+    "description": "A 2nd good example for the brand name (beauty)"
+  },
+  "add_basic_details_product_brand_help_good_examples_2_pet_food": "Felix, Purina",
+  "@add_basic_details_product_brand_help_good_examples_2_pet_food": {
+    "description": "A 2nd good example for the brand name (pet food)"
+  },
+  "add_basic_details_product_brand_help_good_examples_2_product": "Philips",
+  "@add_basic_details_product_brand_help_good_examples_2_product": {
+    "description": "A 2nd good example for the brand name (other products)"
   },
   "quantity": "Quantity and weight",
   "add_basic_details_quantity_hint": "Input the weight and if needed the quantity (eg : 4x100g)",

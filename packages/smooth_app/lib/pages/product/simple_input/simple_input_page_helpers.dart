@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
+import 'package:provider/provider.dart';
 import 'package:smooth_app/background/background_task_details.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/helpers/analytics_helper.dart';
@@ -10,6 +11,7 @@ import 'package:smooth_app/helpers/product_cards_helper.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/image_crop_page.dart';
 import 'package:smooth_app/pages/product/multilingual_helper.dart';
+import 'package:smooth_app/pages/product/product_type_extensions.dart';
 import 'package:smooth_app/query/product_query.dart';
 import 'package:smooth_app/resources/app_icons.dart' as icons;
 import 'package:smooth_app/themes/theme_provider.dart';
@@ -421,6 +423,10 @@ class SimpleInputSuggestionsLoaded extends SimpleInputSuggestionsState {
 
 /// Implementation for "Brands" of an [AbstractSimpleInputPageHelper].
 class SimpleInputPageBrandsHelper extends AbstractSimpleInputPageHelper {
+  SimpleInputPageBrandsHelper({this.productType});
+
+  final ProductType? productType;
+
   @override
   String get separator => ', ';
 
@@ -449,7 +455,7 @@ class SimpleInputPageBrandsHelper extends AbstractSimpleInputPageHelper {
 
   @override
   String getAddHint(AppLocalizations appLocalizations) =>
-      appLocalizations.add_basic_details_brand_names_hint;
+      (productType ?? ProductType.food).getBrandNameHint(appLocalizations);
 
   @override
   String getAddTooltip(AppLocalizations appLocalizations) =>
@@ -462,6 +468,11 @@ class SimpleInputPageBrandsHelper extends AbstractSimpleInputPageHelper {
   @override
   WidgetBuilder? getAddExplanationsContent() => (BuildContext context) {
     final AppLocalizations appLocalizations = AppLocalizations.of(context);
+    final ProductType type =
+        productType ??
+        context.read<Product?>()?.productType ??
+        ProductType.food;
+
     return Column(
       children: <Widget>[
         ExplanationBodyInfo(
@@ -485,8 +496,7 @@ class SimpleInputPageBrandsHelper extends AbstractSimpleInputPageHelper {
             ExplanationTextContainerContentItem(
               text: appLocalizations
                   .add_basic_details_product_brand_help_info3_item1_text,
-              example: appLocalizations
-                  .add_basic_details_product_brand_help_info3_item1_explanation,
+              example: type.getBrandHelpInfo3Item1Explanation(appLocalizations),
             ),
             ExplanationTextContainerContentItem(
               text: appLocalizations
@@ -499,10 +509,8 @@ class SimpleInputPageBrandsHelper extends AbstractSimpleInputPageHelper {
         const SizedBox(height: MEDIUM_SPACE),
         ExplanationGoodExamplesContainer(
           items: <String>[
-            appLocalizations
-                .add_basic_details_product_brand_help_good_examples_1,
-            appLocalizations
-                .add_basic_details_product_brand_help_good_examples_2,
+            type.getBrandHelpGoodExamples1(appLocalizations),
+            type.getBrandHelpGoodExamples2(appLocalizations),
           ],
         ),
       ],
