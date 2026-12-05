@@ -9,6 +9,7 @@ import 'package:smooth_app/data_models/product_list.dart';
 import 'package:smooth_app/data_models/up_to_date_mixin.dart';
 import 'package:smooth_app/database/dao_product_list.dart';
 import 'package:smooth_app/database/local_database.dart';
+import 'package:smooth_app/generic_lib/bottom_sheets/smooth_bottom_sheet.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/generic_lib/dialogs/smooth_alert_dialog.dart';
 import 'package:smooth_app/generic_lib/duration_constants.dart';
@@ -209,28 +210,18 @@ class _AddNewProductPageState extends State<AddNewProductPage>
     if (_isPopulated) {
       return true;
     }
-    final bool? leaveThePage = await showDialog<bool>(
+    final SmoothColorsThemeExtension extension = context
+        .extension<SmoothColorsThemeExtension>();
+    final bool? leaveThePage = await showSmoothAlertModalSheet<bool>(
       context: context,
-      builder: (BuildContext context) => SmoothAlertDialog(
-        title: appLocalizations.new_product_leave_title,
-        actionsAxis: Axis.vertical,
-        body: Padding(
-          padding: const EdgeInsetsDirectional.only(
-            bottom: MEDIUM_SPACE,
-            start: MEDIUM_SPACE,
-            end: MEDIUM_SPACE,
-          ),
-          child: Text(appLocalizations.new_product_leave_message),
-        ),
-        positiveAction: SmoothActionButton(
-          text: appLocalizations.yes,
-          onPressed: () => Navigator.of(context).pop(true),
-        ),
-        negativeAction: SmoothActionButton(
-          text: appLocalizations.cancel,
-          onPressed: () => Navigator.of(context).pop(false),
-        ),
-      ),
+      title: appLocalizations.new_product_leave_title,
+      message: Text(appLocalizations.new_product_leave_message),
+      actionLabels: <String>[appLocalizations.yes, appLocalizations.cancel],
+      actionIcons: <Widget>[
+        Icon(Icons.exit_to_app_rounded, color: extension.error),
+        Icon(Icons.edit_rounded, color: extension.success),
+      ],
+      actionValues: <bool>[true, false],
     );
     if (leaveThePage == true) {
       AnalyticsHelper.trackProductEvent(
