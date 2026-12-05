@@ -275,6 +275,7 @@ void main() {
     final PreferencesRootSearchController globalController = context
         .read<PreferencesRootSearchController>();
     final String title = localizations(tester).preferences_add_prices;
+    final String pricesMenuKnowMore = localizations(tester).prices_menu_know_more;
     final SquarePreferenceTile tile = tester.widget<SquarePreferenceTile>(
       tileWithTitle(title),
     );
@@ -287,10 +288,7 @@ void main() {
       isNot(same(globalController)),
     );
     expect(pricesContext.read<PreferencesRootSearchController>().query, isNull);
-    expect(
-      tileWithTitle(localizations(tester).prices_menu_know_more),
-      findsOneWidget,
-    );
+    expect(tileWithTitle(pricesMenuKnowMore), findsOneWidget);
     expect(
       find.descendant(
         of: find.byType(PricesRoot),
