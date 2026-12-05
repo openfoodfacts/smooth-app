@@ -46,7 +46,7 @@ dependencies:
   sqflite_common_ffi: 2.4.7
   url_launcher: 6.3.3
   visibility_detector: 0.4.0+2
-  app_settings: 9.0.1
+  app_settings: 9.1.0
   diacritic: 0.1.6
   app_store_shared:
     path: ../app_store/shared
