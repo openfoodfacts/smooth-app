@@ -19,8 +19,8 @@ dependencies:
   carousel_slider: 5.1.2
   cupertino_icons: 2.0.0
   cupertino_ui: 1.1.7
-  material_ui: 1.11.1
-  flutter_svg: 2.5.0
+  material_ui: 1.12.0
+  flutter_svg: 2.5.1
   vector_graphics: 1.3.1
   flutter_map: 8.3.2
   html: 0.15.7
@@ -46,7 +46,7 @@ dependencies:
   sqflite_common_ffi: 2.4.7
   url_launcher: 6.3.3
   visibility_detector: 0.4.0+2
-  app_settings: 9.0.1
+  app_settings: 9.1.0
   diacritic: 0.1.6
   app_store_shared:
     path: ../app_store/shared
@@ -68,7 +68,7 @@ dependencies:
   flutter_custom_tabs: 2.6.0
   flutter_image_compress: 2.5.1
   connectivity_plus: 7.3.2
-  dart_ping: 10.0.1
+  dart_ping: 10.0.2
   flutter_animation_progress_bar: 2.3.1
   email_validator: 3.0.0
   sliver_tools: 0.2.12
