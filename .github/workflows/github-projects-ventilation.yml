@@ -23,6 +23,9 @@ jobs:
   add-to-project:
     name: Add issues to the relevant GitHub projects
     runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      repository-projects: write
     steps:
       - uses: actions/add-to-project@main
         with:
