@@ -1,0 +1,102 @@
+name: 💬 Comment PR Screenshots
+
+on:
+  workflow_run:
+    workflows:
+      - '📸 PR Screenshots'
+    types:
+      - completed
+
+permissions:
+  pull-requests: write
+  actions: read
+
+jobs:
+  comment-screenshots:
+    name: Post screenshot summary on PR
+    if: github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 Download screenshot artifact
+        id: download
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const fs = require('fs');
+            const path = require('path');
+            const { execSync } = require('child_process');
+
+            const runId = context.payload.workflow_run.id;
+            const { data: artifacts } = await github.rest.actions.listWorkflowRunArtifacts({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              run_id: runId,
+            });
+
+            const artifact = artifacts.artifacts.find(a => a.name === 'pr-screenshots');
+            if (!artifact) {
+              core.setOutput('has_artifact', 'false');
+              return;
+            }
+
+            const download = await github.rest.actions.downloadArtifact({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              artifact_id: artifact.id,
+              archive_format: 'zip',
+            });
+
+            fs.writeFileSync('pr-screenshots.zip', Buffer.from(download.data));
+            fs.mkdirSync('pr-screenshots-out', { recursive: true });
+            execSync('unzip -o pr-screenshots.zip -d pr-screenshots-out');
+            core.setOutput('has_artifact', 'true');
+            core.setOutput('artifact_id', String(artifact.id));
+
+      - name: 💬 Create or update PR comment
+        if: steps.download.outputs.has_artifact == 'true'
+        uses: actions/github-script@v8
+        with:
+          script: |
+            const fs = require('fs');
+            const prNumber = parseInt(
+              fs.readFileSync('pr-screenshots-out/pr_number.txt', 'utf8').trim(),
+              10
+            );
+            const summary = fs.readFileSync('pr-screenshots-out/summary.md', 'utf8').trim();
+            const runUrl = context.payload.workflow_run.html_url;
+            const artifactId = '${{ steps.download.outputs.artifact_id }}';
+            const artifactUrl = `https://github.com/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.payload.workflow_run.id}/artifacts/${artifactId}`;
+
+            const body = [
+              summary,
+              '',
+              `📦 **[Download all screenshots (`pr-screenshots.zip`)](${artifactUrl})** · [Workflow run](${runUrl})`,
+            ].join('\n');
+
+            const marker = '<!-- pr-screenshots-comment -->';
+            const { data: comments } = await github.rest.issues.listComments({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: prNumber,
+            });
+
+            const existing = comments.find(
+              c => c.user.type === 'Bot' && c.body && c.body.includes(marker)
+            );
+
+            if (existing) {
+              await github.rest.issues.updateComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                comment_id: existing.id,
+                body,
+              });
+            } else {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: prNumber,
+                body,
+              });
+            }
