@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:provider/provider.dart';
 import 'package:smooth_app/data_models/preferences/user_preferences.dart';
@@ -40,7 +40,9 @@ class UserPreferencesFood {
 
   String getTitleString() => appLocalizations.myPreferences_food_title;
 
-  String? getHeaderAsset() => 'assets/onboarding/preferences.svg';
+  String? getHeaderAsset() => themeData.brightness == Brightness.dark
+      ? 'assets/onboarding/preferences_dark.svg'
+      : 'assets/onboarding/preferences.svg';
 
   Color? getHeaderColor() => const Color(0xFFEBF1FF);
 
@@ -55,7 +57,7 @@ class UserPreferencesFood {
     // we don't want this on the onboarding
     UserPreferencesItemSimple(
       labels: <String>[appLocalizations.reset_food_prefs],
-      builder: (final BuildContext context) => ListTile(
+      builder: (BuildContext context) => ListTile(
         title: Text(appLocalizations.reset_food_prefs),
         onTap: () async => _confirmReset(),
         leading: Icon(
@@ -64,7 +66,7 @@ class UserPreferencesFood {
         ),
       ),
     ),
-    ..._getOnboardingBody(collapsed: false),
+    ..._getOnboardingBody(),
   ];
 
   List<AttributeGroup> _reorderGroups(List<AttributeGroup> groups) {
@@ -124,7 +126,7 @@ class UserPreferencesFood {
     return result;
   }
 
-  List<UserPreferencesItem> _getOnboardingBody({final bool? collapsed}) {
+  List<UserPreferencesItem> _getOnboardingBody({bool? collapsed}) {
     final List<AttributeGroup> groups = _reorderGroups(
       productPreferences.attributeGroups!,
     );
@@ -160,7 +162,7 @@ class UserPreferencesFood {
           userPreferences: userPreferences,
           appLocalizations: appLocalizations,
           themeData: themeData,
-        ).getItems(collapsed: collapsed),
+        ).getItems(isCollapsed: collapsed),
       );
     }
     return result;

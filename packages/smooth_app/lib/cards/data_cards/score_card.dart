@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:smooth_app/cards/category_cards/svg_cache.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
@@ -87,6 +87,7 @@ class ScoreCard extends StatelessWidget {
       value: _generateSemanticsValue(context),
       excludeSemantics: true,
       header: type == ScoreCardType.title,
+      headingLevel: type == ScoreCardType.title ? 2 : null,
       button: isClickable,
       child: Padding(
         padding:

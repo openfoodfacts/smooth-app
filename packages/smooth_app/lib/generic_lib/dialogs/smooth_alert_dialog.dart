@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:smooth_app/generic_lib/buttons/smooth_simple_button.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/generic_lib/widgets/smooth_responsive.dart';
@@ -141,7 +141,7 @@ class SmoothAlertDialog extends StatelessWidget {
   bool get hasActions =>
       positiveAction != null || negativeAction != null || neutralAction != null;
 
-  Widget _buildContent(final BuildContext context) => DefaultTextStyle.merge(
+  Widget _buildContent(BuildContext context) => DefaultTextStyle.merge(
     style: const TextStyle(height: 1.5),
     child: Column(
       mainAxisSize: MainAxisSize.min,
@@ -157,9 +157,11 @@ class SmoothAlertDialog extends StatelessWidget {
     ),
   );
 
-  static EdgeInsetsDirectional defaultContentPadding(BuildContext context) {
-    return (context.isSmallDevice() ? _smallContentPadding : _contentPadding);
-  }
+  static EdgeInsetsDirectional defaultContentPadding(BuildContext context) =>
+      switch (SmoothResponsive(context).deviceType) {
+        DeviceType.small => _smallContentPadding,
+        _ => _contentPadding,
+      };
 }
 
 class _SmoothDialogTitle extends StatelessWidget {
@@ -214,7 +216,7 @@ class _SmoothDialogTitle extends StatelessWidget {
     );
   }
 
-  Widget _buildCross(final bool isPlaceHolder) {
+  Widget _buildCross(bool isPlaceHolder) {
     if (close) {
       return _SmoothDialogCrossButton(visible: !isPlaceHolder);
     } else {
@@ -342,13 +344,11 @@ class SmoothActionButtonsBar extends StatelessWidget {
   }
 
   /// On "small devices", prefer a vertical layout by default.
-  Axis _findDefaultAxis(BuildContext context) {
-    if (context.isSmallDevice()) {
-      return Axis.vertical;
-    } else {
-      return Axis.horizontal;
-    }
-  }
+  Axis _findDefaultAxis(BuildContext context) =>
+      switch (SmoothResponsive(context).deviceType) {
+        DeviceType.small => Axis.vertical,
+        _ => Axis.horizontal,
+      };
 }
 
 /// Generates Actions buttons with:
