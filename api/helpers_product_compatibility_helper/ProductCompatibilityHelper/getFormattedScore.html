@@ -55,7 +55,7 @@
     <section class="multi-line-signature">
       
 <span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
-<span class="name ">getFormattedScore</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="getFormattedScore-param-singleDigitAllowed"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">singleDigitAllowed</span> = <span class="default-value">false</span>, </span></li>
+<span class="name ">getFormattedScore</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="getFormattedScore-param-singleDigitAllowed"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">singleDigitAllowed</span> = <span class="default-value">true</span>, </span></li>
 </ol>})
 
       
@@ -67,11 +67,11 @@
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">String? getFormattedScore({bool singleDigitAllowed = false}) {
+  <pre class="language-dart"><code class="language-dart">String? getFormattedScore({bool singleDigitAllowed = true}) {
   if (_score == null || status == MatchedProductStatusV2.UNKNOWN_MATCH) {
     return null;
   } else if (_score == 0 || (singleDigitAllowed &amp;&amp; _score &lt; 10)) {
-    return _score.toStringAsFixed(0);
+    return _score.toInt().toString();
   }
 
   return NumberFormat(&#39;00&#39;).format(_score.toInt());
