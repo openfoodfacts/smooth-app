@@ -233,9 +233,11 @@ class _KnowledgePanelTitleIcon extends StatelessWidget {
               context,
               24.0,
               // The circle already uses the evaluation color: tinting the
-              // icon with the same color would make it invisible.
+              // icon with the same color would make it invisible, so we use
+              // a contrasting color (white on dark circles, black on light
+              // ones like orange).
               iconTint: tintColor != null && tintColor == backgroundColor
-                  ? Colors.white
+                  ? _contrastingColor(backgroundColor!)
                   : tintColor,
             ),
           ),
@@ -245,6 +247,11 @@ class _KnowledgePanelTitleIcon extends StatelessWidget {
       return Center(child: _buildIcon(context, 36.0, iconTint: tintColor));
     }
   }
+
+  static Color _contrastingColor(Color background) =>
+      ThemeData.estimateBrightnessForColor(background) == Brightness.dark
+      ? Colors.white
+      : Colors.black;
 
   Widget _buildIcon(
     BuildContext context,
