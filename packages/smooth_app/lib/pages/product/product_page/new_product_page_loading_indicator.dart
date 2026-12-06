@@ -63,34 +63,23 @@ class _ProductPageLoadingIndicatorState
     required Color backgroundColor,
     required Color? textColor,
     required bool lightTheme,
-  }) => Stack(
-    children: <Widget>[
-      SmoothBanner(
-        icon: CloudUploadAnimation(
-          size: MediaQuery.sizeOf(context).width * 0.10,
-        ),
-        iconAlignment: AlignmentDirectional.center,
-        iconBackgroundColor: color,
-        title: appLocalizations.product_page_pending_operations_banner_title,
-        titleColor: textColor,
-        contentBackgroundColor: backgroundColor,
-        contentColor: lightTheme ? null : Colors.grey[200],
-        topShadow: true,
-        content:
-            appLocalizations.product_page_pending_operations_banner_message,
-        addSafeArea: widget.addSafeArea,
-      ),
-      PositionedDirectional(
-        top: 0.0,
-        end: 0.0,
-        child: _ToggleButton(
-          icon: icons.Chevron.down(color: textColor),
-          tooltip:
-              appLocalizations.product_page_pending_operations_banner_collapse,
-          onPressed: () => setState(() => _collapsed = true),
-        ),
-      ),
-    ],
+  }) => SmoothBanner(
+    icon: CloudUploadAnimation(size: MediaQuery.sizeOf(context).width * 0.10),
+    iconAlignment: AlignmentDirectional.center,
+    iconBackgroundColor: color,
+    title: appLocalizations.product_page_pending_operations_banner_title,
+    titleColor: textColor,
+    // In the title row, so that a long title wraps instead of going under it.
+    titleTrailing: _ToggleButton(
+      icon: icons.Chevron.down(color: textColor),
+      tooltip: appLocalizations.product_page_pending_operations_banner_collapse,
+      onPressed: () => setState(() => _collapsed = true),
+    ),
+    contentBackgroundColor: backgroundColor,
+    contentColor: lightTheme ? null : Colors.grey[200],
+    topShadow: true,
+    content: appLocalizations.product_page_pending_operations_banner_message,
+    addSafeArea: widget.addSafeArea,
   );
 
   Widget _buildCollapsed(
@@ -154,6 +143,7 @@ class _ToggleButton extends StatelessWidget {
     icon: icon,
     iconSize: 18.0,
     tooltip: tooltip,
+    visualDensity: VisualDensity.compact,
     onPressed: onPressed,
   );
 }
