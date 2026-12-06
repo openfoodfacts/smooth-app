@@ -52,7 +52,16 @@ class KnowledgePanelTitleCard extends StatelessWidget {
         colorFromEvaluation = evaluation.getColor(context);
         backgroundIconColor = colorFromEvaluation;
 
-        iconColor = colorFromEvaluation ?? theme.primaryDark;
+        // Without an evaluation color, primaryDark is meant for the light
+        // circle behind the icon. Without that circle (e.g. on the Health
+        // page in dark mode), use the same color as the title.
+        final bool roundedIcon =
+            context.read<KnowledgePanelTitleConfig?>()?.roundedIcon ?? true;
+        iconColor =
+            colorFromEvaluation ??
+            (lightTheme || roundedIcon
+                ? theme.primaryDark
+                : theme.primaryLight);
 
         textColor =
             colorFromEvaluation ??
