@@ -131,7 +131,16 @@ Widget build(BuildContext context) {
       colorFromEvaluation = evaluation.getColor(context);
       backgroundIconColor = colorFromEvaluation;
 
-      iconColor = colorFromEvaluation ?? theme.primaryDark;
+      &#47;&#47; Without an evaluation color, primaryDark is meant for the light
+      &#47;&#47; circle behind the icon. Without that circle (e.g. on the Health
+      &#47;&#47; page in dark mode), use the same color as the title.
+      final bool roundedIcon =
+          context.read&lt;KnowledgePanelTitleConfig?&gt;()?.roundedIcon ?? true;
+      iconColor =
+          colorFromEvaluation ??
+          (lightTheme || roundedIcon
+              ? theme.primaryDark
+              : theme.primaryLight);
 
       textColor =
           colorFromEvaluation ??
