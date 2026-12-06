@@ -218,14 +218,14 @@ class _AddNewProductPageState extends State<AddNewProductPage>
       message: Text(appLocalizations.new_product_leave_message),
       type: SmoothModalSheetType.error,
       actionLabels: <String>[
-        appLocalizations.new_product_leave_confirm_button,
         appLocalizations.new_product_leave_keep_editing_button,
+        appLocalizations.new_product_leave_confirm_button,
       ],
       actionIcons: <Widget>[
-        Icon(Icons.cancel_rounded, color: extension.error),
         Icon(Icons.edit_rounded, color: extension.success),
+        Icon(Icons.cancel_rounded, color: extension.error),
       ],
-      actionValues: <bool>[true, false],
+      actionValues: <bool>[false, true],
     );
     if (leaveThePage == true) {
       AnalyticsHelper.trackProductEvent(
