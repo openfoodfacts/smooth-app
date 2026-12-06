@@ -132,6 +132,40 @@ Widget build(BuildContext context) {
           : appLocalizations
                 .product_page_for_me_compatibility_score_uncomputable;
 
+      if (score == null) {
+        &#47;&#47; No fixed height here: the message may wrap on several lines
+        &#47;&#47; (long translations, large font scales).
+        return Semantics(
+          value: label,
+          excludeSemantics: true,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: &lt;Widget&gt;[
+              SizedBox(
+                height: _CircleIndicatorPainter.circleSize,
+                child: CustomPaint(
+                  painter: _ScoreBarPainter(
+                    colors: &lt;Color&gt;[
+                      theme.greyDark,
+                      theme.greyMedium,
+                      theme.greyLight,
+                    ],
+                    sectionPercentages: _steps,
+                    textDirection: textDirection,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8.0),
+              Text(
+                label,
+                textAlign: TextAlign.center,
+                style: const TextStyle(fontStyle: FontStyle.italic),
+              ),
+            ],
+          ),
+        );
+      }
+
       return Semantics(
         value: label,
         excludeSemantics: true,
@@ -146,62 +180,45 @@ Widget build(BuildContext context) {
                 end: 0.0,
                 child: CustomPaint(
                   painter: _ScoreBarPainter(
-                    colors: score == null
-                        ? &lt;Color&gt;[
-                            theme.greyDark,
-                            theme.greyMedium,
-                            theme.greyLight,
-                          ]
-                        : &lt;Color&gt;[
-                            theme.errorGradient,
-                            theme.warningGradient,
-                            theme.successGradient,
-                          ],
+                    colors: &lt;Color&gt;[
+                      theme.errorGradient,
+                      theme.warningGradient,
+                      theme.successGradient,
+                    ],
                     sectionPercentages: _steps,
                     textDirection: textDirection,
                   ),
-                  foregroundPainter: score != null
-                      ? _CircleIndicatorPainter(
-                          score: score,
-                          color: scoreColor,
-                          textDirection: textDirection,
-                        )
-                      : null,
+                  foregroundPainter: _CircleIndicatorPainter(
+                    score: score,
+                    color: scoreColor,
+                    textDirection: textDirection,
+                  ),
                 ),
               ),
               PositionedDirectional(
                 top: _CircleIndicatorPainter.circleSize + 8.0,
                 start: 0.0,
                 end: 0.0,
-                child: score != null
-                    ? CustomPaint(
-                        painter: _ScoreIndicatorPainter(
-                          score: score,
-                          indicatorColor: scoreColor,
-                          indicatorIcon:
-                              const icons.Indicator.horizontalBar().icon,
-                          indicatorSize: 20.0,
-                          text: label,
-                          textStyle: TextStyle(
-                            fontSize: 14.0,
-                            fontWeight: FontWeight.bold,
-                            color: lightTheme
-                                ? theme.primaryDark
-                                : theme.primaryLight,
-                          ),
-                          textBackgroundColor: scoreColor.withValues(
-                            alpha: lightTheme ? 0.2 : 0.65,
-                          ),
-                          textDirection: textDirection,
-                        ),
-                      )
-                    : Center(
-                        child: Text(
-                          label,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(fontStyle: FontStyle.italic),
-                        ),
-                      ),
+                child: CustomPaint(
+                  painter: _ScoreIndicatorPainter(
+                    score: score,
+                    indicatorColor: scoreColor,
+                    indicatorIcon: const icons.Indicator.horizontalBar().icon,
+                    indicatorSize: 20.0,
+                    text: label,
+                    textStyle: TextStyle(
+                      fontSize: 14.0,
+                      fontWeight: FontWeight.bold,
+                      color: lightTheme
+                          ? theme.primaryDark
+                          : theme.primaryLight,
+                    ),
+                    textBackgroundColor: scoreColor.withValues(
+                      alpha: lightTheme ? 0.2 : 0.65,
+                    ),
+                    textDirection: textDirection,
+                  ),
+                ),
               ),
             ],
           ),
