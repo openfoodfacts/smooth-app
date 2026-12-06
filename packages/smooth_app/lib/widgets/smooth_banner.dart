@@ -122,7 +122,11 @@ class SmoothBanner extends StatelessWidget {
                               ),
                             ),
                           if (titleTrailing != null) ...<Widget>[
-                            const SizedBox(width: SMALL_SPACE),
+                            // Without a title, push the widget to the end.
+                            if (title == null)
+                              const Spacer()
+                            else
+                              const SizedBox(width: SMALL_SPACE),
                             titleTrailing!,
                           ],
                           if (onDismissClicked != null) ...<Widget>[
