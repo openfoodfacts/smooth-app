@@ -78,12 +78,7 @@ of objects.</p>
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">@override
-bool isValidKey(Object? o) {
-  if (o is RobotoffQuestion) {
-    return true;
-  }
-  throw UnimplementedError();
-}</code></pre>
+bool isValidKey(Object? o) =&gt; o is RobotoffQuestion;</code></pre>
 </section>
 
 
