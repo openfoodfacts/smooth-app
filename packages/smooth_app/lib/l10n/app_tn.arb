@@ -4997,7 +4997,7 @@
   "guide_open_pet_food_facts_tips_arg2_text4": "Keep the product on a flat surface.",
   "guide_open_pet_food_facts_scores_title": "A note on scoring",
   "guide_open_pet_food_facts_scores_paragraph1": "Developing a scoring system for pet food **is not a priority right now**. The methodology would be complex, as nutritional needs vary greatly by species, age, and health condition. We haven’t found any independant scientific team yet, able to develop such a score.",
-  "guide_open_pet_food_facts_share_link": "https://lefatshe-tn.bula dintlha tsa dijo tsa diruiwa.org/ribolola",
+  "guide_open_pet_food_facts_share_link": "https://world-tn.openpetfoodfacts.org/discover",
   "guide_open_beauty_facts_title": "Welcome to Open Beauty Facts!",
   "@guide_open_beauty_facts_title": {
     "description": "The title of the guide (please don't forget the use of non-breaking spaces)"
@@ -5029,7 +5029,7 @@
   "guide_open_beauty_facts_tips_arg2_text6": "Keep the product on a flat surface.",
   "guide_open_beauty_facts_scores_title": "A note on scoring",
   "guide_open_beauty_facts_scores_paragraph1": "Unlike food products, the world of cosmetics **does not have a universally recognized, government-backed scoring system like the Nutri-Score**. Ingredient effects can be highly personal and depend on skin type, allergies, and individual concerns.",
-  "guide_open_beauty_facts_share_link": "https://lefatshe-tn.dintlha tsabontle tse di bulegileng.org/ribolola",
+  "guide_open_beauty_facts_share_link": "https://world-tn.openbeautyfacts.org/discover",
   "guide_open_prices_title": "Welcome to Open Prices!",
   "@guide_open_prices_title": {
     "description": "The title of the guide (please don't forget the use of non-breaking spaces)"
@@ -6686,7 +6686,7 @@
   "@donation_cta_one_off": {
     "description": "Secondary link of the donation page, opens the donation form for a single gift"
   },
-  "donation_already_donated": "I already donated",
+  "donation_already_donated": "Ke setse ke neetse",
   "@donation_already_donated": {
     "description": "Quiet link under the donation buttons; tapping it stops the app asking for a donation for a year"
   },
@@ -6704,7 +6704,7 @@
       }
     }
   },
-  "donation_reminder_title_generic": "Join the people keeping Open Food Facts free.",
+  "donation_reminder_title_generic": "Ikgolaganye le batho ba ba bolokang Open Food Facts e le mahala.",
   "@donation_reminder_title_generic": {
     "description": "Headline of the donation reminder sheet when the feed carries no usable donor count"
   },
@@ -6712,7 +6712,7 @@
   "@donation_reminder_body": {
     "description": "Body line of the donation reminder sheet"
   },
-  "donation_reminder_not_now": "Not now",
+  "donation_reminder_not_now": "E seng jaanong",
   "@donation_reminder_not_now": {
     "description": "Quiet button on the donation reminder sheet that closes it without changing anything"
   },
