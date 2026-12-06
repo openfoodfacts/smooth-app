@@ -228,15 +228,29 @@ class _KnowledgePanelTitleIcon extends StatelessWidget {
         backgroundColor: backgroundColor,
         child: Padding(
           padding: const EdgeInsetsDirectional.all(SMALL_SPACE),
-          child: Center(child: _buildIcon(context, 24.0)),
+          child: Center(
+            child: _buildIcon(
+              context,
+              24.0,
+              // The circle already uses the evaluation color: tinting the
+              // icon with the same color would make it invisible.
+              iconTint: tintColor != null && tintColor == backgroundColor
+                  ? Colors.white
+                  : tintColor,
+            ),
+          ),
         ),
       );
     } else {
-      return Center(child: _buildIcon(context, 36.0));
+      return Center(child: _buildIcon(context, 36.0, iconTint: tintColor));
     }
   }
 
-  Widget _buildIcon(BuildContext context, double size) {
+  Widget _buildIcon(
+    BuildContext context,
+    double size, {
+    required Color? iconTint,
+  }) {
     if (url == 'https://static.openfoodfacts.org/images/misc/moderate.svg') {
       return CircleAvatar(
         backgroundColor: context
@@ -259,7 +273,7 @@ class _KnowledgePanelTitleIcon extends StatelessWidget {
       iconUrl: url,
       width: size,
       height: size,
-      color: tintColor,
+      color: iconTint,
     );
   }
 }
