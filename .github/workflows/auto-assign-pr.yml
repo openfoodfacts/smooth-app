@@ -3,6 +3,7 @@ name: '👩‍💻 Auto-assign Pull Request Author'
 on:
   schedule:
     - cron: '17 3 * * *'
+  workflow_dispatch:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -19,7 +20,7 @@ jobs:
       - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
         with:
           script: |
-            const cutoff = Date.now() - 25 * 60 * 60 * 1000;
+            const cutoff = Date.now() - 72 * 60 * 60 * 1000;
             const prs = await github.paginate(github.rest.pulls.list, {
               ...context.repo,
               state: 'open',
