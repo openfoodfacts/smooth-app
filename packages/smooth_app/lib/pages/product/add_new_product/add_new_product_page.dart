@@ -216,9 +216,13 @@ class _AddNewProductPageState extends State<AddNewProductPage>
       context: context,
       title: appLocalizations.new_product_leave_title,
       message: Text(appLocalizations.new_product_leave_message),
-      actionLabels: <String>[appLocalizations.yes, appLocalizations.cancel],
+      type: SmoothModalSheetType.error,
+      actionLabels: <String>[
+        appLocalizations.new_product_leave_confirm_button,
+        appLocalizations.new_product_leave_keep_editing_button,
+      ],
       actionIcons: <Widget>[
-        Icon(Icons.exit_to_app_rounded, color: extension.error),
+        Icon(Icons.cancel_rounded, color: extension.error),
         Icon(Icons.edit_rounded, color: extension.success),
       ],
       actionValues: <bool>[true, false],
