@@ -4997,7 +4997,7 @@
   "guide_open_pet_food_facts_tips_arg2_text4": "Mantenha o produto sobre uma superfície plana.",
   "guide_open_pet_food_facts_scores_title": "Uma observação sobre a pontuação",
   "guide_open_pet_food_facts_scores_paragraph1": "Desenvolver um sistema de pontuação para alimentos de animais **não é uma prioridade no momento**. A metodologia seria complexa, pois as necessidades nutricionais variam bastante conforme a espécie, idade e condição de saúde. Ainda não encontramos nenhuma equipe científica independente capaz de desenvolver tal pontuação.",
-  "guide_open_pet_food_facts_share_link": "https://world-en.openpetfoodfacts.org/discover",
+  "guide_open_pet_food_facts_share_link": "https://world-pt.openpetfoodfacts.org/discover",
   "guide_open_beauty_facts_title": "Bem-vindo ao Open Beauty Facts!",
   "@guide_open_beauty_facts_title": {
     "description": "The title of the guide (please don't forget the use of non-breaking spaces)"
@@ -5029,7 +5029,7 @@
   "guide_open_beauty_facts_tips_arg2_text6": "Mantenha o produto sobre uma superfície plana.",
   "guide_open_beauty_facts_scores_title": "Uma observação sobre a pontuação",
   "guide_open_beauty_facts_scores_paragraph1": "Diferente dos produtos alimentícios, o mundo dos cosméticos **não possui um sistema de pontuação reconhecido e respaldado por governos, como o Nutri-Score**. Os efeitos dos ingredientes podem ser altamente pessoais e depender do tom de pele, alergias e preocupações individuais.",
-  "guide_open_beauty_facts_share_link": "https://world-en.openbeautyfacts.org/discover",
+  "guide_open_beauty_facts_share_link": "https://world-pt.openbeautyfacts.org/discover",
   "guide_open_prices_title": "Bem-vindo ao Open Prices!",
   "@guide_open_prices_title": {
     "description": "The title of the guide (please don't forget the use of non-breaking spaces)"
@@ -5086,7 +5086,7 @@
   "guide_open_products_facts_folksonomy_paragraph1": "O Mecanismo de Folksonomia é uma ferramenta que ajuda a complementar produtos com propriedades relevantes. Isso contribui para melhorar a busca e a visibilidade, além de gerar e exibir informações interessantes no futuro.",
   "guide_open_products_facts_folksonomy_paragraph2": "Você pode adicionar quaisquer chaves e valores, como: **compatibility_with_5G_mobile_network: yes**",
   "guide_open_products_facts_folksonomy_paragraph3": "Você receberá sugestões automáticas de possíveis propriedades e poderá adicionar e documentar novas propriedades relacionadas aos seus tipos de produtos favoritos.",
-  "guide_open_products_facts_share_link": "https://world-en.openproductsfacts.org/discover",
+  "guide_open_products_facts_share_link": "https://world-pt.openproductsfacts.org/discover",
   "guide_open_preferences_button_title": "Abrir preferências alimentares",
   "guide_coming_soon_button_title": "Em breve",
   "guide_learn_more_subtitle": "Toque para saber mais",
@@ -6686,7 +6686,7 @@
   "@donation_cta_one_off": {
     "description": "Secondary link of the donation page, opens the donation form for a single gift"
   },
-  "donation_already_donated": "I already donated",
+  "donation_already_donated": "Já fiz uma doação",
   "@donation_already_donated": {
     "description": "Quiet link under the donation buttons; tapping it stops the app asking for a donation for a year"
   },
@@ -6704,7 +6704,7 @@
       }
     }
   },
-  "donation_reminder_title_generic": "Join the people keeping Open Food Facts free.",
+  "donation_reminder_title_generic": "Junte-se às pessoas que mantêm o Open Food Facts gratuito.",
   "@donation_reminder_title_generic": {
     "description": "Headline of the donation reminder sheet when the feed carries no usable donor count"
   },
@@ -6712,7 +6712,7 @@
   "@donation_reminder_body": {
     "description": "Body line of the donation reminder sheet"
   },
-  "donation_reminder_not_now": "Not now",
+  "donation_reminder_not_now": "Agora não",
   "@donation_reminder_not_now": {
     "description": "Quiet button on the donation reminder sheet that closes it without changing anything"
   },
