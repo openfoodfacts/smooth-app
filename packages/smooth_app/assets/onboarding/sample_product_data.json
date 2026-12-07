@@ -291,7 +291,7 @@
                },
                {
                   "description" : "The Forest Footprint cannot be computed because the ingredient list is missing.",
-                  "description_short" : "Missing ingredient list",
+                  "description_short" : "Missing ingredients list",
                   "grade" : "unknown",
                   "icon_url" : "https://static.openfoodfacts.org/images/attributes/dist/forest-footprint-2026-white-bg-unknown.svg",
                   "id" : "forest_footprint",
@@ -2426,7 +2426,7 @@
                                  "text" : "120 kJ<br>(30 kcal)"
                               },
                               {
-                                 "text" : "309.686 kj (68 kcal) (-61%)"
+                                 "text" : "322.059 kj (68 kcal) (-63%)"
                               }
                            ]
                         },
@@ -2441,7 +2441,7 @@
                                  "text" : "0.5 g"
                               },
                               {
-                                 "text" : "1.978 g (-75%)"
+                                 "text" : "2.181 g (-77%)"
                               }
                            ]
                         },
@@ -2456,7 +2456,7 @@
                                  "text" : "0.2 g"
                               },
                               {
-                                 "text" : "0.572 g (-65%)"
+                                 "text" : "0.626 g (-68%)"
                               }
                            ]
                         },
@@ -2471,7 +2471,7 @@
                                  "text" : "0.4 g"
                               },
                               {
-                                 "text" : "0.674 g (-41%)"
+                                 "text" : "0.681 g (-41%)"
                               }
                            ]
                         },
@@ -2486,7 +2486,7 @@
                                  "text" : "0.16 g"
                               },
                               {
-                                 "text" : "0.268 g (-40%)"
+                                 "text" : "0.271 g (-41%)"
                               }
                            ]
                         },
@@ -2516,7 +2516,7 @@
                                  "text" : "3 g"
                               },
                               {
-                                 "text" : "1.435 g (+109%)"
+                                 "text" : "1.459 g (+106%)"
                               }
                            ]
                         },
@@ -2531,7 +2531,7 @@
                                  "text" : "0.5 g"
                               },
                               {
-                                 "text" : "3.176 g (-84%)"
+                                 "text" : "3.2 g (-84%)"
                               }
                            ]
                         },
@@ -2546,7 +2546,7 @@
                                  "text" : "1 g"
                               },
                               {
-                                 "text" : "2.522 g (-60%)"
+                                 "text" : "2.639 g (-62%)"
                               }
                            ]
                         },
@@ -2576,7 +2576,7 @@
                                  "text" : "~ 60.19 %"
                               },
                               {
-                                 "text" : "39.11 % (+54%)"
+                                 "text" : "39.501 % (+52%)"
                               }
                            ]
                         },
@@ -2591,7 +2591,7 @@
                                  "text" : "4 g"
                               },
                               {
-                                 "text" : "9.478 g (-58%)"
+                                 "text" : "9.663 g (-59%)"
                               }
                            ]
                         }

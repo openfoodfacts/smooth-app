@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import 'package:scanner_shared/scanner_shared.dart';
@@ -353,7 +353,7 @@ class SliverListBldr extends StatelessWidget {
           padding: const EdgeInsets.only(left: 10.0, bottom: 20, right: 10),
           child: SizedBox(
             height: 200,
-            width: MediaQuery.of(context).size.width,
+            width: MediaQuery.widthOf(context),
             child: const Text('Text'),
           ),
         );

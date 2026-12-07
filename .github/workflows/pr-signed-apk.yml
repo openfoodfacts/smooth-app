@@ -2,7 +2,7 @@ name: 📱 Generate Signed PR APK
 
 on:
   # Automatic trigger for PRs opened/updated by trusted maintainers
-  pull_request_target:
+  pull_request:
     types: [opened, synchronize, reopened]
   # On-demand trigger by trusted maintainers commenting `/build-apk` on any PR
   issue_comment:
@@ -29,7 +29,7 @@ jobs:
     # 2. Comments with '/build-apk' posted by teolemon, monsieurtanuki, or g123k
     # 3. Manual dispatch by teolemon, monsieurtanuki, or g123k
     if: |
-      (github.event_name == 'pull_request_target' &&
+      (github.event_name == 'pull_request' &&
        github.event.pull_request.head.repo.full_name == github.repository && (
         github.actor == 'teolemon' ||
         github.actor == 'monsieurtanuki' ||
@@ -96,7 +96,7 @@ jobs:
           echo "short_sha=$(git rev-parse --short HEAD)" >> $GITHUB_OUTPUT
 
       - name: ☕ Setup Java JDK
-        uses: actions/setup-java@v6.2.0
+        uses: actions/setup-java@v6.3.0
         with:
           distribution: 'zulu'
           java-version: ${{ env.JAVA_VERSION }}
@@ -177,7 +177,7 @@ jobs:
           persist-credentials: false
 
       - name: ☕ Setup Java JDK
-        uses: actions/setup-java@v6.2.0
+        uses: actions/setup-java@v6.3.0
         with:
           distribution: 'zulu'
           java-version: 21

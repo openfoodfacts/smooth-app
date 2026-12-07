@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_animation_progress_bar/flutter_animation_progress_bar.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:matomo_tracker/matomo_tracker.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:provider/provider.dart';
@@ -597,22 +597,22 @@ class _AddNewProductPageState extends State<AddNewProductPage>
         forceIconData: Icons.filter_2,
         disabled: !_categoryEditor.isPopulated(upToDateProduct),
       ),
-      Row(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: <Widget>[
-          AddNewProductScoreIcon(
-            iconUrl: attribute?.iconUrl,
-            defaultIconUrl: ProductDialogHelper.unknownSvgNova,
-          ),
-          Expanded(
-            child: AddNewProductTitle(
-              attribute?.descriptionShort ??
-                  appLocalizations.new_product_desc_nova_unknown,
-              maxLines: 5,
-            ),
-          ),
-        ],
+      // Same layout as the Nutri-Score and Green-Score sections:
+      // centered badge, then its description.
+      Center(
+        child: AddNewProductScoreIcon(
+          iconUrl: attribute?.iconUrl,
+          defaultIconUrl: ProductDialogHelper.unknownSvgNova,
+        ),
+      ),
+      const SizedBox(height: SMALL_SPACE),
+      Center(
+        child: AddNewProductTitle(
+          attribute?.descriptionShort ??
+              appLocalizations.new_product_desc_nova_unknown,
+          maxLines: 5,
+          textAlign: TextAlign.center,
+        ),
       ),
     ];
   }

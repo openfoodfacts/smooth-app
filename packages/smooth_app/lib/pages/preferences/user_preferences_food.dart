@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:provider/provider.dart';
 import 'package:smooth_app/data_models/preferences/user_preferences.dart';
@@ -40,7 +40,9 @@ class UserPreferencesFood {
 
   String getTitleString() => appLocalizations.myPreferences_food_title;
 
-  String? getHeaderAsset() => 'assets/onboarding/preferences.svg';
+  String? getHeaderAsset() => themeData.brightness == Brightness.dark
+      ? 'assets/onboarding/preferences_dark.svg'
+      : 'assets/onboarding/preferences.svg';
 
   Color? getHeaderColor() => const Color(0xFFEBF1FF);
 
