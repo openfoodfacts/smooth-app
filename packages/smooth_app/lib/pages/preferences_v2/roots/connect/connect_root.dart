@@ -4,7 +4,7 @@ import 'package:flutter_email_sender/flutter_email_sender.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:smooth_app/generic_lib/dialogs/smooth_alert_dialog.dart';
+import 'package:smooth_app/generic_lib/bottom_sheets/smooth_bottom_sheet.dart';
 import 'package:smooth_app/helpers/user_feedback_helper.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/preferences_v2/cards/preference_card.dart';
@@ -226,25 +226,22 @@ class ConnectRoot extends PreferencesRoot {
     BuildContext context,
     AppLocalizations appLocalizations,
   ) => () async {
-    final bool? includeLogs = await showDialog<bool>(
+    // Closing the sheet cancels the email (null).
+    final bool? includeLogs = await showSmoothAlertModalSheet<bool>(
       context: context,
-      builder: (BuildContext context) {
-        return SmoothAlertDialog(
-          title: appLocalizations.support_via_email_include_logs_dialog_title,
-          body: Text(
-            appLocalizations.support_via_email_include_logs_dialog_body,
-          ),
-          close: true,
-          positiveAction: SmoothActionButton(
-            text: appLocalizations.yes,
-            onPressed: () => Navigator.of(context).pop(true),
-          ),
-          negativeAction: SmoothActionButton(
-            text: appLocalizations.no,
-            onPressed: () => Navigator.of(context).pop(false),
-          ),
-        );
-      },
+      title: appLocalizations.support_via_email_include_logs_dialog_title,
+      message: Text(
+        appLocalizations.support_via_email_include_logs_dialog_body,
+      ),
+      actionLabels: <String>[
+        appLocalizations.support_via_email_include_logs_yes,
+        appLocalizations.support_via_email_include_logs_no,
+      ],
+      actionIcons: const <Widget>[
+        Icon(Icons.attach_file_rounded),
+        Icon(Icons.mail_outline_rounded),
+      ],
+      actionValues: const <bool>[true, false],
     );
 
     if (includeLogs == null) {

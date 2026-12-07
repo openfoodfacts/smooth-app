@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:smooth_app/data_models/product_preferences.dart';
+import 'package:smooth_app/generic_lib/bottom_sheets/smooth_bottom_sheet.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
-import 'package:smooth_app/generic_lib/dialogs/smooth_alert_dialog.dart';
 import 'package:smooth_app/helpers/analytics_helper.dart';
 import 'package:smooth_app/helpers/attributes_card_helper.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
@@ -171,19 +171,13 @@ class _AttributeButtonState extends State<AttributeButton> {
           ),
           onTap: info == null
               ? null
-              : () async => showDialog<void>(
+              : () async => showSmoothAlertModalSheet<bool>(
                   context: context,
-                  builder: (BuildContext context) {
-                    final AppLocalizations appLocalizations =
-                        AppLocalizations.of(context);
-                    return SmoothAlertDialog(
-                      body: Text(info),
-                      positiveAction: SmoothActionButton(
-                        text: appLocalizations.close,
-                        onPressed: () => Navigator.pop(context),
-                      ),
-                    );
-                  },
+                  title: widget.attribute.settingName ?? widget.attribute.name!,
+                  message: SizedBox(width: double.infinity, child: Text(info)),
+                  actionLabels: <String>[AppLocalizations.of(context).close],
+                  actionIcons: const <Widget>[Icon(Icons.close_rounded)],
+                  actionValues: const <bool>[true],
                 ),
         ),
         Column(
