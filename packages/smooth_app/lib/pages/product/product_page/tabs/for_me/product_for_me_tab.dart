@@ -3,6 +3,7 @@ import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/helpers/provider_helper.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
+import 'package:smooth_app/pages/food_preferences/preferences_page_projects.dart';
 import 'package:smooth_app/pages/product/product_page/tabs/for_me/attributes/product_for_me_attributes.dart';
 import 'package:smooth_app/pages/product/product_page/tabs/for_me/score/product_for_me_score.dart';
 import 'package:smooth_app/pages/product/product_page/tabs/for_me/score/product_for_me_score_error.dart';
@@ -22,21 +23,37 @@ class ProductForMeTab extends StatelessWidget {
             context,
           );
 
+          final Widget unsupportedScore = Padding(
+            padding: const EdgeInsetsDirectional.symmetric(
+              horizontal: LARGE_SPACE,
+              vertical: MEDIUM_SPACE,
+            ),
+            child: ProductForMeCompatibilityError(
+              label: appLocalizations
+                  .product_page_for_me_compatibility_score_unsupported(
+                    product.productType?.getLabel(appLocalizations) ??
+                        appLocalizations.product_type_label_unknown,
+                  ),
+            ),
+          );
+
+          // No global score for cosmetics, but we can still show the
+          // personal choices, based on the cosmetics preferences.
+          if (product.productType == ProductType.beauty) {
+            return ListView(
+              padding: EdgeInsets.zero,
+              children: <Widget>[
+                unsupportedScore,
+                const ProductForMeAttributes(
+                  project: PreferencesPageProjects.beauty,
+                ),
+              ],
+            );
+          }
+
           return Align(
             alignment: AlignmentDirectional.topCenter,
-            child: Padding(
-              padding: const EdgeInsetsDirectional.symmetric(
-                horizontal: LARGE_SPACE,
-                vertical: MEDIUM_SPACE,
-              ),
-              child: ProductForMeCompatibilityError(
-                label: appLocalizations
-                    .product_page_for_me_compatibility_score_unsupported(
-                      product.productType?.getLabel(appLocalizations) ??
-                          appLocalizations.product_type_label_unknown,
-                    ),
-              ),
-            ),
+            child: unsupportedScore,
           );
         }
 
