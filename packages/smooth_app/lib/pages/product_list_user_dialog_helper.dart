@@ -2,12 +2,14 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smooth_app/data_models/product_list.dart';
 import 'package:smooth_app/database/dao_product_list.dart';
+import 'package:smooth_app/generic_lib/bottom_sheets/smooth_bottom_sheet.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/generic_lib/dialogs/smooth_alert_dialog.dart';
 import 'package:smooth_app/generic_lib/widgets/smooth_text_form_field.dart';
 import 'package:smooth_app/helpers/analytics_helper.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/product/common/product_query_page_helper.dart';
+import 'package:smooth_app/themes/smooth_theme_colors.dart';
 
 /// Dialog helper class for user product list.
 class ProductListUserDialogHelper {
@@ -20,56 +22,21 @@ class ProductListUserDialogHelper {
     BuildContext context,
   ) async {
     final AppLocalizations appLocalizations = AppLocalizations.of(context);
-    final TextEditingController textEditingController = TextEditingController();
-    final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
     final List<String> lists = daoProductList.getUserLists();
-    final String? title = await showDialog<String>(
-      context: context,
-      builder: (BuildContext context) {
-        return SmoothAlertDialog(
-          title: appLocalizations.user_list_dialog_new_title,
-          body: Form(
-            key: formKey,
-            child: SmoothTextFormField(
-              type: TextFieldTypes.PLAIN_TEXT,
-              controller: textEditingController,
-              hintText: appLocalizations.user_list_name_hint,
-              autofocus: true,
-              textInputAction: TextInputAction.done,
-              validator: (String? value) {
-                value = value?.trim();
-                if (value == null || value.isEmpty) {
-                  return appLocalizations.user_list_name_error_empty;
-                }
-                if (lists.contains(value)) {
-                  return appLocalizations.user_list_name_error_already;
-                }
-                return null;
-              },
-              onFieldSubmitted: (_) {
-                if (!formKey.currentState!.validate()) {
-                  return;
-                }
-                Navigator.pop(context, textEditingController.text.trim());
-              },
-            ),
-          ),
-          actionsAxis: Axis.vertical,
-          negativeAction: SmoothActionButton(
-            onPressed: () => Navigator.pop(context),
-            text: appLocalizations.cancel,
-          ),
-          positiveAction: SmoothActionButton(
-            onPressed: () {
-              if (!formKey.currentState!.validate()) {
-                return;
-              }
-              Navigator.pop(context, textEditingController.text.trim());
-            },
-            text: appLocalizations.create,
-          ),
-        );
+    final String? title = await _showUserListNameSheet(
+      context,
+      title: appLocalizations.user_list_dialog_new_title,
+      actionLabel: appLocalizations.create,
+      validator: (String? value) {
+        value = value?.trim();
+        if (value == null || value.isEmpty) {
+          return appLocalizations.user_list_name_error_empty;
+        }
+        if (lists.contains(value)) {
+          return appLocalizations.user_list_name_error_already;
+        }
+        return null;
       },
     );
 
@@ -90,51 +57,27 @@ class ProductListUserDialogHelper {
     ProductList initialProductList,
   ) async {
     final AppLocalizations appLocalizations = AppLocalizations.of(context);
-    final TextEditingController textEditingController = TextEditingController();
-    final GlobalKey<FormState> formKey = GlobalKey<FormState>();
 
     final String initialName = initialProductList.parameters;
-    textEditingController.text = initialName;
     final List<String> lists = daoProductList.getUserLists();
-    final String? newName = await showDialog<String>(
-      context: context,
-      builder: (BuildContext context) => SmoothAlertDialog(
-        title: appLocalizations.user_list_dialog_rename_title,
-        body: Form(
-          key: formKey,
-          child: SmoothTextFormField(
-            type: TextFieldTypes.PLAIN_TEXT,
-            controller: textEditingController,
-            hintText: appLocalizations.user_list_name_hint,
-            textInputAction: TextInputAction.done,
-            validator: (String? value) {
-              if (value == null || value.isEmpty) {
-                return appLocalizations.user_list_name_error_empty;
-              }
-              if (lists.contains(value)) {
-                if (value != initialName) {
-                  return appLocalizations.user_list_name_error_already;
-                }
-                return appLocalizations.user_list_name_error_same;
-              }
-              return null;
-            },
-          ),
-        ),
-        negativeAction: SmoothActionButton(
-          onPressed: () => Navigator.pop(context),
-          text: appLocalizations.cancel,
-        ),
-        positiveAction: SmoothActionButton(
-          onPressed: () {
-            if (!formKey.currentState!.validate()) {
-              return;
-            }
-            Navigator.pop(context, textEditingController.text);
-          },
-          text: appLocalizations.okay,
-        ),
-      ),
+    final String? newName = await _showUserListNameSheet(
+      context,
+      title: appLocalizations.user_list_dialog_rename_title,
+      actionLabel: appLocalizations.okay,
+      initialValue: initialName,
+      trim: false,
+      validator: (String? value) {
+        if (value == null || value.isEmpty) {
+          return appLocalizations.user_list_name_error_empty;
+        }
+        if (lists.contains(value)) {
+          if (value != initialName) {
+            return appLocalizations.user_list_name_error_already;
+          }
+          return appLocalizations.user_list_name_error_same;
+        }
+        return null;
+      },
     );
     if (newName == null) {
       return null;
@@ -153,12 +96,16 @@ class ProductListUserDialogHelper {
     ProductList productList,
   ) async {
     final AppLocalizations appLocalizations = AppLocalizations.of(context);
+    final SmoothColorsThemeExtension extension = context
+        .extension<SmoothColorsThemeExtension>();
 
-    final bool? deleted = await showDialog<bool>(
+    final bool? deleted = await showSmoothAlertModalSheet<bool>(
       context: context,
-      builder: (BuildContext context) => SmoothAlertDialog(
-        title: appLocalizations.confirm_delete_user_list_title,
-        body: Text(
+      title: appLocalizations.confirm_delete_user_list_title,
+      // Full width, even when the message is short.
+      message: SizedBox(
+        width: double.infinity,
+        child: Text(
           appLocalizations.confirm_delete_user_list_message(
             ProductQueryPageHelper.getProductListLabel(
               productList,
@@ -166,18 +113,19 @@ class ProductListUserDialogHelper {
             ),
           ),
         ),
-        negativeAction: SmoothActionButton(
-          onPressed: () => Navigator.pop(context),
-          text: appLocalizations.no,
-        ),
-        positiveAction: SmoothActionButton(
-          onPressed: () => Navigator.pop(context, true),
-          text: appLocalizations.confirm_delete_user_list_button,
-        ),
-        actionsAxis: Axis.vertical,
       ),
+      type: SmoothModalSheetType.error,
+      actionLabels: <String>[
+        appLocalizations.confirm_delete_user_list_keep,
+        appLocalizations.confirm_delete_user_list_delete,
+      ],
+      actionIcons: <Widget>[
+        Icon(Icons.check_circle_rounded, color: extension.success),
+        Icon(Icons.cancel_rounded, color: extension.error),
+      ],
+      actionValues: <bool>[false, true],
     );
-    if (deleted == null) {
+    if (deleted != true) {
       return false;
     }
     final bool result = await daoProductList.delete(productList);
@@ -258,6 +206,116 @@ class ProductListUserDialogHelper {
 
           return hasChanged;
         },
+      ),
+    );
+  }
+
+  /// Bottom sheet with a text field for the name of a list.
+  ///
+  /// Returns the name (trimmed if [trim]) or `null` if the sheet was closed.
+  Future<String?> _showUserListNameSheet(
+    BuildContext context, {
+    required String title,
+    required String actionLabel,
+    required FormFieldValidator<String> validator,
+    String? initialValue,
+    bool trim = true,
+  }) => showSmoothModalSheetForTextField<String>(
+    context: context,
+    // Like the former dialog: above the other sheets (e.g. the list selector).
+    useRootNavigator: true,
+    header: SmoothModalSheetHeader(
+      title: title,
+      prefix: const SmoothModalSheetHeaderPrefixIndicator(),
+      suffix: const SmoothModalSheetHeaderCloseButton(),
+    ),
+    bodyBuilder: (BuildContext context) => _UserListNameForm(
+      actionLabel: actionLabel,
+      validator: validator,
+      initialValue: initialValue,
+      trim: trim,
+    ),
+  );
+}
+
+/// Body of the "list name" bottom sheet: a text field and a button.
+class _UserListNameForm extends StatefulWidget {
+  const _UserListNameForm({
+    required this.actionLabel,
+    required this.validator,
+    required this.initialValue,
+    required this.trim,
+  });
+
+  final String actionLabel;
+  final FormFieldValidator<String> validator;
+  final String? initialValue;
+  final bool trim;
+
+  @override
+  State<_UserListNameForm> createState() => _UserListNameFormState();
+}
+
+class _UserListNameFormState extends State<_UserListNameForm> {
+  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
+  late final TextEditingController _controller = TextEditingController(
+    text: widget.initialValue,
+  );
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    if (!_formKey.currentState!.validate()) {
+      return;
+    }
+    Navigator.pop(
+      context,
+      widget.trim ? _controller.text.trim() : _controller.text,
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations appLocalizations = AppLocalizations.of(context);
+    final double keyboardHeight = MediaQuery.viewInsetsOf(context).bottom;
+
+    return Padding(
+      padding: EdgeInsetsDirectional.only(
+        start: LARGE_SPACE,
+        end: LARGE_SPACE,
+        top: LARGE_SPACE,
+        bottom: keyboardHeight > 0.0
+            ? keyboardHeight
+            : MediaQuery.viewPaddingOf(context).bottom,
+      ),
+      child: Form(
+        key: _formKey,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            SmoothTextFormField(
+              type: TextFieldTypes.PLAIN_TEXT,
+              controller: _controller,
+              hintText: appLocalizations.user_list_name_hint,
+              autofocus: true,
+              maxLines: 1,
+              textInputAction: TextInputAction.done,
+              validator: widget.validator,
+              onFieldSubmitted: (_) => _submit(),
+            ),
+            const SizedBox(height: SMALL_SPACE),
+            SmoothActionButtonsBar.single(
+              action: SmoothActionButton(
+                text: widget.actionLabel,
+                onPressed: _submit,
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

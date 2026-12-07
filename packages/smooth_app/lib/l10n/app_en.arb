@@ -3373,6 +3373,14 @@
   "@confirm_delete_user_list_button": {
     "description": "Button to delete a list"
   },
+  "confirm_delete_user_list_keep": "Keep the list",
+  "@confirm_delete_user_list_keep": {
+    "description": "Button of the bottom sheet asking to confirm the deletion of a list: close it without deleting"
+  },
+  "confirm_delete_user_list_delete": "Delete the list",
+  "@confirm_delete_user_list_delete": {
+    "description": "Button of the bottom sheet asking to confirm the deletion of a list: delete it"
+  },
   "importance_label": "{name} importance: {id}",
   "@importance_label": {
     "description": "Used when user selects a food preference. example: Vegan importance; mandatory",
