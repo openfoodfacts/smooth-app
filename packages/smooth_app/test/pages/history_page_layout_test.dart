@@ -43,6 +43,18 @@ void main() {
       ..addFont(rootBundle.load('assets/fonts/SmoothIcons.ttf'));
 
     await smoothIcons.load();
+
+    final String flutterRoot = Platform.environment['FLUTTER_ROOT']!;
+
+    final File iconFont = File(
+      '$flutterRoot/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
+    );
+
+    final ByteData iconFontData = iconFont.readAsBytesSync().buffer.asByteData();
+
+    await (FontLoader('MaterialIcons')
+      ..addFont(Future<ByteData>.value(iconFontData)))
+        .load();
   });
 
   setUp(() async {
