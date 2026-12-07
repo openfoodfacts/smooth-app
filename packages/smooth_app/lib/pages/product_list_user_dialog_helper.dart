@@ -283,38 +283,46 @@ class _UserListNameFormState extends State<_UserListNameForm> {
     final AppLocalizations appLocalizations = AppLocalizations.of(context);
     final double keyboardHeight = MediaQuery.viewInsetsOf(context).bottom;
 
-    return Padding(
-      padding: EdgeInsetsDirectional.only(
-        start: LARGE_SPACE,
-        end: LARGE_SPACE,
-        top: LARGE_SPACE,
-        bottom: keyboardHeight > 0.0
-            ? keyboardHeight
-            : MediaQuery.viewPaddingOf(context).bottom,
-      ),
-      child: Form(
-        key: _formKey,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: <Widget>[
-            SmoothTextFormField(
-              type: TextFieldTypes.PLAIN_TEXT,
-              controller: _controller,
-              hintText: appLocalizations.user_list_name_hint,
-              autofocus: true,
-              maxLines: 1,
-              textInputAction: TextInputAction.done,
-              validator: widget.validator,
-              onFieldSubmitted: (_) => _submit(),
+    // Flexible + scroll view: on short screens with the keyboard open, the
+    // sheet stays above the keyboard and the button can be scrolled to.
+    return Flexible(
+      child: Padding(
+        padding: EdgeInsetsDirectional.only(
+          bottom: keyboardHeight > 0.0
+              ? keyboardHeight
+              : MediaQuery.viewPaddingOf(context).bottom,
+        ),
+        child: SingleChildScrollView(
+          padding: const EdgeInsetsDirectional.only(
+            start: LARGE_SPACE,
+            end: LARGE_SPACE,
+            top: LARGE_SPACE,
+          ),
+          child: Form(
+            key: _formKey,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                SmoothTextFormField(
+                  type: TextFieldTypes.PLAIN_TEXT,
+                  controller: _controller,
+                  hintText: appLocalizations.user_list_name_hint,
+                  autofocus: true,
+                  maxLines: 1,
+                  textInputAction: TextInputAction.done,
+                  validator: widget.validator,
+                  onFieldSubmitted: (_) => _submit(),
+                ),
+                const SizedBox(height: SMALL_SPACE),
+                SmoothActionButtonsBar.single(
+                  action: SmoothActionButton(
+                    text: widget.actionLabel,
+                    onPressed: _submit,
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: SMALL_SPACE),
-            SmoothActionButtonsBar.single(
-              action: SmoothActionButton(
-                text: widget.actionLabel,
-                onPressed: _submit,
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );
