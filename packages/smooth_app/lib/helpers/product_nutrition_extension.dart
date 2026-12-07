@@ -31,6 +31,8 @@ extension ProductNutritionExtension on Product {
     bool withOldValues = true,
   }) {
     final Map<Nutrient, NutritionValue> result = <Nutrient, NutritionValue>{};
+    // Also the nutrients without a number: a value cleared and not refreshed
+    // yet is not in [result], but must still hide the old value.
     final Set<Nutrient> inputNutrients = <Nutrient>{};
     final List<NutritionSet> inputSets =
         NutritionHelper().getInputSets(this) ?? <NutritionSet>[];

@@ -12,6 +12,11 @@ class NutritionContainerHelper extends ChangeNotifier {
     required OrderedNutrients orderedNutrients,
     required Product product,
   }) {
+    // TODO(UrbanFercec): all the per sizes, not only 100g and serving.
+    const List<PerSize> perSizes = <PerSize>[
+      PerSize.oneHundredGrams,
+      PerSize.serving,
+    ];
     bool hasValues(
       PerSize perSize,
       List<String> sources, {
@@ -23,9 +28,9 @@ class NutritionContainerHelper extends ChangeNotifier {
           withOldValues: withOldValues,
         )
         .isNotEmpty;
-    bool hasSetValues(String source) =>
-        hasValues(PerSize.oneHundredGrams, <String>[source]) ||
-        hasValues(PerSize.serving, <String>[source]);
+    bool hasSetValues(String source) => perSizes.any(
+      (PerSize perSize) => hasValues(perSize, <String>[source]),
+    );
     final bool hasPackagingValues = hasSetValues(
       NutritionSetKey.sourcePackaging,
     );
@@ -33,12 +38,10 @@ class NutritionContainerHelper extends ChangeNotifier {
     final List<String> perSizeSources = hasPackagingValues
         ? <String>[NutritionSetKey.sourcePackaging]
         : ProductNutritionExtension.editorSources;
-    final bool withOldValues =
-        !hasValues(
-          PerSize.oneHundredGrams,
-          ProductNutritionExtension.editorSources,
-        ) &&
-        !hasValues(PerSize.serving, ProductNutritionExtension.editorSources);
+    final bool withOldValues = !perSizes.any(
+      (PerSize perSize) =>
+          hasValues(perSize, ProductNutritionExtension.editorSources),
+    );
     _initialPerSize = _perSize =
         !hasValues(
               PerSize.oneHundredGrams,
