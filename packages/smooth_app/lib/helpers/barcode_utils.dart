@@ -1,6 +1,7 @@
 final RegExp _aiPattern = RegExp(r'^\d{2,4}$');
 final RegExp _numericBarcodeRegExp = RegExp(r'^\d{8,}$');
 final RegExp _gs1BracketedRegExp = RegExp(r'^(\(\d{2,4}\)[^()]+)+$');
+final RegExp _gs1GtinPrefixRegExp = RegExp(r'^01\d{14}');
 
 /// Checks if a URL contains GS1 Application Identifiers
 /// A reference list of AIs can be found at https://ref.gs1.org/ai/
@@ -63,6 +64,39 @@ extension BarcodeExtension on String {
 
     // GS1 Digital Link (URLs with GS1 AIs)
     if ((query.startsWith('http://') || query.startsWith('https://')) &&
+        _containsGs1ApplicationIdentifiers(query)) {
+      return true;
+    }
+
+    return false;
+  }
+
+  /// Whether this string contains a GS1 barcode that [isBarcode] does not
+  /// recognize.
+  ///
+  /// The OFF server normalizes these payloads and extracts the GTIN, so
+  /// scans of them resolve to products. Used by the scanner only.
+  ///
+  /// Covers:
+  /// - Separator-less GS1 element strings: AI (01) + 14-digit GTIN,
+  ///   then anything (e.g. `010404478231711210ABC123`)
+  /// - GS1 Digital Links with a case-insensitive scheme
+  ///   (e.g. `HTTPS://id.gs1.org/01/04044782317112`)
+  bool get containsGs1Barcode {
+    final String query = trim();
+    if (query.isEmpty) {
+      return false;
+    }
+
+    // Separator-less GS1 element string: AI (01) + GTIN-14.
+    if (_gs1GtinPrefixRegExp.hasMatch(query)) {
+      return true;
+    }
+
+    // GS1 Digital Link, scheme matched case-insensitively.
+    final String lowerCaseQuery = query.toLowerCase();
+    if ((lowerCaseQuery.startsWith('http://') ||
+            lowerCaseQuery.startsWith('https://')) &&
         _containsGs1ApplicationIdentifiers(query)) {
       return true;
     }

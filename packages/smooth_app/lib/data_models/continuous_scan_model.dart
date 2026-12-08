@@ -116,7 +116,7 @@ class ContinuousScanModel with ChangeNotifier {
     }
 
     code = _fixBarcodeIfNecessary(code);
-    if (!code.isBarcode) {
+    if (!code.isBarcode && !code.containsGs1Barcode) {
       return false;
     }
     if (code.length < 4) {
