@@ -37,16 +37,17 @@ class ProductForMeTab extends StatelessWidget {
             ),
           );
 
-          // No global score for cosmetics, but we can still show the
-          // personal choices, based on the cosmetics preferences.
-          if (product.productType == ProductType.beauty) {
+          // No global score for cosmetics, pet food and other products, but
+          // we can still show the personal choices, based on the preferences
+          // of that product type.
+          final PreferencesPageProjects? project =
+              PreferencesPageProjects.fromProductType(product.productType);
+          if (project != null) {
             return ListView(
               padding: EdgeInsets.zero,
               children: <Widget>[
                 unsupportedScore,
-                const ProductForMeAttributes(
-                  project: PreferencesPageProjects.beauty,
-                ),
+                ProductForMeAttributes(project: project),
               ],
             );
           }
