@@ -10624,6 +10624,12 @@ abstract class AppLocalizations {
   /// **'Open external link'**
   String get folksonomy_action_external_link_title;
 
+  /// Label of the action on a folksonomy entry that opens Nutri-Patrol (the moderation tool) to report a problem with it
+  ///
+  /// In en, this message translates to:
+  /// **'Report an issue'**
+  String get folksonomy_action_report;
+
   /// Warning about the 'open external link' action on a folksonomy entry
   ///
   /// In en, this message translates to:

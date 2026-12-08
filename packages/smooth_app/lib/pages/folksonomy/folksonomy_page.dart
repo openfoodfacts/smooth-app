@@ -6,6 +6,8 @@ import 'package:provider/provider.dart';
 import 'package:smooth_app/database/local_database.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/generic_lib/widgets/smooth_snackbar.dart';
+import 'package:smooth_app/helpers/launch_url_helper.dart';
+import 'package:smooth_app/helpers/nutripatrol_helper.dart';
 import 'package:smooth_app/helpers/product_cards_helper.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/folksonomy/folksonomy_create_edit_modal.dart';
@@ -158,11 +160,26 @@ class _FolksonomyContentState extends State<_FolksonomyContent> {
                 value: FolksonomyAction.remove,
                 icon: const icons.Trash(),
               ),
+              SmoothPopupMenuItem<FolksonomyAction>(
+                label: appLocalizations.folksonomy_action_report,
+                value: FolksonomyAction.report,
+                icon: const Icon(Icons.flag_outlined),
+              ),
             ];
           },
           onSelected: (FolksonomyAction value) async {
             if (value == FolksonomyAction.visitUrl) {
               await entry.visitUrl(context);
+              return;
+            }
+            if (value == FolksonomyAction.report) {
+              // There's no other way to moderate folksonomy entries for now.
+              await LaunchUrlHelper.launchURL(
+                NutriPatrolHelper.getProductFlagUrl(
+                  widget.product,
+                  comment: 'Folksonomy property: ${entry.key} = ${entry.value}',
+                ),
+              );
               return;
             }
             if (value == FolksonomyAction.edit) {
