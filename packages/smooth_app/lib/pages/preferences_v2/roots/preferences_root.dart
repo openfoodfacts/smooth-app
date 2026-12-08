@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:matomo_tracker/matomo_tracker.dart';
 import 'package:provider/provider.dart';
@@ -6,6 +8,7 @@ import 'package:sliver_tools/sliver_tools.dart';
 import 'package:smooth_app/data_models/preferences/user_preferences.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/generic_lib/widgets/smooth_back_button.dart';
+import 'package:smooth_app/helpers/analytics_helper.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/preferences/user_preferences_food.dart';
 import 'package:smooth_app/pages/preferences/user_preferences_page.dart';
@@ -180,6 +183,11 @@ class PreferencesRootState extends State<PreferencesRoot> {
   final ScrollController _scrollController = ScrollController();
   final FocusNode _focusNode = FocusNode();
 
+  /// The search is performed at each keystroke: we only track the query once
+  /// the user stopped typing.
+  static const Duration _searchTrackingDelay = Duration(milliseconds: 1500);
+  Timer? _searchTrackingTimer;
+
   @override
   void initState() {
     super.initState();
@@ -200,11 +208,17 @@ class PreferencesRootState extends State<PreferencesRoot> {
 
     List<PreferenceTile> tiles = <PreferenceTile>[];
     if (displayTiles) {
-      tiles = <PreferenceTile>[
+      final List<PreferenceTile> results = <PreferenceTile>[
         ...widget.searchTiles(context, searchController.query!),
         ...widget.searchFoodTiles(context, searchController.query!),
+      ];
+      _trackSearch(searchController.query!, results.length);
+      tiles = <PreferenceTile>[
+        ...results,
         ...widget.getExternalSearchTiles(context),
       ];
+    } else {
+      _searchTrackingTimer?.cancel();
     }
 
     final WidgetBuilder? header = widget.getHeader();
@@ -258,9 +272,28 @@ class PreferencesRootState extends State<PreferencesRoot> {
 
   @override
   void dispose() {
+    _searchTrackingTimer?.cancel();
     _scrollController.dispose();
     _focusNode.dispose();
     super.dispose();
+  }
+
+  /// Tracks what users look for in the settings, and how many settings match
+  /// (0 = something they didn't find), once they stopped typing.
+  void _trackSearch(String query, int resultsCount) {
+    _searchTrackingTimer?.cancel();
+    final String search = query.trim();
+    if (search.isEmpty) {
+      return;
+    }
+    _searchTrackingTimer = Timer(
+      _searchTrackingDelay,
+      () => AnalyticsHelper.trackSearch(
+        search: search,
+        searchCategory: AnalyticsHelper.settingsSearchCategory,
+        searchCount: resultsCount,
+      ),
+    );
   }
 }
 

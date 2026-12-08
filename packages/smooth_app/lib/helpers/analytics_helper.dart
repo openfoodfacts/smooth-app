@@ -518,6 +518,9 @@ class AnalyticsHelper {
   static void trackTaglineNewsEvent(AnalyticsEvent msg, String newsId) =>
       trackCustomEvent(msg.name, msg.category.tag, action: newsId);
 
+  /// Search category of the queries in the app settings.
+  static const String settingsSearchCategory = 'settings';
+
   static void trackSearch({
     required String search,
     String? searchCategory,
