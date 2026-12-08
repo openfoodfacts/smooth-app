@@ -6,27 +6,33 @@ final RegExp _gs1GtinPrefixRegExp = RegExp(r'^01\d{14}');
 /// Checks if a URL contains GS1 Application Identifiers
 /// A reference list of AIs can be found at https://ref.gs1.org/ai/
 bool _containsGs1ApplicationIdentifiers(String url) {
-  final Uri? uri = Uri.tryParse(url);
-  if (uri == null) {
+  // Accessing pathSegments or queryParameters can throw a FormatException
+  // when the URL contains malformed percent-encoding (e.g. `%FF`).
+  try {
+    final Uri? uri = Uri.tryParse(url);
+    if (uri == null) {
+      return false;
+    }
+
+    // Check path segments for AI patterns (2-4 digits followed by value)
+    final List<String> segments = uri.pathSegments;
+    for (int i = 0; i < segments.length - 1; i++) {
+      if (_aiPattern.hasMatch(segments[i]) && segments[i + 1].isNotEmpty) {
+        return true;
+      }
+    }
+
+    // Check query parameters for AI patterns
+    for (final String key in uri.queryParameters.keys) {
+      if (_aiPattern.hasMatch(key)) {
+        return true;
+      }
+    }
+
+    return false;
+  } on FormatException {
     return false;
   }
-
-  // Check path segments for AI patterns (2-4 digits followed by value)
-  final List<String> segments = uri.pathSegments;
-  for (int i = 0; i < segments.length - 1; i++) {
-    if (_aiPattern.hasMatch(segments[i]) && segments[i + 1].isNotEmpty) {
-      return true;
-    }
-  }
-
-  // Check query parameters for AI patterns
-  for (final String key in uri.queryParameters.keys) {
-    if (_aiPattern.hasMatch(key)) {
-      return true;
-    }
-  }
-
-  return false;
 }
 
 /// Extension on String to check if it represents a barcode

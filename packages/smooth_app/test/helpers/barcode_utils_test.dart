@@ -330,4 +330,16 @@ void main() {
       () => expect('010404478231711'.containsGs1Barcode, isFalse),
     );
   });
+
+  group('URL decoding failures', () {
+    test(
+      'isBarcode returns false for malformed percent-encoding',
+      () => expect('https://example.com/%FF'.isBarcode, isFalse),
+    );
+
+    test(
+      'containsGs1Barcode returns false for malformed percent-encoding',
+      () => expect('HTTPS://example.com/%FF'.containsGs1Barcode, isFalse),
+    );
+  });
 }
