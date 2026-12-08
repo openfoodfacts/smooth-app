@@ -104,7 +104,28 @@ class _InfiniteScrollListState<T> extends State<InfiniteScrollList<T>> {
     }
 
     if (_error != null) {
-      return Center(child: Text(_error.toString()));
+      final AppLocalizations appLocalizations = AppLocalizations.of(context);
+
+      return Center(
+        child: Padding(
+          padding: const EdgeInsetsDirectional.all(LARGE_SPACE),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              Text(
+                appLocalizations.error_occurred,
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: MEDIUM_SPACE),
+              ElevatedButton(
+                onPressed: _initialLoad,
+                child: Text(appLocalizations.retry_button_label),
+              ),
+            ],
+          ),
+        ),
+      );
     }
 
     if (widget.manager.items.isEmpty) {
