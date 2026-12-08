@@ -10,6 +10,7 @@ import 'package:smooth_app/database/dao_product_list.dart';
 import 'package:smooth_app/database/local_database.dart';
 import 'package:smooth_app/generic_lib/duration_constants.dart';
 import 'package:smooth_app/helpers/analytics_helper.dart';
+import 'package:smooth_app/helpers/barcode_utils.dart';
 import 'package:smooth_app/helpers/collections_helper.dart';
 import 'package:smooth_app/query/barcode_product_query.dart';
 import 'package:smooth_app/services/smooth_services.dart';
@@ -115,6 +116,9 @@ class ContinuousScanModel with ChangeNotifier {
     }
 
     code = _fixBarcodeIfNecessary(code);
+    if (!code.isBarcode) {
+      return false;
+    }
     if (code.length < 4) {
       return false;
     }
