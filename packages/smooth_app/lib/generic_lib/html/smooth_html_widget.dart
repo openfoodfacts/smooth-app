@@ -26,6 +26,11 @@ class SmoothHtmlWidget extends StatelessWidget {
           ? <String, String>{'font-weight': 'bold'}
           : null,
       onTapUrl: (String url) async {
+        // e.g. "Learn more about the NOVA classification": in-app guide
+        if (LaunchUrlHelper.isInAppGuideUrl(url)) {
+          await LaunchUrlHelper.launchURLAndFollowDeepLinks(context, url);
+          return true;
+        }
         try {
           await LaunchUrlHelper.launchURL(url);
         } catch (_) {
@@ -45,7 +50,9 @@ class SmoothHtmlWidget extends StatelessWidget {
       factoryBuilder: () => isSelectable
           ? SmoothHtmlWidgetFactory(
               onLinkClicked: (String url) =>
-                  LaunchUrlHelper.launchURLInWebViewOrBrowser(context, url),
+                  LaunchUrlHelper.isInAppGuideUrl(url)
+                  ? LaunchUrlHelper.launchURLAndFollowDeepLinks(context, url)
+                  : LaunchUrlHelper.launchURLInWebViewOrBrowser(context, url),
             )
           : WidgetFactory(),
       enableCaching: false,

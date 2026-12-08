@@ -9,6 +9,25 @@ import 'package:url_launcher/url_launcher.dart';
 class LaunchUrlHelper {
   const LaunchUrlHelper._();
 
+  /// Paths of the website pages that have an in-app guide (cf. the redirects
+  /// in [AppNavigator]).
+  static const Set<String> _inAppGuidePaths = <String>{
+    '/nova',
+    '/green-score',
+    '/nutriscore-v2',
+  };
+
+  /// Returns true if [url] is a website page with an in-app guide (e.g.
+  /// https://world.openfoodfacts.org/nova).
+  static bool isInAppGuideUrl(String url) {
+    final Uri? uri = Uri.tryParse(url);
+    if (uri == null || (uri.scheme != 'http' && uri.scheme != 'https')) {
+      return false;
+    }
+    return uri.host.endsWith('.openfoodfacts.org') &&
+        _inAppGuidePaths.contains(uri.path);
+  }
+
   static Future<void> launchURLAndFollowDeepLinks(
     BuildContext context,
     String url,
