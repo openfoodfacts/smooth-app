@@ -70,7 +70,11 @@
   <pre class="language-dart"><code class="language-dart">List&lt;double&gt; getColumnsMaxLength(
   KnowledgePanelTableCellWidthComputer computer,
 ) {
-  final int length = cells.first.length;
+  final int length = cells.fold&lt;int&gt;(
+    0,
+    (final int result, final List&lt;SmoothTableCell&gt; row) =&gt;
+        max(result, row.length),
+  );
   final List&lt;double&gt; columnsMaxLength = List&lt;double&gt;.generate(
     length,
     (int index) =&gt; 0,
@@ -83,10 +87,6 @@
         cell.getWidth(computer),
       );
       index++;
-      if (index &gt;= length) {
-        &#47;&#47; it would crash if we went beyond the initial length
-        break;
-      }
     }
   }
   return columnsMaxLength;
