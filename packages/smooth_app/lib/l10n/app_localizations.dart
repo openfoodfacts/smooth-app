@@ -7118,6 +7118,24 @@ abstract class AppLocalizations {
   /// **'Do you want to stop that task ASAP?'**
   String get background_task_question_stop;
 
+  /// Button in the bottom sheet of a pending contribution: close the sheet without changing anything.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the task'**
+  String get background_task_keep_button;
+
+  /// Button in the bottom sheet of a pending contribution that failed too many times: reset its failures so that it is tried again.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry the task'**
+  String get background_task_retry_button;
+
+  /// Button in the bottom sheet of a pending contribution: stop and remove the task as soon as possible.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop the task'**
+  String get background_task_stop_button;
+
   /// No description provided for @feed_back.
   ///
   /// In en, this message translates to:
