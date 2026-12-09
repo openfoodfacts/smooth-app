@@ -557,6 +557,14 @@
   "@confirmResetPreferences": {
     "description": "Pop up title: Reassuring if the food preferences should really be reset"
   },
+  "confirmResetPreferences_message": "All your choices will go back to their default importance.",
+  "@confirmResetPreferences_message": {
+    "description": "Message of the bottom sheet asking if the food preferences should really be reset"
+  },
+  "confirmResetPreferences_keep": "Keep my preferences",
+  "@confirmResetPreferences_keep": {
+    "description": "Button of the bottom sheet asking if the food preferences should really be reset: close it without resetting"
+  },
   "myPersonalizedRanking": "My personalised ranking",
   "@myPersonalizedRanking": {
     "description": "When you press this button, all products (in list or category) are sorted according to your preferences."

@@ -1554,6 +1554,18 @@ abstract class AppLocalizations {
   /// **'Reset your food preferences?'**
   String get confirmResetPreferences;
 
+  /// Message of the bottom sheet asking if the food preferences should really be reset
+  ///
+  /// In en, this message translates to:
+  /// **'All your choices will go back to their default importance.'**
+  String get confirmResetPreferences_message;
+
+  /// Button of the bottom sheet asking if the food preferences should really be reset: close it without resetting
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my preferences'**
+  String get confirmResetPreferences_keep;
+
   /// When you press this button, all products (in list or category) are sorted according to your preferences.
   ///
   /// In en, this message translates to:

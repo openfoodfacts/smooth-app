@@ -121,7 +121,6 @@ class _UserPreferencesFoodPageState extends State<UserPreferencesFoodPage>
       spaceBehindStatusBar: false,
       appBar: SmoothAppBar(
         title: Text(appBarTitle, maxLines: 2),
-        actions: abstractUserPreferences.getActions(),
       ),
       body: ListView(controller: _controller, children: children),
     );
