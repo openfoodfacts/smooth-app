@@ -17,18 +17,39 @@ class LaunchUrlHelper {
     '/nutriscore-v2',
   };
 
-  static final RegExp _guideHost = RegExp(r'^[a-z\-]+\.openfoodfacts\.org$');
-
-  /// Returns true if [url] is a website page with an in-app guide (e.g.
-  /// https://world.openfoodfacts.org/nova).
-  static bool isInAppGuideUrl(String url) {
+  /// Returns the path of the in-app guide for [url] (e.g. "/nova" for
+  /// https://world.openfoodfacts.org/nova), or null if there's none.
+  ///
+  /// The URL is parsed, so the case of the scheme and host doesn't matter.
+  static String? getInAppGuidePath(String url) {
     final Uri? uri = Uri.tryParse(url);
     if (uri == null || (uri.scheme != 'http' && uri.scheme != 'https')) {
+      return null;
+    }
+    // e.g. world.openfoodfacts.org, fr.pro.openfoodfacts.org or
+    // world.openfoodfacts.net (staging)
+    if (!uri.host.endsWith('.openfoodfacts.org') &&
+        !uri.host.endsWith('.openfoodfacts.net')) {
+      return null;
+    }
+    return _inAppGuidePaths.contains(uri.path) ? uri.path : null;
+  }
+
+  /// Returns true if [url] is a website page with an in-app guide.
+  static bool isInAppGuideUrl(String url) => getInAppGuidePath(url) != null;
+
+  /// Opens the in-app guide for [url], if any (cf. [getInAppGuidePath]).
+  ///
+  /// Returns false if [url] has no in-app guide.
+  static bool openInAppGuide(BuildContext context, String url) {
+    final String? path = getInAppGuidePath(url);
+    if (path == null) {
       return false;
     }
-    // Single subdomain only (e.g. world, fr), as in
-    // [launchURLAndFollowDeepLinks], which opens the guide.
-    return _guideHost.hasMatch(uri.host) && _inAppGuidePaths.contains(uri.path);
+    AnalyticsHelper.trackOutlink(url: url);
+    // [AppNavigator] redirects the path to the guide.
+    GoRouter.of(context).push(path);
+    return true;
   }
 
   static Future<void> launchURLAndFollowDeepLinks(

@@ -23,6 +23,39 @@ void main() {
       );
     });
 
+    test('guide path, whatever the case or the subdomain', () {
+      expect(
+        LaunchUrlHelper.getInAppGuidePath(
+          'https://world.openfoodfacts.org/nova',
+        ),
+        '/nova',
+      );
+      expect(
+        LaunchUrlHelper.getInAppGuidePath(
+          'HTTPS://WORLD.OPENFOODFACTS.ORG/nova',
+        ),
+        '/nova',
+      );
+      expect(
+        LaunchUrlHelper.getInAppGuidePath(
+          'https://fr.pro.openfoodfacts.org/nova',
+        ),
+        '/nova',
+      );
+      expect(
+        LaunchUrlHelper.getInAppGuidePath(
+          'https://world.openfoodfacts.net/green-score',
+        ),
+        '/green-score',
+      );
+      expect(
+        LaunchUrlHelper.getInAppGuidePath(
+          'https://world.openfoodfacts.org/nutriscore',
+        ),
+        isNull,
+      );
+    });
+
     test('other pages and other websites', () {
       expect(
         LaunchUrlHelper.isInAppGuideUrl(
@@ -42,13 +75,6 @@ void main() {
       );
       expect(
         LaunchUrlHelper.isInAppGuideUrl('https://openfoodfacts.org.evil/nova'),
-        isFalse,
-      );
-      // More than one subdomain: not handled by the in-app navigation.
-      expect(
-        LaunchUrlHelper.isInAppGuideUrl(
-          'https://api.dev.openfoodfacts.org/nova',
-        ),
         isFalse,
       );
       expect(LaunchUrlHelper.isInAppGuideUrl('not a url'), isFalse);
