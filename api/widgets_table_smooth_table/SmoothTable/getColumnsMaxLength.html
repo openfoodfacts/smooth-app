@@ -72,8 +72,7 @@
 ) {
   final int length = cells.fold&lt;int&gt;(
     0,
-    (final int result, final List&lt;SmoothTableCell&gt; row) =&gt;
-        max(result, row.length),
+    (int result, List&lt;SmoothTableCell&gt; row) =&gt; max(result, row.length),
   );
   final List&lt;double&gt; columnsMaxLength = List&lt;double&gt;.generate(
     length,
