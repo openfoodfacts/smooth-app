@@ -86,12 +86,6 @@ class NutritionContainerHelper extends ChangeNotifier {
   /// An empty text means that the end-user cleared the nutrient.
   final Map<Nutrient, String> _edited = <Nutrient, String>{};
 
-  static const Map<Unit, Unit> _nextWeightUnits = <Unit, Unit>{
-    Unit.G: Unit.MILLI_G,
-    Unit.MILLI_G: Unit.MICRO_G,
-    Unit.MICRO_G: Unit.G,
-  };
-
   /// Nutrient units.
   final Map<Nutrient, Unit> _units = <Nutrient, Unit>{};
 
@@ -266,16 +260,6 @@ class NutritionContainerHelper extends ChangeNotifier {
   /// Stores the text from the end-user input.
   void setServingText(String? text) =>
       servingSize = text?.trim().isNotEmpty == true ? text! : '';
-
-  /// Typical use-case: should we make the [Unit] button clickable?
-  bool isEditableWeight(Unit unit) => _nextWeightUnits[unit] != null;
-
-  /// Typical use-case: [Unit] button action.
-  void setNextWeightUnit(OrderedNutrient orderedNutrient) {
-    final Nutrient nutrient = orderedNutrient.nutrient!;
-    final Unit unit = getUnit(nutrient);
-    setNutrientUnit(nutrient, _nextWeightUnits[unit] ?? unit);
-  }
 
   /// Returns the units the end-user can pick for [nutrient].
   List<Unit> getUnits(Nutrient nutrient) {

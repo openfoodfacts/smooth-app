@@ -1010,6 +1010,22 @@
   "@nutrition_page_photo_error": {
     "description": "Error message when the nutrition facts photo can't be loaded"
   },
+  "nutrition_page_view_photo": "View photo",
+  "@nutrition_page_view_photo": {
+    "description": "Button label: shows the nutrition facts photo inside the nutrient editor"
+  },
+  "nutrition_page_hide_photo": "Hide photo",
+  "@nutrition_page_hide_photo": {
+    "description": "Button label: hides the nutrition facts photo inside the nutrient editor"
+  },
+  "nutrition_page_use_extracted_value": "Use",
+  "@nutrition_page_use_extracted_value": {
+    "description": "Button label: puts the value extracted from the photo into the nutrient field"
+  },
+  "nutrition_page_not_on_packaging": "Not on the packaging",
+  "@nutrition_page_not_on_packaging": {
+    "description": "Accessibility label of the button that marks a nutrient as not written on the packaging"
+  },
   "more_photos": "More interesting photos",
   "@more_photos": {},
   "view_more_photo_button": "View all existing photos for this product",
