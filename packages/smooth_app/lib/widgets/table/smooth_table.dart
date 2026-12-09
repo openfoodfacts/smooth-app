@@ -41,8 +41,7 @@ class SmoothTable {
   ) {
     final int length = cells.fold<int>(
       0,
-      (final int result, final List<SmoothTableCell> row) =>
-          max(result, row.length),
+      (int result, List<SmoothTableCell> row) => max(result, row.length),
     );
     final List<double> columnsMaxLength = List<double>.generate(
       length,
