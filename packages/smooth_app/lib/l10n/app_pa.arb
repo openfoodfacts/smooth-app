@@ -557,6 +557,14 @@
   "@confirmResetPreferences": {
     "description": "Pop up title: Reassuring if the food preferences should really be reset"
   },
+  "confirmResetPreferences_message": "All your choices will go back to their default importance.",
+  "@confirmResetPreferences_message": {
+    "description": "Message of the bottom sheet asking if the food preferences should really be reset"
+  },
+  "confirmResetPreferences_keep": "Keep my preferences",
+  "@confirmResetPreferences_keep": {
+    "description": "Button of the bottom sheet asking if the food preferences should really be reset: close it without resetting"
+  },
   "myPersonalizedRanking": "ਮੇਰੀ ਵਿਅਕਤੀਗਤ ਦਰਜਾਬੰਦੀ",
   "@myPersonalizedRanking": {
     "description": "When you press this button, all products (in list or category) are sorted according to your preferences."
@@ -3126,6 +3134,10 @@
   "@edit_photo_unselect_button_label": {
     "description": "Edit 'unselect photo' button label"
   },
+  "confirm_keep_photo": "Keep the photo",
+  "@confirm_keep_photo": {
+    "description": "Button of the bottom sheet asking to confirm that a photo should be unselected: close it without unselecting"
+  },
   "edit_photo_select_existing_button_label": "ਇੱਕ ਮੌਜੂਦਾ ਚਿੱਤਰ ਚੁਣੋ",
   "@edit_photo_select_existing_button_label": {
     "description": "Edit 'select existing image' button label"
@@ -3343,6 +3355,10 @@
   "confirm_clear": "ਤੁਸੀਂ ਆਪਣਾ ਪੂਰਾ ਇਤਿਹਾਸ ਸਾਫ਼ ਕਰਨ ਜਾ ਰਹੇ ਹੋ: ਕੀ ਤੁਸੀਂ ਪੱਕਾ ਜਾਰੀ ਰੱਖਣਾ ਚਾਹੁੰਦੇ ਹੋ?",
   "@confirm_clear": {
     "description": "Asking about whether to clear the history list or not"
+  },
+  "confirm_keep_products": "Keep the products",
+  "@confirm_keep_products": {
+    "description": "Button of the bottom sheet asking to confirm the removal of products from a list: close it without removing anything"
   },
   "alert_clear_selected_user_list": "ਤੁਸੀਂ ਆਪਣੇ ਇਤਿਹਾਸ ਵਿੱਚੋਂ ਚੁਣੀਆਂ ਗਈਆਂ ਆਈਟਮਾਂ ਨੂੰ ਸਾਫ਼ ਕਰਨ ਜਾ ਰਹੇ ਹੋ।",
   "confirm_clear_selected_user_list": "ਕੀ ਤੁਸੀਂ ਪੱਕਾ ਜਾਰੀ ਰੱਖਣਾ ਚਾਹੁੰਦੇ ਹੋ?",
@@ -3848,6 +3864,18 @@
   "background_task_run_not_started": "ਅਜੇ ਸ਼ੁਰੂ ਨਹੀਂ ਹੋਇਆ",
   "background_task_run_to_be_deleted": "ਮਿਟਾਇਆ ਜਾਣਾ",
   "background_task_question_stop": "ਕੀ ਤੁਸੀਂ ਉਸ ਕੰਮ ਨੂੰ ਜਲਦੀ ਤੋਂ ਜਲਦੀ ਰੋਕਣਾ ਚਾਹੁੰਦੇ ਹੋ?",
+  "background_task_keep_button": "Keep the task",
+  "@background_task_keep_button": {
+    "description": "Button in the bottom sheet of a pending contribution: close the sheet without changing anything."
+  },
+  "background_task_retry_button": "Retry the task",
+  "@background_task_retry_button": {
+    "description": "Button in the bottom sheet of a pending contribution that failed too many times: reset its failures so that it is tried again."
+  },
+  "background_task_stop_button": "Stop the task",
+  "@background_task_stop_button": {
+    "description": "Button in the bottom sheet of a pending contribution: stop and remove the task as soon as possible."
+  },
   "feed_back": "ਫੀਡਬੈਕ",
   "undo": "ਅਣਡੂ ਕਰੋ",
   "copy_email_to_clip_board": "ਈਮੇਲ ਨੂੰ ਕਲਿੱਪਬੋਰਡ 'ਤੇ ਕਾਪੀ ਕਰੋ",
