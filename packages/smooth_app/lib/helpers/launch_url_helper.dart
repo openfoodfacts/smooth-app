@@ -17,6 +17,8 @@ class LaunchUrlHelper {
     '/nutriscore-v2',
   };
 
+  static final RegExp _guideHost = RegExp(r'^[a-z\-]+\.openfoodfacts\.org$');
+
   /// Returns true if [url] is a website page with an in-app guide (e.g.
   /// https://world.openfoodfacts.org/nova).
   static bool isInAppGuideUrl(String url) {
@@ -24,8 +26,9 @@ class LaunchUrlHelper {
     if (uri == null || (uri.scheme != 'http' && uri.scheme != 'https')) {
       return false;
     }
-    return uri.host.endsWith('.openfoodfacts.org') &&
-        _inAppGuidePaths.contains(uri.path);
+    // Single subdomain only (e.g. world, fr), as in
+    // [launchURLAndFollowDeepLinks], which opens the guide.
+    return _guideHost.hasMatch(uri.host) && _inAppGuidePaths.contains(uri.path);
   }
 
   static Future<void> launchURLAndFollowDeepLinks(

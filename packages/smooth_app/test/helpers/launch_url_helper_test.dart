@@ -44,6 +44,13 @@ void main() {
         LaunchUrlHelper.isInAppGuideUrl('https://openfoodfacts.org.evil/nova'),
         isFalse,
       );
+      // More than one subdomain: not handled by the in-app navigation.
+      expect(
+        LaunchUrlHelper.isInAppGuideUrl(
+          'https://api.dev.openfoodfacts.org/nova',
+        ),
+        isFalse,
+      );
       expect(LaunchUrlHelper.isInAppGuideUrl('not a url'), isFalse);
     });
   });

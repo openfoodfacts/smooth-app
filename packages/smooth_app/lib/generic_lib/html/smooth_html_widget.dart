@@ -26,13 +26,13 @@ class SmoothHtmlWidget extends StatelessWidget {
           ? <String, String>{'font-weight': 'bold'}
           : null,
       onTapUrl: (String url) async {
-        // e.g. "Learn more about the NOVA classification": in-app guide
-        if (LaunchUrlHelper.isInAppGuideUrl(url)) {
-          await LaunchUrlHelper.launchURLAndFollowDeepLinks(context, url);
-          return true;
-        }
         try {
-          await LaunchUrlHelper.launchURL(url);
+          // e.g. "Learn more about the NOVA classification": in-app guide
+          if (LaunchUrlHelper.isInAppGuideUrl(url)) {
+            await LaunchUrlHelper.launchURLAndFollowDeepLinks(context, url);
+          } else {
+            await LaunchUrlHelper.launchURL(url);
+          }
         } catch (_) {
           if (context.mounted) {
             final AppLocalizations appLocalizations = AppLocalizations.of(
