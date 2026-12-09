@@ -5,6 +5,7 @@ import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
+import 'package:smooth_app/helpers/image_field_extension.dart';
 import 'package:smooth_app/helpers/text_input_formatters_helper.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/product/edit_product_image_viewer.dart';
@@ -153,19 +154,19 @@ class _NutrientEditorPageState extends State<NutrientEditorPage> {
               overflow: TextOverflow.ellipsis,
             ),
             actions: <Widget>[
-              IconButton(
-                icon: const icons.Picture.open(),
-                tooltip: _imageVisible
-                    ? appLocalizations.nutrition_page_hide_photo
-                    : appLocalizations.nutrition_page_view_photo,
-                onPressed: () => openNutritionImage(
-                  context,
-                  context.read<Product>(),
-                  isLoggedInMandatory: widget.isLoggedInMandatory,
-                  onToggle: () =>
-                      setState(() => _imageVisible = !_imageVisible),
+              if (!_imageVisible)
+                IconButton(
+                  icon: const icons.Picture.open(),
+                  tooltip: ImageField.NUTRITION.getProductImageButtonText(
+                    appLocalizations,
+                  ),
+                  onPressed: () => openNutritionImage(
+                    context,
+                    context.read<Product>(),
+                    isLoggedInMandatory: widget.isLoggedInMandatory,
+                    onToggle: () => setState(() => _imageVisible = true),
+                  ),
                 ),
-              ),
             ],
           ),
           body: Column(
@@ -283,6 +284,8 @@ class _NutrientEditorPageState extends State<NutrientEditorPage> {
                 ? null
                 : SmoothActionButton2(
                     text: previous.name!,
+                    icon: const icons.Chevron.left(),
+                    iconFirst: true,
                     onPressed: () => _notifier.goTo(state.index - 1),
                   ),
             positiveButton: SmoothActionButton2(

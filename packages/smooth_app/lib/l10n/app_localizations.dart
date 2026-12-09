@@ -2579,18 +2579,6 @@ abstract class AppLocalizations {
   /// **'Unable to load the photo'**
   String get nutrition_page_photo_error;
 
-  /// Button label: shows the nutrition facts photo inside the nutrient editor
-  ///
-  /// In en, this message translates to:
-  /// **'View photo'**
-  String get nutrition_page_view_photo;
-
-  /// Button label: hides the nutrition facts photo inside the nutrient editor
-  ///
-  /// In en, this message translates to:
-  /// **'Hide photo'**
-  String get nutrition_page_hide_photo;
-
   /// Button label: puts the value extracted from the photo into the nutrient field
   ///
   /// In en, this message translates to:

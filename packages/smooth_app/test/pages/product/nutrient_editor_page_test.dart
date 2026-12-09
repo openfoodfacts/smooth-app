@@ -20,6 +20,7 @@ import 'package:smooth_app/pages/product/nutrition_page/widgets/nutrition_contai
 import 'package:smooth_app/pages/product/nutrition_page/widgets/nutrition_facts_editor.dart';
 import 'package:smooth_app/pages/text_field_helper.dart';
 import 'package:smooth_app/query/product_query.dart';
+import 'package:smooth_app/resources/app_icons.dart' as icons;
 import 'package:smooth_app/themes/color_provider.dart';
 import 'package:smooth_app/themes/contrast_provider.dart';
 import 'package:smooth_app/themes/theme_provider.dart';
@@ -291,6 +292,12 @@ void main() {
     await tester.tap(_button('Fat'));
     await tester.pump();
     expect(_field(tester).controller!.text, '0.5');
+    double x(Type type) => tester
+        .getCenter(
+          find.descendant(of: _button('Energy'), matching: find.byType(type)),
+        )
+        .dx;
+    expect(x(icons.Chevron), lessThan(x(AutoSizeText)));
     await tester.tap(find.text('~'));
     await tester.tap(find.text('mcg/µg'));
     await tester.pump();
@@ -403,11 +410,11 @@ void main() {
     WidgetTester tester,
   ) async {
     await _pumpEditor(tester);
-    await tester.tap(find.byTooltip('View photo'));
+    await tester.tap(find.byTooltip('Nutrition facts photo'));
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     await tester.pump();
-    expect(find.byTooltip('Hide photo'), findsOneWidget);
+    expect(find.byTooltip('Nutrition facts photo'), findsNothing);
     expect(find.byTooltip('Close'), findsOneWidget);
     for (final String tooltip in <String>[
       'Close',
