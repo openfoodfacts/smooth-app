@@ -1,5 +1,5 @@
 import 'package:flutter/services.dart';
-import 'package:intl/intl.dart';
+import 'package:intl/intl.dart' as intl;
 import 'package:material_ui/material_ui.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:provider/provider.dart';
@@ -40,7 +40,7 @@ Future<void> openNutrientEditor(
     Provider<Map<Nutrient, TextEditingControllerWithHistory>>.value(
       value: context.read<Map<Nutrient, TextEditingControllerWithHistory>>(),
     ),
-    Provider<NumberFormat>.value(value: context.read<NumberFormat>()),
+    Provider<intl.NumberFormat>.value(value: context.read<intl.NumberFormat>()),
   ];
   return Navigator.push<void>(
     context,
@@ -110,7 +110,7 @@ class _NutrientEditorPageState extends State<NutrientEditorPage> {
         .read<NutritionContainerHelper>();
     final Map<Nutrient, TextEditingControllerWithHistory> controllers = context
         .read<Map<Nutrient, TextEditingControllerWithHistory>>();
-    final NumberFormat numberFormat = context.read<NumberFormat>();
+    final intl.NumberFormat numberFormat = context.read<intl.NumberFormat>();
 
     return ValueListenableBuilder<NutrientEditorState>(
       valueListenable: _notifier,
@@ -284,13 +284,15 @@ class _NutrientEditorPageState extends State<NutrientEditorPage> {
                 ? null
                 : SmoothActionButton2(
                     text: previous.name!,
-                    icon: const icons.Chevron.left(),
+                    icon: Directionality.of(context) == TextDirection.rtl
+                        ? const icons.Chevron.right()
+                        : const icons.Chevron.left(),
                     iconFirst: true,
                     onPressed: () => _notifier.goTo(state.index - 1),
                   ),
             positiveButton: SmoothActionButton2(
               text: next?.name ?? appLocalizations.next_label,
-              icon: const icons.Chevron.right(),
+              icon: icons.Chevron.horizontalDirectional(context),
               onPressed: next == null
                   ? null
                   : () => _notifier.goTo(state.index + 1),
