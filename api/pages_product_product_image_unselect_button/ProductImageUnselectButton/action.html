@@ -86,23 +86,26 @@ Future&lt;void&gt; action(BuildContext context) async {
   if (!context.mounted) {
     return;
   }
-  final bool? confirmed = await showDialog&lt;bool&gt;(
+  final SmoothColorsThemeExtension extension = context
+      .extension&lt;SmoothColorsThemeExtension&gt;();
+  final bool? confirmed = await showSmoothAlertModalSheet&lt;bool&gt;(
     context: context,
-    builder: (BuildContext context) {
-      return SmoothAlertDialog(
-        title: appLocalizations.confirm_button_label,
-        body: Text(appLocalizations.are_you_sure),
-        close: true,
-        positiveAction: SmoothActionButton(
-          text: appLocalizations.yes,
-          onPressed: () =&gt; Navigator.of(context).pop(true),
-        ),
-        negativeAction: SmoothActionButton(
-          text: appLocalizations.no,
-          onPressed: () =&gt; Navigator.of(context).pop(false),
-        ),
-      );
-    },
+    title: appLocalizations.edit_photo_unselect_button_label,
+    &#47;&#47; Full width, even when the message is short.
+    message: SizedBox(
+      width: double.infinity,
+      child: Text(appLocalizations.are_you_sure),
+    ),
+    type: SmoothModalSheetType.error,
+    actionLabels: &lt;String&gt;[
+      appLocalizations.confirm_keep_photo,
+      appLocalizations.edit_photo_unselect_button_label,
+    ],
+    actionIcons: &lt;Widget&gt;[
+      Icon(Icons.check_circle_rounded, color: extension.success),
+      Icon(Icons.cancel_rounded, color: extension.error),
+    ],
+    actionValues: &lt;bool&gt;[false, true],
   );
   if (confirmed != true) {
     return;

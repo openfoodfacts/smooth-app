@@ -86,24 +86,26 @@ Future&lt;ProductList?&gt; doSomething({
 }) async {
   final AppLocalizations appLocalizations = AppLocalizations.of(context);
   final DaoProductList daoProductList = DaoProductList(localDatabase);
-  final bool? ok = await showDialog&lt;bool&gt;(
+  final SmoothColorsThemeExtension extension = context
+      .extension&lt;SmoothColorsThemeExtension&gt;();
+  final bool? ok = await showSmoothAlertModalSheet&lt;bool&gt;(
     context: context,
-    builder: (BuildContext context) =&gt; SmoothAlertDialog(
-      title: getTitle(appLocalizations),
-      body: Text(
-        productList.listType == ProductListType.USER
-            ? appLocalizations.confirm_clear_user_list(productList.parameters)
-            : appLocalizations.confirm_clear,
-      ),
-      positiveAction: SmoothActionButton(
-        onPressed: () =&gt; Navigator.of(context).pop(true),
-        text: appLocalizations.yes,
-      ),
-      negativeAction: SmoothActionButton(
-        onPressed: () =&gt; Navigator.of(context).pop(),
-        text: appLocalizations.no,
-      ),
+    title: getTitle(appLocalizations),
+    message: Text(
+      productList.listType == ProductListType.USER
+          ? appLocalizations.confirm_clear_user_list(productList.parameters)
+          : appLocalizations.confirm_clear,
     ),
+    type: SmoothModalSheetType.error,
+    actionLabels: &lt;String&gt;[
+      appLocalizations.confirm_keep_products,
+      getTitle(appLocalizations),
+    ],
+    actionIcons: &lt;Widget&gt;[
+      Icon(Icons.check_circle_rounded, color: extension.success),
+      Icon(Icons.cancel_rounded, color: extension.error),
+    ],
+    actionValues: &lt;bool&gt;[false, true],
   );
   if (ok == true) {
     await daoProductList.clear(productList);

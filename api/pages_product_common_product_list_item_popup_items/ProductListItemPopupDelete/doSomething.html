@@ -88,29 +88,22 @@ Future&lt;bool&gt; doSomething({
 }) async {
   final AppLocalizations appLocalizations = AppLocalizations.of(context);
   final DaoProductList daoProductList = DaoProductList(localDatabase);
-  final bool? letsDoIt = await showDialog&lt;bool&gt;(
+  final SmoothColorsThemeExtension extension = context
+      .extension&lt;SmoothColorsThemeExtension&gt;();
+  final bool? letsDoIt = await showSmoothAlertModalSheet&lt;bool&gt;(
     context: context,
-    builder: (BuildContext context) =&gt; SmoothAlertDialog(
-      body: Container(
-        padding: const EdgeInsetsDirectional.only(start: SMALL_SPACE),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: &lt;Widget&gt;[
-            Text(appLocalizations.alert_clear_selected_user_list),
-            const SizedBox(height: SMALL_SPACE),
-            Text(appLocalizations.confirm_clear_selected_user_list),
-          ],
-        ),
-      ),
-      positiveAction: SmoothActionButton(
-        onPressed: () async =&gt; Navigator.of(context).pop(true),
-        text: appLocalizations.yes,
-      ),
-      negativeAction: SmoothActionButton(
-        onPressed: () =&gt; Navigator.of(context).pop(false),
-        text: appLocalizations.no,
-      ),
-    ),
+    title: appLocalizations.confirm_clear_selected_user_list,
+    message: Text(appLocalizations.alert_clear_selected_user_list),
+    type: SmoothModalSheetType.error,
+    actionLabels: &lt;String&gt;[
+      appLocalizations.confirm_keep_products,
+      getTitle(appLocalizations),
+    ],
+    actionIcons: &lt;Widget&gt;[
+      Icon(Icons.check_circle_rounded, color: extension.success),
+      Icon(Icons.cancel_rounded, color: extension.error),
+    ],
+    actionValues: &lt;bool&gt;[false, true],
   );
   if (letsDoIt != true) {
     return false;
