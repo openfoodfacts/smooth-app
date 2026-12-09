@@ -131,11 +131,16 @@ class _SmoothButtonsBar2State extends State<SmoothButtonsBar2>
 }
 
 class SmoothActionButton2 {
-  SmoothActionButton2({required this.text, required this.onPressed, this.icon})
-    : assert(text.isNotEmpty);
+  SmoothActionButton2({
+    required this.text,
+    required this.onPressed,
+    this.icon,
+    this.iconFirst = false,
+  }) : assert(text.isNotEmpty);
 
   final String text;
   final Widget? icon;
+  final bool iconFirst;
   final VoidCallback? onPressed;
 }
 
@@ -209,6 +214,10 @@ class _SmoothBaseButton2 extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         textBaseline: TextBaseline.alphabetic,
         children: <Widget>[
+          if (data.icon != null && data.iconFirst) ...<Widget>[
+            _icon,
+            const SizedBox(width: SMALL_SPACE),
+          ],
           Flexible(
             child: AutoSizeText(
               data.text,
@@ -219,15 +228,17 @@ class _SmoothBaseButton2 extends StatelessWidget {
               maxLines: 1,
             ),
           ),
-          if (data.icon != null) ...<Widget>[
+          if (data.icon != null && !data.iconFirst) ...<Widget>[
             const SizedBox(width: SMALL_SPACE),
-            Padding(
-              padding: const EdgeInsetsDirectional.only(top: 0.5),
-              child: SizedBox(height: 13.0, child: FittedBox(child: data.icon)),
-            ),
+            _icon,
           ],
         ],
       ),
     );
   }
+
+  Widget get _icon => Padding(
+    padding: const EdgeInsetsDirectional.only(top: 0.5),
+    child: SizedBox(height: 13.0, child: FittedBox(child: data.icon)),
+  );
 }
