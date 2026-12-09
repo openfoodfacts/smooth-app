@@ -58,6 +58,33 @@ void main() {
       expect(tracked, isEmpty);
     });
 
+    testWidgets('a rebuild with the same query does not restart the delay', (
+      WidgetTester tester,
+    ) async {
+      tracker.onSearch('salt', 3);
+      await tester.pump(const Duration(milliseconds: 1000));
+      // e.g. the page is rebuilt after a theme change
+      tracker.onSearch('salt', 3);
+      await tester.pump(const Duration(milliseconds: 500));
+      expect(tracked, <String>['salt,settings,3']);
+
+      // and the same query is not tracked twice
+      tracker.onSearch('salt', 3);
+      await tester.pump(delay * 2);
+      expect(tracked, <String>['salt,settings,3']);
+    });
+
+    testWidgets('the same query is tracked again after a cancel', (
+      WidgetTester tester,
+    ) async {
+      tracker.onSearch('salt', 3);
+      await tester.pump(delay);
+      tracker.cancel();
+      tracker.onSearch('salt', 3);
+      await tester.pump(delay);
+      expect(tracked, <String>['salt,settings,3', 'salt,settings,3']);
+    });
+
     testWidgets('does not track a cancelled query', (
       WidgetTester tester,
     ) async {

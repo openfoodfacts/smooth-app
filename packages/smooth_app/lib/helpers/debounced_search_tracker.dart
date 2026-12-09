@@ -21,6 +21,9 @@ class DebouncedSearchTracker {
 
   Timer? _timer;
 
+  /// Latest query (and its number of results), scheduled or tracked.
+  String? _latestSearch;
+
   static void _trackWithAnalytics(
     String search,
     String searchCategory,
@@ -33,9 +36,17 @@ class DebouncedSearchTracker {
 
   /// Tracks [query] and its number of results after [delay], unless another
   /// query comes in the meantime. Empty queries are not tracked.
+  ///
+  /// Can be called at each build: the same query (with the same number of
+  /// results) doesn't restart the delay, and is not tracked twice.
   void onSearch(String query, int resultsCount) {
-    cancel();
     final String search = query.trim();
+    final String latestSearch = '$search,$resultsCount';
+    if (latestSearch == _latestSearch) {
+      return;
+    }
+    cancel();
+    _latestSearch = latestSearch;
     if (search.isEmpty) {
       return;
     }
@@ -46,5 +57,6 @@ class DebouncedSearchTracker {
   void cancel() {
     _timer?.cancel();
     _timer = null;
+    _latestSearch = null;
   }
 }
