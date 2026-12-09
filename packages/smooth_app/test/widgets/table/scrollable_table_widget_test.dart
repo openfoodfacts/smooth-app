@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:smooth_app/themes/smooth_theme_colors.dart';
 import 'package:smooth_app/themes/theme_provider.dart';
 import 'package:smooth_app/widgets/table/scrollable_table_widget.dart';
 import 'package:smooth_app/widgets/table/smooth_table.dart';
@@ -26,7 +27,14 @@ void main() {
     await tester.pumpWidget(
       ChangeNotifierProvider<ThemeProvider>.value(
         value: _TestThemeProvider(),
-        child: MaterialApp(home: Scaffold(body: ScrollableTableWidget(table))),
+        child: MaterialApp(
+          theme: ThemeData(
+            extensions: <ThemeExtension<dynamic>>[
+              SmoothColorsThemeExtension.defaultValues(true),
+            ],
+          ),
+          home: Scaffold(body: ScrollableTableWidget(table)),
+        ),
       ),
     );
   }
