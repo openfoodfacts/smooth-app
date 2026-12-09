@@ -282,6 +282,45 @@ void main() {
       expect(helper.isFromManufacturer(Nutrient.energyKJ), isTrue);
     });
 
+    test('reads the modifiers and the nutrients not on the packaging', () {
+      final NutritionContainerHelper helper = NutritionContainerHelper(
+        orderedNutrients: _orderedNutrients,
+        product:
+            Product.fromJson(<String, dynamic>{
+                'code': '1',
+                'nutriments': <String, num>{'iron_100g': 0.002},
+              })
+              ..nutrition = <String, dynamic>{
+                'input_sets': <Map<String, dynamic>>[
+                  <String, dynamic>{
+                    ..._inputSet(
+                      _packaging,
+                      '100g',
+                      <String, Map<String, dynamic>>{
+                        'fat': <String, dynamic>{
+                          ..._value('g', '0.5'),
+                          'modifier': '<',
+                        },
+                        'sugars': <String, dynamic>{
+                          'unit': 'g',
+                          'value_string': '',
+                          'modifier': '-',
+                        },
+                      },
+                    ),
+                    'unspecified_nutrients': <String>['iron', 'sugars'],
+                  },
+                ],
+              },
+      );
+      expect(helper.getModifier(Nutrient.fat), NutrientModifier.lessThan);
+      expect(helper.getModifier(Nutrient.copper), isNull);
+      expect(helper.getModifier(Nutrient.iron), NutrientModifier.remove);
+      expect(helper.getValue(Nutrient.iron), isNull);
+      expect(helper.getModifier(Nutrient.sugars), NutrientModifier.remove);
+      expect(helper.isEdited(), isFalse);
+    });
+
     test('reads the no nutrition data flag', () {
       expect(_helper(<Map<String, dynamic>>[]).noNutritionData, isFalse);
       expect(
@@ -411,10 +450,167 @@ void main() {
       expect(helper.getChangedProducts('1'), isEmpty);
     });
 
-    test('clears a nutrient marked as missing', () {
+    test('sends a changed modifier with the stored value', () {
+      final NutritionContainerHelper helper = _helper(sets)
+        ..setModifier(Nutrient.fat, NutrientModifier.approximately);
+      expect(helper.isEdited(), isTrue);
+      expect(
+        _body(helper),
+        contains('"fat":{"unit":"g","value_string":"12.5","modifier":"~"}'),
+      );
+    });
+
+    final List<Map<String, dynamic>> modifierSets = <Map<String, dynamic>>[
+      _inputSet(_packaging, '100g', <String, Map<String, dynamic>>{
+        'fat': <String, dynamic>{..._value('g', '0.5'), 'modifier': '<'},
+        'sugars': <String, dynamic>{..._value('g', '3'), 'modifier': '~'},
+      }),
+    ];
+
+    test('sends no modifier for "="', () {
+      final NutritionContainerHelper helper = _helper(modifierSets)
+        ..setModifier(Nutrient.fat, null);
+      expect(
+        _body(helper),
+        _expected(<Map<String, dynamic>>[
+          <String, dynamic>{
+            'per': '100g',
+            'preparation': 'as_sold',
+            'source': 'packaging',
+            'nutrients': <String, dynamic>{
+              'fat': <String, dynamic>{'unit': 'g', 'value_string': '0.5'},
+            },
+          },
+        ]),
+      );
+    });
+
+    test('keeps the stored modifier of an edited value', () {
+      final NutritionContainerHelper helper = _helper(modifierSets);
+      _type(helper, Nutrient.fat, '0.4');
+      expect(
+        _body(helper),
+        contains('"fat":{"unit":"g","value_string":"0.4","modifier":"<"}'),
+      );
+      expect(_body(helper), isNot(contains('"sugars"')));
+    });
+
+    test('sends a nutrient not on the packaging with the list', () {
+      final NutritionContainerHelper helper = _helper(sets)
+        ..setModifier(Nutrient.fat, NutrientModifier.remove);
+      _type(helper, Nutrient.fat, '');
+      expect(
+        _body(helper),
+        _expected(<Map<String, dynamic>>[
+          <String, dynamic>{
+            'per': '100g',
+            'preparation': 'as_sold',
+            'source': 'packaging',
+            'unspecified_nutrients': <String>['fat'],
+            'nutrients': <String, dynamic>{
+              'fat': <String, dynamic>{
+                'unit': 'g',
+                'value_string': '',
+                'modifier': '-',
+              },
+            },
+          },
+        ]),
+      );
+    });
+
+    final List<Map<String, dynamic>> unspecifiedSets = <Map<String, dynamic>>[
+      <String, dynamic>{
+        ..._inputSet(_packaging, '100g', <String, Map<String, dynamic>>{
+          'fat': _value('g', '1'),
+        }),
+        'unspecified_nutrients': <String>['sugars'],
+      },
+    ];
+
+    test('sends the list without a nutrient that gets a value again', () {
+      final NutritionContainerHelper helper = _helper(unspecifiedSets)
+        ..setModifier(Nutrient.sugars, null);
+      _type(helper, Nutrient.sugars, '2');
+      expect(
+        _body(helper),
+        _expected(<Map<String, dynamic>>[
+          <String, dynamic>{
+            'per': '100g',
+            'preparation': 'as_sold',
+            'source': 'packaging',
+            'unspecified_nutrients': <String>[],
+            'nutrients': <String, dynamic>{
+              'sugars': <String, dynamic>{'unit': 'g', 'value_string': '2'},
+            },
+          },
+        ]),
+      );
+    });
+
+    test('moves the nutrients not on the packaging to the new per size', () {
+      final NutritionContainerHelper helper = _helper(unspecifiedSets)
+        ..perSize = PerSize.serving;
+      expect(
+        _body(helper),
+        _expected(<Map<String, dynamic>>[
+          <String, dynamic>{
+            'per': '100g',
+            'preparation': 'as_sold',
+            'source': 'packaging',
+            'unspecified_nutrients': <String>[],
+            'nutrients': <String, dynamic>{
+              'fat': <String, dynamic>{'unit': 'g', 'value_string': ''},
+            },
+          },
+          <String, dynamic>{
+            'per': 'serving',
+            'preparation': 'as_sold',
+            'source': 'packaging',
+            'unspecified_nutrients': <String>['sugars'],
+            'nutrients': <String, dynamic>{
+              'fat': <String, dynamic>{'unit': 'g', 'value_string': '1'},
+              'sugars': <String, dynamic>{
+                'unit': 'g',
+                'value_string': '',
+                'modifier': '-',
+              },
+            },
+          },
+        ]),
+      );
+    });
+
+    test('notifies on a unit or modifier change', () {
       final NutritionContainerHelper helper = _helper(sets);
-      _type(helper, Nutrient.fat, '-');
-      expect(_body(helper), contains('"fat":{"unit":"g","value_string":""}'));
+      int count = 0;
+      helper.addListener(() => count++);
+      helper.setNutrientUnit(Nutrient.fat, Unit.MILLI_G);
+      helper.setModifier(Nutrient.fat, NutrientModifier.lessThan);
+      expect(count, 2);
+    });
+
+    test('offers weight units or the single unit', () {
+      final NutritionContainerHelper helper = _helper(sets);
+      expect(helper.getUnits(Nutrient.fat), <Unit>[
+        Unit.G,
+        Unit.MILLI_G,
+        Unit.MICRO_G,
+      ]);
+      expect(helper.getUnits(Nutrient.energyKJ), <Unit>[Unit.KJ]);
+    });
+
+    test('validates the typed text', () {
+      for (final String text in <String>['', ' ', 'traces', '1.5', '2']) {
+        expect(
+          NutritionContainerHelper.isValidValueText(text, _format),
+          isTrue,
+        );
+      }
+      expect(
+        NutritionContainerHelper.isValidValueText('1.2.3', _format),
+        isFalse,
+      );
     });
 
     test('clears a nutrient with an empty value string', () {

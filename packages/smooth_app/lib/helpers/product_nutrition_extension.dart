@@ -37,23 +37,27 @@ extension ProductNutritionExtension on Product {
     final List<NutritionSet> inputSets =
         NutritionHelper().getInputSets(this) ?? <NutritionSet>[];
     for (final String source in sources) {
-      NutritionHelper()
-          .getNutritionSet(
-            inputSets,
-            NutritionSetKey(
-              source: source,
-              preparation: NutritionSetKey.preparationAsSold,
-              perSize: perSize,
-            ),
-          )
-          ?.nutritionValues
-          ?.forEach((Nutrient nutrient, NutritionValue nutritionValue) {
-            inputNutrients.add(nutrient);
-            final NutritionValue? numberValue = _getNumber(nutritionValue);
-            if (numberValue != null) {
-              result.putIfAbsent(nutrient, () => numberValue);
-            }
-          });
+      final NutritionSet? nutritionSet = NutritionHelper().getNutritionSet(
+        inputSets,
+        NutritionSetKey(
+          source: source,
+          preparation: NutritionSetKey.preparationAsSold,
+          perSize: perSize,
+        ),
+      );
+      inputNutrients.addAll(
+        nutritionSet?.unspecifiedNutrients ?? const <Nutrient>[],
+      );
+      nutritionSet?.nutritionValues?.forEach((
+        Nutrient nutrient,
+        NutritionValue nutritionValue,
+      ) {
+        inputNutrients.add(nutrient);
+        final NutritionValue? numberValue = _getNumber(nutritionValue);
+        if (numberValue != null) {
+          result.putIfAbsent(nutrient, () => numberValue);
+        }
+      });
     }
     if (withOldValues) {
       _getOldNutritionValues(perSize).forEach((
@@ -67,6 +71,21 @@ extension ProductNutritionExtension on Product {
     }
     return result;
   }
+
+  /// Returns the nutrients marked as not on the packaging for [perSize].
+  Set<Nutrient> getUnspecifiedNutrients(PerSize perSize) =>
+      NutritionHelper()
+          .getNutritionSet(
+            NutritionHelper().getInputSets(this) ?? <NutritionSet>[],
+            NutritionSetKey(
+              source: NutritionSetKey.sourcePackaging,
+              preparation: NutritionSetKey.preparationAsSold,
+              perSize: perSize,
+            ),
+          )
+          ?.unspecifiedNutrients
+          ?.toSet() ??
+      <Nutrient>{};
 
   bool get hasNutritionData =>
       getNutritionValues(PerSize.oneHundredGrams).isNotEmpty ||
