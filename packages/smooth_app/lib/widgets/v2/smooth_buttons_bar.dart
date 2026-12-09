@@ -209,10 +209,15 @@ class _SmoothBaseButton2 extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         textBaseline: TextBaseline.alphabetic,
         children: <Widget>[
-          AutoSizeText(
-            data.text,
-            style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15.0),
-            maxLines: 1,
+          Flexible(
+            child: AutoSizeText(
+              data.text,
+              style: const TextStyle(
+                fontWeight: FontWeight.bold,
+                fontSize: 15.0,
+              ),
+              maxLines: 1,
+            ),
           ),
           if (data.icon != null) ...<Widget>[
             const SizedBox(width: SMALL_SPACE),
