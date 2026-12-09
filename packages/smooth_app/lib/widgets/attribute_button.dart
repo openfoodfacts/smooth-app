@@ -1,11 +1,11 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:smooth_app/data_models/product_preferences.dart';
+import 'package:smooth_app/generic_lib/bottom_sheets/smooth_autosize_bottom_sheet.dart';
 import 'package:smooth_app/generic_lib/bottom_sheets/smooth_bottom_sheet.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/helpers/analytics_helper.dart';
 import 'package:smooth_app/helpers/attributes_card_helper.dart';
-import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/resources/app_icons.dart' as icons;
 import 'package:smooth_app/themes/smooth_theme_colors.dart';
 import 'package:smooth_app/themes/theme_provider.dart';
@@ -171,13 +171,29 @@ class _AttributeButtonState extends State<AttributeButton> {
           ),
           onTap: info == null
               ? null
-              : () async => showSmoothAlertModalSheet<bool>(
+              // Informational only: same look as the knowledge panel sheets.
+              : () async => showSmoothAutoSizeModalSheet<void>(
                   context: context,
-                  title: widget.attribute.settingName ?? widget.attribute.name!,
-                  message: SizedBox(width: double.infinity, child: Text(info)),
-                  actionLabels: <String>[AppLocalizations.of(context).close],
-                  actionIcons: const <Widget>[Icon(Icons.close_rounded)],
-                  actionValues: const <bool>[true],
+                  // Above the bottom navigation bar.
+                  useRootNavigator: true,
+                  header: SmoothModalSheetHeader(
+                    title:
+                        widget.attribute.settingName ?? widget.attribute.name!,
+                    suffix: const SmoothModalSheetHeaderCloseButton(),
+                  ),
+                  bodyBuilder: (BuildContext context) => Padding(
+                    padding: const EdgeInsetsDirectional.symmetric(
+                      horizontal: LARGE_SPACE,
+                      vertical: LARGE_SPACE,
+                    ),
+                    child: SizedBox(
+                      width: double.infinity,
+                      child: Text(
+                        info,
+                        style: const TextStyle(fontSize: 15.0, height: 1.5),
+                      ),
+                    ),
+                  ),
                 ),
         ),
         Column(
