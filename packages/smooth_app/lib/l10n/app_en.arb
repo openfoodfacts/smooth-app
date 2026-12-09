@@ -3134,6 +3134,10 @@
   "@edit_photo_unselect_button_label": {
     "description": "Edit 'unselect photo' button label"
   },
+  "confirm_keep_photo": "Keep the photo",
+  "@confirm_keep_photo": {
+    "description": "Button of the bottom sheet asking to confirm that a photo should be unselected: close it without unselecting"
+  },
   "edit_photo_select_existing_button_label": "Select an existing image",
   "@edit_photo_select_existing_button_label": {
     "description": "Edit 'select existing image' button label"
@@ -3351,6 +3355,10 @@
   "confirm_clear": "You're about to clear your entire history: are you sure you want to continue?",
   "@confirm_clear": {
     "description": "Asking about whether to clear the history list or not"
+  },
+  "confirm_keep_products": "Keep the products",
+  "@confirm_keep_products": {
+    "description": "Button of the bottom sheet asking to confirm the removal of products from a list: close it without removing anything"
   },
   "alert_clear_selected_user_list": "You're about to clear selected items in your history",
   "confirm_clear_selected_user_list": "Are you sure you want to continue?",

@@ -6012,6 +6012,12 @@ abstract class AppLocalizations {
   /// **'Unselect photo'**
   String get edit_photo_unselect_button_label;
 
+  /// Button of the bottom sheet asking to confirm that a photo should be unselected: close it without unselecting
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the photo'**
+  String get confirm_keep_photo;
+
   /// Edit 'select existing image' button label
   ///
   /// In en, this message translates to:
@@ -6367,6 +6373,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You\'re about to clear your entire history: are you sure you want to continue?'**
   String get confirm_clear;
+
+  /// Button of the bottom sheet asking to confirm the removal of products from a list: close it without removing anything
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the products'**
+  String get confirm_keep_products;
 
   /// No description provided for @alert_clear_selected_user_list.
   ///
