@@ -1,6 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:smooth_app/themes/smooth_theme_colors.dart';
 import 'package:smooth_app/themes/theme_provider.dart';
 import 'package:smooth_app/widgets/table/scrollable_table_widget.dart';
 import 'package:smooth_app/widgets/table/smooth_table.dart';
@@ -9,30 +10,36 @@ import 'package:smooth_app/widgets/table/table_extractor.dart';
 
 class _TestThemeProvider extends ChangeNotifier implements ThemeProvider {
   @override
-  bool isDarkMode(final BuildContext context) => false;
+  bool isDarkMode(BuildContext context) => false;
 
   @override
-  dynamic noSuchMethod(final Invocation invocation) =>
-      super.noSuchMethod(invocation);
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 void main() {
-  SmoothTableCell cell(final String text) =>
+  SmoothTableCell cell(String text) =>
       SmoothTableCell(text: text, isHeader: false);
 
   Future<void> pumpTable(
-    final WidgetTester tester,
-    final SmoothTable table,
+    WidgetTester tester,
+    SmoothTable table,
   ) async {
     await tester.pumpWidget(
       ChangeNotifierProvider<ThemeProvider>.value(
         value: _TestThemeProvider(),
-        child: MaterialApp(home: Scaffold(body: ScrollableTableWidget(table))),
+        child: MaterialApp(
+          theme: ThemeData(
+            extensions: <ThemeExtension<dynamic>>[
+              SmoothColorsThemeExtension.defaultValues(true),
+            ],
+          ),
+          home: Scaffold(body: ScrollableTableWidget(table)),
+        ),
       ),
     );
   }
 
-  List<Row> renderedRows(final WidgetTester tester) {
+  List<Row> renderedRows(WidgetTester tester) {
     final Finder table = find.byType(ScrollableTableWidget);
     final Column column = tester.widget<Column>(
       find.descendant(of: table, matching: find.byType(Column)).first,
