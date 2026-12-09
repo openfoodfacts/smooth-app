@@ -67,14 +67,19 @@ platform :ios do
       }
     )
   
+    release_notes = ENV["RELEASE_NOTES"].to_s.strip
+    release_notes = "#{release_notes[0, 3997].rstrip}..." if release_notes.length > 4000
+
     # Upload to test flight
-    upload_to_testflight(
+    testflight_options = {
       app_identifier: APP_IDENTIFIER,
       skip_submission: true,
       skip_waiting_for_build_processing: true,
       ipa: "./Runner.ipa",
       itc_provider: "ZC9CYWD334"
-    )
+    }
+    testflight_options[:changelog] = release_notes unless release_notes.empty?
+    upload_to_testflight(**testflight_options)
   end
 
   desc "Push a new beta build to TestFlight for Open Beauty Facts, Open Pet Food Facts, or Open Products Facts"
@@ -123,13 +128,18 @@ platform :ios do
       }
     )
   
+    release_notes = ENV["RELEASE_NOTES"].to_s.strip
+    release_notes = "#{release_notes[0, 3997].rstrip}..." if release_notes.length > 4000
+
     # Upload to test flight
-    upload_to_testflight(
+    testflight_options = {
       app_identifier: APP_IDENTIFIER,
       skip_submission: true,
       skip_waiting_for_build_processing: true,
       ipa: "./Runner.ipa",
       itc_provider: "ZC9CYWD334"
-    )
+    }
+    testflight_options[:changelog] = release_notes unless release_notes.empty?
+    upload_to_testflight(**testflight_options)
   end
 end

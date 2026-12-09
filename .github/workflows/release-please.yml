@@ -21,6 +21,7 @@ jobs:
       minor: ${{ steps.release_please.outputs.minor }}
       patch: ${{ steps.release_please.outputs.patch }}
       tag_name: ${{ steps.release_please.outputs.tag_name }}
+      body: ${{ steps.release_please.outputs.body }}
     steps:
       - name: Release-please
         uses: googleapis/release-please-action@v5.0.0
@@ -41,6 +42,8 @@ jobs:
     outputs:
       VERSION_NAME: ${{ steps.set_output.outputs.VERSION_NAME }}
       VERSION_CODE: ${{ steps.set_output.outputs.VERSION_CODE }}
+      ANDROID_RELEASE_NOTES: ${{ steps.format_notes.outputs.android }}
+      IOS_RELEASE_NOTES: ${{ steps.format_notes.outputs.ios }}
 
     steps:
       - uses: actions/checkout@v7
@@ -95,9 +98,41 @@ jobs:
           tag: "v${{ env.VERSION_NAME }}"
           overwrite: true
 
+      - name: Format release notes for stores
+        id: format_notes
+        env:
+          RAW_BODY: ${{ needs.release-please.outputs.body }}
+        run: |
+          python3 - <<'PY'
+          import os, re, uuid
+
+          raw = os.environ.get("RAW_BODY", "").strip()
+          # Strip markdown links [text](url) -> text and trailing commit hash refs
+          text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", raw)
+          text = re.sub(r"\s*\([0-9a-f]{7,40}\)", "", text)
+          # Remove top-level release-please heading if present
+          lines = [ln.rstrip() for ln in text.splitlines()]
+          if lines and lines[0].startswith("## "):
+              lines = lines[1:]
+          cleaned = re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
+
+          def truncate(s, limit):
+              if len(s) <= limit:
+                  return s
+              return s[: limit - 3].rstrip() + "..."
+
+          def write_output(name, value):
+              delim = f"EOF_{uuid.uuid4().hex}"
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as f:
+                  f.write(f"{name}<<{delim}\n{value}\n{delim}\n")
+
+          write_output("android", truncate(cleaned, 500))
+          write_output("ios", truncate(cleaned, 4000))
+          PY
+
       - name: Set output
         id: set_output
-        run: echo "::set-output name=VERSION_NAME::${{ env.VERSION_NAME }}" && echo "::set-output name=VERSION_CODE::${{ env.VERSION_CODE }}"
+        run: echo "VERSION_NAME=${{ env.VERSION_NAME }}" >> $GITHUB_OUTPUT && echo "VERSION_CODE=${{ env.VERSION_CODE }}" >> $GITHUB_OUTPUT
 
   android-release:
     concurrency: 
@@ -112,11 +147,13 @@ jobs:
     with:
       VERSION_NAME: ${{ needs.create-release.outputs.VERSION_NAME}}
       VERSION_CODE: ${{ needs.create-release.outputs.VERSION_CODE}}
+      RELEASE_NOTES: ${{ needs.create-release.outputs.IOS_RELEASE_NOTES }}
       RELEASE_TYPE: 'PLAY'
       BUILD_TYPE: 'appbundle'
       FLAVOR: 'main_google_play'
       SCANNER: 'mlkit'
       APP_REVIEW: 'google_play'
+      RELEASE_NOTES: ${{ needs.create-release.outputs.ANDROID_RELEASE_NOTES }}
     secrets:
       API_JSON_FILE_DECRYPTKEY: ${{secrets.API_JSON_FILE_DECRYPTKEY }}
       DECRYPT_GPG_KEYSTORE: ${{secrets.DECRYPT_GPG_KEYSTORE }}
@@ -135,6 +172,7 @@ jobs:
     with:
       VERSION_NAME: ${{ needs.create-release.outputs.VERSION_NAME}}
       VERSION_CODE: ${{ needs.create-release.outputs.VERSION_CODE}}
+      RELEASE_NOTES: ${{ needs.create-release.outputs.IOS_RELEASE_NOTES }}
     secrets:
       SENTRY_AUTH_TOKEN: ${{secrets.SENTRY_AUTH_TOKEN }}
       FASTLANE_USER: ${{secrets.FASTLANE_USER }}
@@ -159,6 +197,7 @@ jobs:
     with:
       VERSION_NAME: ${{ needs.create-release.outputs.VERSION_NAME}}
       VERSION_CODE: ${{ needs.create-release.outputs.VERSION_CODE}}
+      RELEASE_NOTES: ${{ needs.create-release.outputs.IOS_RELEASE_NOTES }}
       RELEASE_TYPE: 'GITHUB'
       BUILD_TYPE: 'apk'
       TAG_NAME: ${{ needs.release-please.outputs.tag_name}}
@@ -183,6 +222,7 @@ jobs:
     with:
       VERSION_NAME: ${{ needs.create-release.outputs.VERSION_NAME}}
       VERSION_CODE: ${{ needs.create-release.outputs.VERSION_CODE}}
+      RELEASE_NOTES: ${{ needs.create-release.outputs.IOS_RELEASE_NOTES }}
       RELEASE_TYPE: 'GITHUB'
       BUILD_TYPE: 'apk'
       TAG_NAME: ${{ needs.release-please.outputs.tag_name}}
