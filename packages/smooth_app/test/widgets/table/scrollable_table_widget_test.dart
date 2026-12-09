@@ -9,20 +9,19 @@ import 'package:smooth_app/widgets/table/table_extractor.dart';
 
 class _TestThemeProvider extends ChangeNotifier implements ThemeProvider {
   @override
-  bool isDarkMode(final BuildContext context) => false;
+  bool isDarkMode(BuildContext context) => false;
 
   @override
-  dynamic noSuchMethod(final Invocation invocation) =>
-      super.noSuchMethod(invocation);
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
 }
 
 void main() {
-  SmoothTableCell cell(final String text) =>
+  SmoothTableCell cell(String text) =>
       SmoothTableCell(text: text, isHeader: false);
 
   Future<void> pumpTable(
-    final WidgetTester tester,
-    final SmoothTable table,
+    WidgetTester tester,
+    SmoothTable table,
   ) async {
     await tester.pumpWidget(
       ChangeNotifierProvider<ThemeProvider>.value(
@@ -32,7 +31,7 @@ void main() {
     );
   }
 
-  List<Row> renderedRows(final WidgetTester tester) {
+  List<Row> renderedRows(WidgetTester tester) {
     final Finder table = find.byType(ScrollableTableWidget);
     final Column column = tester.widget<Column>(
       find.descendant(of: table, matching: find.byType(Column)).first,
