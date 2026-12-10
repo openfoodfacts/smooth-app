@@ -1471,6 +1471,19 @@
   "@compare_products_appbar_subtitle": {
     "description": "AppBar subtitle when in comparison mode"
   },
+  "compare_products_count_title": "{count,plural, other{Compare {count} products}}",
+  "@compare_products_count_title": {
+    "description": "AppBar title of the side by side comparison page (always at least 2 products)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "compare_products_compatibility_score": "Personal compatibility score",
+  "@compare_products_compatibility_score": {
+    "description": "Title of the row with the compatibility score of each product (with the user's food preferences), on the side by side comparison page"
+  },
   "retry_button_label": "Retry",
   "connect_with_us": "Connect with us",
   "tiktok": "Follow us on TikTok",

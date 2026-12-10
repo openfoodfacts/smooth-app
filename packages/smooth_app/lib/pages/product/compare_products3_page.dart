@@ -175,13 +175,19 @@ class _CompareProducts3PageState extends State<CompareProducts3Page>
       spaceBehindStatusBar: false,
       statusBarBackgroundColor: SmoothScaffold.semiTranslucentStatusBar,
       appBar: SmoothAppBar(
-        title: Text('Compare ${widget.products.length} products'),
+        title: Text(
+          appLocalizations.compare_products_count_title(widget.products.length),
+        ),
       ),
       body: Padding(
         padding: const EdgeInsets.all(8.0),
         child: ListView(
           children: <Widget>[
-            const Center(child: Text('Personal compatibility score')),
+            Center(
+              child: Text(
+                appLocalizations.compare_products_compatibility_score,
+              ),
+            ),
             _getWidgetRow(scoreWidgets),
             _getTextRow(names),
             const SizedBox(height: 8.0),

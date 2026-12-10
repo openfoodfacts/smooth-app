@@ -78,7 +78,7 @@ class AboutAppRoot extends PreferencesRoot {
             );
           }
           if (snapshot.hasError) {
-            return Text('Error: ${snapshot.error}');
+            return Text(appLocalizations.error_occurred);
           }
           return Text(snapshot.data!.version);
         },
