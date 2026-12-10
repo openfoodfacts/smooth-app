@@ -73,6 +73,12 @@ class _GuidesPageBodyState extends State<_GuidesPageBody>
   final ScrollController _controller = ScrollController();
 
   @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider<ScrollController>(
       create: (_) => _controller,
@@ -86,6 +92,9 @@ class _GuidesPageBodyState extends State<_GuidesPageBody>
 
             if (notification.metrics.pixels < 125) {
               Future<void>.delayed(Duration.zero, () {
+                if (!mounted) {
+                  return;
+                }
                 _controller.animateTo(
                   0,
                   duration: const Duration(milliseconds: 500),
@@ -95,6 +104,9 @@ class _GuidesPageBodyState extends State<_GuidesPageBody>
               return true;
             } else if (notification.metrics.pixels < 250) {
               Future<void>.delayed(Duration.zero, () {
+                if (!mounted) {
+                  return;
+                }
                 _controller.animateTo(
                   250 - kToolbarHeight,
                   duration: const Duration(milliseconds: 500),
