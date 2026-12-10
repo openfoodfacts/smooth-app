@@ -16,7 +16,6 @@ void main() {
     SharedPreferences.setMockInitialValues(mockSharedPreferences());
     final UserPreferences userPreferences =
         await UserPreferences.getUserPreferences();
-    final SemanticsHandle handle = tester.ensureSemantics();
     await tester.pumpWidget(
       ChangeNotifierProvider<ThemeProvider>.value(
         value: ThemeProvider(userPreferences),
@@ -50,8 +49,15 @@ void main() {
     expect(find.bySemanticsLabel('Extract now'), findsOneWidget);
     expect(
       tester.getSemantics(find.byType(IconButton)),
-      isSemantics(tooltip: 'Add a nutrient', hasTapAction: true),
+      matchesSemantics(
+        tooltip: 'Add a nutrient',
+        isButton: true,
+        hasTapAction: true,
+        hasEnabledState: true,
+        isEnabled: true,
+        isFocusable: true,
+        hasFocusAction: true,
+      ),
     );
-    handle.dispose();
   });
 }
