@@ -198,7 +198,9 @@ class _SearchHistoryViewState extends State<SearchHistoryView> {
           // and we need to impact the database too
           final LocalDatabase localDatabase = context.read<LocalDatabase>();
           await widget.searchHelper.removeQuery(localDatabase, query);
-          setState(() {});
+          if (mounted) {
+            setState(() {});
+          }
         },
       );
     },

@@ -150,7 +150,7 @@ class _ProductListPageState extends State<ProductListPage>
                     localDatabase: localDatabase,
                     context: context,
                   );
-              if (differentProductList != null) {
+              if (differentProductList != null && mounted) {
                 setState(() => productList = differentProductList);
               }
             },
@@ -411,7 +411,10 @@ class _ProductListPageState extends State<ProductListPage>
                           _selectedBarcodes.add(barcode);
                         }
                         await DaoProductList(localDatabase).put(productList);
-                        setState(() {});
+                        // The snackbar may outlive this page.
+                        if (mounted) {
+                          setState(() {});
+                        }
                       },
                     ),
             ),
