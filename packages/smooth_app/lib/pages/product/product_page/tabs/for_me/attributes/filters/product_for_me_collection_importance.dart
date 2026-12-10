@@ -6,9 +6,15 @@ import 'package:smooth_app/themes/smooth_theme_colors.dart';
 
 /// Sort attributes into groups based on their importance level.
 final class AttributesImportanceCollector implements ForMeAttributesFilter {
-  AttributesImportanceCollector(this.preferences);
+  AttributesImportanceCollector(this.preferences, {this.getImportanceId});
 
+  /// Used for the importance labels, and for the importance of each attribute
+  /// unless [getImportanceId] is provided.
   final ProductPreferences preferences;
+
+  /// Importance id of an attribute, if not the one from [preferences] (e.g.
+  /// the preferences of another project, like cosmetics).
+  final String Function(String attributeId)? getImportanceId;
 
   final List<Attribute> mandatoryAttributes = <Attribute>[];
   final List<Attribute> veryImportantAttributes = <Attribute>[];
@@ -21,9 +27,9 @@ final class AttributesImportanceCollector implements ForMeAttributesFilter {
       return;
     }
 
-    final String importanceId = preferences.getImportanceIdForAttributeId(
-      attribute.id!,
-    );
+    final String importanceId =
+        getImportanceId?.call(attribute.id!) ??
+        preferences.getImportanceIdForAttributeId(attribute.id!);
 
     switch (importanceId) {
       case PreferenceImportance.ID_MANDATORY:
