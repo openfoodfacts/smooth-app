@@ -100,5 +100,59 @@ void main() {
       );
       expect(_sets(result), hasLength(1));
     });
+    test('does not throw when preparation or source is null or missing', () {
+      final Map<String, dynamic> incompleteInitial = _nutrition(
+        <Map<String, dynamic>>[
+          <String, dynamic>{
+            'per': '100g',
+            'source': 'packaging',
+            'nutrients': <String, Map<String, dynamic>>{'fat': _gramValue('1')},
+          },
+          <String, dynamic>{
+            'per': 'serving',
+            'preparation': 'as_sold',
+            'source': null,
+            'nutrients': <String, Map<String, dynamic>>{'fat': _gramValue('2')},
+          },
+        ],
+      );
+      final Map<String, dynamic> result = UpToDateChanges.mergeNutrition(
+        incompleteInitial,
+        _nutrition(<Map<String, dynamic>>[
+          _inputSet('100g', <String, dynamic>{'fat': _gramValue('5')}),
+        ]),
+      );
+      expect(_sets(result), hasLength(3));
+    });
+
+    test(
+      'parses stringified per_quantity and last_updated_t without throwing',
+      () {
+        final Map<String, dynamic> stringNumberInitial = _nutrition(
+          <Map<String, dynamic>>[
+            <String, dynamic>{
+              ..._inputSet('100g', <String, dynamic>{'fat': _gramValue('1')}),
+              'per_quantity': '100',
+              'last_updated_t': '1700000000',
+            },
+          ],
+        );
+        final Map<String, dynamic> result = UpToDateChanges.mergeNutrition(
+          stringNumberInitial,
+          _nutrition(<Map<String, dynamic>>[
+            <String, dynamic>{
+              ..._inputSet('100g', <String, dynamic>{'fat': _gramValue('5')}),
+              'per_quantity': '100',
+              'last_updated_t': '1700000000',
+            },
+          ]),
+        );
+        expect(_sets(result), hasLength(1));
+        expect(_sets(result)[0]['nutrients'], <String, Map<String, dynamic>>{
+          'fat': _gramValue('5'),
+        });
+        expect(_sets(result)[0]['per_quantity'], '100');
+      },
+    );
   });
 }
