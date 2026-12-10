@@ -18,8 +18,26 @@ import '../../../../tests_utils/mocks.dart';
 
 // cf. https://github.com/openfoodfacts/smooth-app/issues/8144
 void main() {
-  Future<UserPreferences> pumpTab(WidgetTester tester) async {
+  // `UserPreferences` is a singleton that keeps the first `SharedPreferences`
+  // instance: mock the storage once, then remove the cosmetics preferences
+  // before each test, through that same instance.
+  setUpAll(() async {
     SharedPreferences.setMockInitialValues(mockSharedPreferences());
+    await UserPreferences.getUserPreferences();
+  });
+
+  setUp(() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    for (final String key in prefs.getKeys().toList()) {
+      if (key.startsWith(
+        'IMPORTANCE_AS_STRING${PreferencesPageProjects.beauty.projectKey}_',
+      )) {
+        await prefs.remove(key);
+      }
+    }
+  });
+
+  Future<UserPreferences> pumpTab(WidgetTester tester) async {
     final UserPreferences userPreferences =
         await UserPreferences.getUserPreferences();
     late ProductPreferences productPreferences;
