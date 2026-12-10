@@ -6,6 +6,7 @@ import 'package:smooth_app/data_models/product_preferences.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/helpers/provider_helper.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
+import 'package:smooth_app/pages/food_preferences/preferences_page_projects.dart';
 import 'package:smooth_app/pages/product/product_page/tabs/for_me/attributes/filters/product_for_me_collection.dart';
 import 'package:smooth_app/pages/product/product_page/tabs/for_me/attributes/filters/product_for_me_collection_evaluation.dart';
 import 'package:smooth_app/pages/product/product_page/tabs/for_me/attributes/filters/product_for_me_collection_importance.dart';
@@ -15,7 +16,11 @@ import 'package:smooth_app/themes/theme_provider.dart';
 import 'package:smooth_app/widgets/smooth_segmented_control.dart';
 
 class ProductForMeAttributes extends StatelessWidget {
-  const ProductForMeAttributes({super.key});
+  const ProductForMeAttributes({this.project, super.key});
+
+  /// Project whose preferences are used (e.g. cosmetics).
+  /// If null, the food preferences ([ProductPreferences]) are used.
+  final PreferencesPageProjects? project;
 
   @override
   Widget build(BuildContext context) {
@@ -62,7 +67,7 @@ class ProductForMeAttributes extends StatelessWidget {
               ),
             ),
 
-            _ProductForMeAttributesList(filterType),
+            _ProductForMeAttributesList(filterType, project: project),
           ],
         );
       },
@@ -71,13 +76,19 @@ class ProductForMeAttributes extends StatelessWidget {
 }
 
 class _ProductForMeAttributesList extends StatelessWidget {
-  const _ProductForMeAttributesList(this.filterType);
+  const _ProductForMeAttributesList(this.filterType, {this.project});
 
   final ForMeAttributesFilterType filterType;
+  final PreferencesPageProjects? project;
 
   @override
   Widget build(BuildContext context) {
     final ProductPreferences prefs = context.watch<ProductPreferences>();
+    final UserPreferences userPreferences = context.watch<UserPreferences>();
+    final String Function(String attributeId) getImportanceId = project == null
+        ? prefs.getImportanceIdForAttributeId
+        : (String attributeId) =>
+              userPreferences.getImportanceForProject(attributeId, project!);
 
     return ConsumerFilter<Product>(
       buildWhen: (Product? previousValue, Product currentValue) =>
@@ -91,6 +102,7 @@ class _ProductForMeAttributesList extends StatelessWidget {
         final ForMeAttributesFilter groups = switch (filterType) {
           ForMeAttributesFilterType.importance => AttributesImportanceCollector(
             prefs,
+            getImportanceId: getImportanceId,
           ),
           ForMeAttributesFilterType.evaluation =>
             AttributesEvaluationCollector(),
@@ -101,9 +113,7 @@ class _ProductForMeAttributesList extends StatelessWidget {
             continue;
           }
           for (final Attribute attribute in group.attributes!) {
-            final String importance = prefs.getImportanceIdForAttributeId(
-              attribute.id!,
-            );
+            final String importance = getImportanceId(attribute.id!);
             if (importance == PreferenceImportance.ID_NOT_IMPORTANT) {
               continue;
             }
