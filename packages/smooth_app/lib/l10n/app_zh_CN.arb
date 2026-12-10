@@ -29,7 +29,7 @@
   },
   "applyButtonText": "应用",
   "@applyButtonText": {},
-  "next_label": "下一個",
+  "next_label": "下一个",
   "@next_label": {
     "description": "A label on a button that says 'Next', pressing the button takes the user to the next screen."
   },
@@ -55,7 +55,7 @@
   "@ignore": {
     "description": "'Ignore' button. Typical use case in combination with 'OK' and 'Cancel' buttons."
   },
-  "close": "關閉",
+  "close": "关闭",
   "@close": {},
   "no": "否",
   "@no": {},
@@ -1966,7 +1966,7 @@
   "@edit_product_form_item_origins_hint": {
     "description": "Product edition - Origins - input textfield hint"
   },
-  "edit_product_form_item_origins_type": "國家",
+  "edit_product_form_item_origins_type": "国家",
   "@edit_product_form_item_origins_type": {
     "description": "Product edition - Origins - input textfield type"
   },
@@ -1994,7 +1994,7 @@
   "@edit_product_form_item_countries_hint": {
     "description": "Product edition - Countries - input textfield hint"
   },
-  "edit_product_form_item_countries_type": "國家",
+  "edit_product_form_item_countries_type": "国家",
   "@edit_product_form_item_countries_type": {
     "description": "Product edition - Countries - input textfield type"
   },
@@ -6083,7 +6083,7 @@
   "@preferences_faq_traffic_lights_subtitle": {
     "description": "Subtitle for Traffic Lights in FAQ"
   },
-  "preferences_faq_discover_project_title": "探索項目",
+  "preferences_faq_discover_project_title": "探索项目",
   "@preferences_faq_discover_project_title": {
     "description": "Title for discover the project card in FAQ"
   },
