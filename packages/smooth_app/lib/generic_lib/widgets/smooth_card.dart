@@ -244,8 +244,7 @@ class SmoothCardWithRoundedHeaderTop extends StatelessWidget {
     final Color color = titleBackgroundColor ?? getHeaderColor(context);
 
     return Semantics(
-      label: title,
-      excludeSemantics: true,
+      container: true,
       child: Column(
         children: <Widget>[
           if (banner != null) SmoothCardWithRoundedHeaderBanner(child: banner!),
