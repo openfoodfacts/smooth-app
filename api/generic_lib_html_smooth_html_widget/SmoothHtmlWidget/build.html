@@ -118,7 +118,10 @@ Widget build(BuildContext context) {
         : null,
     onTapUrl: (String url) async {
       try {
-        await LaunchUrlHelper.launchURL(url);
+        &#47;&#47; e.g. &quot;Learn more about the NOVA classification&quot;: in-app guide
+        if (!LaunchUrlHelper.openInAppGuide(context, url)) {
+          await LaunchUrlHelper.launchURL(url);
+        }
       } catch (_) {
         if (context.mounted) {
           final AppLocalizations appLocalizations = AppLocalizations.of(
@@ -135,8 +138,14 @@ Widget build(BuildContext context) {
     },
     factoryBuilder: () =&gt; isSelectable
         ? SmoothHtmlWidgetFactory(
-            onLinkClicked: (String url) =&gt;
-                LaunchUrlHelper.launchURLInWebViewOrBrowser(context, url),
+            onLinkClicked: (String url) async {
+              if (!LaunchUrlHelper.openInAppGuide(context, url)) {
+                await LaunchUrlHelper.launchURLInWebViewOrBrowser(
+                  context,
+                  url,
+                );
+              }
+            },
           )
         : WidgetFactory(),
     enableCaching: false,

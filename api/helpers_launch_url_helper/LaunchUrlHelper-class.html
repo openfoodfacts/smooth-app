@@ -150,6 +150,33 @@
   <section class="summary offset-anchor" id="static-methods">
     <h2>Static Methods</h2>
     <dl class="callables">
+        <dt id="getInAppGuidePath" class="callable">
+  <span class="name"><a href="../helpers_launch_url_helper/LaunchUrlHelper/getInAppGuidePath.html">getInAppGuidePath</a></span><span class="signature">(<wbr><span class="parameter" id="getInAppGuidePath-param-url"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">url</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a>?</span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns the path of the in-app guide for <code>url</code> (e.g. "/nova" for
+<a href="https://world.openfoodfacts.org/nova">https://world.openfoodfacts.org/nova</a>), or null if there's none.
+  
+
+</dd>
+
+        <dt id="isInAppGuideUrl" class="callable">
+  <span class="name"><a href="../helpers_launch_url_helper/LaunchUrlHelper/isInAppGuideUrl.html">isInAppGuideUrl</a></span><span class="signature">(<wbr><span class="parameter" id="isInAppGuideUrl-param-url"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">url</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Returns true if <code>url</code> is a website page with an in-app guide.
+  
+
+</dd>
+
         <dt id="launchURL" class="callable">
   <span class="name"><a href="../helpers_launch_url_helper/LaunchUrlHelper/launchURL.html">launchURL</a></span><span class="signature">(<wbr><span class="parameter" id="launchURL-param-url"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">url</span>, {</span><span class="parameter" id="launchURL-param-mode"><span class="type-annotation"><a href="https://pub.dev/documentation/url_launcher/6.3.3/url_launcher/LaunchMode.html">LaunchMode</a>?</span> <span class="parameter-name">mode</span></span>})
     <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter">void</span>&gt;</span></span>
@@ -200,6 +227,19 @@ back to a real browser instead, which keeps every payment method.
 </dt>
 <dd>
   Launches the URL in a WebView if it's an OFF link or an external browser.
+  
+
+</dd>
+
+        <dt id="openInAppGuide" class="callable">
+  <span class="name"><a href="../helpers_launch_url_helper/LaunchUrlHelper/openInAppGuide.html">openInAppGuide</a></span><span class="signature">(<wbr><span class="parameter" id="openInAppGuide-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span>, </span><span class="parameter" id="openInAppGuide-param-url"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">url</span></span>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Opens the in-app guide for <code>url</code>, if any (cf. <a href="../helpers_launch_url_helper/LaunchUrlHelper/getInAppGuidePath.html">getInAppGuidePath</a>).
   
 
 </dd>
