@@ -318,7 +318,7 @@ class NutritionContainerHelper extends ChangeNotifier {
         PerSize.oneHundredGrams,
       );
 
-  /// Whether the extracted value differs from [text] (0.035 g = 35 mg).
+  /// Whether the extracted amount or modifier differs from [text].
   bool isExtractedValueNew(
     Nutrient nutrient,
     String text,

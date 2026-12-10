@@ -380,6 +380,9 @@ void main() {
 
     await _extractFat(tester, helper, value: '< 0.5', unit: 'mg');
     expect(find.text('< 0.5 mg'), findsOneWidget);
+
+    await _extractFat(tester, helper, value: '0.5', unit: 'g');
+    expect(find.text('0.5 g'), findsOneWidget);
   });
 
   testWidgets('"Use" also sets the extracted modifier', (

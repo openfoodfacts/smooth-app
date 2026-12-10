@@ -337,7 +337,8 @@ class _EditorChoice extends StatelessWidget {
   final Widget child;
   final String? semanticsLabel;
 
-  static const double extent = 48.0 + VERY_SMALL_SPACE;
+  static const double _minHeight = 48.0;
+  static const double extent = _minHeight + VERY_SMALL_SPACE;
 
   @override
   Widget build(BuildContext context) {
@@ -351,7 +352,7 @@ class _EditorChoice extends StatelessWidget {
       padding: const EdgeInsetsDirectional.only(bottom: VERY_SMALL_SPACE),
       child: TextButton(
         style: TextButton.styleFrom(
-          minimumSize: const Size(56.0, 48.0),
+          minimumSize: const Size(56.0, _minHeight),
           backgroundColor: selected ? dark : light,
           foregroundColor: selected ? light : dark,
           shape: const RoundedRectangleBorder(
