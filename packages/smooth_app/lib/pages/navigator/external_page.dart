@@ -89,7 +89,7 @@ class _ExternalPageState extends State<ExternalPage> {
           );
         } else if (Platform.isAndroid) {
           /// Without Custom Tabs, a VIEW intent would reopen this app (App Links)
-          await LaunchUrlHelper.launchURL(url, mode: LaunchMode.inAppWebView);
+          await launchUrl(Uri.parse(url), mode: LaunchMode.inAppWebView);
         } else {
           /// The default browser
           await LaunchUrlHelper.launchURL(
