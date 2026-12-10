@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart' as intl;
 import 'package:material_ui/material_ui.dart';
@@ -178,103 +180,121 @@ class _NutrientEditorPageState extends State<NutrientEditorPage> {
                 onClose: () => setState(() => _imageVisible = false),
               ),
               Expanded(
-                child: SingleChildScrollView(
-                  padding: const EdgeInsetsDirectional.all(MEDIUM_SPACE),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: <Widget>[
-                      Column(
-                        children: <Widget>[
-                          for (final NutrientModifier? item in _modifiers)
-                            _EditorChoice(
-                              selected: item == modifier,
-                              onPressed: () => setModifier(item),
-                              child: Text(item?.offTag ?? '='),
-                            ),
-                          _EditorChoice(
-                            selected: modifier == NutrientModifier.remove,
-                            semanticsLabel: appLocalizations
-                                .nutrition_page_not_on_packaging,
-                            onPressed: () =>
-                                setModifier(NutrientModifier.remove),
-                            child: const icons.Eye.invisible(),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(width: MEDIUM_SPACE),
-                      Expanded(
-                        child: ListenableBuilder(
-                          listenable: controller,
-                          builder: (BuildContext context, _) => Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: <Widget>[
-                              TextField(
-                                controller: controller,
-                                focusNode: _focusNode,
-                                autofocus: true,
-                                enabled: state is NutrientEditorValue,
-                                keyboardType:
-                                    const TextInputType.numberWithOptions(
-                                      decimal: true,
-                                    ),
-                                textInputAction: next == null
-                                    ? TextInputAction.done
-                                    : TextInputAction.next,
-                                inputFormatters: <TextInputFormatter>[
-                                  FilteringTextInputFormatter.allow(
-                                    SimpleInputNumberField.getNumberRegExp(
-                                      decimal: true,
-                                    ),
-                                  ),
-                                  DecimalSeparatorRewriter(numberFormat),
-                                ],
-                                onSubmitted: (_) {
-                                  if (next != null) {
-                                    _notifier.goTo(state.index + 1);
-                                    _focusNode.requestFocus();
-                                  }
-                                },
-                                decoration: InputDecoration(
-                                  labelText: state.orderedNutrient.name,
-                                  errorText:
-                                      NutritionContainerHelper.isValidValueText(
-                                        controller.text,
-                                        numberFormat,
-                                      )
-                                      ? null
-                                      : appLocalizations
-                                            .nutrition_page_invalid_number,
+                child: LayoutBuilder(
+                  builder: (BuildContext context, BoxConstraints constraints) =>
+                      SingleChildScrollView(
+                        padding: const EdgeInsetsDirectional.all(MEDIUM_SPACE),
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: <Widget>[
+                            // A second column when the keyboard leaves no room.
+                            ConstrainedBox(
+                              constraints: BoxConstraints(
+                                maxHeight: math.max(
+                                  constraints.maxHeight - 2 * MEDIUM_SPACE,
+                                  4 * _EditorChoice.extent,
                                 ),
                               ),
-                              if (state is NutrientEditorValue)
-                                Padding(
-                                  padding: const EdgeInsetsDirectional.only(
-                                    top: SMALL_SPACE,
+                              child: Wrap(
+                                direction: Axis.vertical,
+                                runSpacing: VERY_SMALL_SPACE,
+                                children: <Widget>[
+                                  for (final NutrientModifier? item
+                                      in _modifiers)
+                                    _EditorChoice(
+                                      selected: item == modifier,
+                                      onPressed: () => setModifier(item),
+                                      child: Text(item?.offTag ?? '='),
+                                    ),
+                                  _EditorChoice(
+                                    selected:
+                                        modifier == NutrientModifier.remove,
+                                    semanticsLabel: appLocalizations
+                                        .nutrition_page_not_on_packaging,
+                                    onPressed: () =>
+                                        setModifier(NutrientModifier.remove),
+                                    child: const icons.Eye.invisible(),
                                   ),
-                                  child: NutritionExtractedValueChip(
-                                    nutrient: state.nutrient,
-                                    controller: controller,
-                                    useLabel: appLocalizations
-                                        .nutrition_page_use_extracted_value,
-                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(width: MEDIUM_SPACE),
+                            Expanded(
+                              child: ListenableBuilder(
+                                listenable: controller,
+                                builder: (BuildContext context, _) => Column(
+                                  crossAxisAlignment:
+                                      CrossAxisAlignment.stretch,
+                                  children: <Widget>[
+                                    TextField(
+                                      controller: controller,
+                                      focusNode: _focusNode,
+                                      autofocus: true,
+                                      enabled: state is NutrientEditorValue,
+                                      keyboardType:
+                                          const TextInputType.numberWithOptions(
+                                            decimal: true,
+                                          ),
+                                      textInputAction: next == null
+                                          ? TextInputAction.done
+                                          : TextInputAction.next,
+                                      inputFormatters: <TextInputFormatter>[
+                                        FilteringTextInputFormatter.allow(
+                                          SimpleInputNumberField.getNumberRegExp(
+                                            decimal: true,
+                                          ),
+                                        ),
+                                        DecimalSeparatorRewriter(numberFormat),
+                                      ],
+                                      onSubmitted: (_) {
+                                        if (next != null) {
+                                          _notifier.goTo(state.index + 1);
+                                          _focusNode.requestFocus();
+                                        }
+                                      },
+                                      decoration: InputDecoration(
+                                        labelText: state.orderedNutrient.name,
+                                        errorText:
+                                            NutritionContainerHelper.isValidValueText(
+                                              controller.text,
+                                              numberFormat,
+                                            )
+                                            ? null
+                                            : appLocalizations
+                                                  .nutrition_page_invalid_number,
+                                      ),
+                                    ),
+                                    if (state is NutrientEditorValue)
+                                      Padding(
+                                        padding:
+                                            const EdgeInsetsDirectional.only(
+                                              top: SMALL_SPACE,
+                                            ),
+                                        child: NutritionExtractedValueChip(
+                                          nutrient: state.nutrient,
+                                          controller: controller,
+                                          useLabel: appLocalizations
+                                              .nutrition_page_use_extracted_value,
+                                        ),
+                                      ),
+                                  ],
                                 ),
-                            ],
-                          ),
+                              ),
+                            ),
+                            const SizedBox(width: MEDIUM_SPACE),
+                            Column(
+                              children: <Widget>[
+                                for (final Unit unit in state.units)
+                                  _EditorChoice(
+                                    selected: unit == state.unit,
+                                    onPressed: () => _notifier.setUnit(unit),
+                                    child: Text(getNutrientUnitLabel(unit)),
+                                  ),
+                              ],
+                            ),
+                          ],
                         ),
                       ),
-                      const SizedBox(width: MEDIUM_SPACE),
-                      Column(
-                        children: <Widget>[
-                          for (final Unit unit in state.units)
-                            _EditorChoice(
-                              selected: unit == state.unit,
-                              onPressed: () => _notifier.setUnit(unit),
-                              child: Text(getNutrientUnitLabel(unit)),
-                            ),
-                        ],
-                      ),
-                    ],
-                  ),
                 ),
               ),
             ],
@@ -316,6 +336,8 @@ class _EditorChoice extends StatelessWidget {
   final VoidCallback onPressed;
   final Widget child;
   final String? semanticsLabel;
+
+  static const double extent = 48.0 + VERY_SMALL_SPACE;
 
   @override
   Widget build(BuildContext context) {
