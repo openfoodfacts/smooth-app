@@ -214,8 +214,10 @@ Future<NutritionContainerHelper> _pumpRows(WidgetTester tester) => _pumpApp(
 
 Future<void> _extractFat(
   WidgetTester tester,
-  NutritionContainerHelper helper,
-) async {
+  NutritionContainerHelper helper, {
+  String value = '12',
+  String unit = 'mg',
+}) async {
   await http.runWithClient(
     () => helper.fetchRobotoffExtraction(_product),
     () => MockClient(
@@ -227,7 +229,7 @@ Future<void> _extractFat(
             <String, dynamic>{
               'data': <String, dynamic>{
                 'nutrients': <String, dynamic>{
-                  'fat_100g': <String, String>{'value': '12', 'unit': 'mg'},
+                  'fat_100g': <String, String>{'value': value, 'unit': unit},
                 },
               },
             },
@@ -369,6 +371,49 @@ void main() {
     expect(find.text('12 mg'), findsNothing);
   });
 
+  testWidgets('An extracted value in another unit is compared by amount', (
+    WidgetTester tester,
+  ) async {
+    final NutritionContainerHelper helper = await _pumpEditor(tester);
+    await _extractFat(tester, helper, value: '< 500', unit: 'mg');
+    expect(find.text('Use'), findsNothing);
+
+    await _extractFat(tester, helper, value: '< 0.5', unit: 'mg');
+    expect(find.text('< 0.5 mg'), findsOneWidget);
+  });
+
+  testWidgets('"Use" also sets the extracted modifier', (
+    WidgetTester tester,
+  ) async {
+    final NutritionContainerHelper helper = await _pumpEditor(tester);
+    await _extractFat(tester, helper, value: '~ 0.01', unit: 'g');
+    expect(find.text('~ 0.01 g'), findsOneWidget);
+
+    await tester.tap(find.text('Use'));
+    await tester.pump();
+    expect(_field(tester).controller!.text, '0.01');
+    expect(helper.getModifier(Nutrient.fat), NutrientModifier.approximately);
+    expect(find.text('Use'), findsNothing);
+  });
+
+  testWidgets('Every modifier is visible above the keyboard', (
+    WidgetTester tester,
+  ) async {
+    tester.view.viewInsets = const FakeViewPadding(bottom: 420.0 * 2.625);
+    await _pumpEditor(tester);
+    final Rect viewport = tester.getRect(find.byType(SingleChildScrollView));
+    for (final String label in <String>['<', '≤', '~', '=', '≥', '>']) {
+      final Rect button = tester.getRect(
+        find.widgetWithText(TextButton, label),
+      );
+      expect(button.bottom, lessThanOrEqualTo(viewport.bottom), reason: label);
+    }
+    expect(
+      tester.getRect(find.bySemanticsLabel('Not on the packaging')).bottom,
+      lessThanOrEqualTo(viewport.bottom),
+    );
+  });
+
   testWidgets('A row shows the modifier, the value and the unit', (
     WidgetTester tester,
   ) async {
@@ -395,8 +440,8 @@ void main() {
 
     await tester.tap(find.byTooltip('Add suggestion'));
     await tester.pump();
-    expect(_rowValue(tester, 'Fat'), '< 12 mg');
-    expect(find.text('12 mg'), findsNothing);
+    expect(_rowValue(tester, 'Fat'), '12 mg');
+    expect(find.byTooltip('Add suggestion'), findsNothing);
   });
 
   testWidgets('Shows an invalid number inline', (WidgetTester tester) async {

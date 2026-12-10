@@ -290,19 +290,62 @@ class NutritionContainerHelper extends ChangeNotifier {
 
   /// Returns the extracted value of [nutrient], formatted for the input field.
   String? getExtractedValue(Nutrient nutrient, NumberFormat numberFormat) {
-    final String? value = _robotoffNutrientExtraction
-        ?.getNutrientEntity(nutrient, PerSize.oneHundredGrams)
-        ?.value;
+    String? value = _getExtractedEntity(nutrient)?.value;
     if (value == null || value == 'traces') {
       return value;
     }
-    final num? number = NumberFormat().tryParse(value);
+    if (getExtractedModifier(nutrient) != null) {
+      value = value.substring(1);
+    }
+    final num? number = NumberFormat().tryParse(value.trim());
     return number == null ? null : numberFormat.format(number);
   }
 
-  Unit? getExtractedUnit(Nutrient nutrient) => _robotoffNutrientExtraction
-      ?.getNutrientEntity(nutrient, PerSize.oneHundredGrams)
-      ?.unit;
+  Unit? getExtractedUnit(Nutrient nutrient) =>
+      _getExtractedEntity(nutrient)?.unit;
+
+  /// Returns the extracted modifier of [nutrient], like "<" in "< 0.01".
+  NutrientModifier? getExtractedModifier(Nutrient nutrient) {
+    final NutrientModifier? modifier = NutrientModifier.fromValue(
+      _getExtractedEntity(nutrient)?.value,
+    );
+    return modifier == NutrientModifier.remove ? null : modifier;
+  }
+
+  RobotoffNutrientEntity? _getExtractedEntity(Nutrient nutrient) =>
+      _robotoffNutrientExtraction?.getNutrientEntity(
+        nutrient,
+        PerSize.oneHundredGrams,
+      );
+
+  /// Whether the extracted value differs from [text] (0.035 g = 35 mg).
+  bool isExtractedValueNew(
+    Nutrient nutrient,
+    String text,
+    NumberFormat numberFormat,
+  ) {
+    final String? value = getExtractedValue(nutrient, numberFormat);
+    if (value == null) {
+      return false;
+    }
+    if (getExtractedModifier(nutrient) != getModifier(nutrient)) {
+      return true;
+    }
+    final num? extracted = numberFormat.tryParse(value);
+    final num? current = numberFormat.tryParse(text.trim());
+    if (extracted == null || current == null) {
+      return value != text;
+    }
+    final double extractedG = convertWeightToG(
+      extracted.toDouble(),
+      getExtractedUnit(nutrient) ?? getUnit(nutrient),
+    )!;
+    final double currentG = convertWeightToG(
+      current.toDouble(),
+      getUnit(nutrient),
+    )!;
+    return (extractedG - currentG).abs() > extractedG.abs() * 1E-9;
+  }
 
   static bool isValidValueText(String text, NumberFormat numberFormat) {
     final String trimmed = text.trim();

@@ -170,20 +170,21 @@ class NutritionExtractedValueChip extends StatelessWidget {
   Widget build(BuildContext context) {
     final NutritionContainerHelper helper = context
         .watch<NutritionContainerHelper>();
-    final String? value = helper.getExtractedValue(
-      nutrient,
-      context.watch<NumberFormat>(),
-    );
-    if (value == null || value == controller.text) {
+    final NumberFormat numberFormat = context.watch<NumberFormat>();
+    final String? value = helper.getExtractedValue(nutrient, numberFormat);
+    if (value == null ||
+        !helper.isExtractedValueNew(nutrient, controller.text, numberFormat)) {
       return EMPTY_WIDGET;
     }
     final SmoothColorsThemeExtension extension = context
         .extension<SmoothColorsThemeExtension>();
     final Unit? unit = helper.getExtractedUnit(nutrient);
+    final NutrientModifier? modifier = helper.getExtractedModifier(nutrient);
     final String? label = useLabel;
 
     void use() {
       controller.text = value;
+      helper.setModifier(nutrient, modifier);
       if (unit != null) {
         helper.setNutrientUnit(nutrient, unit);
         AnalyticsHelper.trackRobotoffExtraction(
@@ -209,7 +210,11 @@ class NutritionExtractedValueChip extends StatelessWidget {
           const SizedBox(width: SMALL_SPACE),
           Expanded(
             child: Text(
-              unit == null ? value : '$value ${getNutrientUnitLabel(unit)}',
+              <String>[
+                if (modifier != null) modifier.offTag,
+                value,
+                if (unit != null) getNutrientUnitLabel(unit),
+              ].join(' '),
               style: TextStyle(
                 color: extension.success,
                 fontWeight: FontWeight.bold,
