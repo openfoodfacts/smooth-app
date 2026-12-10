@@ -76,7 +76,7 @@
 
   return SliverPinnedHeader(
     child: SmoothAppBar(
-      title: Text(title!),
+      title: Text(titleText(context)!),
       leading: const SmoothBackButton(),
       actions: menu != null ? &lt;Widget&gt;[menu] : null,
     ),
