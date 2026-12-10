@@ -76,7 +76,8 @@ class _ExternalPageState extends State<ExternalPage> {
       try {
         final String url = await ExternalPage.rewritePath(widget.path);
 
-        if (Platform.isAndroid) {
+        if (Platform.isAndroid &&
+            await supportsLaunchMode(LaunchMode.inAppBrowserView)) {
           /// Custom tabs
           WidgetsFlutterBinding.ensureInitialized();
           await tabs.launchUrl(
@@ -86,6 +87,9 @@ class _ExternalPageState extends State<ExternalPage> {
               browser: tabs.CustomTabsBrowserConfiguration(),
             ),
           );
+        } else if (Platform.isAndroid) {
+          /// Without Custom Tabs, a VIEW intent would reopen this app (App Links)
+          await LaunchUrlHelper.launchURL(url, mode: LaunchMode.inAppWebView);
         } else {
           /// The default browser
           await LaunchUrlHelper.launchURL(
