@@ -78,9 +78,9 @@ void add(Attribute attribute) {
     return;
   }
 
-  final String importanceId = preferences.getImportanceIdForAttributeId(
-    attribute.id!,
-  );
+  final String importanceId =
+      getImportanceId?.call(attribute.id!) ??
+      preferences.getImportanceIdForAttributeId(attribute.id!);
 
   switch (importanceId) {
     case PreferenceImportance.ID_MANDATORY:
