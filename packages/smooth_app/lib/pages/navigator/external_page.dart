@@ -11,6 +11,7 @@ import 'package:smooth_app/helpers/launch_url_helper.dart';
 import 'package:smooth_app/helpers/ui_helpers.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/navigator/app_navigator.dart';
+import 'package:smooth_app/pages/product/product_type_extensions.dart';
 import 'package:smooth_app/query/product_query.dart';
 import 'package:smooth_app/services/smooth_services.dart';
 import 'package:smooth_app/widgets/smooth_floating_message.dart';
@@ -32,7 +33,7 @@ class ExternalPage extends StatefulWidget {
   State<ExternalPage> createState() => _ExternalPageState();
 
   static Future<String> rewritePath(String pathUrl) async {
-    if (pathUrl.startsWith('http')) {
+    if (pathUrl.startsWith('http') && isOpenFoodFactsUrl(pathUrl)) {
       return pathUrl;
     }
     // First let's try with https://{country}.openfoodfacts.org
@@ -57,6 +58,16 @@ class ExternalPage extends StatefulWidget {
     }
 
     return url;
+  }
+
+  /// Whether [url] is on an Open Food/Beauty/Pet Food/Products Facts host.
+  static bool isOpenFoodFactsUrl(String url) {
+    final String host = Uri.tryParse(url)?.host ?? '';
+    return <String>[
+      for (final ProductType type in ProductType.values)
+        '${type.getDomain()}.org',
+      'openfoodfacts.net',
+    ].any((String domain) => host == domain || host.endsWith('.$domain'));
   }
 
   /// Check if an URL exist
