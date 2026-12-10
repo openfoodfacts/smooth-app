@@ -3,14 +3,14 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:file_picker/file_picker.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:smooth_app/data_models/product_list.dart';
 import 'package:smooth_app/database/dao_product.dart';
 import 'package:smooth_app/database/dao_product_list.dart';
 import 'package:smooth_app/database/local_database.dart';
-import 'package:smooth_app/generic_lib/dialogs/smooth_alert_dialog.dart';
+import 'package:smooth_app/generic_lib/bottom_sheets/smooth_bottom_sheet.dart';
 import 'package:smooth_app/helpers/analytics_helper.dart';
 import 'package:smooth_app/helpers/temp_product_list_share_helper.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
@@ -18,6 +18,7 @@ import 'package:smooth_app/pages/product/common/product_list_helper.dart';
 import 'package:smooth_app/pages/product/common/product_query_page_helper.dart';
 import 'package:smooth_app/pages/product_list_user_dialog_helper.dart';
 import 'package:smooth_app/resources/app_icons.dart' as icons;
+import 'package:smooth_app/themes/smooth_theme_colors.dart';
 import 'package:smooth_app/widgets/smooth_menu_button.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -108,24 +109,26 @@ class ProductListPopupClear extends ProductListPopupItem {
   }) async {
     final AppLocalizations appLocalizations = AppLocalizations.of(context);
     final DaoProductList daoProductList = DaoProductList(localDatabase);
-    final bool? ok = await showDialog<bool>(
+    final SmoothColorsThemeExtension extension = context
+        .extension<SmoothColorsThemeExtension>();
+    final bool? ok = await showSmoothAlertModalSheet<bool>(
       context: context,
-      builder: (BuildContext context) => SmoothAlertDialog(
-        title: getTitle(appLocalizations),
-        body: Text(
-          productList.listType == ProductListType.USER
-              ? appLocalizations.confirm_clear_user_list(productList.parameters)
-              : appLocalizations.confirm_clear,
-        ),
-        positiveAction: SmoothActionButton(
-          onPressed: () => Navigator.of(context).pop(true),
-          text: appLocalizations.yes,
-        ),
-        negativeAction: SmoothActionButton(
-          onPressed: () => Navigator.of(context).pop(),
-          text: appLocalizations.no,
-        ),
+      title: getTitle(appLocalizations),
+      message: Text(
+        productList.listType == ProductListType.USER
+            ? appLocalizations.confirm_clear_user_list(productList.parameters)
+            : appLocalizations.confirm_clear,
       ),
+      type: SmoothModalSheetType.error,
+      actionLabels: <String>[
+        appLocalizations.confirm_keep_products,
+        getTitle(appLocalizations),
+      ],
+      actionIcons: <Widget>[
+        Icon(Icons.check_circle_rounded, color: extension.success),
+        Icon(Icons.cancel_rounded, color: extension.error),
+      ],
+      actionValues: <bool>[false, true],
     );
     if (ok == true) {
       await daoProductList.clear(productList);
@@ -310,7 +313,7 @@ class ProductListPopupImport extends ProductListPopupItem {
     required LocalDatabase localDatabase,
     required BuildContext context,
   }) async {
-    final FilePickerResult? result = await FilePicker.platform.pickFiles(
+    final PlatformFile? result = await FilePicker.pickFile(
       type: FileType.custom,
       allowedExtensions: <String>['csv'],
     );
@@ -322,7 +325,7 @@ class ProductListPopupImport extends ProductListPopupItem {
     await ProductListHelper(
       list: productList,
       localDatabase: localDatabase,
-    ).importFileToList(File(result.files.single.path!));
+    ).importFileToList(File(result.path!));
 
     return productList;
   }

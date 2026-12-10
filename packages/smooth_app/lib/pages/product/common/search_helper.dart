@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:smooth_app/database/dao_string_list.dart';
 import 'package:smooth_app/database/local_database.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
@@ -31,6 +31,14 @@ abstract class SearchHelper extends ValueNotifier<SearchQuery?> {
 
   /// An optional leading widget for the search bar.
   Widget? getLeadingWidget(BuildContext context) => null;
+
+  String? getPreloadedItemsTitle(AppLocalizations appLocalizations) => null;
+
+  Widget? getPreloadedItemsTitleIcon() => null;
+
+  Widget? getQueriesTitleIcon() => null;
+
+  bool get showPasteFromClipboard => true;
 
   /// Returns all the previous queries, in reverse order.
   List<String> getAllQueries(LocalDatabase localDatabase) =>
