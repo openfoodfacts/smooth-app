@@ -1,9 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
+import 'package:provider/provider.dart';
+import 'package:smooth_app/data_models/preferences/user_preferences.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/helpers/provider_helper.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/food_preferences/preferences_page_projects.dart';
+import 'package:smooth_app/pages/guides/helpers/guides_extra.dart';
 import 'package:smooth_app/pages/product/product_page/tabs/for_me/attributes/product_for_me_attributes.dart';
 import 'package:smooth_app/pages/product/product_page/tabs/for_me/score/product_for_me_score.dart';
 import 'package:smooth_app/pages/product/product_page/tabs/for_me/score/product_for_me_score_error.dart';
@@ -47,7 +50,7 @@ class ProductForMeTab extends StatelessWidget {
               padding: EdgeInsets.zero,
               children: <Widget>[
                 unsupportedScore,
-                ProductForMeAttributes(project: project),
+                _ProductForMeProjectAttributes(project: project),
               ],
             );
           }
@@ -67,6 +70,42 @@ class ProductForMeTab extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+}
+
+/// Personal choices for a product type with its own preferences, or a nudge
+/// to set them if the user hasn't yet.
+class _ProductForMeProjectAttributes extends StatelessWidget {
+  const _ProductForMeProjectAttributes({required this.project});
+
+  final PreferencesPageProjects project;
+
+  @override
+  Widget build(BuildContext context) {
+    // Watched, so that the tab is refreshed when the user comes back from the
+    // preferences page.
+    final UserPreferences userPreferences = context.watch<UserPreferences>();
+    if (userPreferences.arePreferencesSetForProject(project)) {
+      return ProductForMeAttributes(project: project);
+    }
+
+    final AppLocalizations appLocalizations = AppLocalizations.of(context);
+    return Column(
+      spacing: MEDIUM_SPACE,
+      children: <Widget>[
+        Padding(
+          padding: const EdgeInsetsDirectional.symmetric(
+            horizontal: VERY_LARGE_SPACE,
+          ),
+          child: Text(
+            appLocalizations.myPreferences_not_configured_yet,
+            textAlign: TextAlign.center,
+            style: const TextStyle(fontWeight: FontWeight.bold),
+          ),
+        ),
+        GuidesProjectPreferences(project: project),
+      ],
     );
   }
 }
