@@ -80,8 +80,9 @@ class _GuidesPageBodyState extends State<_GuidesPageBody>
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider<ScrollController>(
-      create: (_) => _controller,
+    // .value: the controller is owned (and disposed) by this State.
+    return ChangeNotifierProvider<ScrollController>.value(
+      value: _controller,
       child: NotificationListener<ScrollNotification>(
         onNotification: (ScrollNotification notification) {
           /// Snap to positions when the user stops scrolling.
