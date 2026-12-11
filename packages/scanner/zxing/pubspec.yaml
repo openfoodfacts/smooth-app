@@ -11,7 +11,7 @@ dependencies:
     sdk: flutter
 
   camera: ^0.12.2
-  flutter_zxing: ^3.1.1
+  flutter_zxing: ^4.0.0
   visibility_detector: ^0.4.0+2
   material_ui: ^1.10.0
   scanner_shared:
