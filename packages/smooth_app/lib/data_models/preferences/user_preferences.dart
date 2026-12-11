@@ -81,6 +81,8 @@ class UserPreferences extends ChangeNotifier {
   static const String _TAG_USER_COUNTRY_CODE_LAST_UPDATE =
       'userCountryLastUpdate';
   static const String _TAG_USER_CURRENCY_CODE = 'userCurrency';
+  static const String _TAG_USER_CITY = 'userCity';
+  static const String _TAG_USER_ZIPCODE = 'userZipcode';
   static const String _TAG_LAST_VISITED_ONBOARDING_PAGE =
       'lastVisitedOnboardingPage';
   static const String _TAG_PREFIX_FLAG = 'FLAG_PREFIX_';
@@ -396,6 +398,30 @@ class UserPreferences extends ChangeNotifier {
 
   String? get userCurrencyCode =>
       _sharedPreferences.getString(_TAG_USER_CURRENCY_CODE);
+
+  Future<void> setUserCity(String? city) async {
+    final String? trimmed = city?.trim();
+    if (trimmed == null || trimmed.isEmpty) {
+      await _sharedPreferences.remove(_TAG_USER_CITY);
+    } else {
+      await _sharedPreferences.setString(_TAG_USER_CITY, trimmed);
+    }
+    notifyListeners();
+  }
+
+  String? get userCity => _sharedPreferences.getString(_TAG_USER_CITY);
+
+  Future<void> setUserZipcode(String? zipcode) async {
+    final String? trimmed = zipcode?.trim();
+    if (trimmed == null || trimmed.isEmpty) {
+      await _sharedPreferences.remove(_TAG_USER_ZIPCODE);
+    } else {
+      await _sharedPreferences.setString(_TAG_USER_ZIPCODE, trimmed);
+    }
+    notifyListeners();
+  }
+
+  String? get userZipcode => _sharedPreferences.getString(_TAG_USER_ZIPCODE);
 
   /// ⚠️ This reports the onboarding funnel, so it must stay AFTER consent.
   /// It is today: the first call comes from the welcome page's tap handler,

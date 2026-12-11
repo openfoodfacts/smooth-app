@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
 import 'package:intl/intl.dart' as intl;
 
 import 'app_localizations_aa.dart';
@@ -202,8 +202,7 @@ abstract class AppLocalizations {
   /// delegates.
   ///
   /// Returns a list of localizations delegates containing this delegate along with
-  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
-  /// and GlobalWidgetsLocalizations.delegate.
+  /// GlobalMaterialLocalizations.delegates.
   ///
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
@@ -211,9 +210,7 @@ abstract class AppLocalizations {
   static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
       <LocalizationsDelegate<dynamic>>[
         delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
+        ...GlobalMaterialLocalizations.delegates,
       ];
 
   /// A list of this localizations delegate's supported locales.
@@ -12315,6 +12312,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'**{raised}** of {goal}'**
   String donation_reminder_funding(String raised, String goal);
+
+  /// Title for the preference tile allowing the user to store their city and zipcode on device
+  ///
+  /// In en, this message translates to:
+  /// **'City / Zipcode'**
+  String get preferences_app_settings_city_zipcode_title;
+
+  /// Subtitle shown when no city or zipcode is stored
+  ///
+  /// In en, this message translates to:
+  /// **'Not set (stored strictly on device)'**
+  String get preferences_app_settings_city_zipcode_subtitle_empty;
+
+  /// Label for the city text field in app settings
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get preferences_app_settings_city_label;
+
+  /// Label for the zipcode text field in app settings
+  ///
+  /// In en, this message translates to:
+  /// **'Zipcode'**
+  String get preferences_app_settings_zipcode_label;
+
+  /// Privacy notice explaining that city and zipcode are stored only on the user's device
+  ///
+  /// In en, this message translates to:
+  /// **'This information is stored strictly on your device for now and is not sent to Open Food Facts servers.'**
+  String get preferences_app_settings_city_zipcode_on_device_notice;
 }
 
 class _AppLocalizationsDelegate
