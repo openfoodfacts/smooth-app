@@ -1,12 +1,12 @@
-# .github/workflows/auto-author-assign.yml
-name: 'Auto-Assign Author to Pull Requests'
+name: '👩‍💻 Auto-assign Pull Request Author'
 
 on:
-  pull_request_target:
-    types: [opened, reopened]
-    
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -14,7 +14,29 @@ permissions:
 
 jobs:
   assign-author:
+    name: 'Pull request assignment'
     runs-on: ubuntu-slim
     steps:
-      - uses: toshimaru/auto-author-assign@v3.1.1
-  
+      - uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const cutoff = Date.now() - 72 * 60 * 60 * 1000;
+            const prs = await github.paginate(github.rest.pulls.list, {
+              ...context.repo,
+              state: 'open',
+              per_page: 100,
+            });
+            for (const pr of prs) {
+              if (pr.assignees.length > 0) continue;
+              if (pr.user.type === 'Bot') continue;
+              if (Date.parse(pr.created_at) < cutoff) continue;
+              try {
+                await github.rest.issues.addAssignees({
+                  ...context.repo,
+                  issue_number: pr.number,
+                  assignees: [pr.user.login],
+                });
+              } catch (e) {
+                core.info(`Could not assign #${pr.number} to ${pr.user.login}: ${e.message}`);
+              }
+            }
