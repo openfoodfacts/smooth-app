@@ -167,7 +167,13 @@ class _CompareProducts3PageState extends State<CompareProducts3Page>
         }
       }
       if (notNull) {
-        nutrientValues.add(_getNutrientRow(values: values, nutrient: nutrient));
+        nutrientValues.add(
+          _getNutrientRow(
+            values: values,
+            // Translated name (e.g. "Saturated fat"), not the enum name.
+            title: orderedNutrient.name ?? nutrient.name,
+          ),
+        );
       }
     }
     return SmoothScaffold(
@@ -320,7 +326,7 @@ class _CompareProducts3PageState extends State<CompareProducts3Page>
 
   Widget _getNutrientRow({
     required List<NutritionValue?> values,
-    required Nutrient nutrient,
+    required String title,
   }) {
     final List<Widget> children = <Widget>[];
     for (final NutritionValue? value in values) {
@@ -340,7 +346,7 @@ class _CompareProducts3PageState extends State<CompareProducts3Page>
         const Divider(),
         Padding(
           padding: const EdgeInsets.only(top: SMALL_SPACE),
-          child: AutoSizeText(nutrient.name, maxLines: 2),
+          child: AutoSizeText(title, maxLines: 2),
         ),
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
