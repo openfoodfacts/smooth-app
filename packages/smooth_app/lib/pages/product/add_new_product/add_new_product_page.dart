@@ -722,7 +722,7 @@ class _AddNewProductPageState extends State<AddNewProductPage>
         language: ProductQuery.getLanguage(),
         isLoggedInMandatory: widget.isLoggedInMandatory,
       );
-      if (cropParameters != null) {
+      if (cropParameters != null && mounted) {
         setState(() => ++_otherCount);
       }
     },
