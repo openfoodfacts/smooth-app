@@ -20,6 +20,7 @@ class SmoothBanner extends StatelessWidget {
     this.titleBackgroundColor,
     this.contentBackgroundColor,
     this.onDismissClicked,
+    this.titleTrailing,
     this.borderRadius,
     this.addSafeArea = false,
     this.topShadow = false,
@@ -33,6 +34,10 @@ class SmoothBanner extends StatelessWidget {
 
   /// If not null, a dismiss button is displayed
   final ValueChanged<SmoothBannerDismissEvent>? onDismissClicked;
+
+  /// Optional widget displayed at the end of the title row (e.g. a button),
+  /// so that the title wraps around it.
+  final Widget? titleTrailing;
   final bool topShadow;
   final bool addSafeArea;
 
@@ -116,6 +121,14 @@ class SmoothBanner extends StatelessWidget {
                                         ),
                               ),
                             ),
+                          if (titleTrailing != null) ...<Widget>[
+                            // Without a title, push the widget to the end.
+                            if (title == null)
+                              const Spacer()
+                            else
+                              const SizedBox(width: SMALL_SPACE),
+                            titleTrailing!,
+                          ],
                           if (onDismissClicked != null) ...<Widget>[
                             const SizedBox(width: SMALL_SPACE),
                             SmoothCloseButton(

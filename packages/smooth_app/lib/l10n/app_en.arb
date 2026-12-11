@@ -5307,6 +5307,14 @@
   "@product_page_pending_operations_banner_message": {
     "description": "When a product has pending edits (being sent to the server), there is a message on the product page. Please keep the ** syntax to make the text bold."
   },
+  "product_page_pending_operations_banner_collapse": "Minimize",
+  "@product_page_pending_operations_banner_collapse": {
+    "description": "Accessibility label of the arrow button that minimizes the \"Uploading your edits…\" banner on the product page"
+  },
+  "product_page_pending_operations_banner_expand": "Show details",
+  "@product_page_pending_operations_banner_expand": {
+    "description": "Accessibility label of the arrow button that expands the minimized \"Uploading your edits…\" banner on the product page"
+  },
   "product_add_a_language": "Add a language",
   "@product_add_a_language": {
     "description": "Button to add a language (eg: for photos) to a product"

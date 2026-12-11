@@ -10238,6 +10238,18 @@ abstract class AppLocalizations {
   /// **'The data displayed on this page **does not yet reflect your modifications**.\nPlease wait a few seconds…'**
   String get product_page_pending_operations_banner_message;
 
+  /// Accessibility label of the arrow button that minimizes the "Uploading your edits…" banner on the product page
+  ///
+  /// In en, this message translates to:
+  /// **'Minimize'**
+  String get product_page_pending_operations_banner_collapse;
+
+  /// Accessibility label of the arrow button that expands the minimized "Uploading your edits…" banner on the product page
+  ///
+  /// In en, this message translates to:
+  /// **'Show details'**
+  String get product_page_pending_operations_banner_expand;
+
   /// Button to add a language (eg: for photos) to a product
   ///
   /// In en, this message translates to:
