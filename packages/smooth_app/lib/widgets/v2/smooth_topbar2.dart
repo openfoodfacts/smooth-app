@@ -57,45 +57,109 @@ class SmoothTopBar2 extends StatefulWidget implements PreferredSizeWidget {
 }
 
 class _SmoothTopBar2State extends State<SmoothTopBar2> {
-  late double _progress = 0.0;
-  late double _elevation = 0.0;
+  double _progress = 0.0;
+  double _elevation = 0.0;
+  ScrollController? _scrollController;
+
+  bool get _needsScrollListener =>
+      widget.elevationOnScroll || widget.reducedHeightOnScroll;
 
   @override
   void initState() {
     super.initState();
-
-    if (widget.elevationOnScroll || widget.reducedHeightOnScroll) {
-      WidgetsBinding.instance.addPostFrameCallback(
-        (_) => PrimaryScrollController.maybeOf(
-          context,
-        )?.addListener(() => _onScroll()),
-      );
-    }
 
     if (!widget.elevationOnScroll) {
       _elevation = widget.elevation;
     }
   }
 
-  void _onScroll() {
-    final double? offset = PrimaryScrollController.maybeOf(context)?.offset;
-    if (offset == null) {
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _updateScrollController(PrimaryScrollController.maybeOf(context));
+  }
+
+  @override
+  void didUpdateWidget(covariant SmoothTopBar2 oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    if (widget.elevationOnScroll != oldWidget.elevationOnScroll ||
+        widget.reducedHeightOnScroll != oldWidget.reducedHeightOnScroll) {
+      _updateScrollController(PrimaryScrollController.maybeOf(context));
+    }
+
+    if (!widget.elevationOnScroll) {
+      _elevation = widget.elevation;
+    } else if (oldWidget.elevationOnScroll != widget.elevationOnScroll ||
+        oldWidget.elevation != widget.elevation) {
+      _elevation = widget.elevation * _currentScrollProgress();
+    }
+
+    if (!widget.reducedHeightOnScroll) {
+      _progress = 0.0;
+    } else if (oldWidget.reducedHeightOnScroll !=
+        widget.reducedHeightOnScroll) {
+      _progress = _currentScrollProgress();
+    }
+  }
+
+  @override
+  void dispose() {
+    _scrollController?.removeListener(_onScroll);
+    _scrollController = null;
+    super.dispose();
+  }
+
+  void _updateScrollController(ScrollController? controller) {
+    final ScrollController? targetController = _needsScrollListener
+        ? controller
+        : null;
+    if (_scrollController == targetController) {
       return;
     }
-    final double newProgress = offset.progressAndClamp(
+    _scrollController?.removeListener(_onScroll);
+    _scrollController = targetController;
+    _scrollController?.addListener(_onScroll);
+  }
+
+  double _currentScrollProgress() {
+    final ScrollController? controller = _scrollController;
+    if (controller == null ||
+        !controller.hasClients ||
+        controller.positions.length != 1) {
+      return 0.0;
+    }
+    return controller.offset.progressAndClamp(
       0.0,
       HEADER_ROUNDED_RADIUS.x * 2.0,
       1.0,
     );
+  }
 
-    if (newProgress != _progress) {
+  void _onScroll() {
+    final ScrollController? controller = _scrollController;
+    if (!mounted ||
+        controller == null ||
+        !controller.hasClients ||
+        controller.positions.length != 1) {
+      return;
+    }
+    final double newProgress = controller.offset.progressAndClamp(
+      0.0,
+      HEADER_ROUNDED_RADIUS.x * 2.0,
+      1.0,
+    );
+    final double newElevation = widget.elevationOnScroll
+        ? widget.elevation * newProgress
+        : widget.elevation;
+    final double targetProgress = widget.reducedHeightOnScroll
+        ? newProgress
+        : 0.0;
+
+    if (targetProgress != _progress || newElevation != _elevation) {
       setState(() {
-        if (widget.elevationOnScroll) {
-          _elevation = widget.elevation * newProgress;
-        }
-        if (widget.reducedHeightOnScroll) {
-          _progress = newProgress;
-        }
+        _elevation = newElevation;
+        _progress = targetProgress;
       });
     }
   }
