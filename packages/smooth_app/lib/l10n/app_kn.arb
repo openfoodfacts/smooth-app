@@ -766,6 +766,14 @@
   "@new_product_leave_message": {
     "description": "Alert dialog message when a user landed on the 'add new product' page, didn't input anything and tried to leave the page."
   },
+  "new_product_leave_confirm_button": "Leave this page",
+  "@new_product_leave_confirm_button": {
+    "description": "Button in the 'Leave this page?' bottom sheet of the 'add new product' page, to leave the page."
+  },
+  "new_product_leave_keep_editing_button": "Keep editing",
+  "@new_product_leave_keep_editing_button": {
+    "description": "Button in the 'Leave this page?' bottom sheet of the 'add new product' page, to stay on the page."
+  },
   "new_product_dialog_description": "ಈ ಉತ್ಪನ್ನವನ್ನು ನಮ್ಮ ಸಾಮಾನ್ಯ ಡೇಟಾಬೇಸ್‌ಗೆ ಸೇರಿಸಲು ದಯವಿಟ್ಟು ಪ್ಯಾಕೇಜಿಂಗ್‌ನ ಫೋಟೋಗಳನ್ನು ತೆಗೆದುಕೊಳ್ಳಿ.",
   "@new_product_dialog_description": {
     "description": "Please keep it short, like less than 100 characters. Explanatory text of the dialog when the user searched for an unknown barcode."
@@ -5543,6 +5551,10 @@
   "folksonomy_action_external_link_title": "ಬಾಹ್ಯ ಲಿಂಕ್ ತೆರೆಯಿರಿ",
   "@folksonomy_action_external_link_title": {
     "description": "Label of the 'open external link' action on a folksonomy entry"
+  },
+  "folksonomy_action_report": "Report an issue",
+  "@folksonomy_action_report": {
+    "description": "Label of the action on a folksonomy entry that opens Nutri-Patrol (the moderation tool) to report a problem with it"
   },
   "folksonomy_action_external_link_warning": "ಬಾಹ್ಯ ಲಿಂಕ್‌ಗಳು ಸುರಕ್ಷಿತವಾಗಿಲ್ಲದಿರಬಹುದು. ನೀವು ನಿಜವಾಗಿಯೂ ಅದನ್ನು ಭೇಟಿ ಮಾಡಲು ಬಯಸುತ್ತೀರಾ?",
   "@folksonomy_action_external_link_warning": {
