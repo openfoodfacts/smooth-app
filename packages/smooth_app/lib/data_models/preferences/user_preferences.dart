@@ -1,9 +1,11 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:io';
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:smooth_app/data_models/product_preferences.dart';
 import 'package:smooth_app/helpers/analytics_helper.dart';
@@ -54,7 +56,9 @@ class UserPreferences extends ChangeNotifier {
     if (_instance == null) {
       final SharedPreferences preferences =
           await SharedPreferences.getInstance();
-      _instance = UserPreferences._shared(preferences);
+      final UserPreferences instance = UserPreferences._shared(preferences);
+      await instance._loadLocalLocation();
+      _instance = instance;
     }
 
     return _instance!;
@@ -81,6 +85,11 @@ class UserPreferences extends ChangeNotifier {
   static const String _TAG_USER_COUNTRY_CODE_LAST_UPDATE =
       'userCountryLastUpdate';
   static const String _TAG_USER_CURRENCY_CODE = 'userCurrency';
+  static const String _LOCAL_LOCATION_FILE = 'user_location.json';
+  String? _userCity;
+  String? _userZipcode;
+  Future<void> _localLocationWriteQueue = Future<void>.value();
+  int _localLocationWriteCounter = 0;
   static const String _TAG_LAST_VISITED_ONBOARDING_PAGE =
       'lastVisitedOnboardingPage';
   static const String _TAG_PREFIX_FLAG = 'FLAG_PREFIX_';
@@ -396,6 +405,82 @@ class UserPreferences extends ChangeNotifier {
 
   String? get userCurrencyCode =>
       _sharedPreferences.getString(_TAG_USER_CURRENCY_CODE);
+
+  Future<File> _getLocalLocationFile() async {
+    final Directory dir = await getApplicationSupportDirectory();
+    return File('${dir.path}/$_LOCAL_LOCATION_FILE');
+  }
+
+  Future<void> _loadLocalLocation() async {
+    try {
+      final File file = await _getLocalLocationFile();
+      if (!file.existsSync()) {
+        return;
+      }
+      final String content = await file.readAsString();
+      final Object? decoded = jsonDecode(content);
+      if (decoded is Map<String, dynamic>) {
+        final Object? city = decoded['city'];
+        final Object? zipcode = decoded['zipcode'];
+        _userCity = city is String && city.isNotEmpty ? city : null;
+        _userZipcode = zipcode is String && zipcode.isNotEmpty ? zipcode : null;
+      }
+    } catch (_) {
+      // Ignore corrupt/unreadable local location file on startup.
+    }
+  }
+
+  Future<void> _saveLocalLocation(String? city, String? zipcode) {
+    final Future<void> next = _localLocationWriteQueue.then((_) async {
+      final File file = await _getLocalLocationFile();
+      if (city == null && zipcode == null) {
+        if (file.existsSync()) {
+          file.deleteSync();
+        }
+      } else {
+        final int writeId = ++_localLocationWriteCounter;
+        final File tempFile = File('${file.path}.$writeId.tmp');
+        try {
+          await tempFile.writeAsString(
+            jsonEncode(<String, String?>{'city': city, 'zipcode': zipcode}),
+            flush: true,
+          );
+          await tempFile.rename(file.path);
+        } catch (_) {
+          if (tempFile.existsSync()) {
+            tempFile.deleteSync();
+          }
+          rethrow;
+        }
+      }
+      _userCity = city;
+      _userZipcode = zipcode;
+      notifyListeners();
+    });
+    _localLocationWriteQueue = next.catchError((Object _) {});
+    return next;
+  }
+
+  String? _normalizeLocationValue(String? value) {
+    final String? trimmed = value?.trim();
+    return (trimmed == null || trimmed.isEmpty) ? null : trimmed;
+  }
+
+  Future<void> setUserLocation(String? city, String? zipcode) =>
+      _saveLocalLocation(
+        _normalizeLocationValue(city),
+        _normalizeLocationValue(zipcode),
+      );
+
+  Future<void> setUserCity(String? city) =>
+      _saveLocalLocation(_normalizeLocationValue(city), _userZipcode);
+
+  String? get userCity => _userCity;
+
+  Future<void> setUserZipcode(String? zipcode) =>
+      _saveLocalLocation(_userCity, _normalizeLocationValue(zipcode));
+
+  String? get userZipcode => _userZipcode;
 
   /// ⚠️ This reports the onboarding funnel, so it must stay AFTER consent.
   /// It is today: the first call comes from the welcome page's tap handler,

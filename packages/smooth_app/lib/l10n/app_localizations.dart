@@ -12333,6 +12333,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'**{raised}** of {goal}'**
   String donation_reminder_funding(String raised, String goal);
+
+  /// Title for the preference tile allowing the user to store their city and zipcode on device
+  ///
+  /// In en, this message translates to:
+  /// **'City / Zipcode'**
+  String get preferences_app_settings_city_zipcode_title;
+
+  /// Subtitle shown when no city or zipcode is stored
+  ///
+  /// In en, this message translates to:
+  /// **'Not set'**
+  String get preferences_app_settings_city_zipcode_subtitle_empty;
+
+  /// Label for the city text field in app settings
+  ///
+  /// In en, this message translates to:
+  /// **'City'**
+  String get preferences_app_settings_city_label;
+
+  /// Label for the zipcode text field in app settings
+  ///
+  /// In en, this message translates to:
+  /// **'Zipcode'**
+  String get preferences_app_settings_zipcode_label;
+
+  /// Privacy notice explaining that city and zipcode are stored only on the user's device
+  ///
+  /// In en, this message translates to:
+  /// **'Used to help refine local features such as nearby store search. This information is stored strictly on your device for now and is not sent to Open Food Facts servers.'**
+  String get preferences_app_settings_city_zipcode_on_device_notice;
 }
 
 class _AppLocalizationsDelegate
