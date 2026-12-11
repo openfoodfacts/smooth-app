@@ -6114,6 +6114,24 @@ abstract class AppLocalizations {
   /// **'Input the name of the product (eg: Nutella)'**
   String get add_basic_details_product_name_hint;
 
+  /// Placeholder when the product name text-field is empty for cosmetics
+  ///
+  /// In en, this message translates to:
+  /// **'Input the name of the product (eg: Micellar Water)'**
+  String get add_basic_details_product_name_hint_beauty;
+
+  /// Placeholder when the product name text-field is empty for pet food
+  ///
+  /// In en, this message translates to:
+  /// **'Input the name of the product (eg: Dry Cat Food)'**
+  String get add_basic_details_product_name_hint_pet_food;
+
+  /// Placeholder when the product name text-field is empty for other products
+  ///
+  /// In en, this message translates to:
+  /// **'Input the name of the product (eg: Ballpoint Pen)'**
+  String get add_basic_details_product_name_hint_product;
+
   /// Title of the dialog to change the main language of the product name
   ///
   /// In en, this message translates to:
@@ -6164,11 +6182,47 @@ abstract class AppLocalizations {
   /// **'Nesquik'**
   String get add_basic_details_product_name_help_good_examples_1;
 
+  /// A 1st good example for the product name (beauty)
+  ///
+  /// In en, this message translates to:
+  /// **'Nivea Soft'**
+  String get add_basic_details_product_name_help_good_examples_1_beauty;
+
+  /// A 1st good example for the product name (pet food)
+  ///
+  /// In en, this message translates to:
+  /// **'Pedigree Dentastix'**
+  String get add_basic_details_product_name_help_good_examples_1_pet_food;
+
+  /// A 1st good example for the product name (other products)
+  ///
+  /// In en, this message translates to:
+  /// **'BIC Cristal'**
+  String get add_basic_details_product_name_help_good_examples_1_product;
+
   /// A 2nd good example for the product name (you can change it if necessary)
   ///
   /// In en, this message translates to:
   /// **'Tomato Ketchup'**
   String get add_basic_details_product_name_help_good_examples_2;
+
+  /// A 2nd good example for the product name (beauty)
+  ///
+  /// In en, this message translates to:
+  /// **'Moisturizing Cream'**
+  String get add_basic_details_product_name_help_good_examples_2_beauty;
+
+  /// A 2nd good example for the product name (pet food)
+  ///
+  /// In en, this message translates to:
+  /// **'Adult Salmon & Rice'**
+  String get add_basic_details_product_name_help_good_examples_2_pet_food;
+
+  /// A 2nd good example for the product name (other products)
+  ///
+  /// In en, this message translates to:
+  /// **'AA Batteries'**
+  String get add_basic_details_product_name_help_good_examples_2_product;
 
   /// Explanation for the first bad example
   ///
@@ -6182,6 +6236,25 @@ abstract class AppLocalizations {
   /// **'Tomato Ketchup **by Heinz**'**
   String get add_basic_details_product_name_help_bad_examples_1_example;
 
+  /// First bad example for the product name (beauty)
+  ///
+  /// In en, this message translates to:
+  /// **'Moisturizing Cream **by Nivea**'**
+  String get add_basic_details_product_name_help_bad_examples_1_example_beauty;
+
+  /// First bad example for the product name (pet food)
+  ///
+  /// In en, this message translates to:
+  /// **'Adult Salmon & Rice **by Purina**'**
+  String
+  get add_basic_details_product_name_help_bad_examples_1_example_pet_food;
+
+  /// First bad example for the product name (other products)
+  ///
+  /// In en, this message translates to:
+  /// **'AA Batteries **by Duracell**'**
+  String get add_basic_details_product_name_help_bad_examples_1_example_product;
+
   /// Explanation for the second bad example
   ///
   /// In en, this message translates to:
@@ -6193,6 +6266,25 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Nesquik**®**'**
   String get add_basic_details_product_name_help_bad_examples_2_example;
+
+  /// Second bad example for the product name (beauty)
+  ///
+  /// In en, this message translates to:
+  /// **'Nivea Soft**®**'**
+  String get add_basic_details_product_name_help_bad_examples_2_example_beauty;
+
+  /// Second bad example for the product name (pet food)
+  ///
+  /// In en, this message translates to:
+  /// **'Pedigree Dentastix**®**'**
+  String
+  get add_basic_details_product_name_help_bad_examples_2_example_pet_food;
+
+  /// Second bad example for the product name (other products)
+  ///
+  /// In en, this message translates to:
+  /// **'BIC Cristal**®**'**
+  String get add_basic_details_product_name_help_bad_examples_2_example_product;
 
   /// The number of other translations for a product name (count is always >= 1)
   ///
@@ -6218,11 +6310,29 @@ abstract class AppLocalizations {
   /// **'Please enter the brand name'**
   String get add_basic_details_brand_name_error;
 
-  /// No description provided for @add_basic_details_brand_names_hint.
+  /// Placeholder for the brand name input
   ///
   /// In en, this message translates to:
   /// **'Input brands (eg: Ferrero)'**
   String get add_basic_details_brand_names_hint;
+
+  /// Placeholder for the brand name input (beauty)
+  ///
+  /// In en, this message translates to:
+  /// **'Input brands (eg: L\'Oréal, Nivea…)'**
+  String get add_basic_details_brand_names_hint_beauty;
+
+  /// Placeholder for the brand name input (pet food)
+  ///
+  /// In en, this message translates to:
+  /// **'Input brands (eg: Purina, Whiskas…)'**
+  String get add_basic_details_brand_names_hint_pet_food;
+
+  /// Placeholder for the brand name input (other products)
+  ///
+  /// In en, this message translates to:
+  /// **'Input brands (eg: BIC, Philips…)'**
+  String get add_basic_details_brand_names_hint_product;
 
   /// Title for the help section about the product brands
   ///
@@ -6266,6 +6376,27 @@ abstract class AppLocalizations {
   /// **'**Actimel** is sold by **Danone**'**
   String get add_basic_details_product_brand_help_info3_item1_explanation;
 
+  /// Text explaining how to write brands (beauty)
+  ///
+  /// In en, this message translates to:
+  /// **'**Garnier** is sold by **L\'Oréal**'**
+  String
+  get add_basic_details_product_brand_help_info3_item1_explanation_beauty;
+
+  /// Text explaining how to write brands (pet food)
+  ///
+  /// In en, this message translates to:
+  /// **'**Felix** is sold by **Purina**'**
+  String
+  get add_basic_details_product_brand_help_info3_item1_explanation_pet_food;
+
+  /// Text explaining how to write brands (other products)
+  ///
+  /// In en, this message translates to:
+  /// **'**Duracell** is sold by **Berkshire Hathaway**'**
+  String
+  get add_basic_details_product_brand_help_info3_item1_explanation_product;
+
   /// Text explaining how to write brands
   ///
   /// In en, this message translates to:
@@ -6284,11 +6415,47 @@ abstract class AppLocalizations {
   /// **'Nutella'**
   String get add_basic_details_product_brand_help_good_examples_1;
 
+  /// A 1st good example for the brand name (beauty)
+  ///
+  /// In en, this message translates to:
+  /// **'L\'Oréal'**
+  String get add_basic_details_product_brand_help_good_examples_1_beauty;
+
+  /// A 1st good example for the brand name (pet food)
+  ///
+  /// In en, this message translates to:
+  /// **'Purina'**
+  String get add_basic_details_product_brand_help_good_examples_1_pet_food;
+
+  /// A 1st good example for the brand name (other products)
+  ///
+  /// In en, this message translates to:
+  /// **'BIC'**
+  String get add_basic_details_product_brand_help_good_examples_1_product;
+
   /// A 2nd good example for the brand name (you can change it if necessary)
   ///
   /// In en, this message translates to:
   /// **'Oreo, Mondelez'**
   String get add_basic_details_product_brand_help_good_examples_2;
+
+  /// A 2nd good example for the brand name (beauty)
+  ///
+  /// In en, this message translates to:
+  /// **'Garnier, L\'Oréal'**
+  String get add_basic_details_product_brand_help_good_examples_2_beauty;
+
+  /// A 2nd good example for the brand name (pet food)
+  ///
+  /// In en, this message translates to:
+  /// **'Felix, Purina'**
+  String get add_basic_details_product_brand_help_good_examples_2_pet_food;
+
+  /// A 2nd good example for the brand name (other products)
+  ///
+  /// In en, this message translates to:
+  /// **'Philips'**
+  String get add_basic_details_product_brand_help_good_examples_2_product;
 
   /// No description provided for @quantity.
   ///
