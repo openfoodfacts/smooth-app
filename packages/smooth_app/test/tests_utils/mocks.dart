@@ -19,6 +19,7 @@ import 'package:smooth_app/themes/color_provider.dart';
 import 'package:smooth_app/themes/contrast_provider.dart';
 import 'package:smooth_app/themes/smooth_theme.dart';
 import 'package:smooth_app/themes/theme_provider.dart';
+import 'package:smooth_app/widgets/smooth_view_padding.dart';
 
 /// A wrapper for testing various pages of the app with a simple state.
 class MockSmoothApp extends StatelessWidget {
@@ -59,23 +60,26 @@ class MockSmoothApp extends StatelessWidget {
         if (localDatabase != null)
           ChangeNotifierProvider<LocalDatabase>.value(value: localDatabase!),
       ],
-      child: MaterialApp(
-        localizationsDelegates: appLocalizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        theme: SmoothTheme.getThemeData(
-          Brightness.light,
-          themeProvider,
-          () => colorProvider,
-          () => textContrastProvider,
+      // Like in main.dart (needed e.g. by the auto-size bottom sheets).
+      child: SmoothViewPadding(
+        child: MaterialApp(
+          localizationsDelegates: appLocalizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          theme: SmoothTheme.getThemeData(
+            Brightness.light,
+            themeProvider,
+            () => colorProvider,
+            () => textContrastProvider,
+          ),
+          darkTheme: SmoothTheme.getThemeData(
+            Brightness.dark,
+            themeProvider,
+            () => colorProvider,
+            () => textContrastProvider,
+          ),
+          themeMode: themeProvider.currentThemeMode,
+          home: child,
         ),
-        darkTheme: SmoothTheme.getThemeData(
-          Brightness.dark,
-          themeProvider,
-          () => colorProvider,
-          () => textContrastProvider,
-        ),
-        themeMode: themeProvider.currentThemeMode,
-        home: child,
       ),
     );
   }
