@@ -300,4 +300,46 @@ void main() {
       () => expect('HTTPS://example.com/01/12345678901234'.isBarcode, isFalse),
     );
   });
+
+  group('containsGs1Barcode', () {
+    test(
+      'Separator-less GS1 element string with GTIN and lot',
+      () => expect('010404478231711210ABC123'.containsGs1Barcode, isTrue),
+    );
+
+    test(
+      'GS1 Digital Link with uppercase scheme',
+      () => expect(
+        'HTTPS://id.gs1.org/01/04044782317112'.containsGs1Barcode,
+        isTrue,
+      ),
+    );
+
+    test(
+      'URL without GS1 Application Identifiers',
+      () => expect('https://openfoodfacts.app/'.containsGs1Barcode, isFalse),
+    );
+
+    test(
+      'Unrelated text',
+      () => expect('random text here'.containsGs1Barcode, isFalse),
+    );
+
+    test(
+      'Malformed GTIN length (AI 01 followed by 13 digits)',
+      () => expect('010404478231711'.containsGs1Barcode, isFalse),
+    );
+  });
+
+  group('URL decoding failures', () {
+    test(
+      'isBarcode returns false for malformed percent-encoding',
+      () => expect('https://example.com/%FF'.isBarcode, isFalse),
+    );
+
+    test(
+      'containsGs1Barcode returns false for malformed percent-encoding',
+      () => expect('HTTPS://example.com/%FF'.containsGs1Barcode, isFalse),
+    );
+  });
 }
