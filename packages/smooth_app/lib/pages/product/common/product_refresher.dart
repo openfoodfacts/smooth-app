@@ -15,6 +15,7 @@ import 'package:smooth_app/database/local_database.dart';
 import 'package:smooth_app/generic_lib/dialogs/smooth_alert_dialog.dart';
 import 'package:smooth_app/generic_lib/loading_dialog.dart';
 import 'package:smooth_app/generic_lib/widgets/smooth_snackbar.dart';
+import 'package:smooth_app/helpers/network_error_helper.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/user_management/login_page.dart';
 import 'package:smooth_app/query/product_query.dart';
@@ -212,10 +213,21 @@ class ProductRefresher {
       }
       return const FetchedProduct.internetNotFound();
     } catch (e) {
-      Logs.e('Refresh from server error', ex: e);
+      final bool isOfflineError = NetworkErrorHelper.isOfflineOrRateLimitError(
+        e,
+      );
+      if (isOfflineError) {
+        Logs.w('Refresh from server offline/rate-limit error', ex: e);
+      } else {
+        Logs.e('Refresh from server error', ex: e);
+      }
       final List<ConnectivityResult> connectivityResult = await Connectivity()
           .checkConnectivity();
-      if (connectivityResult.contains(ConnectivityResult.none)) {
+      if (connectivityResult.isEmpty ||
+          connectivityResult.every(
+            (ConnectivityResult r) => r == ConnectivityResult.none,
+          ) ||
+          isOfflineError) {
         return FetchedProduct.error(
           exceptionString: e.toString(),
           isConnected: false,
@@ -279,7 +291,11 @@ class ProductRefresher {
           .map((Product p) => p.barcode!)
           .toList(growable: false);
     } catch (e) {
-      Logs.e('Refresh from server error', ex: e);
+      if (NetworkErrorHelper.isOfflineOrRateLimitError(e)) {
+        Logs.w('Refresh from server offline/rate-limit error', ex: e);
+      } else {
+        Logs.e('Refresh from server error', ex: e);
+      }
       return null;
     }
   }

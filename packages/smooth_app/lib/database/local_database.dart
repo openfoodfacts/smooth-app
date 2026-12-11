@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:path/path.dart';
@@ -34,6 +35,8 @@ class LocalDatabase extends ChangeNotifier {
   final Database _database;
   late final UpToDateProductProvider _upToDateProductProvider;
   late final UpToDateProductListProvider _upToDateProductListProvider;
+  StreamSubscription<List<ConnectivityResult>>? _connectivitySubscription;
+  bool _wasOffline = false;
 
   Database get database => _database;
 
@@ -41,6 +44,60 @@ class LocalDatabase extends ChangeNotifier {
 
   UpToDateProductListProvider get upToDateProductList =>
       _upToDateProductListProvider;
+
+  static bool isOfflineConnectivity(List<ConnectivityResult> results) =>
+      results.isEmpty ||
+      results.every((ConnectivityResult r) => r == ConnectivityResult.none);
+
+  /// Subscribes to connectivity transitions and resumes queued background
+  /// tasks when connectivity returns from [ConnectivityResult.none] to an
+  /// active network interface.
+  void startConnectivityListener({
+    Stream<List<ConnectivityResult>>? connectivityStream,
+    Future<List<ConnectivityResult>> Function()? checkConnectivity,
+    void Function(LocalDatabase localDatabase)? onReconnect,
+  }) {
+    _connectivitySubscription?.cancel();
+    final void Function(LocalDatabase) resumeCallback =
+        onReconnect ?? (LocalDatabase db) => BackgroundTaskManager.runAgain(db);
+
+    Future<void> initOfflineState() async {
+      try {
+        final List<ConnectivityResult> initial =
+            await (checkConnectivity != null
+                ? checkConnectivity()
+                : Connectivity().checkConnectivity());
+        _wasOffline = isOfflineConnectivity(initial);
+      } catch (_) {
+        // Ignore platform channel errors in headless or test environments.
+      }
+    }
+
+    unawaited(initOfflineState());
+
+    try {
+      final Stream<List<ConnectivityResult>> stream =
+          connectivityStream ?? Connectivity().onConnectivityChanged;
+      _connectivitySubscription = stream.listen((
+        List<ConnectivityResult> results,
+      ) {
+        final bool nowOffline = isOfflineConnectivity(results);
+        if (_wasOffline && !nowOffline) {
+          resumeCallback(this);
+        }
+        _wasOffline = nowOffline;
+      });
+    } catch (_) {
+      // Ignore platform channel errors in headless or test environments.
+    }
+  }
+
+  @override
+  void dispose() {
+    unawaited(_connectivitySubscription?.cancel());
+    _connectivitySubscription = null;
+    super.dispose();
+  }
 
   @override
   void notifyListeners() {
@@ -107,8 +164,14 @@ class LocalDatabase extends ChangeNotifier {
     // Migrations here
     // (no migration for the moment)
 
+    localDatabase.startConnectivityListener();
+
     return localDatabase;
   }
+
+  @visibleForTesting
+  static LocalDatabase createForTesting(Database database) =>
+      LocalDatabase._(database);
 
   static int nowInMillis() => DateTime.now().millisecondsSinceEpoch;
 
