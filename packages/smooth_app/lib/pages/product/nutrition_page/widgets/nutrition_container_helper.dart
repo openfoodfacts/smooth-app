@@ -12,9 +12,47 @@ class NutritionContainerHelper extends ChangeNotifier {
     required OrderedNutrients orderedNutrients,
     required Product product,
   }) {
+    // TODO(UrbanFercec): all the per sizes, not only 100g and serving.
+    const List<PerSize> perSizes = <PerSize>[
+      PerSize.oneHundredGrams,
+      PerSize.serving,
+    ];
+    bool hasValues(
+      PerSize perSize,
+      List<String> sources, {
+      bool withOldValues = false,
+    }) => product
+        .getNutritionValues(
+          perSize,
+          sources: sources,
+          withOldValues: withOldValues,
+        )
+        .isNotEmpty;
+    bool hasSetValues(String source) => perSizes.any(
+      (PerSize perSize) => hasValues(perSize, <String>[source]),
+    );
+    final bool hasPackagingValues = hasSetValues(
+      NutritionSetKey.sourcePackaging,
+    );
+    // The end-user's own per size wins over the manufacturer's.
+    final List<String> perSizeSources = hasPackagingValues
+        ? <String>[NutritionSetKey.sourcePackaging]
+        : ProductNutritionExtension.editorSources;
+    final bool withOldValues = !perSizes.any(
+      (PerSize perSize) =>
+          hasValues(perSize, ProductNutritionExtension.editorSources),
+    );
     _initialPerSize = _perSize =
-        product.getNutritionValues(PerSize.oneHundredGrams).isEmpty &&
-            product.getNutritionValues(PerSize.serving).isNotEmpty
+        !hasValues(
+              PerSize.oneHundredGrams,
+              perSizeSources,
+              withOldValues: withOldValues,
+            ) &&
+            hasValues(
+              PerSize.serving,
+              perSizeSources,
+              withOldValues: withOldValues,
+            )
         ? PerSize.serving
         : PerSize.oneHundredGrams;
     _loadNutrients(orderedNutrients.nutrients);
@@ -33,13 +71,6 @@ class NutritionContainerHelper extends ChangeNotifier {
     }
     return orderedNutrient.nutrient;
   }
-
-  // TODO(UrbanFercec): all the units, not only weights.
-  static const Map<Unit, Unit> _nextWeightUnits = <Unit, Unit>{
-    Unit.G: Unit.MILLI_G,
-    Unit.MILLI_G: Unit.MICRO_G,
-    Unit.MICRO_G: Unit.G,
-  };
 
   /// All the nutrients (country-related) that do match [Nutrient]s.
   final List<OrderedNutrient> _nutrients = <OrderedNutrient>[];
@@ -60,6 +91,15 @@ class NutritionContainerHelper extends ChangeNotifier {
 
   /// Initial nutrient units.
   final Map<Nutrient, Unit> _initialUnits = <Nutrient, Unit>{};
+
+  final Map<Nutrient, NutrientModifier> _modifiers =
+      <Nutrient, NutrientModifier>{};
+
+  final Map<Nutrient, NutrientModifier> _initialModifiers =
+      <Nutrient, NutrientModifier>{};
+
+  /// Nutrients whose loaded value comes from the manufacturer.
+  final Set<Nutrient> _fromManufacturer = <Nutrient>{};
 
   /// Nutrients added by the end-user.
   final Set<Nutrient> _added = <Nutrient>{};
@@ -174,6 +214,7 @@ class NutritionContainerHelper extends ChangeNotifier {
   bool _isNotRelevant(OrderedNutrient orderedNutrient) {
     final Nutrient nutrient = getNutrient(orderedNutrient)!;
     return getValue(nutrient) == null &&
+        getModifier(nutrient) == null &&
         (!orderedNutrient.displayInEditForm) &&
         (!_added.contains(nutrient));
   }
@@ -181,10 +222,14 @@ class NutritionContainerHelper extends ChangeNotifier {
   /// Returns the stored product nutrient's value.
   num? getValue(Nutrient nutrient) => _values[nutrient]?.value;
 
+  /// Returns true if the loaded value of [nutrient] comes from the manufacturer.
+  bool isFromManufacturer(Nutrient nutrient) =>
+      _fromManufacturer.contains(nutrient);
+
   /// Stores the end-user input when it differs from the loaded value.
   ///
-  /// Empty text and the editor's "-" (missing value) clear the value; any
-  /// other text that can't be parsed is ignored.
+  /// Empty text clears the value; any other text that can't be parsed is
+  /// ignored.
   void setNutrientValueText(
     Nutrient nutrient,
     String? text,
@@ -192,7 +237,7 @@ class NutritionContainerHelper extends ChangeNotifier {
   ) {
     num? value;
     final String trimmed = text?.trim() ?? '';
-    if (trimmed.isNotEmpty && trimmed != '-') {
+    if (trimmed.isNotEmpty) {
       value = numberFormat.tryParse(trimmed);
       if (value == null) {
         _edited.remove(nutrient);
@@ -216,31 +261,98 @@ class NutritionContainerHelper extends ChangeNotifier {
   void setServingText(String? text) =>
       servingSize = text?.trim().isNotEmpty == true ? text! : '';
 
-  /// Typical use-case: should we make the [Unit] button clickable?
-  bool isEditableWeight(Unit unit) => _nextWeightUnits[unit] != null;
-
-  /// Typical use-case: [Unit] button action.
-  void setNextWeightUnit(OrderedNutrient orderedNutrient) {
-    final Nutrient nutrient = orderedNutrient.nutrient!;
-    final Unit unit = getUnit(nutrient);
-    setNutrientUnit(nutrient, _nextWeightUnits[unit] ?? unit);
-  }
-
+  /// Returns the units the end-user can pick for [nutrient].
   List<Unit> getUnits(Nutrient nutrient) {
-    final List<Unit> units = <Unit>[Unit.G, Unit.MILLI_G, Unit.MICRO_G];
-
-    if (units.contains(getUnit(nutrient))) {
-      return units;
-    } else {
-      return <Unit>[];
-    }
+    const List<Unit> weights = <Unit>[Unit.G, Unit.MILLI_G, Unit.MICRO_G];
+    final Unit unit = getUnit(nutrient);
+    return weights.contains(unit) ? weights : <Unit>[unit];
   }
 
   /// Returns the nutrient [Unit].
   Unit getUnit(Nutrient nutrient) => _units[nutrient]!;
 
   /// Stores the nutrient [Unit].
-  void setNutrientUnit(Nutrient nutrient, Unit unit) => _units[nutrient] = unit;
+  void setNutrientUnit(Nutrient nutrient, Unit unit) {
+    _units[nutrient] = unit;
+    notifyListeners();
+  }
+
+  NutrientModifier? getModifier(Nutrient nutrient) => _modifiers[nutrient];
+
+  void setModifier(Nutrient nutrient, NutrientModifier? modifier) {
+    if (modifier == null) {
+      _modifiers.remove(nutrient);
+    } else {
+      _modifiers[nutrient] = modifier;
+    }
+    notifyListeners();
+  }
+
+  /// Returns the extracted value of [nutrient], formatted for the input field.
+  String? getExtractedValue(Nutrient nutrient, NumberFormat numberFormat) {
+    String? value = _getExtractedEntity(nutrient)?.value;
+    if (value == null || value == 'traces') {
+      return value;
+    }
+    if (getExtractedModifier(nutrient) != null) {
+      value = value.substring(1);
+    }
+    final num? number = NumberFormat().tryParse(value.trim());
+    return number == null ? null : numberFormat.format(number);
+  }
+
+  Unit? getExtractedUnit(Nutrient nutrient) =>
+      _getExtractedEntity(nutrient)?.unit;
+
+  /// Returns the extracted modifier of [nutrient], like "<" in "< 0.01".
+  NutrientModifier? getExtractedModifier(Nutrient nutrient) {
+    final NutrientModifier? modifier = NutrientModifier.fromValue(
+      _getExtractedEntity(nutrient)?.value,
+    );
+    return modifier == NutrientModifier.remove ? null : modifier;
+  }
+
+  RobotoffNutrientEntity? _getExtractedEntity(Nutrient nutrient) =>
+      _robotoffNutrientExtraction?.getNutrientEntity(
+        nutrient,
+        PerSize.oneHundredGrams,
+      );
+
+  /// Whether the extracted amount or modifier differs from [text].
+  bool isExtractedValueNew(
+    Nutrient nutrient,
+    String text,
+    NumberFormat numberFormat,
+  ) {
+    final String? value = getExtractedValue(nutrient, numberFormat);
+    if (value == null) {
+      return false;
+    }
+    if (getExtractedModifier(nutrient) != getModifier(nutrient)) {
+      return true;
+    }
+    final num? extracted = numberFormat.tryParse(value);
+    final num? current = numberFormat.tryParse(text.trim());
+    if (extracted == null || current == null) {
+      return value != text;
+    }
+    final double extractedG = convertWeightToG(
+      extracted.toDouble(),
+      getExtractedUnit(nutrient) ?? getUnit(nutrient),
+    )!;
+    final double currentG = convertWeightToG(
+      current.toDouble(),
+      getUnit(nutrient),
+    )!;
+    return (extractedG - currentG).abs() > extractedG.abs() * 1E-9;
+  }
+
+  static bool isValidValueText(String text, NumberFormat numberFormat) {
+    final String trimmed = text.trim();
+    return trimmed.isEmpty ||
+        trimmed == 'traces' ||
+        numberFormat.tryParse(trimmed) != null;
+  }
 
   /// To be used when an [OrderedNutrient] is added to the input list
   void add(OrderedNutrient orderedNutrient) =>
@@ -319,18 +431,47 @@ class NutritionContainerHelper extends ChangeNotifier {
     Unit.MICRO_G: 1E6,
   };
 
-  /// Loads the values and units of the packaging as sold nutrition.
+  /// Loads the values and units of the as sold nutrition.
   ///
   /// Needs nutrients to be loaded first.
   void _loadValues(Product product) {
     final Map<Nutrient, NutritionValue> nutritionValues = product
-        .getNutritionValues(_perSize);
-    final num? kCal = nutritionValues[Nutrient.energyKCal]?.value;
-    if (nutritionValues[Nutrient.energyKJ] == null && kCal != null) {
-      nutritionValues[Nutrient.energyKJ] = NutritionValue(
-        value: NutrimentsHelper.fromKCalToKJ(kCal.toDouble()).round(),
-        unit: Unit.KJ,
-      );
+        .getNutritionValues(
+          _perSize,
+          sources: ProductNutritionExtension.editorSources,
+        );
+    Map<Nutrient, NutritionValue> getSetValues(String source) =>
+        product.getNutritionValues(
+          _perSize,
+          sources: <String>[source],
+          withOldValues: false,
+        );
+    final Map<Nutrient, NutritionValue> packagingValues = getSetValues(
+      NutritionSetKey.sourcePackaging,
+    );
+    final Map<Nutrient, NutritionValue> manufacturerValues = getSetValues(
+      NutritionSetKey.sourceManufacturer,
+    );
+    for (final Map<Nutrient, NutritionValue> values
+        in <Map<Nutrient, NutritionValue>>[
+          packagingValues,
+          manufacturerValues,
+          nutritionValues,
+        ]) {
+      final num? kCal = values[Nutrient.energyKCal]?.value;
+      if (values[Nutrient.energyKJ] == null && kCal != null) {
+        values[Nutrient.energyKJ] = NutritionValue(
+          value: NutrimentsHelper.fromKCalToKJ(kCal.toDouble()).round(),
+          unit: Unit.KJ,
+        );
+      }
+    }
+    final Set<Nutrient> unspecified = product.getUnspecifiedNutrients(_perSize);
+    final NutritionValue? setKJ =
+        packagingValues[Nutrient.energyKJ] ??
+        manufacturerValues[Nutrient.energyKJ];
+    if (setKJ != null) {
+      nutritionValues[Nutrient.energyKJ] = setKJ;
     }
     for (final OrderedNutrient orderedNutrient in _nutrients) {
       final Nutrient nutrient = getNutrient(orderedNutrient)!;
@@ -338,10 +479,21 @@ class NutritionContainerHelper extends ChangeNotifier {
       final Unit unit = nutritionValue?.unit ?? nutrient.typicalUnit;
       _units[nutrient] = unit;
       _initialUnits[nutrient] = unit;
-      if (nutritionValue != null) {
+      if (unspecified.contains(nutrient)) {
+        _modifiers[nutrient] = NutrientModifier.remove;
+      } else if (nutritionValue != null) {
         _values[nutrient] = nutritionValue;
+        final NutrientModifier? modifier = nutritionValue.modifier;
+        if (modifier != null) {
+          _modifiers[nutrient] = modifier;
+        }
+        if (packagingValues[nutrient] == null &&
+            manufacturerValues[nutrient] != null) {
+          _fromManufacturer.add(nutrient);
+        }
       }
     }
+    _initialModifiers.addAll(_modifiers);
   }
 
   /// Returns true if the user edited something.
@@ -353,7 +505,8 @@ class NutritionContainerHelper extends ChangeNotifier {
       return true;
     }
     for (final Nutrient nutrient in _units.keys) {
-      if (_initialUnits[nutrient] != _units[nutrient]) {
+      if (_initialUnits[nutrient] != _units[nutrient] ||
+          _initialModifiers[nutrient] != _modifiers[nutrient]) {
         return true;
       }
     }
@@ -392,9 +545,11 @@ class NutritionContainerHelper extends ChangeNotifier {
     for (final OrderedNutrient orderedNutrient in _nutrients) {
       final Nutrient nutrient = getNutrient(orderedNutrient)!;
       final NutritionValue? loaded = _values[nutrient];
+      final bool fromManufacturer = _fromManufacturer.contains(nutrient);
       final String? edited = _edited[nutrient];
       final Unit unit = _units[nutrient]!;
-      if (perSizeChanged && loaded != null) {
+      final NutrientModifier? modifier = _modifiers[nutrient];
+      if (perSizeChanged && loaded != null && !fromManufacturer) {
         removedValues[nutrient] = NutritionValue(
           unit: _initialUnits[nutrient],
           valueString: '',
@@ -402,23 +557,51 @@ class NutritionContainerHelper extends ChangeNotifier {
       }
       if (!perSizeChanged &&
           edited == null &&
-          unit == _initialUnits[nutrient]) {
+          unit == _initialUnits[nutrient] &&
+          modifier == _initialModifiers[nutrient]) {
         continue;
       }
-      final String? valueString = edited ?? _getValueString(loaded);
+      if (modifier == NutrientModifier.remove) {
+        nutritionValues[nutrient] = NutritionValue(
+          unit: unit,
+          modifier: modifier,
+        );
+        continue;
+      }
+      // A manufacturer value is for its own per size only.
+      final NutritionValue? kept = perSizeChanged && fromManufacturer
+          ? null
+          : loaded;
+      final String? valueString = edited ?? _getValueString(kept);
       if (valueString == null ||
-          (valueString.isEmpty && (loaded == null || perSizeChanged))) {
+          (valueString.isEmpty &&
+              (kept == null || fromManufacturer || perSizeChanged))) {
         continue;
       }
       nutritionValues[nutrient] = NutritionValue(
         unit: unit,
         valueString: valueString,
-        modifier: edited == null ? loaded?.modifier : null,
+        modifier: modifier,
       );
     }
+    Set<Nutrient> getUnspecified(Map<Nutrient, NutrientModifier> modifiers) =>
+        <Nutrient>{
+          for (final MapEntry<Nutrient, NutrientModifier> entry
+              in modifiers.entries)
+            if (entry.value == NutrientModifier.remove) entry.key,
+        };
+    final Set<Nutrient> initialUnspecified = getUnspecified(_initialModifiers);
+    final Set<Nutrient> unspecified = getUnspecified(_modifiers);
+    // The server only replaces the list when it is sent.
+    final bool sendUnspecified = perSizeChanged
+        ? unspecified.isNotEmpty
+        : !setEquals(initialUnspecified, unspecified);
+    final bool clearInitialUnspecified =
+        perSizeChanged && initialUnspecified.isNotEmpty;
     NutritionSet getPackagingSet(
       PerSize perSize,
       Map<Nutrient, NutritionValue> packagingValues,
+      List<Nutrient>? unspecifiedNutrients,
     ) => NutritionSet(
       key: NutritionSetKey(
         source: NutritionSetKey.sourcePackaging,
@@ -426,12 +609,21 @@ class NutritionContainerHelper extends ChangeNotifier {
         perSize: perSize,
       ),
       nutritionValues: packagingValues,
+      unspecifiedNutrients: unspecifiedNutrients,
     );
     return <NutritionSet>[
-      if (removedValues.isNotEmpty)
-        getPackagingSet(_initialPerSize, removedValues),
-      if (nutritionValues.isNotEmpty)
-        getPackagingSet(_perSize, nutritionValues),
+      if (removedValues.isNotEmpty || clearInitialUnspecified)
+        getPackagingSet(
+          _initialPerSize,
+          removedValues,
+          clearInitialUnspecified ? <Nutrient>[] : null,
+        ),
+      if (nutritionValues.isNotEmpty || sendUnspecified)
+        getPackagingSet(
+          _perSize,
+          nutritionValues,
+          sendUnspecified ? unspecified.toList() : null,
+        ),
     ];
   }
 

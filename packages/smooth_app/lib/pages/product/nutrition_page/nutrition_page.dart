@@ -19,6 +19,7 @@ import 'package:smooth_app/pages/input/unfocus_field_when_tap_outside.dart';
 import 'package:smooth_app/pages/product/common/product_buttons.dart';
 import 'package:smooth_app/pages/product/edit_product_image_viewer.dart';
 import 'package:smooth_app/pages/product/may_exit_page_helper.dart';
+import 'package:smooth_app/pages/product/nutrition_page/nutrient_editor_page.dart';
 import 'package:smooth_app/pages/product/nutrition_page/widgets/nutrition_add_nutrient_button.dart';
 import 'package:smooth_app/pages/product/nutrition_page/widgets/nutrition_availability_container.dart';
 import 'package:smooth_app/pages/product/nutrition_page/widgets/nutrition_container_helper.dart';
@@ -54,7 +55,6 @@ class _NutritionPageLoadedState extends State<NutritionPageLoaded>
     with UpToDateMixin {
   final Map<Nutrient, TextEditingControllerWithHistory> _controllers =
       <Nutrient, TextEditingControllerWithHistory>{};
-  final GlobalKey<FormState> _formKey = GlobalKey<FormState>();
 
   late final TextEditingControllerWithHistory _servingController;
   late final NutritionContainerHelper _nutritionContainer;
@@ -127,7 +127,13 @@ class _NutritionPageLoadedState extends State<NutritionPageLoaded>
                       tooltip: ImageField.NUTRITION.getProductImageButtonText(
                         appLocalizations,
                       ),
-                      onPressed: () => _openProductImage(context),
+                      onPressed: () => openNutritionImage(
+                        context,
+                        upToDateProduct,
+                        isLoggedInMandatory: widget.isLoggedInMandatory,
+                        onToggle: () =>
+                            setState(() => _imageVisible = !_imageVisible),
+                      ),
                     ),
                 ],
               ),
@@ -142,9 +148,9 @@ class _NutritionPageLoadedState extends State<NutritionPageLoaded>
                   Expanded(
                     child: _NutritionPageBody(
                       servingController: _servingController,
-                      formKey: _formKey,
                       onNutrientChanged: _onChanged,
                       product: upToDateProduct,
+                      isLoggedInMandatory: widget.isLoggedInMandatory,
                     ),
                   ),
                 ],
@@ -159,25 +165,6 @@ class _NutritionPageLoadedState extends State<NutritionPageLoaded>
         ),
       ),
     );
-  }
-
-  void _openProductImage(BuildContext context) {
-    final Iterable<OpenFoodFactsLanguage> languages = getProductImageLanguages(
-      upToDateProduct,
-      ImageField.NUTRITION,
-    );
-
-    if (languages.isNotEmpty) {
-      setState(() {
-        _imageVisible = !_imageVisible;
-      });
-    } else {
-      ImageField.NUTRITION.openDetails(
-        context,
-        upToDateProduct,
-        widget.isLoggedInMandatory,
-      );
-    }
   }
 
   /// Returns `true` if any value differs with initial state.
@@ -195,12 +182,15 @@ class _NutritionPageLoadedState extends State<NutritionPageLoaded>
   }
 
   List<Product>? _getChangedProducts() {
-    if (!_formKey.currentState!.validate()) {
-      return null;
-    }
     for (final Nutrient nutrient in _controllers.keys) {
       final TextEditingControllerWithHistory controller =
           _controllers[nutrient]!;
+      if (!NutritionContainerHelper.isValidValueText(
+        controller.text,
+        _decimalNumberFormat,
+      )) {
+        return null;
+      }
       _nutritionContainer.setNutrientValueText(
         nutrient,
         controller.text,
@@ -295,69 +285,56 @@ class _NutritionPageLoadedState extends State<NutritionPageLoaded>
 
 class _NutritionPageBody extends StatefulWidget {
   const _NutritionPageBody({
-    required this.formKey,
     required this.servingController,
     required this.onNutrientChanged,
     required this.product,
+    required this.isLoggedInMandatory,
   });
 
-  final GlobalKey<FormState> formKey;
   final TextEditingControllerWithHistory servingController;
   final VoidCallback onNutrientChanged;
   final Product product;
+  final bool isLoggedInMandatory;
 
   @override
   State<_NutritionPageBody> createState() => _NutritionPageBodyState();
 }
 
 class _NutritionPageBodyState extends State<_NutritionPageBody> {
-  final Map<OrderedNutrient, FocusNode> _focusNodes =
-      <OrderedNutrient, FocusNode>{};
-
-  /// When a nutrient is added, ensure that the focus will be on it
+  /// When a nutrient is added, the editor opens on it.
   OrderedNutrient? _nutrientToHighlight;
 
   @override
   Widget build(BuildContext context) {
-    return Form(
-      key: widget.formKey,
-      child: Provider<Map<OrderedNutrient, FocusNode>>.value(
-        value: _focusNodes,
-        child: CustomScrollView(
-          slivers: <Widget>[
-            const NutritionAvailabilityContainer(),
-            Consumer<NutritionContainerHelper>(
-              builder:
-                  (
-                    BuildContext context,
-                    NutritionContainerHelper nutritionContainer,
-                    _,
-                  ) {
-                    final List<Widget> children;
-
-                    if (nutritionContainer.noNutritionData) {
-                      children = <Widget>[];
-                      for (final FocusNode node in _focusNodes.values) {
-                        node.dispose();
-                      }
-                      _focusNodes.clear();
-                    } else {
-                      children = <Widget>[
+    return CustomScrollView(
+      slivers: <Widget>[
+        const NutritionAvailabilityContainer(),
+        Consumer<NutritionContainerHelper>(
+          builder:
+              (
+                BuildContext context,
+                NutritionContainerHelper nutritionContainer,
+                _,
+              ) => MultiSliver(
+                children: nutritionContainer.noNutritionData
+                    ? <Widget>[]
+                    : <Widget>[
                         NutritionServingSize(
                           controller: widget.servingController,
                         ),
                         _nutritionDataWidgets(context, nutritionContainer),
-                      ];
-                    }
-
-                    return MultiSliver(children: children);
-                  },
-            ),
-          ],
+                      ],
+              ),
         ),
-      ),
+      ],
     );
   }
+
+  void _openEditor(OrderedNutrient orderedNutrient) => openNutrientEditor(
+    context,
+    orderedNutrient,
+    isLoggedInMandatory: widget.isLoggedInMandatory,
+  );
 
   Widget _nutritionDataWidgets(
     BuildContext context,
@@ -371,11 +348,6 @@ class _NutritionPageBodyState extends State<_NutritionPageBody> {
 
     final Iterable<OrderedNutrient> displayableNutrients = nutritionContainer
         .getDisplayableNutrients();
-    if (_focusNodes.length != displayableNutrients.length) {
-      for (final OrderedNutrient nutrient in displayableNutrients) {
-        _focusNodes[nutrient] ??= FocusNode();
-      }
-    }
 
     final NumberFormat decimalNumberFormat = context.watch<NumberFormat>();
 
@@ -398,11 +370,10 @@ class _NutritionPageBodyState extends State<_NutritionPageBody> {
           value: controllers[nutrient]!,
           child: NutrientRow(
             nutritionContainer: nutritionContainer,
-            decimalNumberFormat: decimalNumberFormat,
             orderedNutrient: orderedNutrient,
             position: i,
-            isLast: i == displayableNutrients.length - 1,
             highlighted: _nutrientToHighlight == orderedNutrient,
+            onEdit: () => _openEditor(orderedNutrient),
           ),
         ),
       );
@@ -416,11 +387,9 @@ class _NutritionPageBodyState extends State<_NutritionPageBody> {
       ),
     );
 
-    if (_nutrientToHighlight != null) {
-      final FocusNode focusNode = _focusNodes[_nutrientToHighlight]!;
-      onNextFrame(() {
-        return focusNode.requestFocus();
-      });
+    final OrderedNutrient? added = _nutrientToHighlight;
+    if (added != null) {
+      onNextFrame(() => _openEditor(added));
       _nutrientToHighlight = null;
     }
 
@@ -583,15 +552,19 @@ class _NutritionPageBodyState extends State<_NutritionPageBody> {
       ),
     );
   }
+}
 
-  @override
-  void dispose() {
-    for (final FocusNode node in _focusNodes.values) {
-      node.dispose();
-    }
-    _focusNodes.clear();
-
-    super.dispose();
+/// Toggles the nutrition photo, or opens the photo flow when there is none.
+void openNutritionImage(
+  BuildContext context,
+  Product product, {
+  required bool isLoggedInMandatory,
+  required VoidCallback onToggle,
+}) {
+  if (getProductImageLanguages(product, ImageField.NUTRITION).isNotEmpty) {
+    onToggle();
+  } else {
+    ImageField.NUTRITION.openDetails(context, product, isLoggedInMandatory);
   }
 }
 
