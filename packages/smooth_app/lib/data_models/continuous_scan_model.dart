@@ -273,9 +273,9 @@ class ContinuousScanModel with ChangeNotifier {
   ) async {
     if (_latestFoundBarcode != barcode) {
       _latestFoundBarcode = barcode;
-      await _daoProductList.push(productList, _latestFoundBarcode!);
-      await _daoProductList.push(_scanHistory, _latestFoundBarcode!);
-      await _daoProductList.push(_history, _latestFoundBarcode!);
+      await _daoProductList.push(productList, barcode);
+      await _daoProductList.push(_scanHistory, barcode);
+      await _daoProductList.push(_history, barcode);
       _daoProductList.localDatabase.notifyListeners();
     }
     _setBarcodeState(barcode, state);
