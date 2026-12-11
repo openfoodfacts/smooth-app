@@ -6,6 +6,8 @@ import 'package:sliver_tools/sliver_tools.dart';
 import 'package:smooth_app/data_models/preferences/user_preferences.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/generic_lib/widgets/smooth_back_button.dart';
+import 'package:smooth_app/helpers/analytics_helper.dart';
+import 'package:smooth_app/helpers/debounced_search_tracker.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/preferences/user_preferences_food.dart';
 import 'package:smooth_app/pages/preferences/user_preferences_page.dart';
@@ -182,6 +184,12 @@ class PreferencesRootState extends State<PreferencesRoot> {
   final ScrollController _scrollController = ScrollController();
   final FocusNode _focusNode = FocusNode();
 
+  /// Tracks what users look for in the settings, and how many settings match
+  /// (0 = something they didn't find), once they stopped typing.
+  final DebouncedSearchTracker _searchTracker = DebouncedSearchTracker(
+    searchCategory: AnalyticsHelper.settingsSearchCategory,
+  );
+
   @override
   void initState() {
     super.initState();
@@ -202,11 +210,17 @@ class PreferencesRootState extends State<PreferencesRoot> {
 
     List<PreferenceTile> tiles = <PreferenceTile>[];
     if (displayTiles) {
-      tiles = <PreferenceTile>[
+      final List<PreferenceTile> results = <PreferenceTile>[
         ...widget.searchTiles(context, searchController.query!),
         ...widget.searchFoodTiles(context, searchController.query!),
+      ];
+      _searchTracker.onSearch(searchController.query!, results.length);
+      tiles = <PreferenceTile>[
+        ...results,
         ...widget.getExternalSearchTiles(context),
       ];
+    } else {
+      _searchTracker.cancel();
     }
 
     final WidgetBuilder? header = widget.getHeader();
@@ -260,6 +274,7 @@ class PreferencesRootState extends State<PreferencesRoot> {
 
   @override
   void dispose() {
+    _searchTracker.cancel();
     _scrollController.dispose();
     _focusNode.dispose();
     super.dispose();
