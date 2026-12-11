@@ -19,6 +19,10 @@ class AppSettingsRoot extends PreferencesRoot {
   const AppSettingsRoot({required super.title});
 
   @override
+  String? titleText(BuildContext context) =>
+      AppLocalizations.of(context).myPreferences_settings_title;
+
+  @override
   String get actionName => 'Opened app_settings_page';
 
   @override

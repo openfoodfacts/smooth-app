@@ -1554,6 +1554,18 @@ abstract class AppLocalizations {
   /// **'Reset your food preferences?'**
   String get confirmResetPreferences;
 
+  /// Message of the bottom sheet asking if the food preferences should really be reset
+  ///
+  /// In en, this message translates to:
+  /// **'All your choices will go back to their default importance.'**
+  String get confirmResetPreferences_message;
+
+  /// Button of the bottom sheet asking if the food preferences should really be reset: close it without resetting
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my preferences'**
+  String get confirmResetPreferences_keep;
+
   /// When you press this button, all products (in list or category) are sorted according to your preferences.
   ///
   /// In en, this message translates to:
@@ -1943,6 +1955,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It looks like you didn\'t input anything. Do you really want to leave this page?'**
   String get new_product_leave_message;
+
+  /// Button in the 'Leave this page?' bottom sheet of the 'add new product' page, to leave the page.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this page'**
+  String get new_product_leave_confirm_button;
+
+  /// Button in the 'Leave this page?' bottom sheet of the 'add new product' page, to stay on the page.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get new_product_leave_keep_editing_button;
 
   /// Please keep it short, like less than 100 characters. Explanatory text of the dialog when the user searched for an unknown barcode.
   ///
@@ -6000,6 +6024,12 @@ abstract class AppLocalizations {
   /// **'Unselect photo'**
   String get edit_photo_unselect_button_label;
 
+  /// Button of the bottom sheet asking to confirm that a photo should be unselected: close it without unselecting
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the photo'**
+  String get confirm_keep_photo;
+
   /// Edit 'select existing image' button label
   ///
   /// In en, this message translates to:
@@ -6355,6 +6385,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You\'re about to clear your entire history: are you sure you want to continue?'**
   String get confirm_clear;
+
+  /// Button of the bottom sheet asking to confirm the removal of products from a list: close it without removing anything
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the products'**
+  String get confirm_keep_products;
 
   /// No description provided for @alert_clear_selected_user_list.
   ///
@@ -7105,6 +7141,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Do you want to stop that task ASAP?'**
   String get background_task_question_stop;
+
+  /// Button in the bottom sheet of a pending contribution: close the sheet without changing anything.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the task'**
+  String get background_task_keep_button;
+
+  /// Button in the bottom sheet of a pending contribution that failed too many times: reset its failures so that it is tried again.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry the task'**
+  String get background_task_retry_button;
+
+  /// Button in the bottom sheet of a pending contribution: stop and remove the task as soon as possible.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop the task'**
+  String get background_task_stop_button;
 
   /// No description provided for @feed_back.
   ///
@@ -10623,6 +10677,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open external link'**
   String get folksonomy_action_external_link_title;
+
+  /// Label of the action on a folksonomy entry that opens Nutri-Patrol (the moderation tool) to report a problem with it
+  ///
+  /// In en, this message translates to:
+  /// **'Report an issue'**
+  String get folksonomy_action_report;
 
   /// Warning about the 'open external link' action on a folksonomy entry
   ///

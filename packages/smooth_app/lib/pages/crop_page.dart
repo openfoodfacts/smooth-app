@@ -458,10 +458,10 @@ class _CropPageState extends State<CropPage> {
       sequenceNumber,
     );
 
-    setState(() => _progress = appLocalizations.crop_page_action_server);
     if (!mounted) {
       return null;
     }
+    setState(() => _progress = appLocalizations.crop_page_action_server);
     return widget.cropHelper.process(
       context: context,
       controller: _controller,
@@ -480,6 +480,9 @@ class _CropPageState extends State<CropPage> {
       context,
       isLoggedInMandatory: widget.isLoggedInMandatory,
     )) {
+      return null;
+    }
+    if (!mounted) {
       return null;
     }
 

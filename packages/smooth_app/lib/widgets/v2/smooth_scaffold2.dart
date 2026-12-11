@@ -39,6 +39,12 @@ class _SmoothScaffold2State extends State<SmoothScaffold2> {
   final ScrollController _controller = ScrollController();
 
   @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final EdgeInsets viewPadding = MediaQuery.viewPaddingOf(context);
 
