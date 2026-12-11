@@ -1956,6 +1956,18 @@ abstract class AppLocalizations {
   /// **'It looks like you didn\'t input anything. Do you really want to leave this page?'**
   String get new_product_leave_message;
 
+  /// Button in the 'Leave this page?' bottom sheet of the 'add new product' page, to leave the page.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this page'**
+  String get new_product_leave_confirm_button;
+
+  /// Button in the 'Leave this page?' bottom sheet of the 'add new product' page, to stay on the page.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get new_product_leave_keep_editing_button;
+
   /// Please keep it short, like less than 100 characters. Explanatory text of the dialog when the user searched for an unknown barcode.
   ///
   /// In en, this message translates to:
