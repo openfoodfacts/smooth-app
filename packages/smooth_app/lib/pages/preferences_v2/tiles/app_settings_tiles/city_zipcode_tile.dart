@@ -60,62 +60,89 @@ class CityZipcodeTile extends PreferenceTile {
       text: initialZipcode ?? '',
     );
 
-    final bool? saved = await showDialog<bool>(
+    String? errorMessage;
+
+    await showDialog<void>(
       context: context,
       builder: (BuildContext dialogContext) {
-        return AlertDialog(
-          title: Text(title),
-          content: SingleChildScrollView(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: <Widget>[
-                Text(
-                  appLocalizations
-                      .preferences_app_settings_city_zipcode_on_device_notice,
-                  style: Theme.of(dialogContext).textTheme.bodySmall,
+        return StatefulBuilder(
+          builder: (BuildContext context, StateSetter setState) {
+            return AlertDialog(
+              title: Text(title),
+              content: SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    Text(
+                      appLocalizations
+                          .preferences_app_settings_city_zipcode_on_device_notice,
+                      style: Theme.of(dialogContext).textTheme.bodySmall,
+                    ),
+                    const SizedBox(height: MEDIUM_SPACE),
+                    TextField(
+                      controller: cityController,
+                      decoration: InputDecoration(
+                        labelText: appLocalizations
+                            .preferences_app_settings_city_label,
+                        border: const OutlineInputBorder(),
+                      ),
+                      textInputAction: TextInputAction.next,
+                    ),
+                    const SizedBox(height: MEDIUM_SPACE),
+                    TextField(
+                      controller: zipcodeController,
+                      decoration: InputDecoration(
+                        labelText: appLocalizations
+                            .preferences_app_settings_zipcode_label,
+                        border: const OutlineInputBorder(),
+                      ),
+                      textInputAction: TextInputAction.done,
+                    ),
+                    if (errorMessage != null) ...<Widget>[
+                      const SizedBox(height: SMALL_SPACE),
+                      Text(
+                        errorMessage!,
+                        style: Theme.of(dialogContext).textTheme.bodySmall
+                            ?.copyWith(
+                              color: Theme.of(dialogContext).colorScheme.error,
+                            ),
+                      ),
+                    ],
+                  ],
                 ),
-                const SizedBox(height: MEDIUM_SPACE),
-                TextField(
-                  controller: cityController,
-                  decoration: InputDecoration(
-                    labelText:
-                        appLocalizations.preferences_app_settings_city_label,
-                    border: const OutlineInputBorder(),
-                  ),
-                  textInputAction: TextInputAction.next,
+              ),
+              actions: <Widget>[
+                TextButton(
+                  onPressed: () => Navigator.of(dialogContext).pop(),
+                  child: Text(appLocalizations.cancel),
                 ),
-                const SizedBox(height: MEDIUM_SPACE),
-                TextField(
-                  controller: zipcodeController,
-                  decoration: InputDecoration(
-                    labelText:
-                        appLocalizations.preferences_app_settings_zipcode_label,
-                    border: const OutlineInputBorder(),
-                  ),
-                  textInputAction: TextInputAction.done,
+                TextButton(
+                  onPressed: () async {
+                    try {
+                      await userPreferences.setUserCity(cityController.text);
+                      await userPreferences.setUserZipcode(
+                        zipcodeController.text,
+                      );
+                      if (dialogContext.mounted) {
+                        Navigator.of(dialogContext).pop();
+                      }
+                    } catch (e) {
+                      if (dialogContext.mounted) {
+                        setState(() {
+                          errorMessage = e.toString();
+                        });
+                      }
+                    }
+                  },
+                  child: Text(appLocalizations.save),
                 ),
               ],
-            ),
-          ),
-          actions: <Widget>[
-            TextButton(
-              onPressed: () => Navigator.of(dialogContext).pop(false),
-              child: Text(appLocalizations.cancel),
-            ),
-            TextButton(
-              onPressed: () => Navigator.of(dialogContext).pop(true),
-              child: Text(appLocalizations.save),
-            ),
-          ],
+            );
+          },
         );
       },
     );
-
-    if (saved == true) {
-      await userPreferences.setUserCity(cityController.text);
-      await userPreferences.setUserZipcode(zipcodeController.text);
-    }
 
     cityController.dispose();
     zipcodeController.dispose();
