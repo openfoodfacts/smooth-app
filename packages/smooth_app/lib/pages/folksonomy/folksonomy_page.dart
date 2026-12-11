@@ -50,6 +50,12 @@ class _FolksonomyContentState extends State<_FolksonomyContent> {
   final List<ProductTag> _tags = <ProductTag>[];
 
   @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final AppLocalizations appLocalizations = AppLocalizations.of(context);
 
