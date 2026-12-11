@@ -557,6 +557,14 @@
   "@confirmResetPreferences": {
     "description": "Pop up title: Reassuring if the food preferences should really be reset"
   },
+  "confirmResetPreferences_message": "All your choices will go back to their default importance.",
+  "@confirmResetPreferences_message": {
+    "description": "Message of the bottom sheet asking if the food preferences should really be reset"
+  },
+  "confirmResetPreferences_keep": "Keep my preferences",
+  "@confirmResetPreferences_keep": {
+    "description": "Button of the bottom sheet asking if the food preferences should really be reset: close it without resetting"
+  },
   "myPersonalizedRanking": "Mijn persoonlijke ranglijst",
   "@myPersonalizedRanking": {
     "description": "When you press this button, all products (in list or category) are sorted according to your preferences."
@@ -757,6 +765,14 @@
   "new_product_leave_message": "Het lijkt erop dat je niets hebt ingevoerd. Wil je deze pagina echt verlaten?",
   "@new_product_leave_message": {
     "description": "Alert dialog message when a user landed on the 'add new product' page, didn't input anything and tried to leave the page."
+  },
+  "new_product_leave_confirm_button": "Leave this page",
+  "@new_product_leave_confirm_button": {
+    "description": "Button in the 'Leave this page?' bottom sheet of the 'add new product' page, to leave the page."
+  },
+  "new_product_leave_keep_editing_button": "Keep editing",
+  "@new_product_leave_keep_editing_button": {
+    "description": "Button in the 'Leave this page?' bottom sheet of the 'add new product' page, to stay on the page."
   },
   "new_product_dialog_description": "Neem foto's van de verpakking om dit product toe te voegen aan onze gemeenschappelijke database",
   "@new_product_dialog_description": {
@@ -3126,6 +3142,10 @@
   "@edit_photo_unselect_button_label": {
     "description": "Edit 'unselect photo' button label"
   },
+  "confirm_keep_photo": "Keep the photo",
+  "@confirm_keep_photo": {
+    "description": "Button of the bottom sheet asking to confirm that a photo should be unselected: close it without unselecting"
+  },
   "edit_photo_select_existing_button_label": "Selecteer een bestaande afbeelding",
   "@edit_photo_select_existing_button_label": {
     "description": "Edit 'select existing image' button label"
@@ -3343,6 +3363,10 @@
   "confirm_clear": "Je staat op het punt je hele geschiedenis te wissen: weet je zeker dat je wilt doorgaan?",
   "@confirm_clear": {
     "description": "Asking about whether to clear the history list or not"
+  },
+  "confirm_keep_products": "Keep the products",
+  "@confirm_keep_products": {
+    "description": "Button of the bottom sheet asking to confirm the removal of products from a list: close it without removing anything"
   },
   "alert_clear_selected_user_list": "U staat op het punt geselecteerde items in uw geschiedenis te wissen",
   "confirm_clear_selected_user_list": "Weet je zeker dat je door wilt gaan?",
@@ -3848,6 +3872,18 @@
   "background_task_run_not_started": "nog niet gestart",
   "background_task_run_to_be_deleted": "wordt verwijderd",
   "background_task_question_stop": "Wil je die taak ASAP stoppen?",
+  "background_task_keep_button": "Keep the task",
+  "@background_task_keep_button": {
+    "description": "Button in the bottom sheet of a pending contribution: close the sheet without changing anything."
+  },
+  "background_task_retry_button": "Retry the task",
+  "@background_task_retry_button": {
+    "description": "Button in the bottom sheet of a pending contribution that failed too many times: reset its failures so that it is tried again."
+  },
+  "background_task_stop_button": "Stop the task",
+  "@background_task_stop_button": {
+    "description": "Button in the bottom sheet of a pending contribution: stop and remove the task as soon as possible."
+  },
   "feed_back": "Feedback",
   "undo": "Ongedaan maken",
   "copy_email_to_clip_board": "E-mailadres kopiëren naar klembord",
@@ -4162,7 +4198,7 @@
   "@currency_name_bzd": {
     "description": "Name of the BZD currency, shown in the currency selector"
   },
-  "currency_name_cad": "Canadian dollar",
+  "currency_name_cad": "Canadese dollar",
   "@currency_name_cad": {
     "description": "Name of the CAD currency, shown in the currency selector"
   },
@@ -5515,6 +5551,10 @@
   "folksonomy_action_external_link_title": "Externe link openen",
   "@folksonomy_action_external_link_title": {
     "description": "Label of the 'open external link' action on a folksonomy entry"
+  },
+  "folksonomy_action_report": "Report an issue",
+  "@folksonomy_action_report": {
+    "description": "Label of the action on a folksonomy entry that opens Nutri-Patrol (the moderation tool) to report a problem with it"
   },
   "folksonomy_action_external_link_warning": "Externe links kunnen onveilig zijn. Wilt u deze echt bezoeken?",
   "@folksonomy_action_external_link_warning": {
