@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:smooth_app/background/background_task.dart';
+import 'package:smooth_app/background/non_retryable_background_task_exception.dart';
 import 'package:smooth_app/database/dao_product.dart';
 import 'package:smooth_app/database/local_database.dart';
 import 'package:smooth_app/generic_lib/duration_constants.dart';
@@ -42,9 +43,12 @@ abstract class BackgroundTaskBarcode extends BackgroundTask {
   ];
 
   static bool isBarcodeToBeIgnored(
-    String barcode,
+    String? barcode,
     BuildContext? context,
   ) {
+    if (barcode == null || barcode.trim().isEmpty) {
+      return true;
+    }
     final bool result = _forbiddenProducts.contains(barcode);
     if (result && context != null) {
       final AppLocalizations appLocalizations = AppLocalizations.of(context);
@@ -76,13 +80,18 @@ abstract class BackgroundTaskBarcode extends BackgroundTask {
   @override
   Future<void> execute(LocalDatabase localDatabase) async {
     bool exception = false;
+    bool nonRetryableException = false;
     try {
       await upload(localDatabase);
+    } on NonRetryableBackgroundTaskException {
+      exception = true;
+      nonRetryableException = true;
+      rethrow;
     } catch (e) {
       exception = true;
       rethrow;
     } finally {
-      if (refreshAfterException || !exception) {
+      if (!nonRetryableException && (refreshAfterException || !exception)) {
         await _downloadAndRefresh(localDatabase);
       }
     }
