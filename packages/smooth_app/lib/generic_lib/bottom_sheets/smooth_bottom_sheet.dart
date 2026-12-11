@@ -49,11 +49,13 @@ Future<T?> showSmoothModalSheetForTextField<T>({
   required WidgetBuilder bodyBuilder,
   double? minHeight,
   double? maxHeight,
+  bool? useRootNavigator,
 }) {
   return showSmoothModalSheet<T>(
     context: context,
     minHeight: minHeight,
     maxHeight: maxHeight,
+    useRootNavigator: useRootNavigator,
     builder: (BuildContext context) => SizedBox(
       width: double.infinity,
       child: ClipRRect(
