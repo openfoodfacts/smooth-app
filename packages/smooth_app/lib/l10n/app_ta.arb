@@ -766,6 +766,14 @@
   "@new_product_leave_message": {
     "description": "Alert dialog message when a user landed on the 'add new product' page, didn't input anything and tried to leave the page."
   },
+  "new_product_leave_confirm_button": "Leave this page",
+  "@new_product_leave_confirm_button": {
+    "description": "Button in the 'Leave this page?' bottom sheet of the 'add new product' page, to leave the page."
+  },
+  "new_product_leave_keep_editing_button": "Keep editing",
+  "@new_product_leave_keep_editing_button": {
+    "description": "Button in the 'Leave this page?' bottom sheet of the 'add new product' page, to stay on the page."
+  },
   "new_product_dialog_description": "இந்த தயாரிப்பை எங்கள் பொதுவான தரவுத்தளத்தில் சேர்க்க, பேக்கேஜிங்கின் புகைப்படங்களை எடுக்கவும்.",
   "@new_product_dialog_description": {
     "description": "Please keep it short, like less than 100 characters. Explanatory text of the dialog when the user searched for an unknown barcode."
@@ -5543,6 +5551,10 @@
   "folksonomy_action_external_link_title": "வெளிப்புற இணைப்பைத் திற",
   "@folksonomy_action_external_link_title": {
     "description": "Label of the 'open external link' action on a folksonomy entry"
+  },
+  "folksonomy_action_report": "Report an issue",
+  "@folksonomy_action_report": {
+    "description": "Label of the action on a folksonomy entry that opens Nutri-Patrol (the moderation tool) to report a problem with it"
   },
   "folksonomy_action_external_link_warning": "வெளிப்புற இணைப்புகள் பாதுகாப்பற்றதாக இருக்கலாம். நீங்கள் உண்மையிலேயே அதைப் பார்வையிட விரும்புகிறீர்களா?",
   "@folksonomy_action_external_link_warning": {
