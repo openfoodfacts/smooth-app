@@ -296,6 +296,10 @@ class ContinuousScanModel with ChangeNotifier {
       _latestScannedBarcode = null;
     }
 
+    if (barcode == _latestFoundBarcode) {
+      _latestFoundBarcode = null;
+    }
+
     notifyListeners();
   }
 
