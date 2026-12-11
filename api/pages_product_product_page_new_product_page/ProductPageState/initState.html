@@ -77,13 +77,13 @@ or on the widget used to configure this object (i.e., <a href="https://api.flutt
 change state, for example a <a href="https://pub.dev/documentation/listen/1.0.1/listen/ChangeNotifier-class.html">ChangeNotifier</a> or <a href="https://api.flutter.dev/flutter/dart-async/Stream-class.html">Stream</a>, or some
 other object to which one can subscribe to receive notifications, then
 be sure to subscribe and unsubscribe properly in <a href="../../pages_product_product_page_new_product_page/ProductPageState/initState.html">initState</a>,
-<a href="https://api.flutter.dev/flutter/widgets/State/didUpdateWidget.html">didUpdateWidget</a>, and <a href="../../data_models_up_to_date_mixin/UpToDateMixin/dispose.html">dispose</a>:</p>
+<a href="https://api.flutter.dev/flutter/widgets/State/didUpdateWidget.html">didUpdateWidget</a>, and <a href="../../pages_product_product_page_new_product_page/ProductPageState/dispose.html">dispose</a>:</p>
 <ul>
 <li>In <a href="../../pages_product_product_page_new_product_page/ProductPageState/initState.html">initState</a>, subscribe to the object.</li>
 <li>In <a href="https://api.flutter.dev/flutter/widgets/State/didUpdateWidget.html">didUpdateWidget</a> unsubscribe from the old object and subscribe
 to the new one if the updated widget configuration requires
 replacing the object.</li>
-<li>In <a href="../../data_models_up_to_date_mixin/UpToDateMixin/dispose.html">dispose</a>, unsubscribe from the object.</li>
+<li>In <a href="../../pages_product_product_page_new_product_page/ProductPageState/dispose.html">dispose</a>, unsubscribe from the object.</li>
 </ul>
 <p>You should not use <a href="https://api.flutter.dev/flutter/widgets/BuildContext/dependOnInheritedWidgetOfExactType.html">BuildContext.dependOnInheritedWidgetOfExactType</a> from this
 method. However, <a href="https://pub.dev/documentation/matomo_tracker/6.1.1/matomo_tracker/TraceableClientMixin/didChangeDependencies.html">didChangeDependencies</a> will be called immediately
