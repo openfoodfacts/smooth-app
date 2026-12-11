@@ -151,8 +151,8 @@ class CityZipcodeTile extends PreferenceTile {
                                       errorMessage = null;
                                     });
                                     try {
-                                      await userPreferences.setUserCity(city);
-                                      await userPreferences.setUserZipcode(
+                                      await userPreferences.setUserLocation(
+                                        city,
                                         zipcode,
                                       );
                                       if (sheetContext.mounted) {

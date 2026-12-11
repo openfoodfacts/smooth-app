@@ -88,6 +88,8 @@ class UserPreferences extends ChangeNotifier {
   static const String _LOCAL_LOCATION_FILE = 'user_location.json';
   String? _userCity;
   String? _userZipcode;
+  Future<void> _localLocationWriteQueue = Future<void>.value();
+  int _localLocationWriteCounter = 0;
   static const String _TAG_LAST_VISITED_ONBOARDING_PAGE =
       'lastVisitedOnboardingPage';
   static const String _TAG_PREFIX_FLAG = 'FLAG_PREFIX_';
@@ -428,42 +430,55 @@ class UserPreferences extends ChangeNotifier {
     }
   }
 
-  Future<void> _saveLocalLocation(String? city, String? zipcode) async {
-    final File file = await _getLocalLocationFile();
-    if (city == null && zipcode == null) {
-      if (file.existsSync()) {
-        file.deleteSync();
+  Future<void> _saveLocalLocation(String? city, String? zipcode) {
+    final Future<void> next = _localLocationWriteQueue.then((_) async {
+      final File file = await _getLocalLocationFile();
+      if (city == null && zipcode == null) {
+        if (file.existsSync()) {
+          file.deleteSync();
+        }
+      } else {
+        final int writeId = ++_localLocationWriteCounter;
+        final File tempFile = File('${file.path}.$writeId.tmp');
+        try {
+          await tempFile.writeAsString(
+            jsonEncode(<String, String?>{'city': city, 'zipcode': zipcode}),
+            flush: true,
+          );
+          await tempFile.rename(file.path);
+        } catch (_) {
+          if (tempFile.existsSync()) {
+            tempFile.deleteSync();
+          }
+          rethrow;
+        }
       }
-    } else {
-      final File tempFile = File('${file.path}.tmp');
-      await tempFile.writeAsString(
-        jsonEncode(<String, String?>{'city': city, 'zipcode': zipcode}),
-        flush: true,
-      );
-      await tempFile.rename(file.path);
-    }
-    _userCity = city;
-    _userZipcode = zipcode;
-    notifyListeners();
+      _userCity = city;
+      _userZipcode = zipcode;
+      notifyListeners();
+    });
+    _localLocationWriteQueue = next.catchError((Object _) {});
+    return next;
   }
 
-  Future<void> setUserCity(String? city) async {
-    final String? trimmed = city?.trim();
-    final String? normalized = (trimmed == null || trimmed.isEmpty)
-        ? null
-        : trimmed;
-    await _saveLocalLocation(normalized, _userZipcode);
+  String? _normalizeLocationValue(String? value) {
+    final String? trimmed = value?.trim();
+    return (trimmed == null || trimmed.isEmpty) ? null : trimmed;
   }
+
+  Future<void> setUserLocation(String? city, String? zipcode) =>
+      _saveLocalLocation(
+        _normalizeLocationValue(city),
+        _normalizeLocationValue(zipcode),
+      );
+
+  Future<void> setUserCity(String? city) =>
+      _saveLocalLocation(_normalizeLocationValue(city), _userZipcode);
 
   String? get userCity => _userCity;
 
-  Future<void> setUserZipcode(String? zipcode) async {
-    final String? trimmed = zipcode?.trim();
-    final String? normalized = (trimmed == null || trimmed.isEmpty)
-        ? null
-        : trimmed;
-    await _saveLocalLocation(_userCity, normalized);
-  }
+  Future<void> setUserZipcode(String? zipcode) =>
+      _saveLocalLocation(_userCity, _normalizeLocationValue(zipcode));
 
   String? get userZipcode => _userZipcode;
 
