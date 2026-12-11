@@ -61,83 +61,120 @@ class CityZipcodeTile extends PreferenceTile {
     );
 
     String? errorMessage;
+    bool isSaving = false;
 
-    await showDialog<void>(
+    await showModalBottomSheet<void>(
       context: context,
-      builder: (BuildContext dialogContext) {
+      isScrollControlled: true,
+      builder: (BuildContext sheetContext) {
         return StatefulBuilder(
           builder: (BuildContext context, StateSetter setState) {
-            return AlertDialog(
-              title: Text(title),
-              content: SingleChildScrollView(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: <Widget>[
-                    Text(
-                      appLocalizations
-                          .preferences_app_settings_city_zipcode_on_device_notice,
-                      style: Theme.of(dialogContext).textTheme.bodySmall,
-                    ),
-                    const SizedBox(height: MEDIUM_SPACE),
-                    TextField(
-                      controller: cityController,
-                      decoration: InputDecoration(
-                        labelText: appLocalizations
-                            .preferences_app_settings_city_label,
-                        border: const OutlineInputBorder(),
+            return SafeArea(
+              child: Padding(
+                padding: EdgeInsets.only(
+                  left: LARGE_SPACE,
+                  right: LARGE_SPACE,
+                  top: LARGE_SPACE,
+                  bottom:
+                      MediaQuery.viewInsetsOf(sheetContext).bottom +
+                      LARGE_SPACE,
+                ),
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(
+                        title,
+                        style: Theme.of(sheetContext).textTheme.titleLarge,
                       ),
-                      textInputAction: TextInputAction.next,
-                    ),
-                    const SizedBox(height: MEDIUM_SPACE),
-                    TextField(
-                      controller: zipcodeController,
-                      decoration: InputDecoration(
-                        labelText: appLocalizations
-                            .preferences_app_settings_zipcode_label,
-                        border: const OutlineInputBorder(),
-                      ),
-                      textInputAction: TextInputAction.done,
-                    ),
-                    if (errorMessage != null) ...<Widget>[
                       const SizedBox(height: SMALL_SPACE),
                       Text(
-                        errorMessage!,
-                        style: Theme.of(dialogContext).textTheme.bodySmall
-                            ?.copyWith(
-                              color: Theme.of(dialogContext).colorScheme.error,
-                            ),
+                        appLocalizations
+                            .preferences_app_settings_city_zipcode_on_device_notice,
+                        style: Theme.of(sheetContext).textTheme.bodySmall,
+                      ),
+                      const SizedBox(height: MEDIUM_SPACE),
+                      TextField(
+                        controller: cityController,
+                        enabled: !isSaving,
+                        decoration: InputDecoration(
+                          labelText: appLocalizations
+                              .preferences_app_settings_city_label,
+                          border: const OutlineInputBorder(),
+                        ),
+                        textInputAction: TextInputAction.next,
+                      ),
+                      const SizedBox(height: MEDIUM_SPACE),
+                      TextField(
+                        controller: zipcodeController,
+                        enabled: !isSaving,
+                        decoration: InputDecoration(
+                          labelText: appLocalizations
+                              .preferences_app_settings_zipcode_label,
+                          border: const OutlineInputBorder(),
+                        ),
+                        textInputAction: TextInputAction.done,
+                      ),
+                      if (errorMessage != null) ...<Widget>[
+                        const SizedBox(height: SMALL_SPACE),
+                        Text(
+                          errorMessage!,
+                          style: Theme.of(sheetContext).textTheme.bodySmall
+                              ?.copyWith(
+                                color: Theme.of(
+                                  sheetContext,
+                                ).colorScheme.error,
+                              ),
+                        ),
+                      ],
+                      const SizedBox(height: MEDIUM_SPACE),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: <Widget>[
+                          TextButton(
+                            onPressed: isSaving
+                                ? null
+                                : () => Navigator.of(sheetContext).pop(),
+                            child: Text(appLocalizations.cancel),
+                          ),
+                          const SizedBox(width: SMALL_SPACE),
+                          ElevatedButton(
+                            onPressed: isSaving
+                                ? null
+                                : () async {
+                                    final String city = cityController.text;
+                                    final String zipcode =
+                                        zipcodeController.text;
+                                    setState(() {
+                                      isSaving = true;
+                                      errorMessage = null;
+                                    });
+                                    try {
+                                      await userPreferences.setUserCity(city);
+                                      await userPreferences.setUserZipcode(
+                                        zipcode,
+                                      );
+                                      if (sheetContext.mounted) {
+                                        Navigator.of(sheetContext).pop();
+                                      }
+                                    } catch (e) {
+                                      if (sheetContext.mounted) {
+                                        setState(() {
+                                          isSaving = false;
+                                          errorMessage = e.toString();
+                                        });
+                                      }
+                                    }
+                                  },
+                            child: Text(appLocalizations.save),
+                          ),
+                        ],
                       ),
                     ],
-                  ],
+                  ),
                 ),
               ),
-              actions: <Widget>[
-                TextButton(
-                  onPressed: () => Navigator.of(dialogContext).pop(),
-                  child: Text(appLocalizations.cancel),
-                ),
-                TextButton(
-                  onPressed: () async {
-                    try {
-                      await userPreferences.setUserCity(cityController.text);
-                      await userPreferences.setUserZipcode(
-                        zipcodeController.text,
-                      );
-                      if (dialogContext.mounted) {
-                        Navigator.of(dialogContext).pop();
-                      }
-                    } catch (e) {
-                      if (dialogContext.mounted) {
-                        setState(() {
-                          errorMessage = e.toString();
-                        });
-                      }
-                    }
-                  },
-                  child: Text(appLocalizations.save),
-                ),
-              ],
             );
           },
         );

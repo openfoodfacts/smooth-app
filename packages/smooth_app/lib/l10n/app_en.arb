@@ -6792,7 +6792,7 @@
   "@preferences_app_settings_city_zipcode_title": {
     "description": "Title for the preference tile allowing the user to store their city and zipcode on device"
   },
-  "preferences_app_settings_city_zipcode_subtitle_empty": "Not set (stored strictly on device)",
+  "preferences_app_settings_city_zipcode_subtitle_empty": "Not set",
   "@preferences_app_settings_city_zipcode_subtitle_empty": {
     "description": "Subtitle shown when no city or zipcode is stored"
   },
@@ -6804,7 +6804,7 @@
   "@preferences_app_settings_zipcode_label": {
     "description": "Label for the zipcode text field in app settings"
   },
-  "preferences_app_settings_city_zipcode_on_device_notice": "This information is stored strictly on your device for now and is not sent to Open Food Facts servers.",
+  "preferences_app_settings_city_zipcode_on_device_notice": "Used to help refine local features such as nearby store search. This information is stored strictly on your device for now and is not sent to Open Food Facts servers.",
   "@preferences_app_settings_city_zipcode_on_device_notice": {
     "description": "Privacy notice explaining that city and zipcode are stored only on the user's device"
   }

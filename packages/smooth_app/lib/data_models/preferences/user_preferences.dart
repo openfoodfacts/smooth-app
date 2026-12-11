@@ -435,10 +435,12 @@ class UserPreferences extends ChangeNotifier {
         file.deleteSync();
       }
     } else {
-      await file.writeAsString(
+      final File tempFile = File('${file.path}.tmp');
+      await tempFile.writeAsString(
         jsonEncode(<String, String?>{'city': city, 'zipcode': zipcode}),
         flush: true,
       );
+      await tempFile.rename(file.path);
     }
     _userCity = city;
     _userZipcode = zipcode;

@@ -12322,7 +12322,7 @@ abstract class AppLocalizations {
   /// Subtitle shown when no city or zipcode is stored
   ///
   /// In en, this message translates to:
-  /// **'Not set (stored strictly on device)'**
+  /// **'Not set'**
   String get preferences_app_settings_city_zipcode_subtitle_empty;
 
   /// Label for the city text field in app settings
@@ -12340,7 +12340,7 @@ abstract class AppLocalizations {
   /// Privacy notice explaining that city and zipcode are stored only on the user's device
   ///
   /// In en, this message translates to:
-  /// **'This information is stored strictly on your device for now and is not sent to Open Food Facts servers.'**
+  /// **'Used to help refine local features such as nearby store search. This information is stored strictly on your device for now and is not sent to Open Food Facts servers.'**
   String get preferences_app_settings_city_zipcode_on_device_notice;
 }
 
