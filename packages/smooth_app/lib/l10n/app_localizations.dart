@@ -1956,6 +1956,18 @@ abstract class AppLocalizations {
   /// **'It looks like you didn\'t input anything. Do you really want to leave this page?'**
   String get new_product_leave_message;
 
+  /// Button in the 'Leave this page?' bottom sheet of the 'add new product' page, to leave the page.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this page'**
+  String get new_product_leave_confirm_button;
+
+  /// Button in the 'Leave this page?' bottom sheet of the 'add new product' page, to stay on the page.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get new_product_leave_keep_editing_button;
+
   /// Please keep it short, like less than 100 characters. Explanatory text of the dialog when the user searched for an unknown barcode.
   ///
   /// In en, this message translates to:
@@ -10665,6 +10677,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open external link'**
   String get folksonomy_action_external_link_title;
+
+  /// Label of the action on a folksonomy entry that opens Nutri-Patrol (the moderation tool) to report a problem with it
+  ///
+  /// In en, this message translates to:
+  /// **'Report an issue'**
+  String get folksonomy_action_report;
 
   /// Warning about the 'open external link' action on a folksonomy entry
   ///
