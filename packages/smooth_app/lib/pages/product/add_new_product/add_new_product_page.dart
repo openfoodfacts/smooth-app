@@ -9,6 +9,7 @@ import 'package:smooth_app/data_models/product_list.dart';
 import 'package:smooth_app/data_models/up_to_date_mixin.dart';
 import 'package:smooth_app/database/dao_product_list.dart';
 import 'package:smooth_app/database/local_database.dart';
+import 'package:smooth_app/generic_lib/bottom_sheets/smooth_bottom_sheet.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/generic_lib/dialogs/smooth_alert_dialog.dart';
 import 'package:smooth_app/generic_lib/duration_constants.dart';
@@ -209,28 +210,22 @@ class _AddNewProductPageState extends State<AddNewProductPage>
     if (_isPopulated) {
       return true;
     }
-    final bool? leaveThePage = await showDialog<bool>(
+    final SmoothColorsThemeExtension extension = context
+        .extension<SmoothColorsThemeExtension>();
+    final bool? leaveThePage = await showSmoothAlertModalSheet<bool>(
       context: context,
-      builder: (BuildContext context) => SmoothAlertDialog(
-        title: appLocalizations.new_product_leave_title,
-        actionsAxis: Axis.vertical,
-        body: Padding(
-          padding: const EdgeInsetsDirectional.only(
-            bottom: MEDIUM_SPACE,
-            start: MEDIUM_SPACE,
-            end: MEDIUM_SPACE,
-          ),
-          child: Text(appLocalizations.new_product_leave_message),
-        ),
-        positiveAction: SmoothActionButton(
-          text: appLocalizations.yes,
-          onPressed: () => Navigator.of(context).pop(true),
-        ),
-        negativeAction: SmoothActionButton(
-          text: appLocalizations.cancel,
-          onPressed: () => Navigator.of(context).pop(false),
-        ),
-      ),
+      title: appLocalizations.new_product_leave_title,
+      message: Text(appLocalizations.new_product_leave_message),
+      type: SmoothModalSheetType.error,
+      actionLabels: <String>[
+        appLocalizations.new_product_leave_keep_editing_button,
+        appLocalizations.new_product_leave_confirm_button,
+      ],
+      actionIcons: <Widget>[
+        Icon(Icons.edit_rounded, color: extension.success),
+        Icon(Icons.cancel_rounded, color: extension.error),
+      ],
+      actionValues: <bool>[false, true],
     );
     if (leaveThePage == true) {
       AnalyticsHelper.trackProductEvent(
@@ -597,22 +592,22 @@ class _AddNewProductPageState extends State<AddNewProductPage>
         forceIconData: Icons.filter_2,
         disabled: !_categoryEditor.isPopulated(upToDateProduct),
       ),
-      Row(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: <Widget>[
-          AddNewProductScoreIcon(
-            iconUrl: attribute?.iconUrl,
-            defaultIconUrl: ProductDialogHelper.unknownSvgNova,
-          ),
-          Expanded(
-            child: AddNewProductTitle(
-              attribute?.descriptionShort ??
-                  appLocalizations.new_product_desc_nova_unknown,
-              maxLines: 5,
-            ),
-          ),
-        ],
+      // Same layout as the Nutri-Score and Green-Score sections:
+      // centered badge, then its description.
+      Center(
+        child: AddNewProductScoreIcon(
+          iconUrl: attribute?.iconUrl,
+          defaultIconUrl: ProductDialogHelper.unknownSvgNova,
+        ),
+      ),
+      const SizedBox(height: SMALL_SPACE),
+      Center(
+        child: AddNewProductTitle(
+          attribute?.descriptionShort ??
+              appLocalizations.new_product_desc_nova_unknown,
+          maxLines: 5,
+          textAlign: TextAlign.center,
+        ),
       ),
     ];
   }
@@ -727,7 +722,7 @@ class _AddNewProductPageState extends State<AddNewProductPage>
         language: ProductQuery.getLanguage(),
         isLoggedInMandatory: widget.isLoggedInMandatory,
       );
-      if (cropParameters != null) {
+      if (cropParameters != null && mounted) {
         setState(() => ++_otherCount);
       }
     },

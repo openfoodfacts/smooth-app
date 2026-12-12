@@ -55,6 +55,12 @@ class _UserPreferencesFoodPageState extends State<UserPreferencesFoodPage>
   String get actionName => 'Opened user_preferences_food_page';
 
   @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final UserPreferences userPreferences = context.watch<UserPreferences>();
 
@@ -121,7 +127,6 @@ class _UserPreferencesFoodPageState extends State<UserPreferencesFoodPage>
       spaceBehindStatusBar: false,
       appBar: SmoothAppBar(
         title: Text(appBarTitle, maxLines: 2),
-        actions: abstractUserPreferences.getActions(),
       ),
       body: ListView(controller: _controller, children: children),
     );

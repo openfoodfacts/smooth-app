@@ -97,6 +97,12 @@ class _ProductListPageState extends State<ProductListPage>
   }
 
   @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final LocalDatabase localDatabase = context.watch<LocalDatabase>();
     final DaoProductList daoProductList = DaoProductList(localDatabase);
@@ -150,7 +156,7 @@ class _ProductListPageState extends State<ProductListPage>
                     localDatabase: localDatabase,
                     context: context,
                   );
-              if (differentProductList != null) {
+              if (differentProductList != null && mounted) {
                 setState(() => productList = differentProductList);
               }
             },
@@ -306,15 +312,12 @@ class _ProductListPageState extends State<ProductListPage>
     );
   }
 
-  double _computeModalInitHeight(BuildContext context) {
-    if (context.isSmallDevice()) {
-      return 0.7;
-    } else if (context.isSmartphoneDevice()) {
-      return 0.55;
-    } else {
-      return 0.45;
-    }
-  }
+  double _computeModalInitHeight(BuildContext context) =>
+      switch (SmoothResponsive(context).deviceType) {
+        DeviceType.small => 0.7,
+        DeviceType.smartphone => 0.55,
+        DeviceType.tablet || DeviceType.large => 0.45,
+      };
 
   Widget _buildItem(
     bool dismissible,
@@ -414,7 +417,10 @@ class _ProductListPageState extends State<ProductListPage>
                           _selectedBarcodes.add(barcode);
                         }
                         await DaoProductList(localDatabase).put(productList);
-                        setState(() {});
+                        // The snackbar may outlive this page.
+                        if (mounted) {
+                          setState(() {});
+                        }
                       },
                     ),
             ),

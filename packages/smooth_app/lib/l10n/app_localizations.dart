@@ -1554,6 +1554,18 @@ abstract class AppLocalizations {
   /// **'Reset your food preferences?'**
   String get confirmResetPreferences;
 
+  /// Message of the bottom sheet asking if the food preferences should really be reset
+  ///
+  /// In en, this message translates to:
+  /// **'All your choices will go back to their default importance.'**
+  String get confirmResetPreferences_message;
+
+  /// Button of the bottom sheet asking if the food preferences should really be reset: close it without resetting
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my preferences'**
+  String get confirmResetPreferences_keep;
+
   /// When you press this button, all products (in list or category) are sorted according to your preferences.
   ///
   /// In en, this message translates to:
@@ -1943,6 +1955,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It looks like you didn\'t input anything. Do you really want to leave this page?'**
   String get new_product_leave_message;
+
+  /// Button in the 'Leave this page?' bottom sheet of the 'add new product' page, to leave the page.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave this page'**
+  String get new_product_leave_confirm_button;
+
+  /// Button in the 'Leave this page?' bottom sheet of the 'add new product' page, to stay on the page.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep editing'**
+  String get new_product_leave_keep_editing_button;
 
   /// Please keep it short, like less than 100 characters. Explanatory text of the dialog when the user searched for an unknown barcode.
   ///
@@ -6000,6 +6024,12 @@ abstract class AppLocalizations {
   /// **'Unselect photo'**
   String get edit_photo_unselect_button_label;
 
+  /// Button of the bottom sheet asking to confirm that a photo should be unselected: close it without unselecting
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the photo'**
+  String get confirm_keep_photo;
+
   /// Edit 'select existing image' button label
   ///
   /// In en, this message translates to:
@@ -6355,6 +6385,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You\'re about to clear your entire history: are you sure you want to continue?'**
   String get confirm_clear;
+
+  /// Button of the bottom sheet asking to confirm the removal of products from a list: close it without removing anything
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the products'**
+  String get confirm_keep_products;
 
   /// No description provided for @alert_clear_selected_user_list.
   ///
@@ -7105,6 +7141,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Do you want to stop that task ASAP?'**
   String get background_task_question_stop;
+
+  /// Button in the bottom sheet of a pending contribution: close the sheet without changing anything.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep the task'**
+  String get background_task_keep_button;
+
+  /// Button in the bottom sheet of a pending contribution that failed too many times: reset its failures so that it is tried again.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry the task'**
+  String get background_task_retry_button;
+
+  /// Button in the bottom sheet of a pending contribution: stop and remove the task as soon as possible.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop the task'**
+  String get background_task_stop_button;
 
   /// No description provided for @feed_back.
   ///
@@ -10016,24 +10070,6 @@ abstract class AppLocalizations {
   /// **'Details of this photo'**
   String get photo_viewer_details_button_accessibility_label;
 
-  /// Tooltip of the button that opens the full size photo, to zoom in on it
-  ///
-  /// In en, this message translates to:
-  /// **'Zoom in on the full size photo'**
-  String get photo_viewer_zoom_button;
-
-  /// Tooltip of the button on the full size photo page that copies the URL of the full size photo to the clipboard
-  ///
-  /// In en, this message translates to:
-  /// **'Copy the photo URL'**
-  String get photo_viewer_copy_url;
-
-  /// Snackbar message shown after copying the URL of the full size photo to the clipboard
-  ///
-  /// In en, this message translates to:
-  /// **'Photo URL copied to the clipboard!'**
-  String get photo_viewer_url_copied;
-
   /// Title of the photo details dialog
   ///
   /// In en, this message translates to:
@@ -10641,6 +10677,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Open external link'**
   String get folksonomy_action_external_link_title;
+
+  /// Label of the action on a folksonomy entry that opens Nutri-Patrol (the moderation tool) to report a problem with it
+  ///
+  /// In en, this message translates to:
+  /// **'Report an issue'**
+  String get folksonomy_action_report;
 
   /// Warning about the 'open external link' action on a folksonomy entry
   ///
@@ -11398,6 +11440,12 @@ abstract class AppLocalizations {
   /// **'Product list import'**
   String get preferences_dev_mode_product_list_import_title;
 
+  /// Title for enabling the new home page feature
+  ///
+  /// In en, this message translates to:
+  /// **'Enable new Home Page'**
+  String get preferences_dev_mode_new_home_page_title;
+
   /// Title for scores and methodologies card in FAQ
   ///
   /// In en, this message translates to:
@@ -11415,6 +11463,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Discover the main changes to the methodology'**
   String get preferences_faq_nutriscore_v2_subtitle;
+
+  /// Subtitle for Traffic Lights in FAQ
+  ///
+  /// In en, this message translates to:
+  /// **'Discover the UK FSA methodology'**
+  String get preferences_faq_traffic_lights_subtitle;
 
   /// Title for discover the project card in FAQ
   ///

@@ -269,6 +269,7 @@ class _ProductPriceAddPageState extends State<ProductPriceAddPage>
   @override
   void dispose() {
     _willPopScope2Controller.dispose();
+    _scrollController.dispose();
     super.dispose();
   }
 
