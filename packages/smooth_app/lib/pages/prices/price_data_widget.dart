@@ -36,6 +36,7 @@ class PriceDataWidget extends StatelessWidget {
 
     final DateTime purchased = price.date.toLocal();
     final DateTime created = price.created.toLocal();
+    final String? locationLabel = _getLocationLabel();
 
     return DefaultTextStyle.merge(
       style: TextStyle(color: extension.primaryBlack, fontSize: 15.0),
@@ -85,9 +86,7 @@ class PriceDataWidget extends StatelessWidget {
                   Expanded(
                     child: PriceDataEntry(
                       icon: const icons.Shop(size: 20.0),
-                      label:
-                          price.location?.name ??
-                          appLocalizations.prices_entry_shop_not_found,
+                      label: _getShopName(appLocalizations),
                       labelPadding: const EdgeInsetsDirectional.only(
                         bottom: 2.5,
                       ),
@@ -99,14 +98,15 @@ class PriceDataWidget extends StatelessWidget {
               Row(
                 children: <Widget>[
                   Expanded(
-                    child: PriceDataEntry(
-                      icon: const icons.Location(size: 19.44),
-                      label:
-                          '${price.location?.city}, ${price.location?.country ?? ''}',
-                      labelPadding: const EdgeInsetsDirectional.only(
-                        bottom: 2.5,
-                      ),
-                    ),
+                    child: locationLabel == null
+                        ? EMPTY_WIDGET
+                        : PriceDataEntry(
+                            icon: const icons.Location(size: 19.44),
+                            label: locationLabel,
+                            labelPadding: const EdgeInsetsDirectional.only(
+                              bottom: 2.5,
+                            ),
+                          ),
                   ),
                   SmoothRoundMenuButton(onPressed: showOptionsMenu),
                 ],
@@ -116,5 +116,31 @@ class PriceDataWidget extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  String _getShopName(AppLocalizations appLocalizations) {
+    final Location? location = price.location;
+    if (location != null && location.locationType == LocationType.online) {
+      final String? websiteUrl = location.websiteUrl?.trim();
+      if (websiteUrl != null && websiteUrl.isNotEmpty) {
+        final String? host = Uri.tryParse(websiteUrl)?.host;
+        if (host != null && host.isNotEmpty) {
+          return host;
+        }
+        return websiteUrl;
+      }
+    }
+    return location?.name ?? appLocalizations.prices_entry_shop_not_found;
+  }
+
+  String? _getLocationLabel() {
+    final Location? location = price.location;
+    final String? city = location?.city?.trim();
+    final String? country = location?.country?.trim();
+    final List<String> parts = <String>[
+      if (city != null && city.isNotEmpty) city,
+      if (country != null && country.isNotEmpty) country,
+    ];
+    return parts.isEmpty ? null : parts.join(', ');
   }
 }
