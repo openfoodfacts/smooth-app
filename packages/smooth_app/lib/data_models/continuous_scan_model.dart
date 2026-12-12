@@ -26,10 +26,22 @@ enum ScannedProductState {
 }
 
 class ContinuousScanModel with ChangeNotifier {
-  ContinuousScanModel();
+  ContinuousScanModel({
+    @visibleForTesting
+    Future<FetchedProduct> Function(String barcode)? queryBarcode,
+    @visibleForTesting DaoProduct? daoProduct,
+    @visibleForTesting DaoProductList? daoProductList,
+  }) : _queryBarcodeOverride = queryBarcode,
+       _daoProductOverride = daoProduct,
+       _daoProductListOverride = daoProductList;
+
+  final Future<FetchedProduct> Function(String barcode)? _queryBarcodeOverride;
+  final DaoProduct? _daoProductOverride;
+  final DaoProductList? _daoProductListOverride;
 
   final Map<String, ScannedProductState> _states =
       <String, ScannedProductState>{};
+  final Map<String, String> _barcodeAliases = <String, String>{};
   final List<String> _barcodes = <String>[];
   final ProductList _productList = ProductList.scanSession();
   final ProductList _scanHistory = ProductList.scanHistory();
@@ -64,8 +76,9 @@ class ContinuousScanModel with ChangeNotifier {
 
   Future<ContinuousScanModel?> load(LocalDatabase localDatabase) async {
     try {
-      _daoProduct = DaoProduct(localDatabase);
-      _daoProductList = DaoProductList(localDatabase);
+      _daoProduct = _daoProductOverride ?? DaoProduct(localDatabase);
+      _daoProductList =
+          _daoProductListOverride ?? DaoProductList(localDatabase);
 
       if (!await _refresh()) {
         return null;
@@ -83,6 +96,7 @@ class ContinuousScanModel with ChangeNotifier {
       _latestFoundBarcode = null;
       _barcodes.clear();
       _states.clear();
+      _barcodeAliases.clear();
       _latestScannedBarcode = null;
       await refreshProductList();
       for (final String barcode in _productList.barcodes) {
@@ -118,6 +132,7 @@ class ContinuousScanModel with ChangeNotifier {
     if (code.length < 4) {
       return false;
     }
+    code = _barcodeAliases[code] ?? code;
 
     if (_latestScannedBarcode == code || _barcodes.contains(code)) {
       lastConsultedBarcode = code;
@@ -139,7 +154,10 @@ class ContinuousScanModel with ChangeNotifier {
 
   Future<void> retryBarcodeFetch(String barcode) async {
     _setBarcodeState(barcode, ScannedProductState.LOADING);
-    await _updateBarcode(barcode);
+    await _fetchAndUpdateBarcode(
+      barcode,
+      foundState: ScannedProductState.FOUND,
+    );
   }
 
   Future<bool> _addBarcode(String barcode) async {
@@ -162,7 +180,10 @@ class ContinuousScanModel with ChangeNotifier {
       _barcodes.add(barcode);
       _addProduct(barcode, state);
       if (state == ScannedProductState.CACHED) {
-        _updateBarcode(barcode);
+        _fetchAndUpdateBarcode(
+          barcode,
+          foundState: ScannedProductState.FOUND,
+        );
       }
       lastConsultedBarcode = barcode;
       return true;
@@ -173,7 +194,10 @@ class ContinuousScanModel with ChangeNotifier {
   Future<void> _cacheOrLoadBarcode(String barcode) async {
     final bool cached = await _cachedBarcode(barcode);
     if (!cached) {
-      _loadBarcode(barcode);
+      await _fetchAndUpdateBarcode(
+        barcode,
+        foundState: ScannedProductState.FOUND,
+      );
     }
   }
 
@@ -186,12 +210,16 @@ class ContinuousScanModel with ChangeNotifier {
           barcode,
         ).timeout(SnackBarDuration.long);
         if (fetchedProduct.product != null) {
+          final String resolvedBarcode = await _reconcileBarcode(
+            barcode,
+            fetchedProduct.product!.barcode,
+          );
           if (fetchedProduct.isValid) {
-            _addProduct(barcode, ScannedProductState.CACHED);
+            await _addProduct(resolvedBarcode, ScannedProductState.CACHED);
             return true;
           } else {
             _setBarcodeState(
-              barcode,
+              resolvedBarcode,
               ScannedProductState.FOUND_BUT_CONSIDERED_AS_NOT_FOUND,
             );
             return true;
@@ -201,40 +229,62 @@ class ContinuousScanModel with ChangeNotifier {
         // We tried to load the product from the server,
         // but it was taking more than 5 seconds.
         // So we'll just show the already cached product.
-        _addProduct(barcode, ScannedProductState.CACHED);
+        await _addProduct(barcode, ScannedProductState.CACHED);
         return true;
       }
-      _addProduct(barcode, ScannedProductState.CACHED);
+      await _addProduct(barcode, ScannedProductState.CACHED);
       return true;
     }
     return false;
   }
 
   Future<FetchedProduct> _queryBarcode(String barcode) async =>
+      (_queryBarcodeOverride ?? _defaultQueryBarcode)(barcode);
+
+  Future<FetchedProduct> _defaultQueryBarcode(String barcode) =>
       BarcodeProductQuery(
         barcode: barcode,
         daoProduct: _daoProduct,
         isScanned: true,
       ).getFetchedProduct();
 
-  Future<void> _loadBarcode(String barcode) async {
+  Future<void> _fetchAndUpdateBarcode(
+    String barcode, {
+    required ScannedProductState foundState,
+  }) async {
     final FetchedProduct fetchedProduct = await _queryBarcode(barcode);
+    await _handleFetchedProduct(
+      barcode,
+      fetchedProduct,
+      foundState: foundState,
+    );
+  }
+
+  Future<void> _handleFetchedProduct(
+    String scannedBarcode,
+    FetchedProduct fetchedProduct, {
+    required ScannedProductState foundState,
+  }) async {
     switch (fetchedProduct.status) {
       case FetchedProductStatus.ok:
+        final String resolvedBarcode = await _reconcileBarcode(
+          scannedBarcode,
+          fetchedProduct.product?.barcode,
+        );
         if (fetchedProduct.isValid) {
-          _addProduct(barcode, ScannedProductState.FOUND);
+          await _addProduct(resolvedBarcode, foundState);
         } else {
           _setBarcodeState(
-            barcode,
+            resolvedBarcode,
             ScannedProductState.FOUND_BUT_CONSIDERED_AS_NOT_FOUND,
           );
         }
         return;
       case FetchedProductStatus.internetNotFound:
-        _setBarcodeState(barcode, ScannedProductState.NOT_FOUND);
+        _setBarcodeState(scannedBarcode, ScannedProductState.NOT_FOUND);
         return;
       case FetchedProductStatus.internetError:
-        _setBarcodeState(barcode, ScannedProductState.ERROR_INTERNET);
+        _setBarcodeState(scannedBarcode, ScannedProductState.ERROR_INTERNET);
         return;
       case FetchedProductStatus.userCancelled:
         // we do nothing
@@ -242,29 +292,43 @@ class ContinuousScanModel with ChangeNotifier {
     }
   }
 
-  Future<void> _updateBarcode(String barcode) async {
-    final FetchedProduct fetchedProduct = await _queryBarcode(barcode);
-    switch (fetchedProduct.status) {
-      case FetchedProductStatus.ok:
-        if (fetchedProduct.isValid) {
-          _addProduct(barcode, ScannedProductState.FOUND);
-        } else {
-          _setBarcodeState(
-            barcode,
-            ScannedProductState.FOUND_BUT_CONSIDERED_AS_NOT_FOUND,
-          );
-        }
-        return;
-      case FetchedProductStatus.internetNotFound:
-        _setBarcodeState(barcode, ScannedProductState.NOT_FOUND);
-        return;
-      case FetchedProductStatus.internetError:
-        _setBarcodeState(barcode, ScannedProductState.ERROR_INTERNET);
-        return;
-      case FetchedProductStatus.userCancelled:
-        // we do nothing
-        return;
+  /// Replaces [scannedBarcode] with [returnedBarcode] when the server resolves
+  /// a scanned string (e.g. GS1 Data Matrix or Digital Link) to a canonical
+  /// product barcode.
+  Future<String> _reconcileBarcode(
+    String scannedBarcode,
+    String? returnedBarcode,
+  ) async {
+    if (returnedBarcode == null ||
+        returnedBarcode.isEmpty ||
+        returnedBarcode == scannedBarcode) {
+      return scannedBarcode;
     }
+    _barcodeAliases[scannedBarcode] = returnedBarcode;
+    final ScannedProductState? previousState = _states.remove(scannedBarcode);
+    final int scannedIndex = _barcodes.indexOf(scannedBarcode);
+    if (scannedIndex >= 0) {
+      if (_barcodes.contains(returnedBarcode)) {
+        _barcodes.removeAt(scannedIndex);
+        _barcodes.remove(returnedBarcode);
+        _barcodes.add(returnedBarcode);
+      } else {
+        _barcodes[scannedIndex] = returnedBarcode;
+      }
+      _states[returnedBarcode] ??= previousState ?? ScannedProductState.LOADING;
+    }
+    if (_latestScannedBarcode == scannedBarcode) {
+      _latestScannedBarcode = returnedBarcode;
+    }
+    if (_latestConsultedBarcode == scannedBarcode) {
+      _latestConsultedBarcode = returnedBarcode;
+    }
+    if (_productList.remove(scannedBarcode)) {
+      await _daoProductList.set(_productList, scannedBarcode, false);
+    }
+    await _daoProductList.set(_scanHistory, scannedBarcode, false);
+    await _daoProductList.set(_history, scannedBarcode, false);
+    return returnedBarcode;
   }
 
   Future<void> _addProduct(
