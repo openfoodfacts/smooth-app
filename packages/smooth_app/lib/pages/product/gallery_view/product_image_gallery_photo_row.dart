@@ -220,7 +220,7 @@ class _ImageGalleryPhotoRowState extends State<ImageGalleryPhotoRow> {
         pictureSource: UserPictureSource.SELECT,
       );
 
-      if (file != null) {
+      if (file != null && mounted) {
         setState(() => _temporaryFile = file);
       }
     }
@@ -240,7 +240,7 @@ class _ImageGalleryPhotoRowState extends State<ImageGalleryPhotoRow> {
       transientFile: transientFile,
     );
 
-    if (file != null) {
+    if (file != null && mounted) {
       setState(() => _temporaryFile = file);
     }
   }
