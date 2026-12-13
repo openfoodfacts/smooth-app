@@ -112,8 +112,7 @@ Widget build(BuildContext context) {
   final Color color = titleBackgroundColor ?? getHeaderColor(context);
 
   return Semantics(
-    label: title,
-    excludeSemantics: true,
+    container: true,
     child: Column(
       children: &lt;Widget&gt;[
         if (banner != null) SmoothCardWithRoundedHeaderBanner(child: banner!),
