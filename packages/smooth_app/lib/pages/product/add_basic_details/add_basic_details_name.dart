@@ -12,6 +12,7 @@ import 'package:smooth_app/generic_lib/widgets/languages_selector.dart';
 import 'package:smooth_app/generic_lib/widgets/smooth_card.dart';
 import 'package:smooth_app/generic_lib/widgets/smooth_text_form_field.dart';
 import 'package:smooth_app/helpers/paint_helper.dart';
+import 'package:smooth_app/helpers/product_latest_language_helper.dart';
 import 'package:smooth_app/helpers/provider_helper.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/input/debounced_text_editing_controller.dart';
@@ -48,6 +49,9 @@ class AddProductNameInputWidget extends StatefulWidget {
 class _AddProductNameInputWidgetState extends State<AddProductNameInputWidget> {
   final Map<OpenFoodFactsLanguage, DebouncedTextEditingController>
   _controllers = <OpenFoodFactsLanguage, DebouncedTextEditingController>{};
+  final Map<OpenFoodFactsLanguage, FocusNode> _focusNodes =
+      <OpenFoodFactsLanguage, FocusNode>{};
+  OpenFoodFactsLanguage? _pendingFocusLanguage;
 
   static const int MIN_COLLAPSED_COUNT = 3;
 
@@ -103,7 +107,36 @@ class _AddProductNameInputWidgetState extends State<AddProductNameInputWidget> {
                                   }),
                           );
                         }
+                        _focusNodes.putIfAbsent(
+                          productName.language,
+                          FocusNode.new,
+                        );
                       }
+                    }
+                    if (value.addedLanguages.length >
+                            (oldValue?.addedLanguages.length ?? 0) &&
+                        value.addedLanguages.isNotEmpty) {
+                      _pendingFocusLanguage = value.addedLanguages.last;
+                      WidgetsBinding.instance.addPostFrameCallback((_) {
+                        if (!mounted || _pendingFocusLanguage == null) {
+                          return;
+                        }
+                        final OpenFoodFactsLanguage target =
+                            _pendingFocusLanguage!;
+                        _pendingFocusLanguage = null;
+                        final FocusNode? focusNode = _focusNodes[target];
+                        if (focusNode == null) {
+                          return;
+                        }
+                        focusNode.requestFocus();
+                        if (focusNode.context != null) {
+                          Scrollable.ensureVisible(
+                            focusNode.context!,
+                            alignment: 0.5,
+                            duration: SmoothAnimationsDuration.short,
+                          );
+                        }
+                      });
                     }
                   },
               child:
@@ -151,6 +184,10 @@ class _AddProductNameInputWidgetState extends State<AddProductNameInputWidget> {
                                       productName: productName,
                                       controller:
                                           _controllers[productName.language]!,
+                                      focusNode: _focusNodes.putIfAbsent(
+                                        productName.language,
+                                        FocusNode.new,
+                                      ),
                                       onShowImagePreview: () {
                                         widget.onShowImagePreview(
                                           ImageField.FRONT,
@@ -174,6 +211,10 @@ class _AddProductNameInputWidgetState extends State<AddProductNameInputWidget> {
                                         productName: productName,
                                         controller:
                                             _controllers[productName.language]!,
+                                        focusNode: _focusNodes.putIfAbsent(
+                                          productName.language,
+                                          FocusNode.new,
+                                        ),
                                         onShowImagePreview: () {
                                           widget.onShowImagePreview(
                                             ImageField.FRONT,
@@ -207,6 +248,10 @@ class _AddProductNameInputWidgetState extends State<AddProductNameInputWidget> {
       controller.dispose();
     }
     _controllers.clear();
+    for (final FocusNode focusNode in _focusNodes.values) {
+      focusNode.dispose();
+    }
+    _focusNodes.clear();
     super.dispose();
   }
 }
@@ -254,11 +299,13 @@ class _ProductNameInputWidget extends StatefulWidget {
   const _ProductNameInputWidget({
     required this.productName,
     required this.controller,
+    required this.focusNode,
     required this.onShowImagePreview,
   });
 
   final _EditingProductName productName;
   final TextEditingController controller;
+  final FocusNode focusNode;
   final VoidCallback onShowImagePreview;
 
   @override
@@ -328,6 +375,7 @@ class _ProductNameInputWidgetState extends State<_ProductNameInputWidget> {
                 Expanded(
                   child: SmoothTextFormField(
                     controller: widget.controller,
+                    focusNode: widget.focusNode,
                     type: TextFieldTypes.PLAIN_TEXT,
                     textCapitalization: TextCapitalization.sentences,
                     hintText:
@@ -748,11 +796,14 @@ class ProductNameEditorProvider
     extends ValueNotifier<_ProductNameEditorProviderState> {
   ProductNameEditorProvider() : super(_ProductNameEditorProviderState.init());
 
+  String? _barcode;
+
   void loadLanguages({
     required Product product,
     ImageField? imageField,
     OpenFoodFactsLanguage? userLanguage,
   }) {
+    _barcode = product.barcode;
     final Map<OpenFoodFactsLanguage, String> localizedNames =
         <OpenFoodFactsLanguage, String>{};
     final List<_EditingProductName> productNames = <_EditingProductName>[];
@@ -878,6 +929,7 @@ class ProductNameEditorProvider
   }
 
   void addLanguage(OpenFoodFactsLanguage language) {
+    ProductLatestLanguageHelper.set(_barcode, language);
     final List<_EditingProductName> productNames =
         List<_EditingProductName>.from(value.productNames);
     productNames.add(
@@ -898,6 +950,7 @@ class ProductNameEditorProvider
   }
 
   void onNameChanged(OpenFoodFactsLanguage language, String name) {
+    ProductLatestLanguageHelper.set(_barcode, language);
     final List<_EditingProductName> productNames = value.productNames;
     final int index = productNames.indexWhere(
       (_EditingProductName productName) => productName.language == language,
@@ -917,6 +970,7 @@ class ProductNameEditorProvider
   }
 
   void changeDefaultLanguage(OpenFoodFactsLanguage language) {
+    ProductLatestLanguageHelper.set(_barcode, language);
     final List<_EditingProductName> languages = <_EditingProductName>[];
 
     for (final _EditingProductName productName in value.productNames) {

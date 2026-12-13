@@ -13,6 +13,7 @@ import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/generic_lib/loading_dialog.dart';
 import 'package:smooth_app/helpers/analytics_helper.dart';
 import 'package:smooth_app/helpers/product_cards_helper.dart';
+import 'package:smooth_app/helpers/product_latest_language_helper.dart';
 import 'package:smooth_app/helpers/ui_helpers.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/input/unfocus_field_when_tap_outside.dart';
@@ -73,6 +74,9 @@ class _EditOcrPageState extends State<EditOcrPage> with UpToDateMixin {
       selectedImages: upToDateProduct.selectedImages,
       imageField: _helper.getImageField(),
       productLanguage: upToDateProduct.lang,
+      preferredLanguage: ProductLatestLanguageHelper.get(
+        upToDateProduct.barcode,
+      ),
     );
     _multilingualHelper.addListener(_onValueChanged);
   }
