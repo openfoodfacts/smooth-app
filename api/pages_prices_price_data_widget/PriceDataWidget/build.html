@@ -117,6 +117,7 @@ Widget build(BuildContext context) {
 
   final DateTime purchased = price.date.toLocal();
   final DateTime created = price.created.toLocal();
+  final String? locationLabel = _getLocationLabel();
 
   return DefaultTextStyle.merge(
     style: TextStyle(color: extension.primaryBlack, fontSize: 15.0),
@@ -166,9 +167,7 @@ Widget build(BuildContext context) {
                 Expanded(
                   child: PriceDataEntry(
                     icon: const icons.Shop(size: 20.0),
-                    label:
-                        price.location?.name ??
-                        appLocalizations.prices_entry_shop_not_found,
+                    label: _getShopName(appLocalizations),
                     labelPadding: const EdgeInsetsDirectional.only(
                       bottom: 2.5,
                     ),
@@ -180,14 +179,15 @@ Widget build(BuildContext context) {
             Row(
               children: &lt;Widget&gt;[
                 Expanded(
-                  child: PriceDataEntry(
-                    icon: const icons.Location(size: 19.44),
-                    label:
-                        &#39;${price.location?.city}, ${price.location?.country ?? &#39;&#39;}&#39;,
-                    labelPadding: const EdgeInsetsDirectional.only(
-                      bottom: 2.5,
-                    ),
-                  ),
+                  child: locationLabel == null
+                      ? EMPTY_WIDGET
+                      : PriceDataEntry(
+                          icon: const icons.Location(size: 19.44),
+                          label: locationLabel,
+                          labelPadding: const EdgeInsetsDirectional.only(
+                            bottom: 2.5,
+                          ),
+                        ),
                 ),
                 SmoothRoundMenuButton(onPressed: showOptionsMenu),
               ],
