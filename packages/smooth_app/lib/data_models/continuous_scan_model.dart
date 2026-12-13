@@ -29,6 +29,15 @@ enum ScannedProductState {
 class ContinuousScanModel with ChangeNotifier {
   ContinuousScanModel();
 
+  static final RegExp _digitsOnlyRegExp = RegExp(r'^\d+$');
+
+  @visibleForTesting
+  static bool isValidScannedCode(String code) =>
+      code.length >= 4 &&
+      (_digitsOnlyRegExp.hasMatch(code) ||
+          code.isBarcode ||
+          code.containsGs1Barcode);
+
   final Map<String, ScannedProductState> _states =
       <String, ScannedProductState>{};
   final List<String> _barcodes = <String>[];
@@ -116,10 +125,7 @@ class ContinuousScanModel with ChangeNotifier {
     }
 
     code = _fixBarcodeIfNecessary(code);
-    if (!code.isBarcode && !code.containsGs1Barcode) {
-      return false;
-    }
-    if (code.length < 4) {
+    if (!isValidScannedCode(code)) {
       return false;
     }
 
