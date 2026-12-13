@@ -68,7 +68,7 @@
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">static Future&lt;String&gt; rewritePath(String pathUrl) async {
-  if (pathUrl.startsWith(&#39;http&#39;)) {
+  if (pathUrl.startsWith(&#39;http&#39;) &amp;&amp; isOpenFoodFactsUrl(pathUrl)) {
     return pathUrl;
   }
   &#47;&#47; First let&#39;s try with https:&#47;&#47;{country}.openfoodfacts.org
