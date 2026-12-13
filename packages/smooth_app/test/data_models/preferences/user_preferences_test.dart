@@ -197,9 +197,11 @@ void main() {
       expect(sharedPreferences.getString(_tagLastPictureSource), 'G');
       expect(notified, 2);
 
-      await sharedPreferences.remove(_tagLastPictureSource);
+      // Setting null clears the remembered source
+      await userPreferences.setLastPictureSource(null);
       expect(userPreferences.lastPictureSource, isNull);
       expect(sharedPreferences.getString(_tagLastPictureSource), isNull);
+      expect(notified, 3);
     });
 
     test('explicitUserPictureSource reads saved explicit preference', () async {

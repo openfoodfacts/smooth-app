@@ -628,10 +628,8 @@ class UserPreferences extends ChangeNotifier {
       _sharedPreferences.getString(_TAG_ACTIVE_ATTRIBUTE_GROUP) ??
       AttributeGroup.ATTRIBUTE_GROUP_NUTRITIONAL_QUALITY;
 
-  /// Returns the explicitly configured [UserPictureSource] if one was saved,
-  /// or null if the user has not set an explicit preference.
-  UserPictureSource? get explicitUserPictureSource {
-    final String? tag = _sharedPreferences.getString(_TAG_USER_PICTURE_SOURCE);
+  UserPictureSource? _readPictureSource(String tagKey) {
+    final String? tag = _sharedPreferences.getString(tagKey);
     if (tag == null) {
       return null;
     }
@@ -642,27 +640,31 @@ class UserPreferences extends ChangeNotifier {
     }
   }
 
+  /// Returns the explicitly configured [UserPictureSource] if one was saved,
+  /// or null if the user has not set an explicit preference.
+  UserPictureSource? get explicitUserPictureSource =>
+      _readPictureSource(_TAG_USER_PICTURE_SOURCE);
+
   /// Returns the persistently remembered last picture source (Camera or Gallery),
   /// or null if no photo source has been selected yet.
   UserPictureSource? get lastPictureSource {
-    final String? tag = _sharedPreferences.getString(_TAG_LAST_PICTURE_SOURCE);
-    if (tag == null) {
-      return null;
-    }
-    try {
-      final UserPictureSource source = UserPictureSource.fromString(tag);
-      return source == UserPictureSource.SELECT ? null : source;
-    } catch (_) {
-      return null;
-    }
+    final UserPictureSource? source = _readPictureSource(
+      _TAG_LAST_PICTURE_SOURCE,
+    );
+    return source == UserPictureSource.SELECT ? null : source;
   }
 
-  /// Persistently stores the last selected picture source (Camera or Gallery).
-  Future<void> setLastPictureSource(UserPictureSource source) async {
+  /// Persistently stores the last selected picture source (Camera or Gallery),
+  /// or clears it when [source] is `null`.
+  Future<void> setLastPictureSource(UserPictureSource? source) async {
     if (source == UserPictureSource.SELECT) {
       return;
     }
-    await _sharedPreferences.setString(_TAG_LAST_PICTURE_SOURCE, source.tag);
+    if (source == null) {
+      await _sharedPreferences.remove(_TAG_LAST_PICTURE_SOURCE);
+    } else {
+      await _sharedPreferences.setString(_TAG_LAST_PICTURE_SOURCE, source.tag);
+    }
     notifyListeners();
   }
 

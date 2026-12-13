@@ -52,23 +52,10 @@ Future<XFile?> pickImageFile(
   BuildContext context, {
   UserPictureSource? forcedSource,
 }) async {
-  /// Picks an image file from gallery or camera.
-  Future<XFile?> innerPickImageFile(
-    BuildContext context, {
+  Future<XFile?> pickFromSource(
+    UserPictureSource source, {
     bool ignorePlatformException = false,
   }) async {
-    final UserPictureSource? source;
-    if (forcedSource != null && forcedSource != UserPictureSource.SELECT) {
-      source = forcedSource;
-    } else {
-      source = await getUserPictureSource(context);
-      if (source == null) {
-        return null;
-      }
-    }
-    if (!context.mounted) {
-      return null;
-    }
     final ImagePicker picker = ImagePicker();
     if (source == UserPictureSource.GALLERY) {
       try {
@@ -98,6 +85,69 @@ Future<XFile?> pickImageFile(
     );
   }
 
+  /// Picks an image file from gallery or camera.
+  Future<XFile?> innerPickImageFile(
+    BuildContext context, {
+    bool ignorePlatformException = false,
+  }) async {
+    final UserPreferences userPreferences = context.read<UserPreferences>();
+    final bool hasForcedSource =
+        forcedSource != null && forcedSource != UserPictureSource.SELECT;
+    final bool usedRememberedSource =
+        !hasForcedSource &&
+        CameraHelper.hasACamera &&
+        userPreferences.explicitUserPictureSource == null &&
+        userPreferences.lastPictureSource != null;
+
+    Future<XFile?> pickAndRemember(UserPictureSource source) async {
+      final XFile? pickedFile = await pickFromSource(
+        source,
+        ignorePlatformException: ignorePlatformException,
+      );
+      final UserPictureSource? explicitSource =
+          userPreferences.explicitUserPictureSource;
+      if (!hasForcedSource &&
+          CameraHelper.hasACamera &&
+          pickedFile != null &&
+          (explicitSource == null ||
+              explicitSource == UserPictureSource.SELECT) &&
+          userPreferences.lastPictureSource != source) {
+        await userPreferences.setLastPictureSource(source);
+      }
+      return pickedFile;
+    }
+
+    final UserPictureSource? source;
+    if (hasForcedSource) {
+      source = forcedSource;
+    } else {
+      source = await _getUserPictureSource(context);
+      if (source == null || !context.mounted) {
+        return null;
+      }
+    }
+
+    try {
+      return await pickAndRemember(source);
+    } on PlatformException {
+      if (!usedRememberedSource || !context.mounted) {
+        rethrow;
+      }
+      // Clear the failing remembered source so the user can choose another one.
+      await userPreferences.setLastPictureSource(null);
+      if (!context.mounted) {
+        return null;
+      }
+      final UserPictureSource? fallbackSource = await _getUserPictureSource(
+        context,
+      );
+      if (fallbackSource == null || !context.mounted) {
+        return null;
+      }
+      return pickAndRemember(fallbackSource);
+    }
+  }
+
   try {
     return await innerPickImageFile(context);
   } on PhotoAccessDenied catch (_) {
@@ -117,10 +167,7 @@ Future<XFile?> pickImageFile(
 }
 
 /// Returns the picture source selected by the user.
-@visibleForTesting
-Future<UserPictureSource?> getUserPictureSource(
-  BuildContext context,
-) async {
+Future<UserPictureSource?> _getUserPictureSource(BuildContext context) async {
   if (!CameraHelper.hasACamera) {
     return UserPictureSource.GALLERY;
   }
@@ -130,32 +177,25 @@ Future<UserPictureSource?> getUserPictureSource(
     return source;
   }
 
-  final UserPictureSource? selectedSource =
-      await showSmoothModalSheet<UserPictureSource>(
-        context: context,
-        builder: (BuildContext context) {
-          final AppLocalizations appLocalizations = AppLocalizations.of(
-            context,
-          );
+  return showSmoothModalSheet<UserPictureSource>(
+    context: context,
+    builder: (BuildContext context) {
+      final AppLocalizations appLocalizations = AppLocalizations.of(context);
 
-          return SmoothModalSheet(
-            title: appLocalizations.choose_image_source_title,
-            closeButton: true,
-            closeButtonSemanticsOrder: 5.0,
-            body: const _ImageSourcePicker(),
-            bodyPadding: const EdgeInsetsDirectional.only(
-              start: BALANCED_SPACE,
-              end: MEDIUM_SPACE,
-              top: LARGE_SPACE,
-              bottom: MEDIUM_SPACE,
-            ),
-          );
-        },
+      return SmoothModalSheet(
+        title: appLocalizations.choose_image_source_title,
+        closeButton: true,
+        closeButtonSemanticsOrder: 5.0,
+        body: const _ImageSourcePicker(),
+        bodyPadding: const EdgeInsetsDirectional.only(
+          start: BALANCED_SPACE,
+          end: MEDIUM_SPACE,
+          top: LARGE_SPACE,
+          bottom: MEDIUM_SPACE,
+        ),
       );
-  if (selectedSource != null && selectedSource != UserPictureSource.SELECT) {
-    await userPreferences.setLastPictureSource(selectedSource);
-  }
-  return selectedSource;
+    },
+  );
 }
 
 class _ImageSourcePicker extends StatefulWidget {
