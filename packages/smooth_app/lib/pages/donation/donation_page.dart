@@ -15,6 +15,7 @@ import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/donation/donation_ladder_outline.dart';
 import 'package:smooth_app/pages/donation/donation_offer.dart';
 import 'package:smooth_app/pages/donation/donation_tier_row.dart';
+import 'package:smooth_app/query/product_query.dart';
 import 'package:smooth_app/resources/app_icons.dart' as icons;
 import 'package:smooth_app/themes/smooth_theme_colors.dart';
 import 'package:smooth_app/themes/theme_provider.dart';
@@ -51,11 +52,16 @@ class _DonationPageState extends State<DonationPage> {
     super.initState();
 
     final AppNewsState? news = context.read<AppNewsProvider?>()?.state;
+    final UserPreferences userPreferences = context.read<UserPreferences>();
+    final String? userCurrency =
+        userPreferences.userCurrencyCode ??
+        ProductQuery.getCountry().currency?.name;
     _offer = DonationOffer.fromNews(
       news is AppNewsStateLoaded ? news.content.donation : null,
+      userCurrencyCode: userCurrency,
     );
 
-    _arm = _offer.arm(context.read<UserPreferences>().getDonationTestBucket());
+    _arm = _offer.arm(userPreferences.getDonationTestBucket());
 
     AnalyticsHelper.trackEvent(
       AnalyticsEvent.donationPageOpened,
@@ -334,40 +340,48 @@ class _CustomAmountField extends StatelessWidget {
 
     return DonationLadderOutline(
       active: active,
-      child: Theme(
-        data: theme.copyWith(
-          inputDecorationTheme: theme.inputDecorationTheme.copyWith(
-            fillColor: Colors.transparent,
-            focusedBorder: blank,
-            errorBorder: blank,
-            focusedErrorBorder: blank,
-          ),
-        ),
-        child: SmoothTextFormField(
-          type: TextFieldTypes.PLAIN_TEXT,
-          controller: controller,
-          hintText: appLocalizations.donation_custom_amount_hint,
-          textInputType: TextInputType.number,
-          maxLines: 1,
-          borderRadius: ROUNDED_BORDER_RADIUS,
-          validator: (String? value) =>
-              value == null ||
-                  value.isEmpty ||
-                  _amountOf(numberFormat, value) != null
-              ? null
-              : appLocalizations.donation_custom_amount_error,
-          suffixIcon: Center(
-            widthFactor: 1.0,
-            child: Padding(
-              padding: const EdgeInsetsDirectional.only(end: MEDIUM_SPACE),
-              child: Text(
-                appLocalizations.donation_tier_amount_monthly(currencySymbol),
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: <Widget>[
+          IntrinsicWidth(
+            child: Theme(
+              data: theme.copyWith(
+                inputDecorationTheme: theme.inputDecorationTheme.copyWith(
+                  fillColor: Colors.transparent,
+                  focusedBorder: blank,
+                  errorBorder: blank,
+                  focusedErrorBorder: blank,
+                ),
+              ),
+              child: SmoothTextFormField(
+                type: TextFieldTypes.PLAIN_TEXT,
+                controller: controller,
+                hintText: appLocalizations.donation_custom_amount_hint,
+                textInputType: TextInputType.number,
+                maxLines: 1,
+                borderRadius: ROUNDED_BORDER_RADIUS,
+                validator: (String? value) =>
+                    value == null ||
+                        value.isEmpty ||
+                        _amountOf(numberFormat, value) != null
+                    ? null
+                    : appLocalizations.donation_custom_amount_error,
+                onChanged: (String? value) =>
+                    onCustomAmount(_amountOf(numberFormat, value ?? '')),
               ),
             ),
           ),
-          onChanged: (String? value) =>
-              onCustomAmount(_amountOf(numberFormat, value ?? '')),
-        ),
+          Padding(
+            padding: const EdgeInsets.symmetric(
+              horizontal: LARGE_SPACE,
+              vertical: SMALL_SPACE,
+            ),
+            child: Text(
+              appLocalizations.donation_tier_amount_monthly(currencySymbol),
+            ),
+          ),
+        ],
       ),
     );
   }

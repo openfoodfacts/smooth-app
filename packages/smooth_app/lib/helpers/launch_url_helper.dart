@@ -9,6 +9,49 @@ import 'package:url_launcher/url_launcher.dart';
 class LaunchUrlHelper {
   const LaunchUrlHelper._();
 
+  /// Paths of the website pages that have an in-app guide (cf. the redirects
+  /// in [AppNavigator]).
+  static const Set<String> _inAppGuidePaths = <String>{
+    '/nova',
+    '/green-score',
+    '/nutriscore-v2',
+  };
+
+  /// Returns the path of the in-app guide for [url] (e.g. "/nova" for
+  /// https://world.openfoodfacts.org/nova), or null if there's none.
+  ///
+  /// The URL is parsed, so the case of the scheme and host doesn't matter.
+  static String? getInAppGuidePath(String url) {
+    final Uri? uri = Uri.tryParse(url);
+    if (uri == null || (uri.scheme != 'http' && uri.scheme != 'https')) {
+      return null;
+    }
+    // e.g. world.openfoodfacts.org, fr.pro.openfoodfacts.org or
+    // world.openfoodfacts.net (staging)
+    if (!uri.host.endsWith('.openfoodfacts.org') &&
+        !uri.host.endsWith('.openfoodfacts.net')) {
+      return null;
+    }
+    return _inAppGuidePaths.contains(uri.path) ? uri.path : null;
+  }
+
+  /// Returns true if [url] is a website page with an in-app guide.
+  static bool isInAppGuideUrl(String url) => getInAppGuidePath(url) != null;
+
+  /// Opens the in-app guide for [url], if any (cf. [getInAppGuidePath]).
+  ///
+  /// Returns false if [url] has no in-app guide.
+  static bool openInAppGuide(BuildContext context, String url) {
+    final String? path = getInAppGuidePath(url);
+    if (path == null) {
+      return false;
+    }
+    AnalyticsHelper.trackOutlink(url: url);
+    // [AppNavigator] redirects the path to the guide.
+    GoRouter.of(context).push(path);
+    return true;
+  }
+
   static Future<void> launchURLAndFollowDeepLinks(
     BuildContext context,
     String url,

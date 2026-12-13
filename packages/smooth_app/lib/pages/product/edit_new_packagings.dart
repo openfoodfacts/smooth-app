@@ -24,6 +24,7 @@ import 'package:smooth_app/resources/app_icons.dart' as icons;
 import 'package:smooth_app/themes/color_schemes.dart';
 import 'package:smooth_app/themes/smooth_theme_colors.dart';
 import 'package:smooth_app/widgets/smooth_scaffold.dart';
+import 'package:smooth_app/widgets/smooth_switch.dart';
 import 'package:smooth_app/widgets/will_pop_scope.dart';
 
 /// Edit display of a product packagings (the new api V3 version).
@@ -165,10 +166,13 @@ class _EditNewPackagingsState extends State<EditNewPackagings>
             padding: const EdgeInsetsDirectional.all(5.0),
             child: ListTile(
               title: Text(appLocalizations.edit_packagings_completed),
+              // Same toggle as in the preferences (the default checkbox was
+              // hardly visible in dark mode).
               trailing: IgnorePointer(
-                child: Checkbox(
+                child: SmoothSwitch(
                   value: _packagingsComplete == true,
                   onChanged: (_) {},
+                  size: const Size(38.0, 24.0),
                 ),
               ),
             ),
@@ -184,7 +188,7 @@ class _EditNewPackagingsState extends State<EditNewPackagings>
           end: SMALL_SPACE,
         ),
         child: addPanelButton(
-          appLocalizations.edit_packagings_element_add.toUpperCase(),
+          appLocalizations.edit_packagings_element_add,
           leadingIcon: const Icon(Icons.add),
           onPressed: () => setState(
             () => _addPackagingToControllers(
@@ -203,7 +207,7 @@ class _EditNewPackagingsState extends State<EditNewPackagings>
           end: SMALL_SPACE,
         ),
         child: addPanelButton(
-          appLocalizations.add_packaging_photo_button_label.toUpperCase(),
+          appLocalizations.add_packaging_photo_button_label,
           onPressed: () async => confirmAndUploadNewPicture(
             context,
             imageField: ImageField.OTHER,
