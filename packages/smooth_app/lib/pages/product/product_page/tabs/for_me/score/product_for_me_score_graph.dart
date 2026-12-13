@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:smooth_app/helpers/provider_helper.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/product/product_page/new_product_page.dart';
@@ -41,6 +41,40 @@ class ProductForMeScoreGraph extends StatelessWidget {
             : appLocalizations
                   .product_page_for_me_compatibility_score_uncomputable;
 
+        if (score == null) {
+          // No fixed height here: the message may wrap on several lines
+          // (long translations, large font scales).
+          return Semantics(
+            value: label,
+            excludeSemantics: true,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                SizedBox(
+                  height: _CircleIndicatorPainter.circleSize,
+                  child: CustomPaint(
+                    painter: _ScoreBarPainter(
+                      colors: <Color>[
+                        theme.greyDark,
+                        theme.greyMedium,
+                        theme.greyLight,
+                      ],
+                      sectionPercentages: _steps,
+                      textDirection: textDirection,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 8.0),
+                Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(fontStyle: FontStyle.italic),
+                ),
+              ],
+            ),
+          );
+        }
+
         return Semantics(
           value: label,
           excludeSemantics: true,
@@ -55,62 +89,45 @@ class ProductForMeScoreGraph extends StatelessWidget {
                   end: 0.0,
                   child: CustomPaint(
                     painter: _ScoreBarPainter(
-                      colors: score == null
-                          ? <Color>[
-                              theme.greyDark,
-                              theme.greyMedium,
-                              theme.greyLight,
-                            ]
-                          : <Color>[
-                              theme.errorGradient,
-                              theme.warningGradient,
-                              theme.successGradient,
-                            ],
+                      colors: <Color>[
+                        theme.errorGradient,
+                        theme.warningGradient,
+                        theme.successGradient,
+                      ],
                       sectionPercentages: _steps,
                       textDirection: textDirection,
                     ),
-                    foregroundPainter: score != null
-                        ? _CircleIndicatorPainter(
-                            score: score,
-                            color: scoreColor,
-                            textDirection: textDirection,
-                          )
-                        : null,
+                    foregroundPainter: _CircleIndicatorPainter(
+                      score: score,
+                      color: scoreColor,
+                      textDirection: textDirection,
+                    ),
                   ),
                 ),
                 PositionedDirectional(
                   top: _CircleIndicatorPainter.circleSize + 8.0,
                   start: 0.0,
                   end: 0.0,
-                  child: score != null
-                      ? CustomPaint(
-                          painter: _ScoreIndicatorPainter(
-                            score: score,
-                            indicatorColor: scoreColor,
-                            indicatorIcon:
-                                const icons.Indicator.horizontalBar().icon,
-                            indicatorSize: 20.0,
-                            text: label,
-                            textStyle: TextStyle(
-                              fontSize: 14.0,
-                              fontWeight: FontWeight.bold,
-                              color: lightTheme
-                                  ? theme.primaryDark
-                                  : theme.primaryLight,
-                            ),
-                            textBackgroundColor: scoreColor.withValues(
-                              alpha: lightTheme ? 0.2 : 0.65,
-                            ),
-                            textDirection: textDirection,
-                          ),
-                        )
-                      : Center(
-                          child: Text(
-                            label,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(fontStyle: FontStyle.italic),
-                          ),
-                        ),
+                  child: CustomPaint(
+                    painter: _ScoreIndicatorPainter(
+                      score: score,
+                      indicatorColor: scoreColor,
+                      indicatorIcon: const icons.Indicator.horizontalBar().icon,
+                      indicatorSize: 20.0,
+                      text: label,
+                      textStyle: TextStyle(
+                        fontSize: 14.0,
+                        fontWeight: FontWeight.bold,
+                        color: lightTheme
+                            ? theme.primaryDark
+                            : theme.primaryLight,
+                      ),
+                      textBackgroundColor: scoreColor.withValues(
+                        alpha: lightTheme ? 0.2 : 0.65,
+                      ),
+                      textDirection: textDirection,
+                    ),
+                  ),
                 ),
               ],
             ),

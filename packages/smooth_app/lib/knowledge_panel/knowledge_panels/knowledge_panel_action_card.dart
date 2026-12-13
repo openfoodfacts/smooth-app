@@ -1,11 +1,12 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:provider/provider.dart';
 import 'package:smooth_app/data_models/preferences/user_preferences.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/generic_lib/html/smooth_html_widget.dart';
 import 'package:smooth_app/helpers/launch_url_helper.dart';
+import 'package:smooth_app/helpers/nutripatrol_helper.dart';
 import 'package:smooth_app/helpers/product_cards_helper.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/product/add_nutrition_button.dart';
@@ -17,6 +18,7 @@ import 'package:smooth_app/pages/product/product_field_editor.dart';
 import 'package:smooth_app/pages/product/simple_input/simple_input_page_country_helper.dart';
 import 'package:smooth_app/pages/product/simple_input/simple_input_page_helpers.dart';
 import 'package:smooth_app/services/smooth_services.dart';
+import 'package:smooth_app/widgets/table/html_tag_remover.dart';
 
 /// "Contribute Actions" for the knowledge panels.
 class KnowledgePanelActionCard extends StatelessWidget {
@@ -27,53 +29,79 @@ class KnowledgePanelActionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final List<Widget> actionWidgets = <Widget>[];
+    final List<Widget> initialButtons = <Widget>[];
+    String? singleAction;
     for (final String action in element.actions) {
       final Widget? button = _getButton(context, action);
       if (button != null) {
-        actionWidgets.add(button);
+        initialButtons.add(button);
+        singleAction = action;
       }
     }
+
+    final String plainText = _getPlainText(element.html);
+    final bool overrideSingleButton =
+        plainText.isNotEmpty && initialButtons.length == 1;
+
+    final List<Widget> actionWidgets;
+    if (overrideSingleButton) {
+      actionWidgets = <Widget>[
+        _getButton(context, singleAction!, label: plainText)!,
+      ];
+    } else {
+      actionWidgets = initialButtons;
+    }
+
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
-        if (element.html != null) SmoothHtmlWidget(element.html!),
+        if (!overrideSingleButton && element.html != null)
+          SmoothHtmlWidget(element.html!),
         const SizedBox(height: SMALL_SPACE),
         ...actionWidgets,
       ],
     );
   }
 
+  static String _getPlainText(String? html) {
+    if (html == null) {
+      return '';
+    }
+    return HtmlTagRemover().extract(html).trim();
+  }
+
   // TODO(monsieurtanuki): deprecate KnowledgePanelAction in off-dart, as its use drags us behind
-  Widget? _getButton(BuildContext context, String action) {
+  Widget? _getButton(BuildContext context, String action, {String? label}) {
     final AbstractSimpleInputPageHelper? simpleInputPageHelper =
         _getSimpleInputPageHelper(context, action);
     if (simpleInputPageHelper != null) {
       return AddSimpleInputButton(
         product: product,
         helper: simpleInputPageHelper,
+        label: label,
       );
     }
     if (_isPackaging(action)) {
-      return AddPackagingButton(product: product);
+      return AddPackagingButton(product: product, label: label);
     }
     if (_isIngredient(action)) {
       return AddOcrButton(
         product: product,
         editor: ProductFieldOcrIngredientEditor(),
+        label: label,
       );
     }
     if (action == 'add_nutrition_facts') {
       if (AddNutritionButton.acceptsNutritionFacts(product)) {
-        return AddNutritionButton(product);
+        return AddNutritionButton(product, label: label);
       }
       return null;
     }
     final AppLocalizations appLocalizations = AppLocalizations.of(context);
     if (action == 'edit_product') {
       return addPanelButton(
-        appLocalizations.edit_product_label,
+        label ?? appLocalizations.edit_product_label,
         onPressed: () async => Navigator.push<void>(
           context,
           MaterialPageRoute<void>(
@@ -84,12 +112,9 @@ class KnowledgePanelActionCard extends StatelessWidget {
     }
     if (action == 'report_product_to_nutripatrol') {
       return addPanelButton(
-        appLocalizations.product_footer_action_report,
+        label ?? appLocalizations.product_footer_action_report,
         onPressed: () async => LaunchUrlHelper.launchURL(
-          'https://nutripatrol.openfoodfacts.org/flag/product/'
-          '?barcode=${product.barcode}'
-          '&source=mobile'
-          '&flavor=${product.productType?.flavor.offTag}',
+          NutriPatrolHelper.getProductFlagUrl(product),
         ),
       );
     }
@@ -143,14 +168,4 @@ class KnowledgePanelActionCard extends StatelessWidget {
     properties.add(StringProperty('html', element.html));
     properties.add(IterableProperty<String>('actions', element.actions));
   }
-}
-
-// TODO(monsieurtanuki): move code to off-dart
-extension ProductTypeFlavorExtension on ProductType {
-  Flavor get flavor => switch (this) {
-    ProductType.food => Flavor.openFoodFacts,
-    ProductType.beauty => Flavor.openBeautyFacts,
-    ProductType.petFood => Flavor.openPetFoodFacts,
-    ProductType.product => Flavor.openProductFacts,
-  };
 }

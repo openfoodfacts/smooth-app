@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:smooth_app/data_models/news_feed/newsfeed_model.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
@@ -11,18 +11,25 @@ class DonationCampaignMeter extends StatelessWidget {
   const DonationCampaignMeter({
     required this.funding,
     required this.monthsLeft,
-    required this.amountFormat,
+    super.key,
   });
 
   final AppNewsFunding funding;
   final int? monthsLeft;
-  final NumberFormat amountFormat;
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations appLocalizations = AppLocalizations.of(context);
     final TextStyle? small = Theme.of(context).textTheme.bodySmall;
     final int? months = monthsLeft;
+    final String locale = NumberFormat.localeExists(appLocalizations.localeName)
+        ? appLocalizations.localeName
+        : 'en';
+    final NumberFormat currencyFormat = NumberFormat.simpleCurrency(
+      locale: locale,
+      name: funding.currency,
+      decimalDigits: 0,
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -36,8 +43,8 @@ class DonationCampaignMeter extends StatelessWidget {
           children: <Widget>[
             TextWithBoldParts(
               text: appLocalizations.donation_reminder_funding(
-                amountFormat.format(funding.raised),
-                amountFormat.format(funding.goal),
+                currencyFormat.format(funding.raised),
+                currencyFormat.format(funding.goal),
               ),
               textStyle: small,
               boldTextStyle: Theme.of(

@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
@@ -9,6 +9,7 @@ import 'package:smooth_app/pages/prices/price_data_value.dart';
 import 'package:smooth_app/resources/app_icons.dart' as icons;
 import 'package:smooth_app/themes/smooth_theme_colors.dart';
 import 'package:smooth_app/themes/theme_provider.dart';
+import 'package:smooth_app/widgets/smooth_menu_button.dart';
 
 /// Price Data display (no product data here).
 class PriceDataWidget extends StatelessWidget {
@@ -35,6 +36,7 @@ class PriceDataWidget extends StatelessWidget {
 
     final DateTime purchased = price.date.toLocal();
     final DateTime created = price.created.toLocal();
+    final String? locationLabel = _getLocationLabel();
 
     return DefaultTextStyle.merge(
       style: TextStyle(color: extension.primaryBlack, fontSize: 15.0),
@@ -84,9 +86,7 @@ class PriceDataWidget extends StatelessWidget {
                   Expanded(
                     child: PriceDataEntry(
                       icon: const icons.Shop(size: 20.0),
-                      label:
-                          price.location?.name ??
-                          appLocalizations.prices_entry_shop_not_found,
+                      label: _getShopName(appLocalizations),
                       labelPadding: const EdgeInsetsDirectional.only(
                         bottom: 2.5,
                       ),
@@ -98,16 +98,17 @@ class PriceDataWidget extends StatelessWidget {
               Row(
                 children: <Widget>[
                   Expanded(
-                    child: PriceDataEntry(
-                      icon: const icons.Location(size: 19.44),
-                      label:
-                          '${price.location?.city}, ${price.location?.country ?? ''}',
-                      labelPadding: const EdgeInsetsDirectional.only(
-                        bottom: 2.5,
-                      ),
-                    ),
+                    child: locationLabel == null
+                        ? EMPTY_WIDGET
+                        : PriceDataEntry(
+                            icon: const icons.Location(size: 19.44),
+                            label: locationLabel,
+                            labelPadding: const EdgeInsetsDirectional.only(
+                              bottom: 2.5,
+                            ),
+                          ),
                   ),
-                  _PriceMenuButton(onPressed: showOptionsMenu),
+                  SmoothRoundMenuButton(onPressed: showOptionsMenu),
                 ],
               ),
             ],
@@ -116,37 +117,30 @@ class PriceDataWidget extends StatelessWidget {
       ),
     );
   }
-}
 
-class _PriceMenuButton extends StatelessWidget {
-  const _PriceMenuButton({this.onPressed});
+  String _getShopName(AppLocalizations appLocalizations) {
+    final Location? location = price.location;
+    if (location != null && location.locationType == LocationType.online) {
+      final String? websiteUrl = location.websiteUrl?.trim();
+      if (websiteUrl != null && websiteUrl.isNotEmpty) {
+        final String? host = Uri.tryParse(websiteUrl)?.host;
+        if (host != null && host.isNotEmpty) {
+          return host;
+        }
+        return websiteUrl;
+      }
+    }
+    return location?.name ?? appLocalizations.prices_entry_shop_not_found;
+  }
 
-  final VoidCallback? onPressed;
-
-  @override
-  Widget build(BuildContext context) {
-    final SmoothColorsThemeExtension extension = context
-        .extension<SmoothColorsThemeExtension>();
-
-    return Tooltip(
-      message: MaterialLocalizations.of(context).showMenuTooltip,
-      child: InkWell(
-        customBorder: const CircleBorder(),
-        onTap: onPressed,
-        child: Ink(
-          decoration: ShapeDecoration(
-            shape: const CircleBorder(),
-            color: extension.primaryMedium,
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(SMALL_SPACE),
-            child: icons.ThreeDots.vertical(
-              size: 12.0,
-              color: extension.primarySemiDark,
-            ),
-          ),
-        ),
-      ),
-    );
+  String? _getLocationLabel() {
+    final Location? location = price.location;
+    final String? city = location?.city?.trim();
+    final String? country = location?.country?.trim();
+    final List<String> parts = <String>[
+      if (city != null && city.isNotEmpty) city,
+      if (country != null && country.isNotEmpty) country,
+    ];
+    return parts.isEmpty ? null : parts.join(', ');
   }
 }

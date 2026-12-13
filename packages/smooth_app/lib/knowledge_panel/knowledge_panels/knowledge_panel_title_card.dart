@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:provider/provider.dart';
 import 'package:smooth_app/cards/category_cards/abstract_cache.dart';
@@ -52,7 +52,16 @@ class KnowledgePanelTitleCard extends StatelessWidget {
         colorFromEvaluation = evaluation.getColor(context);
         backgroundIconColor = colorFromEvaluation;
 
-        iconColor = colorFromEvaluation ?? theme.primaryDark;
+        // Without an evaluation color, primaryDark is meant for the light
+        // circle behind the icon. Without that circle (e.g. on the Health
+        // page in dark mode), use the same color as the title.
+        final bool roundedIcon =
+            context.read<KnowledgePanelTitleConfig?>()?.roundedIcon ?? true;
+        iconColor =
+            colorFromEvaluation ??
+            (lightTheme || roundedIcon
+                ? theme.primaryDark
+                : theme.primaryLight);
 
         textColor =
             colorFromEvaluation ??
@@ -228,15 +237,36 @@ class _KnowledgePanelTitleIcon extends StatelessWidget {
         backgroundColor: backgroundColor,
         child: Padding(
           padding: const EdgeInsetsDirectional.all(SMALL_SPACE),
-          child: Center(child: _buildIcon(context, 24.0)),
+          child: Center(
+            child: _buildIcon(
+              context,
+              24.0,
+              // The circle already uses the evaluation color: tinting the
+              // icon with the same color would make it invisible, so we use
+              // a contrasting color (white on dark circles, black on light
+              // ones like orange).
+              iconTint: tintColor != null && tintColor == backgroundColor
+                  ? _contrastingColor(backgroundColor!)
+                  : tintColor,
+            ),
+          ),
         ),
       );
     } else {
-      return Center(child: _buildIcon(context, 36.0));
+      return Center(child: _buildIcon(context, 36.0, iconTint: tintColor));
     }
   }
 
-  Widget _buildIcon(BuildContext context, double size) {
+  static Color _contrastingColor(Color background) =>
+      ThemeData.estimateBrightnessForColor(background) == Brightness.dark
+      ? Colors.white
+      : Colors.black;
+
+  Widget _buildIcon(
+    BuildContext context,
+    double size, {
+    required Color? iconTint,
+  }) {
     if (url == 'https://static.openfoodfacts.org/images/misc/moderate.svg') {
       return CircleAvatar(
         backgroundColor: context
@@ -259,7 +289,7 @@ class _KnowledgePanelTitleIcon extends StatelessWidget {
       iconUrl: url,
       width: size,
       height: size,
-      color: tintColor,
+      color: iconTint,
     );
   }
 }

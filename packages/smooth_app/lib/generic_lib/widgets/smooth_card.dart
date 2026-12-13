@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/themes/smooth_theme_colors.dart';
 import 'package:smooth_app/themes/theme_provider.dart';
@@ -244,8 +244,7 @@ class SmoothCardWithRoundedHeaderTop extends StatelessWidget {
     final Color color = titleBackgroundColor ?? getHeaderColor(context);
 
     return Semantics(
-      label: title,
-      excludeSemantics: true,
+      container: true,
       child: Column(
         children: <Widget>[
           if (banner != null) SmoothCardWithRoundedHeaderBanner(child: banner!),

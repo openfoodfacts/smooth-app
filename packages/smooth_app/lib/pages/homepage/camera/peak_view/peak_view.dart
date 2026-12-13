@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/homepage/homepage.dart';
 import 'package:smooth_app/resources/app_icons.dart' as icons;
@@ -18,7 +18,7 @@ class HomePageScannerPeakView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final Size size = MediaQuery.of(context).size;
+    final double height = MediaQuery.heightOf(context);
     return Offstage(
       offstage: progress == 1.0 || progress == 0.0,
       child: Opacity(
@@ -26,7 +26,7 @@ class HomePageScannerPeakView extends StatelessWidget {
         child: InkWell(
           onTap: opacity > 0.0 ? onTap : null,
           child: SizedBox(
-            height: size.height * HomePage.CAMERA_PEAK,
+            height: height * HomePage.CAMERA_PEAK,
             child: SafeArea(
               bottom: false,
               child: Column(

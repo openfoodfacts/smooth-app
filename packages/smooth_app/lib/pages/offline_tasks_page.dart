@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:provider/provider.dart';
 import 'package:smooth_app/background/background_task_manager.dart';
@@ -9,8 +9,9 @@ import 'package:smooth_app/background/work_type.dart';
 import 'package:smooth_app/database/dao_instant_string.dart';
 import 'package:smooth_app/database/dao_int.dart';
 import 'package:smooth_app/database/local_database.dart';
-import 'package:smooth_app/generic_lib/dialogs/smooth_alert_dialog.dart';
+import 'package:smooth_app/generic_lib/bottom_sheets/smooth_bottom_sheet.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
+import 'package:smooth_app/themes/smooth_theme_colors.dart';
 import 'package:smooth_app/widgets/smooth_app_bar.dart';
 import 'package:smooth_app/widgets/smooth_scaffold.dart';
 
@@ -85,35 +86,50 @@ class _OfflineTaskState extends State<OfflineTaskPage> {
                 final String? productType = OperationType.getProductType(
                   taskId,
                 );
+                final String taskLabel =
+                    '$info'
+                    '(${OperationType.getOperationType(taskId)?.getLabel(appLocalizations) ?? appLocalizations.background_task_operation_unknown})'
+                    '${productType == null ? '' : ' ($productType)'}';
                 return ListTile(
                   leading: Icon(queue.iconData),
                   onTap: () async {
-                    final bool? stopTask = await showDialog<bool>(
-                      context: context,
-                      builder: (BuildContext context) => SmoothAlertDialog(
-                        body: Text(
-                          appLocalizations.background_task_question_stop,
-                        ),
-                        actionsAxis: Axis.vertical,
-                        negativeAction: staleStatus == null
-                            ? null
-                            : SmoothActionButton(
-                                // TODO(monsieurtanuki): localize
-                                text: 'un-stale',
-                                onPressed: () =>
-                                    Navigator.of(context).pop(false),
+                    final SmoothColorsThemeExtension extension = context
+                        .extension<SmoothColorsThemeExtension>();
+                    // true: stop, false: retry (un-stale), null: keep.
+                    final bool? stopTask =
+                        await showSmoothAlertModalSheet<bool?>(
+                          context: context,
+                          title: appLocalizations.background_task_question_stop,
+                          // Full width, even when the label is short.
+                          message: SizedBox(
+                            width: double.infinity,
+                            child: Text(taskLabel),
+                          ),
+                          type: SmoothModalSheetType.error,
+                          actionLabels: <String>[
+                            appLocalizations.background_task_keep_button,
+                            if (staleStatus != null)
+                              appLocalizations.background_task_retry_button,
+                            appLocalizations.background_task_stop_button,
+                          ],
+                          actionIcons: <Widget>[
+                            Icon(
+                              Icons.check_circle_rounded,
+                              color: extension.success,
+                            ),
+                            if (staleStatus != null)
+                              Icon(
+                                Icons.refresh_rounded,
+                                color: extension.warning,
                               ),
-                        positiveAction: SmoothActionButton(
-                          // TODO(monsieurtanuki): localize
-                          text: 'stop',
-                          onPressed: () => Navigator.of(context).pop(true),
-                        ),
-                        neutralAction: SmoothActionButton(
-                          text: appLocalizations.cancel,
-                          onPressed: () => Navigator.of(context).pop(null),
-                        ),
-                      ),
-                    );
+                            Icon(Icons.cancel_rounded, color: extension.error),
+                          ],
+                          actionValues: <bool?>[
+                            null,
+                            if (staleStatus != null) false,
+                            true,
+                          ],
+                        );
                     switch (stopTask) {
                       case null:
                         return;
@@ -135,11 +151,7 @@ class _OfflineTaskState extends State<OfflineTaskPage> {
                         : Colors.grey,
                     textColor: Colors.white,
                     label: failureCount == null ? null : Text('$failureCount'),
-                    child: Text(
-                      '$info'
-                      '(${OperationType.getOperationType(taskId)?.getLabel(appLocalizations) ?? appLocalizations.background_task_operation_unknown})'
-                      '${productType == null ? '' : ' ($productType)'}',
-                    ),
+                    child: Text(taskLabel),
                   ),
                   subtitle: Text(_getMessage(status, appLocalizations)),
                   trailing: const Icon(Icons.clear),

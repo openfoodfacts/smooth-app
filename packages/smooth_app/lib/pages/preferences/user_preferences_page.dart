@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:matomo_tracker/matomo_tracker.dart';
 import 'package:provider/provider.dart';
 import 'package:smooth_app/background/background_task_manager.dart';
@@ -53,6 +53,12 @@ class _UserPreferencesFoodPageState extends State<UserPreferencesFoodPage>
 
   @override
   String get actionName => 'Opened user_preferences_food_page';
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -121,7 +127,6 @@ class _UserPreferencesFoodPageState extends State<UserPreferencesFoodPage>
       spaceBehindStatusBar: false,
       appBar: SmoothAppBar(
         title: Text(appBarTitle, maxLines: 2),
-        actions: abstractUserPreferences.getActions(),
       ),
       body: ListView(controller: _controller, children: children),
     );
