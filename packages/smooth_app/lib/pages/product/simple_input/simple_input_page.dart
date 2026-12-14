@@ -237,7 +237,7 @@ class _SimpleInputPageState extends State<SimpleInputPage> {
       await helper.saveRobotoffAnswers(context);
     }
 
-    return true;
+    return mounted;
   }
 
   @override

@@ -235,7 +235,7 @@ class _AddBasicDetailsPageState extends State<AddBasicDetailsPage> {
     }
     await _brandsHelper.saveRobotoffAnswers(context);
 
-    return true;
+    return mounted;
   }
 
   void _onValueChanged() {
