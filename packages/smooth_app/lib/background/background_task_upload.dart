@@ -123,8 +123,13 @@ abstract class BackgroundTaskUpload extends BackgroundTaskBarcode
   /// during the upload.
   @protected
   Future<bool> isCurrentTransientImage() async {
-    final File file = await getFile(croppedPath);
-    return _getTransientImage()?.path == file.path;
+    try {
+      final File file = await getFile(croppedPath);
+      return _getTransientImage()?.path == file.path;
+    } catch (e) {
+      // Not likely, but let's not spoil the task for that.
+      return false;
+    }
   }
 
   @protected
