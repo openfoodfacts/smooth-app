@@ -5320,6 +5320,18 @@
   "@product_page_action_bar_item_disable": {
     "description": "Accessibility label to disable action (= make it invisible)"
   },
+  "product_page_tabs_settings_accessibility_label": "Reorder tabs",
+  "@product_page_tabs_settings_accessibility_label": {
+    "description": "Accessibility label for the Settings icon at the end of the tabs (e.g. For me, Health, Prices) on the product page"
+  },
+  "product_page_tabs_settings_title": "Edit tabs",
+  "@product_page_tabs_settings_title": {
+    "description": "Title for the modal allowing to reorder the tabs of the product page"
+  },
+  "product_page_tabs_settings_reset": "Restore the default order",
+  "@product_page_tabs_settings_reset": {
+    "description": "Button to restore the default order of the tabs of the product page"
+  },
   "product_page_pending_operations_banner_title": "Uploading your edits…",
   "@product_page_pending_operations_banner_title": {
     "description": "When a product has pending edits (being sent to the server), there is a message on the product page (here is the title of the message)."

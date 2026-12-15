@@ -10250,6 +10250,24 @@ abstract class AppLocalizations {
   /// **'Disable action'**
   String get product_page_action_bar_item_disable;
 
+  /// Accessibility label for the Settings icon at the end of the tabs (e.g. For me, Health, Prices) on the product page
+  ///
+  /// In en, this message translates to:
+  /// **'Reorder tabs'**
+  String get product_page_tabs_settings_accessibility_label;
+
+  /// Title for the modal allowing to reorder the tabs of the product page
+  ///
+  /// In en, this message translates to:
+  /// **'Edit tabs'**
+  String get product_page_tabs_settings_title;
+
+  /// Button to restore the default order of the tabs of the product page
+  ///
+  /// In en, this message translates to:
+  /// **'Restore the default order'**
+  String get product_page_tabs_settings_reset;
+
   /// When a product has pending edits (being sent to the server), there is a message on the product page (here is the title of the message).
   ///
   /// In en, this message translates to:
