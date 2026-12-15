@@ -196,10 +196,12 @@ class BackgroundTaskImage extends BackgroundTaskUpload {
     } catch (e) {
       // possible, but let's not spoil the task for that either.
     }
-    final bool isCurrent = await isCurrentTransientImage();
-    removeTransientImage(localDatabase);
-    if (uploadedImage != null && isCurrent) {
-      putUploadedImage(localDatabase, uploadedImage);
+    // Otherwise, that's the image of a more recent task: let's keep it.
+    if (isCurrentTransientImage()) {
+      removeTransientImage(localDatabase);
+      if (uploadedImage != null) {
+        putUploadedImage(localDatabase, uploadedImage);
+      }
     }
     if (success) {
       await BackgroundTaskRefreshLater.addTask(

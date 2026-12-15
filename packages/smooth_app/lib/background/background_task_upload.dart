@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
+import 'package:path/path.dart' show basename;
 import 'package:path_provider/path_provider.dart';
 import 'package:smooth_app/background/background_task_barcode.dart';
 import 'package:smooth_app/background/background_task_product_change.dart';
@@ -122,14 +123,11 @@ abstract class BackgroundTaskUpload extends BackgroundTaskBarcode
   /// It's not if the user has unselected the image, or has selected another one,
   /// during the upload.
   @protected
-  Future<bool> isCurrentTransientImage() async {
-    try {
-      final File file = await getFile(croppedPath);
-      return _getTransientImage()?.path == file.path;
-    } catch (e) {
-      // Not likely, but let's not spoil the task for that.
-      return false;
-    }
+  bool isCurrentTransientImage() {
+    final File? transientImage = _getTransientImage();
+    // Only the filename, as the directory may change on iOS, cf. [getFile].
+    return transientImage != null &&
+        basename(transientImage.path) == basename(croppedPath);
   }
 
   @protected
