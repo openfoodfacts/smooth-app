@@ -15,16 +15,16 @@ void main() {
       TransientFile(ImageField.FRONT, barcode, OpenFoodFactsLanguage.FRENCH);
 
   group('TransientFile, uploaded image', () {
-    test('is displayed when there is no server image yet', () {
+    test('is neither a pending image nor a server image', () {
       final TransientFile file = getFile('1');
-      expect(file.getImageProvider(), isNull);
-      expect(file.isImageAvailable(), isFalse);
+      expect(file.getUploadedImage(), isNull);
 
       file.putUploadedImage(localDatabase, File('uploaded.jpg'));
-      expect(file.getImageProvider(), FileImage(File('uploaded.jpg')));
-      expect(file.isImageAvailable(), isTrue);
-      // Not a pending image, and not a server image either.
+      expect(file.getUploadedImage()?.path, 'uploaded.jpg');
+      // Only for the display: e.g. we can't edit it or run the OCR on it.
       expect(file.getImage(), isNull);
+      expect(file.getImageProvider(), isNull);
+      expect(file.isImageAvailable(), isFalse);
       expect(file.isServerImage(), isFalse);
     });
 

@@ -125,4 +125,31 @@ void main() {
     expect(_findError(), findsNothing);
     expect(isDisplayed(tester, FileImage(uploaded)), isTrue);
   });
+
+  testWidgets('the uploaded image is displayed when there is no server image', (
+    WidgetTester tester,
+  ) async {
+    final Directory directory = Directory.systemTemp.createTempSync();
+    addTearDown(() => directory.deleteSync(recursive: true));
+    final File uploaded = File('${directory.path}/uploaded.png')
+      ..writeAsBytesSync(_validPng);
+
+    TransientFile(
+      ImageField.FRONT,
+      '456',
+      OpenFoodFactsLanguage.ENGLISH,
+    ).putUploadedImage(MockLocalDatabase(), uploaded);
+
+    await pumpPicture(
+      tester,
+      ProductPicture.fromProduct(
+        product: Product(barcode: '456'),
+        imageField: ImageField.FRONT,
+        language: OpenFoodFactsLanguage.ENGLISH,
+        size: const Size(100, 100),
+      ),
+    );
+    expect(_findError(), findsNothing);
+    expect(isDisplayed(tester, FileImage(uploaded)), isTrue);
+  });
 }

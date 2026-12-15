@@ -117,6 +117,16 @@ abstract class BackgroundTaskUpload extends BackgroundTaskBarcode
 
   static bool _uploadedDirectoryReady = false;
 
+  /// Returns true if the transient image is still the one of this task.
+  ///
+  /// It's not if the user has unselected the image, or has selected another one,
+  /// during the upload.
+  @protected
+  Future<bool> isCurrentTransientImage() async {
+    final File file = await getFile(croppedPath);
+    return _getTransientImage()?.path == file.path;
+  }
+
   @protected
   void putUploadedImage(LocalDatabase localDatabase, File file) =>
       _getTransientFile().putUploadedImage(localDatabase, file);

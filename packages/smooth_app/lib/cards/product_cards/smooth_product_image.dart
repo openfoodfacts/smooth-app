@@ -373,6 +373,11 @@ class _ProductPictureState extends State<ProductPicture> {
       return (provider, productTransientFile.expired);
     }
 
+    final ImageProvider? uploadedProvider = _getUploadedImageProvider();
+    if (uploadedProvider != null) {
+      return (uploadedProvider, false);
+    }
+
     if (widget.fallbackUrl?.isNotEmpty == true) {
       return (NetworkImage(widget.fallbackUrl!), false);
     } else if (allowAlternativeLanguage) {

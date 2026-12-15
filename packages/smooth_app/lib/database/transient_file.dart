@@ -89,7 +89,10 @@ class TransientFile {
 
   /// Returns the local copy of the image uploaded during this session, if any.
   ///
-  /// It's only a fallback, for when the server image is not available (yet).
+  /// It's only a fallback for the display, for when the server image is not
+  /// available (yet). That's why it's not part of [getImageProvider] and
+  /// [isImageAvailable]: this image is neither pending nor on the server, and
+  /// for instance we cannot edit it.
   File? getUploadedImage() {
     final String? path = _uploadedFiles[_getImageKey()];
     return path == null ? null : File(path);
@@ -126,10 +129,6 @@ class TransientFile {
       }
       return NetworkImage(url!);
     }
-    final File? uploadedFile = getUploadedImage();
-    if (uploadedFile != null) {
-      return FileImage(uploadedFile);
-    }
 
     return null;
   }
@@ -138,8 +137,7 @@ class TransientFile {
   ///
   /// That's the same as [getImageProvider] `!= null`, without its possible
   /// side-effects.
-  bool isImageAvailable() =>
-      getImage() != null || url != null || getUploadedImage() != null;
+  bool isImageAvailable() => getImage() != null || url != null;
 
   /// Returns true if the displayed image comes from the server.
   ///

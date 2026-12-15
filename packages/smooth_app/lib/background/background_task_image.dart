@@ -196,8 +196,9 @@ class BackgroundTaskImage extends BackgroundTaskUpload {
     } catch (e) {
       // possible, but let's not spoil the task for that either.
     }
+    final bool isCurrent = await isCurrentTransientImage();
     removeTransientImage(localDatabase);
-    if (uploadedImage != null) {
+    if (uploadedImage != null && isCurrent) {
       putUploadedImage(localDatabase, uploadedImage);
     }
     if (success) {
