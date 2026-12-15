@@ -73,6 +73,7 @@ class MultilingualHelper extends ChangeNotifier {
       if (preferredLanguage != null &&
           preferredLanguage != OpenFoodFactsLanguage.UNDEFINED) {
         _currentLanguage = preferredLanguage;
+        _initialMultilingualTexts[_currentLanguage] ??= '';
         _currentMultilingualTexts[_currentLanguage] ??= '';
         controller.text = _currentMultilingualTexts[_currentLanguage]!;
         return;

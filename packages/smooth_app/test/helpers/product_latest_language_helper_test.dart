@@ -73,7 +73,38 @@ void main() {
 
       expect(helper.getCurrentLanguage(), OpenFoodFactsLanguage.FRENCH);
       expect(controller.text, 'Muesli français');
+      expect(helper.hasChanged(), isFalse);
     });
+
+    test(
+      'keeps hasChanged false when preferredLanguage has no existing text',
+      () {
+        final TextEditingController controller = TextEditingController();
+        addTearDown(controller.dispose);
+
+        final MultilingualHelper helper = MultilingualHelper(
+          controller: controller,
+        );
+        helper.init(
+          multilingualTexts: <OpenFoodFactsLanguage, String>{
+            OpenFoodFactsLanguage.ENGLISH: 'Muesli',
+          },
+          monolingualText: 'Muesli',
+          productLanguage: OpenFoodFactsLanguage.ENGLISH,
+          preferredLanguage: OpenFoodFactsLanguage.FRENCH,
+        );
+
+        expect(helper.getCurrentLanguage(), OpenFoodFactsLanguage.FRENCH);
+        expect(controller.text, isEmpty);
+        expect(helper.hasChanged(), isFalse);
+
+        controller.text = 'Muesli français';
+        expect(helper.hasChanged(), isTrue);
+
+        controller.text = '';
+        expect(helper.hasChanged(), isFalse);
+      },
+    );
   });
 
   group('AddProductNameInputWidget', () {
