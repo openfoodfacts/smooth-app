@@ -31,7 +31,6 @@ class ContinuousScanModel with ChangeNotifier {
 
   static final RegExp _digitsOnlyRegExp = RegExp(r'^\d+$');
 
-  @visibleForTesting
   static bool isValidScannedCode(String code) =>
       code.length >= 4 &&
       (_digitsOnlyRegExp.hasMatch(code) ||
