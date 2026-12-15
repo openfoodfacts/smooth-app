@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/mockito.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
+import 'package:smooth_app/background/background_task_crop.dart';
 import 'package:smooth_app/background/background_task_image.dart';
 import 'package:smooth_app/data_models/up_to_date_product_provider.dart';
 import 'package:smooth_app/database/transient_file.dart';
@@ -11,22 +12,27 @@ import 'package:smooth_app/database/transient_file.dart';
 import '../tests_utils/local_database_mock.dart';
 import '../tests_utils/path_provider_mock.dart';
 
+Map<String, dynamic> _getJson(
+  String path, {
+  ImageField imageField = ImageField.FRONT,
+}) => <String, dynamic>{
+  'processName': 'IMAGE_UPLOAD',
+  'uniqueId': 'id',
+  'languageCode': 'fr',
+  'user': '{}',
+  'country': 'fr',
+  'stamp': 'stamp',
+  'barcode': '123',
+  'productType': 'food',
+  'imageField': imageField.offTag,
+  'croppedPath': path,
+  'imagePath': path,
+};
+
 /// Image upload task, with access to the methods to be tested.
 class _TestTask extends BackgroundTaskImage {
   _TestTask(String path, {ImageField imageField = ImageField.FRONT})
-    : super.fromJson(<String, dynamic>{
-        'processName': 'IMAGE_UPLOAD',
-        'uniqueId': 'id',
-        'languageCode': 'fr',
-        'user': '{}',
-        'country': 'fr',
-        'stamp': 'stamp',
-        'barcode': '123',
-        'productType': 'food',
-        'imageField': imageField.offTag,
-        'croppedPath': path,
-        'imagePath': path,
-      });
+    : super.fromJson(_getJson(path, imageField: imageField));
 
   Future<File?> copy() => copyUploadedImage();
 
@@ -91,6 +97,18 @@ void main() {
     await _TestTask(photo.path).postExecute(localDatabase, false);
     expect(transientFile.getImage()?.path, newPhoto.path);
     expect(newPhoto.existsSync(), isTrue);
+  });
+
+  test('a photo selected during a crop remains', () async {
+    final BackgroundTaskCrop task = BackgroundTaskCrop.fromJson(
+      <String, dynamic>{..._getJson(photo.path), 'imageId': 1},
+    );
+    final File newPhoto = File('${directory.path}/new.jpg')
+      ..writeAsStringSync('new');
+    transientFile.putImage(localDatabase, newPhoto);
+
+    await task.postExecute(localDatabase, false);
+    expect(transientFile.getImage()?.path, newPhoto.path);
   });
 
   test('a photo unselected during the upload does not come back', () {
