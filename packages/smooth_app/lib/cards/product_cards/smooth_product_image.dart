@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:ui';
 
 import 'package:flutter/scheduler.dart';
@@ -201,24 +202,35 @@ class ProductPicture extends StatefulWidget {
 }
 
 class _ProductPictureState extends State<ProductPicture> {
-  bool _imageError = false;
+  /// Images that couldn't be loaded.
+  ///
+  /// Not just a `bool`, as the image may change (e.g. after an upload).
+  final Set<ImageProvider> _failedProviders = <ImageProvider>{};
 
   @override
   Widget build(BuildContext context) {
-    final (ImageProvider?, bool)? imageProvider = _getImageProvider(
+    (ImageProvider?, bool)? imageProvider = _getImageProvider(
       widget.product,
       widget.transientFile,
       widget.imageProvider,
       widget.language ?? ProductQuery.getLanguage(),
       widget.allowAlternativeLanguage,
     );
+    if (_failedProviders.contains(imageProvider?.$1)) {
+      // Typically, the server image is not available yet after an upload.
+      final ImageProvider? uploadedProvider = _getUploadedImageProvider();
+      if (uploadedProvider != null) {
+        imageProvider = (uploadedProvider, false);
+      }
+    }
+    final bool imageError = _failedProviders.contains(imageProvider?.$1);
 
     final Widget? inkWell = widget.onTap != null
         ? InkWell(onTap: widget.onTap, splashColor: _getSplashColor(context))
         : null;
 
     Widget child;
-    if (_imageError) {
+    if (imageError) {
       final AppLocalizations appLocalizations = AppLocalizations.of(context);
 
       child = _ProductPictureAssetsSvg(
@@ -258,9 +270,11 @@ class _ProductPictureState extends State<ProductPicture> {
         borderRadius: widget.borderRadius,
         border: widget.imageFoundBorder,
         blurFilter: widget.blurFilter,
-        onError: () {
+        onError: (ImageProvider failedProvider) {
           SchedulerBinding.instance.addPostFrameCallback((_) {
-            setState(() => _imageError = true);
+            if (mounted) {
+              setState(() => _failedProviders.add(failedProvider));
+            }
           });
         },
         child: inkWell,
@@ -302,6 +316,23 @@ class _ProductPictureState extends State<ProductPicture> {
     } catch (_) {
       return null;
     }
+  }
+
+  /// Returns the local copy of the image, if it was uploaded recently.
+  ImageProvider? _getUploadedImageProvider() {
+    final File? file;
+    if (widget.transientFile != null) {
+      file = widget.transientFile!.getUploadedImage();
+    } else if (widget.product?.barcode != null && widget.imageField != null) {
+      file = TransientFile(
+        widget.imageField!,
+        widget.product!.barcode!,
+        widget.language ?? ProductQuery.getLanguage(),
+      ).getUploadedImage();
+    } else {
+      file = null;
+    }
+    return file == null ? null : FileImage(file);
   }
 
   /// Returns the image provider for the product.
@@ -407,7 +438,7 @@ class _ProductPictureWithImageProvider extends StatelessWidget {
   final bool locked;
   final Size size;
   final Widget? child;
-  final VoidCallback onError;
+  final ValueChanged<ImageProvider> onError;
   final bool showOutdated;
   final bool showOwner;
   final BorderRadius? borderRadius;
@@ -525,6 +556,8 @@ class _ProductPictureWithImageProvider extends StatelessWidget {
 
   Widget _buildImage() {
     final Widget image = Image(
+      // Without a key, [Image] would keep the error of the previous provider.
+      key: ValueKey<ImageProvider>(imageProvider),
       width: size.width,
       height: size.height,
       fit: BoxFit.contain,
@@ -542,7 +575,7 @@ class _ProductPictureWithImageProvider extends StatelessWidget {
             return _loadingPlaceholder(context);
           },
       errorBuilder: (_, _, _) {
-        onError.call();
+        onError(imageProvider);
         return EMPTY_WIDGET;
       },
       frameBuilder: (BuildContext context, Widget child, int? frame, _) {

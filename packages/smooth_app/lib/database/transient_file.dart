@@ -59,16 +59,40 @@ class TransientFile {
   /// {File "key": file path} map.
   static final Map<String, String> _transientFiles = <String, String>{};
 
+  /// {File "key": file path} map, for images that were successfully uploaded.
+  ///
+  /// The server image may not be available immediately after the upload.
+  static final Map<String, String> _uploadedFiles = <String, String>{};
+
   /// Stores locally [file] as a transient image for [imageField] and [barcode].
   void putImage(LocalDatabase localDatabase, File file) {
     _transientFiles[_getImageKey()] = file.path;
+    _uploadedFiles.remove(_getImageKey());
     localDatabase.notifyListeners();
   }
 
   /// Removes the current transient image for [imageField] and [barcode].
   void removeImage(LocalDatabase localDatabase) {
     _transientFiles.remove(_getImageKey());
+    _uploadedFiles.remove(_getImageKey());
     localDatabase.notifyListeners();
+  }
+
+  /// Keeps a local copy of an uploaded image, as a fallback.
+  ///
+  /// To be used once the upload is done, when the transient image is removed.
+  /// cf. [getUploadedImage].
+  void putUploadedImage(LocalDatabase localDatabase, File file) {
+    _uploadedFiles[_getImageKey()] = file.path;
+    localDatabase.notifyListeners();
+  }
+
+  /// Returns the local copy of the image uploaded during this session, if any.
+  ///
+  /// It's only a fallback, for when the server image is not available (yet).
+  File? getUploadedImage() {
+    final String? path = _uploadedFiles[_getImageKey()];
+    return path == null ? null : File(path);
   }
 
   /// Returns the [File] stored locally.
@@ -102,6 +126,10 @@ class TransientFile {
       }
       return NetworkImage(url!);
     }
+    final File? uploadedFile = getUploadedImage();
+    if (uploadedFile != null) {
+      return FileImage(uploadedFile);
+    }
 
     return null;
   }
@@ -110,7 +138,8 @@ class TransientFile {
   ///
   /// That's the same as [getImageProvider] `!= null`, without its possible
   /// side-effects.
-  bool isImageAvailable() => getImage() != null || url != null;
+  bool isImageAvailable() =>
+      getImage() != null || url != null || getUploadedImage() != null;
 
   /// Returns true if the displayed image comes from the server.
   ///

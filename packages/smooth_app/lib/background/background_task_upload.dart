@@ -78,6 +78,49 @@ abstract class BackgroundTaskUpload extends BackgroundTaskBarcode
   void removeTransientImage(LocalDatabase localDatabase) =>
       _getTransientFile().removeImage(localDatabase);
 
+  /// Keeps a copy of the cropped image, once uploaded.
+  ///
+  /// The server image may not be available immediately: in the meanwhile we can
+  /// display that copy.
+  /// To be called before deleting the files of the task, and the result to be
+  /// used in [putUploadedImage] after [removeTransientImage].
+  @protected
+  Future<File?> copyUploadedImage() async {
+    if (imageField == ImageField.OTHER.offTag) {
+      // There may be several "other" images for the same product.
+      return null;
+    }
+    try {
+      final Directory directory = Directory(
+        '${(await getTemporaryDirectory()).path}/uploaded_images',
+      );
+      if (!_uploadedDirectoryReady) {
+        // Copies from the previous sessions are not referenced anymore.
+        if (directory.existsSync()) {
+          directory.deleteSync(recursive: true);
+        }
+        _uploadedDirectoryReady = true;
+      }
+      directory.createSync(recursive: true);
+      // The unique name avoids displaying a previous image from the cache.
+      final String filename =
+          '${barcode}_${imageField}_${getLanguage().code}'
+          '_${LocalDatabase.nowInMillis()}';
+      return await (await getFile(
+        croppedPath,
+      )).copy('${directory.path}/$filename');
+    } catch (e) {
+      // It's only a fallback: let's not spoil the task for that.
+      return null;
+    }
+  }
+
+  static bool _uploadedDirectoryReady = false;
+
+  @protected
+  void putUploadedImage(LocalDatabase localDatabase, File file) =>
+      _getTransientFile().putUploadedImage(localDatabase, file);
+
   File? _getTransientImage() => _getTransientFile().getImage();
 
   @override
