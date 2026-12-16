@@ -79,8 +79,15 @@ void main() {
   /// zone, so waiting for them in [tearDown] would never end.
   Future<void> closeDatabase(WidgetTester tester) async {
     await tester.pumpWidget(const SizedBox());
-    unawaited(Hive.close());
-    await settle(tester);
+    bool closed = false;
+    unawaited(Hive.close().then((_) => closed = true));
+    for (int i = 0; i < 100 && !closed; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 20)),
+      );
+      await tester.pump();
+    }
+    expect(closed, isTrue);
   }
 
   Widget app() => SmoothViewPadding(
