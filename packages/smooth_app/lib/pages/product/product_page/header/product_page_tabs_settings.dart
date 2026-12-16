@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:smooth_app/data_models/preferences/user_preferences.dart';
@@ -32,14 +31,12 @@ class ProductPageTabsSettingsButton extends StatelessWidget {
     return Semantics(
       label: label,
       button: true,
+      onTap: () => _openSettings(context),
       excludeSemantics: true,
       child: Tooltip(
         message: label,
         child: InkWell(
-          onTap: () {
-            SmoothHapticFeedback.lightNotification();
-            _openSettings(context);
-          },
+          onTap: () => _openSettings(context),
           child: Center(
             child: icons.Personalization(
               size: 18.0,
@@ -52,6 +49,7 @@ class ProductPageTabsSettingsButton extends StatelessWidget {
   }
 
   void _openSettings(BuildContext context) {
+    SmoothHapticFeedback.lightNotification();
     final double size =
         SmoothModalSheetHeader.MIN_HEIGHT +
         _ProductPageTabsEditorState.computeHeight(tabs.length) +
@@ -95,6 +93,12 @@ class _ProductPageTabsEditorState extends State<_ProductPageTabsEditor> {
 
   @override
   Widget build(BuildContext context) {
+    // It may only be about tabs that this product doesn't have.
+    final bool hasSavedOrder = context
+        .watch<UserPreferences>()
+        .productPageTabs
+        .isNotEmpty;
+
     return Column(
       children: <Widget>[
         Expanded(
@@ -125,7 +129,7 @@ class _ProductPageTabsEditorState extends State<_ProductPageTabsEditor> {
                   ? context.extension<SmoothColorsThemeExtension>().primaryDark
                   : Colors.white,
             ),
-            onPressed: listEquals(_tabs, _defaultTabs) ? null : _reset,
+            onPressed: hasSavedOrder ? _reset : null,
             child: Text(
               AppLocalizations.of(context).product_page_tabs_settings_reset,
             ),

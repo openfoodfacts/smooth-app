@@ -49,7 +49,10 @@ class _SmoothAnimatedListState<T> extends State<SmoothAnimatedList<T>> {
         );
       }
 
+      // The previous animation may still be in progress.
       _clearFloatingItems();
+      _hiddenPositions.clear();
+      _hideOldItems = false;
 
       final _DataDiff<T> diff = _DataDiff.computeDiff(
         oldWidget.data,

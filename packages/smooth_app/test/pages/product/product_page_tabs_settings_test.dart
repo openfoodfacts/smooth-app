@@ -1,3 +1,4 @@
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -265,6 +266,80 @@ void main() {
             .where((Opacity widget) => widget.opacity == 0),
         isEmpty,
       );
+    });
+
+    testWidgets('moving another tab during the animation', (
+      WidgetTester tester,
+    ) async {
+      await openSettings(tester);
+
+      final Offset second = tester.getCenter(find.byTooltip('Move up').at(1));
+      final Offset third = tester.getCenter(find.byTooltip('Move up').at(2));
+      await tester.tapAt(second);
+      await tester.pump(const Duration(milliseconds: 50));
+      await tester.pump(const Duration(milliseconds: 50));
+      await tester.tapAt(third);
+      await tester.pumpAndSettle();
+
+      final List<String> order = tabIds();
+      expect(userPreferences.productPageTabs, order);
+      const Map<String, String> labels = <String, String>{
+        'for_me': 'For me',
+        'prices': 'Prices',
+        'folksonomy': 'Folksonomy',
+      };
+      final List<String> displayed = labels.keys.toList()
+        ..sort(
+          (String a, String b) => tester
+              .getTopLeft(find.text(labels[a]!))
+              .dy
+              .compareTo(tester.getTopLeft(find.text(labels[b]!)).dy),
+        );
+      expect(displayed, order);
+      expect(
+        tester
+            .widgetList<Opacity>(find.byType(Opacity))
+            .where((Opacity widget) => widget.opacity == 0),
+        isEmpty,
+      );
+    });
+
+    testWidgets('the buttons can be activated by a screen reader', (
+      WidgetTester tester,
+    ) async {
+      final SemanticsHandle handle = tester.ensureSemantics();
+      bool canTap(Finder finder) => tester
+          .getSemantics(finder)
+          .getSemanticsData()
+          .hasAction(SemanticsAction.tap);
+
+      await tester.pumpWidget(wrap(product()));
+      await tester.pumpAndSettle();
+      expect(canTap(find.bySemanticsLabel('Reorder tabs')), isTrue);
+
+      await tester.tap(find.byType(ProductPageTabsSettingsButton));
+      await tester.pumpAndSettle();
+      expect(canTap(find.bySemanticsLabel('Move up').first), isFalse);
+      expect(canTap(find.bySemanticsLabel('Move up').last), isTrue);
+      expect(canTap(find.bySemanticsLabel('Move down').first), isTrue);
+      handle.dispose();
+    });
+
+    testWidgets('the order of the tabs of other products can be restored', (
+      WidgetTester tester,
+    ) async {
+      await userPreferences.setProductPageTabs(<String>[
+        'environment_card',
+        'for_me',
+        'health_card',
+        'prices',
+        'folksonomy',
+      ]);
+      await openSettings(tester);
+
+      await tester.tap(find.text('Restore the default order'));
+      await tester.pumpAndSettle();
+      expect(userPreferences.productPageTabs, isEmpty);
     });
 
     testWidgets('the position of the tabs of other products is kept', (

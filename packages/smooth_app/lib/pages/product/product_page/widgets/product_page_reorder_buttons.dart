@@ -159,6 +159,8 @@ class _ProductPageReorderButtonState extends State<ProductPageReorderButton>
     return Semantics(
       label: widget.semanticsLabel,
       button: true,
+      enabled: widget.enabled,
+      onTap: widget.enabled ? widget.onTap : null,
       excludeSemantics: true,
       child: Tooltip(
         message: widget.semanticsLabel,
