@@ -6392,12 +6392,6 @@ abstract class AppLocalizations {
   /// **'You\'re about to delete the list \"{name}\".\nAre you sure you want to continue?'**
   String confirm_delete_user_list_message(String name);
 
-  /// Button to delete a list
-  ///
-  /// In en, this message translates to:
-  /// **'Yes, I confirm'**
-  String get confirm_delete_user_list_button;
-
   /// Button of the bottom sheet asking to confirm the deletion of a list: close it without deleting
   ///
   /// In en, this message translates to:
