@@ -50,11 +50,14 @@ void main() {
       '$flutterRoot/bin/cache/artifacts/material_fonts/MaterialIcons-Regular.otf',
     );
 
-    final ByteData iconFontData = iconFont.readAsBytesSync().buffer.asByteData();
+    final ByteData iconFontData = iconFont
+        .readAsBytesSync()
+        .buffer
+        .asByteData();
 
-    await (FontLoader('MaterialIcons')
-      ..addFont(Future<ByteData>.value(iconFontData)))
-        .load();
+    await (FontLoader(
+      'MaterialIcons',
+    )..addFont(Future<ByteData>.value(iconFontData))).load();
   });
 
   setUp(() async {
