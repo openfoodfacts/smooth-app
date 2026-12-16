@@ -158,6 +158,7 @@ class NutritionExtractedValueChip extends StatelessWidget {
     required this.nutrient,
     required this.controller,
     this.useLabel,
+    this.margin = const EdgeInsetsDirectional.only(bottom: SMALL_SPACE),
   });
 
   final Nutrient nutrient;
@@ -165,6 +166,7 @@ class NutritionExtractedValueChip extends StatelessWidget {
 
   /// Label of the "use" button; an add icon without it.
   final String? useLabel;
+  final EdgeInsetsGeometry margin;
 
   @override
   Widget build(BuildContext context) {
@@ -196,7 +198,7 @@ class NutritionExtractedValueChip extends StatelessWidget {
     }
 
     return Container(
-      margin: const EdgeInsetsDirectional.only(bottom: SMALL_SPACE),
+      margin: margin,
       padding: const EdgeInsetsDirectional.only(start: MEDIUM_SPACE),
       decoration: BoxDecoration(
         color: extension.successBackground,

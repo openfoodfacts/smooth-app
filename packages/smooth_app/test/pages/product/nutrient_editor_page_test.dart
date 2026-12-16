@@ -413,7 +413,8 @@ void main() {
     WidgetTester tester,
   ) async {
     tester.view.viewInsets = const FakeViewPadding(bottom: 420.0 * 2.625);
-    await _pumpEditor(tester);
+    await _extractFat(tester, await _pumpEditor(tester));
+    expect(find.text('Use'), findsOneWidget);
     final Rect viewport = tester.getRect(find.byType(SingleChildScrollView));
     for (final String label in <String>['<', '≤', '~', '=', '≥', '>']) {
       final Rect button = tester.getRect(

@@ -181,10 +181,8 @@ class _NutrientEditorPageState extends State<NutrientEditorPage> {
               ),
               if (state is NutrientEditorValue)
                 Padding(
-                  padding: const EdgeInsetsDirectional.only(
-                    start: MEDIUM_SPACE,
-                    end: MEDIUM_SPACE,
-                    top: MEDIUM_SPACE,
+                  padding: const EdgeInsetsDirectional.symmetric(
+                    horizontal: MEDIUM_SPACE,
                   ),
                   child: ListenableBuilder(
                     listenable: controller,
@@ -194,6 +192,9 @@ class _NutrientEditorPageState extends State<NutrientEditorPage> {
                           controller: controller,
                           useLabel: appLocalizations
                               .nutrition_page_use_extracted_value,
+                          margin: const EdgeInsetsDirectional.only(
+                            top: MEDIUM_SPACE,
+                          ),
                         ),
                   ),
                 ),
