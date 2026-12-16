@@ -12,6 +12,16 @@ enum PreferencesPageProjects {
   beauty,
   pets;
 
+  /// Project with the preferences for products of that [productType].
+  static PreferencesPageProjects? fromProductType(ProductType? productType) {
+    for (final PreferencesPageProjects project in values) {
+      if (project.productType == productType) {
+        return project;
+      }
+    }
+    return null;
+  }
+
   ProductType get productType => switch (this) {
     PreferencesPageProjects.food => ProductType.food,
     PreferencesPageProjects.products => ProductType.product,

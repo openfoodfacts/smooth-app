@@ -6,6 +6,7 @@ import 'package:smooth_app/data_models/preferences/user_preferences.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/generic_lib/html/smooth_html_widget.dart';
 import 'package:smooth_app/helpers/launch_url_helper.dart';
+import 'package:smooth_app/helpers/nutripatrol_helper.dart';
 import 'package:smooth_app/helpers/product_cards_helper.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/product/add_nutrition_button.dart';
@@ -113,10 +114,7 @@ class KnowledgePanelActionCard extends StatelessWidget {
       return addPanelButton(
         label ?? appLocalizations.product_footer_action_report,
         onPressed: () async => LaunchUrlHelper.launchURL(
-          'https://nutripatrol.openfoodfacts.org/flag/product/'
-          '?barcode=${product.barcode}'
-          '&source=mobile'
-          '&flavor=${product.productType?.flavor.offTag}',
+          NutriPatrolHelper.getProductFlagUrl(product),
         ),
       );
     }
@@ -170,14 +168,4 @@ class KnowledgePanelActionCard extends StatelessWidget {
     properties.add(StringProperty('html', element.html));
     properties.add(IterableProperty<String>('actions', element.actions));
   }
-}
-
-// TODO(monsieurtanuki): move code to off-dart
-extension ProductTypeFlavorExtension on ProductType {
-  Flavor get flavor => switch (this) {
-    ProductType.food => Flavor.openFoodFacts,
-    ProductType.beauty => Flavor.openBeautyFacts,
-    ProductType.petFood => Flavor.openPetFoodFacts,
-    ProductType.product => Flavor.openProductFacts,
-  };
 }

@@ -273,7 +273,8 @@ class _PortionCalculatorState extends State<PortionCalculator> {
 
   @override
   void dispose() {
-    _quantityController.addListener(_onInputChanged);
+    _quantityController.removeListener(_onInputChanged);
+    _quantityController.dispose();
     super.dispose();
   }
 }

@@ -443,7 +443,7 @@ class _ProductNameInputWidgetState extends State<_ProductNameInputWidget> {
       pictureSource: UserPictureSource.SELECT,
     );
 
-    if (file != null) {
+    if (file != null && mounted) {
       setState(() => _photoTaken = true);
     }
   }
