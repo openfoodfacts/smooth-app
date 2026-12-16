@@ -3290,6 +3290,18 @@ abstract class AppLocalizations {
   /// **'Please select at least two products'**
   String get compare_products_appbar_subtitle;
 
+  /// AppBar title of the side by side comparison page (always at least 2 products)
+  ///
+  /// In en, this message translates to:
+  /// **'{count,plural, other{Compare {count} products}}'**
+  String compare_products_count_title(int count);
+
+  /// Title of the row with the compatibility score of each product (with the user's food preferences), on the side by side comparison page
+  ///
+  /// In en, this message translates to:
+  /// **'Personal compatibility score'**
+  String get compare_products_compatibility_score;
+
   /// No description provided for @retry_button_label.
   ///
   /// In en, this message translates to:
