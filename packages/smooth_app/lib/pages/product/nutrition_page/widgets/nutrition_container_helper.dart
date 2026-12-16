@@ -31,16 +31,20 @@ class NutritionContainerHelper extends ChangeNotifier {
     for (final PerSize perSize in perSizes) {
       _loadedUnspecified[perSize] = product.getUnspecifiedNutrients(perSize);
     }
-    bool hasPackagingData(PerSize perSize) =>
-        hasValues(perSize, <String>[NutritionSetKey.sourcePackaging]) ||
-        _loadedUnspecified[perSize]!.isNotEmpty;
-    final bool hasPackagingValues = perSizes.any(hasPackagingData);
+    bool hasPackagingValues(PerSize perSize) =>
+        hasValues(perSize, <String>[NutritionSetKey.sourcePackaging]);
+    final bool anyPackagingValues = perSizes.any(hasPackagingValues);
+    // Values win over nutrients not on the packaging.
+    bool hasPackagingData(PerSize perSize) => anyPackagingValues
+        ? hasPackagingValues(perSize)
+        : _loadedUnspecified[perSize]!.isNotEmpty;
+    final bool hasPackaging = perSizes.any(hasPackagingData);
     final bool withOldValues = !perSizes.any(
       (PerSize perSize) =>
           hasValues(perSize, ProductNutritionExtension.editorSources),
     );
     // The end-user's own per size wins over the manufacturer's.
-    bool hasData(PerSize perSize) => hasPackagingValues
+    bool hasData(PerSize perSize) => hasPackaging
         ? hasPackagingData(perSize)
         : hasValues(
             perSize,
@@ -598,7 +602,10 @@ class NutritionContainerHelper extends ChangeNotifier {
         : initialUnspecified;
     final Set<Nutrient> unspecified = perSizeChanged
         ? <Nutrient>{
-            ...loadedUnspecified.difference(nutritionValues.keys.toSet()),
+            ...loadedUnspecified.difference(<Nutrient>{
+              ...nutritionValues.keys,
+              ...initialUnspecified,
+            }),
             ...getUnspecified(_modifiers),
           }
         : getUnspecified(_modifiers);
