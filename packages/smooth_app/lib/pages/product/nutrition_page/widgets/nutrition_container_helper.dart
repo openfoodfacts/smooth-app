@@ -28,31 +28,27 @@ class NutritionContainerHelper extends ChangeNotifier {
           withOldValues: withOldValues,
         )
         .isNotEmpty;
-    bool hasSetValues(String source) => perSizes.any(
-      (PerSize perSize) => hasValues(perSize, <String>[source]),
-    );
-    final bool hasPackagingValues = hasSetValues(
-      NutritionSetKey.sourcePackaging,
-    );
-    // The end-user's own per size wins over the manufacturer's.
-    final List<String> perSizeSources = hasPackagingValues
-        ? <String>[NutritionSetKey.sourcePackaging]
-        : ProductNutritionExtension.editorSources;
+    for (final PerSize perSize in perSizes) {
+      _loadedUnspecified[perSize] = product.getUnspecifiedNutrients(perSize);
+    }
+    bool hasPackagingData(PerSize perSize) =>
+        hasValues(perSize, <String>[NutritionSetKey.sourcePackaging]) ||
+        _loadedUnspecified[perSize]!.isNotEmpty;
+    final bool hasPackagingValues = perSizes.any(hasPackagingData);
     final bool withOldValues = !perSizes.any(
       (PerSize perSize) =>
           hasValues(perSize, ProductNutritionExtension.editorSources),
     );
+    // The end-user's own per size wins over the manufacturer's.
+    bool hasData(PerSize perSize) => hasPackagingValues
+        ? hasPackagingData(perSize)
+        : hasValues(
+            perSize,
+            ProductNutritionExtension.editorSources,
+            withOldValues: withOldValues,
+          );
     _initialPerSize = _perSize =
-        !hasValues(
-              PerSize.oneHundredGrams,
-              perSizeSources,
-              withOldValues: withOldValues,
-            ) &&
-            hasValues(
-              PerSize.serving,
-              perSizeSources,
-              withOldValues: withOldValues,
-            )
+        !hasData(PerSize.oneHundredGrams) && hasData(PerSize.serving)
         ? PerSize.serving
         : PerSize.oneHundredGrams;
     _loadNutrients(orderedNutrients.nutrients);
@@ -97,6 +93,10 @@ class NutritionContainerHelper extends ChangeNotifier {
 
   final Map<Nutrient, NutrientModifier> _initialModifiers =
       <Nutrient, NutrientModifier>{};
+
+  /// Loaded nutrients not on the packaging, per size.
+  final Map<PerSize, Set<Nutrient>> _loadedUnspecified =
+      <PerSize, Set<Nutrient>>{};
 
   /// Nutrients whose loaded value comes from the manufacturer.
   final Set<Nutrient> _fromManufacturer = <Nutrient>{};
@@ -280,6 +280,7 @@ class NutritionContainerHelper extends ChangeNotifier {
   NutrientModifier? getModifier(Nutrient nutrient) => _modifiers[nutrient];
 
   void setModifier(Nutrient nutrient, NutrientModifier? modifier) {
+    _added.add(nutrient);
     if (modifier == null) {
       _modifiers.remove(nutrient);
     } else {
@@ -313,10 +314,9 @@ class NutritionContainerHelper extends ChangeNotifier {
   }
 
   RobotoffNutrientEntity? _getExtractedEntity(Nutrient nutrient) =>
-      _robotoffNutrientExtraction?.getNutrientEntity(
-        nutrient,
-        PerSize.oneHundredGrams,
-      );
+      _perSize == PerSize.oneHundredGrams
+      ? _robotoffNutrientExtraction?.getNutrientEntity(nutrient, _perSize)
+      : null;
 
   /// Whether the extracted amount or modifier differs from [text].
   bool isExtractedValueNew(
@@ -458,11 +458,13 @@ class NutritionContainerHelper extends ChangeNotifier {
           manufacturerValues,
           nutritionValues,
         ]) {
-      final num? kCal = values[Nutrient.energyKCal]?.value;
-      if (values[Nutrient.energyKJ] == null && kCal != null) {
+      final NutritionValue? kCal = values[Nutrient.energyKCal];
+      final num? kCalValue = kCal?.value;
+      if (values[Nutrient.energyKJ] == null && kCalValue != null) {
         values[Nutrient.energyKJ] = NutritionValue(
-          value: NutrimentsHelper.fromKCalToKJ(kCal.toDouble()).round(),
+          value: NutrimentsHelper.fromKCalToKJ(kCalValue.toDouble()).round(),
           unit: Unit.KJ,
+          modifier: kCal?.modifier,
         );
       }
     }
@@ -591,11 +593,17 @@ class NutritionContainerHelper extends ChangeNotifier {
             if (entry.value == NutrientModifier.remove) entry.key,
         };
     final Set<Nutrient> initialUnspecified = getUnspecified(_initialModifiers);
-    final Set<Nutrient> unspecified = getUnspecified(_modifiers);
+    final Set<Nutrient> loadedUnspecified = perSizeChanged
+        ? _loadedUnspecified[_perSize]!
+        : initialUnspecified;
+    final Set<Nutrient> unspecified = perSizeChanged
+        ? <Nutrient>{
+            ...loadedUnspecified.difference(nutritionValues.keys.toSet()),
+            ...getUnspecified(_modifiers),
+          }
+        : getUnspecified(_modifiers);
     // The server only replaces the list when it is sent.
-    final bool sendUnspecified = perSizeChanged
-        ? unspecified.isNotEmpty
-        : !setEquals(initialUnspecified, unspecified);
+    final bool sendUnspecified = !setEquals(loadedUnspecified, unspecified);
     final bool clearInitialUnspecified =
         perSizeChanged && initialUnspecified.isNotEmpty;
     NutritionSet getPackagingSet(

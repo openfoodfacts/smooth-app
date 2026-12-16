@@ -175,6 +175,30 @@ void main() {
       expect(helper.getValue(Nutrient.fat), 8);
     });
 
+    test('opens on the serving set with only nutrients not on it', () {
+      final NutritionContainerHelper helper = _helper(<Map<String, dynamic>>[
+        <String, dynamic>{
+          ..._inputSet(_packaging, 'serving', <String, Map<String, dynamic>>{}),
+          'unspecified_nutrients': <String>['fat'],
+        },
+      ]);
+      expect(helper.perSize, PerSize.serving);
+      expect(helper.getModifier(Nutrient.fat), NutrientModifier.remove);
+    });
+
+    test('computes energy in kJ from kcal with its modifier', () {
+      final NutritionContainerHelper helper = _helper(<Map<String, dynamic>>[
+        _inputSet(_packaging, '100g', <String, Map<String, dynamic>>{
+          'energy-kcal': <String, dynamic>{
+            ..._value('kcal', '100'),
+            'modifier': '<',
+          },
+        }),
+      ]);
+      expect(helper.getValue(Nutrient.energyKJ), 419);
+      expect(helper.getModifier(Nutrient.energyKJ), NutrientModifier.lessThan);
+    });
+
     test('shows a stored exponent without exponent', () {
       final NutritionContainerHelper helper = _helper(<Map<String, dynamic>>[
         _inputSet(_packaging, '100g', <String, Map<String, dynamic>>{
@@ -579,6 +603,70 @@ void main() {
           },
         ]),
       );
+    });
+
+    test('keeps the other nutrients not on the new per size', () {
+      final NutritionContainerHelper helper = _helper(<Map<String, dynamic>>[
+        <String, dynamic>{
+          ..._inputSet(_packaging, '100g', <String, Map<String, dynamic>>{
+            'iron': _value('mg', '5'),
+          }),
+          'unspecified_nutrients': <String>['fat'],
+        },
+        <String, dynamic>{
+          ..._inputSet(_packaging, 'serving', <String, Map<String, dynamic>>{}),
+          'unspecified_nutrients': <String>['iron', 'sugars'],
+        },
+      ])..perSize = PerSize.serving;
+      final Map<String, dynamic> body =
+          jsonDecode(_body(helper)!) as Map<String, dynamic>;
+      final Map<String, dynamic> serving =
+          (body['input_sets'] as List<dynamic>).last as Map<String, dynamic>;
+      expect(serving['per'], 'serving');
+      expect(
+        (serving['unspecified_nutrients'] as List<dynamic>).toSet(),
+        <String>{'sugars', 'fat'},
+      );
+    });
+
+    test('keeps a nutrient whose modifier changed in the list', () {
+      final NutritionContainerHelper helper = NutritionContainerHelper(
+        orderedNutrients: OrderedNutrients(
+          nutrients: <OrderedNutrient>[
+            OrderedNutrient(
+              important: true,
+              id: 'energy-kj',
+              unit: 'kJ',
+              displayInEditForm: true,
+            ),
+            OrderedNutrient(
+              important: false,
+              id: 'iron',
+              unit: 'mg',
+              displayInEditForm: false,
+            ),
+          ],
+        ),
+        product: Product(barcode: '1')
+          ..nutrition = <String, dynamic>{
+            'input_sets': <Map<String, dynamic>>[
+              <String, dynamic>{
+                ..._inputSet(
+                  _packaging,
+                  '100g',
+                  <String, Map<String, dynamic>>{},
+                ),
+                'unspecified_nutrients': <String>['iron'],
+              },
+            ],
+          },
+      );
+      bool hasIron() => helper.getDisplayableNutrients().any(
+        (OrderedNutrient nutrient) => nutrient.id == 'iron',
+      );
+      expect(hasIron(), isTrue);
+      helper.setModifier(Nutrient.iron, null);
+      expect(hasIron(), isTrue);
     });
 
     test('notifies on a unit or modifier change', () {

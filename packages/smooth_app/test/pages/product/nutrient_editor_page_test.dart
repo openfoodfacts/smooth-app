@@ -371,6 +371,16 @@ void main() {
     expect(find.text('12 mg'), findsNothing);
   });
 
+  testWidgets('Offers no per 100g extracted value per serving', (
+    WidgetTester tester,
+  ) async {
+    final NutritionContainerHelper helper = await _pumpEditor(tester);
+    await _extractFat(tester, helper);
+    helper.perSize = PerSize.serving;
+    await tester.pump();
+    expect(find.text('Use'), findsNothing);
+  });
+
   testWidgets('An extracted value in another unit is compared by amount', (
     WidgetTester tester,
   ) async {

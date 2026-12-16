@@ -185,10 +185,11 @@ class _NutritionPageLoadedState extends State<NutritionPageLoaded>
     for (final Nutrient nutrient in _controllers.keys) {
       final TextEditingControllerWithHistory controller =
           _controllers[nutrient]!;
-      if (!NutritionContainerHelper.isValidValueText(
-        controller.text,
-        _decimalNumberFormat,
-      )) {
+      if (!_nutritionContainer.noNutritionData &&
+          !NutritionContainerHelper.isValidValueText(
+            controller.text,
+            _decimalNumberFormat,
+          )) {
         return null;
       }
       _nutritionContainer.setNutrientValueText(
