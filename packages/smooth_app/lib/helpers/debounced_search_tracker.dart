@@ -21,6 +21,9 @@ class DebouncedSearchTracker {
 
   Timer? _timer;
 
+  /// Tracks the scheduled query.
+  void Function()? _trackPending;
+
   /// Latest query (and its number of results), scheduled or tracked.
   String? _latestSearch;
 
@@ -50,13 +53,24 @@ class DebouncedSearchTracker {
     if (search.isEmpty) {
       return;
     }
-    _timer = Timer(delay, () => _onTrack(search, searchCategory, resultsCount));
+    _trackPending = () => _onTrack(search, searchCategory, resultsCount);
+    _timer = Timer(delay, flush);
+  }
+
+  /// Tracks the scheduled query now, if any (e.g. the user leaves the page).
+  void flush() {
+    final void Function()? trackPending = _trackPending;
+    _timer?.cancel();
+    _timer = null;
+    _trackPending = null;
+    trackPending?.call();
   }
 
   /// Cancels the pending tracking, if any (e.g. the search was cleared).
   void cancel() {
     _timer?.cancel();
     _timer = null;
+    _trackPending = null;
     _latestSearch = null;
   }
 }

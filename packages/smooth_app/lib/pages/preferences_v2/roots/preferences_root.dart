@@ -272,7 +272,7 @@ class PreferencesRootState extends State<PreferencesRoot> {
 
   @override
   void dispose() {
-    _searchTracker.cancel();
+    _searchTracker.flush();
     _scrollController.dispose();
     _focusNode.dispose();
     super.dispose();

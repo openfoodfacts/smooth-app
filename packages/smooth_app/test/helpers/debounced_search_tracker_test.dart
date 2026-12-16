@@ -85,6 +85,28 @@ void main() {
       expect(tracked, <String>['salt,settings,3', 'salt,settings,3']);
     });
 
+    testWidgets('a flush tracks the scheduled query at once, only once', (
+      WidgetTester tester,
+    ) async {
+      tracker.onSearch('salt', 3);
+      await tester.pump(const Duration(milliseconds: 500));
+      tracker.flush();
+      expect(tracked, <String>['salt,settings,3']);
+
+      await tester.pump(delay * 2);
+      tracker.flush();
+      expect(tracked, <String>['salt,settings,3']);
+    });
+
+    testWidgets('a flush does not track a cancelled query', (
+      WidgetTester tester,
+    ) async {
+      tracker.onSearch('salt', 3);
+      tracker.cancel();
+      tracker.flush();
+      expect(tracked, isEmpty);
+    });
+
     testWidgets('does not track a cancelled query', (
       WidgetTester tester,
     ) async {
