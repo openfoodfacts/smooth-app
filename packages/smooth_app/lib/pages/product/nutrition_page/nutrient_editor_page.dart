@@ -179,6 +179,24 @@ class _NutrientEditorPageState extends State<NutrientEditorPage> {
                 visible: _imageVisible,
                 onClose: () => setState(() => _imageVisible = false),
               ),
+              if (state is NutrientEditorValue)
+                Padding(
+                  padding: const EdgeInsetsDirectional.only(
+                    start: MEDIUM_SPACE,
+                    end: MEDIUM_SPACE,
+                    top: MEDIUM_SPACE,
+                  ),
+                  child: ListenableBuilder(
+                    listenable: controller,
+                    builder: (BuildContext context, _) =>
+                        NutritionExtractedValueChip(
+                          nutrient: state.nutrient,
+                          controller: controller,
+                          useLabel: appLocalizations
+                              .nutrition_page_use_extracted_value,
+                        ),
+                  ),
+                ),
               Expanded(
                 child: LayoutBuilder(
                   builder: (BuildContext context, BoxConstraints constraints) =>
@@ -222,62 +240,43 @@ class _NutrientEditorPageState extends State<NutrientEditorPage> {
                             Expanded(
                               child: ListenableBuilder(
                                 listenable: controller,
-                                builder: (BuildContext context, _) => Column(
-                                  crossAxisAlignment:
-                                      CrossAxisAlignment.stretch,
-                                  children: <Widget>[
-                                    TextField(
-                                      controller: controller,
-                                      focusNode: _focusNode,
-                                      autofocus: true,
-                                      enabled: state is NutrientEditorValue,
-                                      keyboardType:
-                                          const TextInputType.numberWithOptions(
-                                            decimal: true,
-                                          ),
-                                      textInputAction: next == null
-                                          ? TextInputAction.done
-                                          : TextInputAction.next,
-                                      inputFormatters: <TextInputFormatter>[
-                                        FilteringTextInputFormatter.allow(
-                                          SimpleInputNumberField.getNumberRegExp(
-                                            decimal: true,
-                                          ),
-                                        ),
-                                        DecimalSeparatorRewriter(numberFormat),
-                                      ],
-                                      onSubmitted: (_) {
-                                        if (next != null) {
-                                          _notifier.goTo(state.index + 1);
-                                          _focusNode.requestFocus();
-                                        }
-                                      },
-                                      decoration: InputDecoration(
-                                        labelText: state.orderedNutrient.name,
-                                        errorText:
-                                            NutritionContainerHelper.isValidValueText(
-                                              controller.text,
-                                              numberFormat,
-                                            )
-                                            ? null
-                                            : appLocalizations
-                                                  .nutrition_page_invalid_number,
+                                builder: (BuildContext context, _) => TextField(
+                                  controller: controller,
+                                  focusNode: _focusNode,
+                                  autofocus: true,
+                                  enabled: state is NutrientEditorValue,
+                                  keyboardType:
+                                      const TextInputType.numberWithOptions(
+                                        decimal: true,
+                                      ),
+                                  textInputAction: next == null
+                                      ? TextInputAction.done
+                                      : TextInputAction.next,
+                                  inputFormatters: <TextInputFormatter>[
+                                    FilteringTextInputFormatter.allow(
+                                      SimpleInputNumberField.getNumberRegExp(
+                                        decimal: true,
                                       ),
                                     ),
-                                    if (state is NutrientEditorValue)
-                                      Padding(
-                                        padding:
-                                            const EdgeInsetsDirectional.only(
-                                              top: SMALL_SPACE,
-                                            ),
-                                        child: NutritionExtractedValueChip(
-                                          nutrient: state.nutrient,
-                                          controller: controller,
-                                          useLabel: appLocalizations
-                                              .nutrition_page_use_extracted_value,
-                                        ),
-                                      ),
+                                    DecimalSeparatorRewriter(numberFormat),
                                   ],
+                                  onSubmitted: (_) {
+                                    if (next != null) {
+                                      _notifier.goTo(state.index + 1);
+                                      _focusNode.requestFocus();
+                                    }
+                                  },
+                                  decoration: InputDecoration(
+                                    labelText: state.orderedNutrient.name,
+                                    errorText:
+                                        NutritionContainerHelper.isValidValueText(
+                                          controller.text,
+                                          numberFormat,
+                                        )
+                                        ? null
+                                        : appLocalizations
+                                              .nutrition_page_invalid_number,
+                                  ),
                                 ),
                               ),
                             ),

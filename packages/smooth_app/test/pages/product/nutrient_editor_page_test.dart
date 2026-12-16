@@ -506,4 +506,27 @@ void main() {
       }
     }
   });
+
+  group('The suggestion stays on one line above the keyboard', () {
+    for (final double scaler in <double>[1.3, 2.0]) {
+      testWidgets('at a text scale of $scaler', (WidgetTester tester) async {
+        tester.view.viewInsets = const FakeViewPadding(bottom: 420.0 * 2.625);
+        final NutritionContainerHelper helper = await _pumpEditor(
+          tester,
+          textScaler: scaler,
+        );
+        await _extractFat(tester, helper, value: '< 0.01', unit: 'g');
+        expect(tester.takeException(), isNull);
+        final RenderParagraph paragraph = tester.renderObject(
+          find.text('< 0.01 g'),
+        );
+        expect(
+          paragraph.size.width,
+          greaterThanOrEqualTo(
+            paragraph.getMaxIntrinsicWidth(double.infinity) - 0.01,
+          ),
+        );
+      });
+    }
+  });
 }
