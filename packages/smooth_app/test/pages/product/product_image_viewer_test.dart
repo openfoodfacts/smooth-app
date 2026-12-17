@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
@@ -35,6 +33,8 @@ class _LocalDatabase extends MockLocalDatabase {
 
 // cf. https://github.com/openfoodfacts/smooth-app/issues/8206
 void main() {
+  // Any existing picture: the crop page reads it.
+  const String photoPath = 'assets/app/release_icon_transparent.png';
   const MethodChannel imagePickerChannel = MethodChannel(
     'plugins.flutter.io/image_picker',
   );
@@ -61,7 +61,7 @@ void main() {
 
         tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
           imagePickerChannel,
-          (MethodCall call) async => 'photo.jpg',
+          (MethodCall call) async => photoPath,
         );
         addTearDown(
           () => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
@@ -98,7 +98,7 @@ void main() {
         await tester.pump(const Duration(seconds: 1));
 
         final CropPage cropPage = tester.widget(find.byType(CropPage));
-        expect(cropPage.inputFile.path, File('photo.jpg').path);
+        expect(cropPage.inputFile.path, photoPath);
         expect(cropPage.isLoggedInMandatory, isLoggedInMandatory);
       },
     );
