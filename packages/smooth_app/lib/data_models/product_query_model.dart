@@ -38,12 +38,12 @@ class ProductQueryModel with ChangeNotifier {
     return _loadingStatus == LoadingStatus.LOADED;
   }
 
-  Future<bool> loadNextPage() async {
+  Future<bool> loadNextPage({bool advancePage = true}) async {
     final ProductListSupplier? refreshSupplier = supplier.getRefreshSupplier();
     if (refreshSupplier != null) {
       // in that case, we were on a database supplier, on an empty page
       _supplier = refreshSupplier;
-    } else {
+    } else if (advancePage) {
       // in that case, we were on a back-end supplier, on a loaded page
       supplier.productQuery.toNextPage();
     }

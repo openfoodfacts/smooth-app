@@ -2999,6 +2999,10 @@
       "type": "String"
     }
   },
+  "product_search_could_not_load_more_results": "Could not load more results",
+  "@product_search_could_not_load_more_results": {
+    "description": "Product search list - Error message shown when loading the next page of results fails"
+  },
   "user_search_contributor_title": "Products I added",
   "@user_search_contributor_title": {
     "description": "User search (contributor): list tile title"
