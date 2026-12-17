@@ -17,8 +17,12 @@ class _TestLocalDatabase extends MockLocalDatabase {
   late final UpToDateProductListProvider upToDateProductList =
       UpToDateProductListProvider(this);
 
+  int notifyCount = 0;
+
   @override
-  void notifyListeners() {}
+  void notifyListeners() {
+    notifyCount++;
+  }
 }
 
 class _FakeDaoProduct extends DaoProduct {
@@ -218,6 +222,69 @@ void main() {
       final ProductList session = ProductList.scanSession();
       await daoProductList.get(session);
       expect(session.barcodes, <String>[canonicalBarcode]);
+    },
+  );
+
+  test(
+    'removes raw barcode from storage and notifies db even when absent from _productList and canonical is latestFoundBarcode',
+    () async {
+      final Product existing = _validProduct(canonicalBarcode);
+      await daoProduct.put(
+        existing,
+        OpenFoodFactsLanguage.ENGLISH,
+        productType: ProductType.food,
+      );
+
+      final ContinuousScanModel model = ContinuousScanModel(
+        daoProduct: daoProduct,
+        daoProductList: daoProductList,
+        queryBarcode: (String barcode) async => FetchedProduct.found(existing),
+      );
+      await model.load(localDatabase);
+
+      // Scan canonical first so _latestFoundBarcode == canonicalBarcode.
+      await model.onScan(canonicalBarcode);
+      await pumpEventQueue();
+
+      // Simulate stored session/history containing raw GS1 without _productList
+      // containing it in memory (e.g. cached fallback push + onCreateProduct).
+      await daoProductList.push(ProductList.scanSession(), gs1DataMatrix);
+      await daoProductList.push(ProductList.scanHistory(), gs1DataMatrix);
+      await daoProductList.push(ProductList.history(), gs1DataMatrix);
+
+      final int notifyBefore = localDatabase.notifyCount;
+
+      await model.onCreateProduct(gs1DataMatrix);
+      await pumpEventQueue();
+
+      expect(localDatabase.notifyCount, greaterThan(notifyBefore));
+
+      for (final ProductList list in <ProductList>[
+        ProductList.scanSession(),
+        ProductList.scanHistory(),
+        ProductList.history(),
+      ]) {
+        await daoProductList.get(list);
+        expect(list.barcodes, isNot(contains(gs1DataMatrix)));
+        expect(list.barcodes, contains(canonicalBarcode));
+      }
+    },
+  );
+
+  test(
+    'serializes concurrent push and set mutations in DaoProductList',
+    () async {
+      final ProductList session = ProductList.scanSession();
+      await daoProductList.push(session, gs1DataMatrix);
+
+      await Future.wait<void>(<Future<void>>[
+        daoProductList.set(session, gs1DataMatrix, false),
+        daoProductList.push(session, '11111111'),
+        daoProductList.push(session, canonicalBarcode),
+      ]);
+
+      await daoProductList.get(session);
+      expect(session.barcodes, <String>['11111111', canonicalBarcode]);
     },
   );
 }

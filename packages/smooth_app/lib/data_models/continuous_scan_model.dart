@@ -323,11 +323,25 @@ class ContinuousScanModel with ChangeNotifier {
     if (_latestConsultedBarcode == scannedBarcode) {
       _latestConsultedBarcode = returnedBarcode;
     }
-    if (_productList.remove(scannedBarcode)) {
-      await _daoProductList.set(_productList, scannedBarcode, false);
+    _productList.remove(scannedBarcode);
+    final bool removedFromSession = await _daoProductList.set(
+      _productList,
+      scannedBarcode,
+      false,
+    );
+    final bool removedFromScanHistory = await _daoProductList.set(
+      _scanHistory,
+      scannedBarcode,
+      false,
+    );
+    final bool removedFromHistory = await _daoProductList.set(
+      _history,
+      scannedBarcode,
+      false,
+    );
+    if (removedFromSession || removedFromScanHistory || removedFromHistory) {
+      _daoProductList.localDatabase.notifyListeners();
     }
-    await _daoProductList.set(_scanHistory, scannedBarcode, false);
-    await _daoProductList.set(_history, scannedBarcode, false);
     return returnedBarcode;
   }
 
