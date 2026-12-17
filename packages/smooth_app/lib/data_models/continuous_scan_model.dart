@@ -137,6 +137,23 @@ class ContinuousScanModel with ChangeNotifier {
     return _addBarcode(barcode);
   }
 
+  /// Keeps in the scan session a product the user has just added.
+  ///
+  /// A brand new product may still be considered as not found (e.g. while its
+  /// photos are being uploaded), and therefore was never saved in the scan
+  /// session: it would disappear from the carousel on the next refresh.
+  Future<void> onProductAdded(String barcode) async {
+    if (await _daoProduct.get(barcode) == null) {
+      // Nothing was saved locally, e.g. the user cancelled the creation.
+      return;
+    }
+    if (!_barcodes.contains(barcode)) {
+      _barcodes.add(barcode);
+    }
+    await _addProduct(barcode, ScannedProductState.CACHED);
+    lastConsultedBarcode = barcode;
+  }
+
   Future<void> retryBarcodeFetch(String barcode) async {
     _setBarcodeState(barcode, ScannedProductState.LOADING);
     await _updateBarcode(barcode);

@@ -172,7 +172,7 @@ class _ScanPageCarouselState extends State<ScanPageCarousel> {
         return ScanProductCardNotFound(
           barcode: barcode,
           onAddProduct: () async {
-            await _model.refresh();
+            await _model.onProductAdded(barcode);
             if (mounted) {
               setState(() {});
             }
