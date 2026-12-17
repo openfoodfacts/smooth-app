@@ -181,6 +181,51 @@ void main() {
         ScannedProductState.FOUND_BUT_CONSIDERED_AS_NOT_FOUND,
       );
       expect(model.latestConsultedBarcode, canonicalBarcode);
+
+      for (final ProductList list in <ProductList>[
+        ProductList.scanHistory(),
+        ProductList.history(),
+      ]) {
+        await daoProductList.get(list);
+        expect(list.barcodes, isEmpty);
+      }
+    },
+  );
+
+  test(
+    'migrates legacy raw GS1 membership in history lists even when canonical product is incomplete',
+    () async {
+      await daoProductList.push(ProductList.scanSession(), gs1DataMatrix);
+      await daoProductList.push(ProductList.scanHistory(), gs1DataMatrix);
+      await daoProductList.push(ProductList.history(), gs1DataMatrix);
+
+      final ContinuousScanModel model = ContinuousScanModel(
+        daoProduct: daoProduct,
+        daoProductList: daoProductList,
+        queryBarcode: (String barcode) async =>
+            FetchedProduct.found(_incompleteProduct(canonicalBarcode)),
+      );
+      await model.load(localDatabase);
+
+      final int notifyBefore = localDatabase.notifyCount;
+
+      await model.retryBarcodeFetch(gs1DataMatrix);
+      await pumpEventQueue();
+
+      expect(
+        model.getBarcodeState(canonicalBarcode),
+        ScannedProductState.FOUND_BUT_CONSIDERED_AS_NOT_FOUND,
+      );
+      expect(localDatabase.notifyCount, greaterThan(notifyBefore));
+
+      for (final ProductList list in <ProductList>[
+        ProductList.scanHistory(),
+        ProductList.history(),
+      ]) {
+        await daoProductList.get(list);
+        expect(list.barcodes, isNot(contains(gs1DataMatrix)));
+        expect(list.barcodes, <String>[canonicalBarcode]);
+      }
     },
   );
 

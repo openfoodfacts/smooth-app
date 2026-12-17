@@ -334,11 +334,17 @@ class ContinuousScanModel with ChangeNotifier {
       scannedBarcode,
       false,
     );
+    if (removedFromScanHistory) {
+      await _daoProductList.push(_scanHistory, returnedBarcode);
+    }
     final bool removedFromHistory = await _daoProductList.set(
       _history,
       scannedBarcode,
       false,
     );
+    if (removedFromHistory) {
+      await _daoProductList.push(_history, returnedBarcode);
+    }
     if (removedFromSession || removedFromScanHistory || removedFromHistory) {
       _daoProductList.localDatabase.notifyListeners();
     }
