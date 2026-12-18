@@ -38,6 +38,7 @@ class ContinuousScanModel with ChangeNotifier {
   String? _latestScannedBarcode;
   String? _latestFoundBarcode;
   String? _latestConsultedBarcode;
+  late LocalDatabase _localDatabase;
   late DaoProduct _daoProduct;
   late DaoProductList _daoProductList;
 
@@ -64,6 +65,7 @@ class ContinuousScanModel with ChangeNotifier {
 
   Future<ContinuousScanModel?> load(LocalDatabase localDatabase) async {
     try {
+      _localDatabase = localDatabase;
       _daoProduct = DaoProduct(localDatabase);
       _daoProductList = DaoProductList(localDatabase);
 
@@ -142,9 +144,13 @@ class ContinuousScanModel with ChangeNotifier {
   /// A brand new product may still be considered as not found (e.g. while its
   /// photos are being uploaded), and therefore was never saved in the scan
   /// session: it would disappear from the carousel on the next refresh.
+  ///
+  /// The product only reaches the local database once uploaded: offline or on
+  /// a slow network, its local pending changes are enough.
   Future<void> onProductAdded(String barcode) async {
-    if (await _daoProduct.get(barcode) == null) {
-      // Nothing was saved locally, e.g. the user cancelled the creation.
+    if (await _daoProduct.get(barcode) == null &&
+        !_localDatabase.upToDate.hasPendingChanges(barcode)) {
+      // Nothing was saved, e.g. the user cancelled the creation.
       return;
     }
     if (!_barcodes.contains(barcode)) {

@@ -29,6 +29,17 @@ class ScanProductCardLoader extends StatelessWidget {
             onRemoveProduct: onRemoveProduct,
           );
         }
+        if (snapshot.connectionState == ConnectionState.done &&
+            localDatabase.upToDate.hasPendingChanges(barcode)) {
+          // Not in the local database yet (e.g. a new product being uploaded,
+          // possibly offline): we display its local pending changes instead.
+          return ScanProductCardFound(
+            product: localDatabase.upToDate.getLocalUpToDate(
+              Product(barcode: barcode),
+            ),
+            onRemoveProduct: onRemoveProduct,
+          );
+        }
         return ScanProductCardLoading(
           barcode: barcode,
           onRemoveProduct: onRemoveProduct,

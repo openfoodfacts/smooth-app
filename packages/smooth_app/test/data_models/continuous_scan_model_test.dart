@@ -2,10 +2,12 @@ import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_flutter/hive_flutter.dart';
+import 'package:mockito/mockito.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:smooth_app/data_models/continuous_scan_model.dart';
 import 'package:smooth_app/data_models/product_list.dart';
 import 'package:smooth_app/data_models/up_to_date_product_list_provider.dart';
+import 'package:smooth_app/data_models/up_to_date_product_provider.dart';
 import 'package:smooth_app/database/dao_product.dart';
 import 'package:smooth_app/database/dao_product_list.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
@@ -21,6 +23,17 @@ class _LocalDatabase extends MockLocalDatabase {
   @override
   late final UpToDateProductListProvider upToDateProductList =
       UpToDateProductListProvider(this);
+
+  @override
+  final _UpToDateProductProvider upToDate = _UpToDateProductProvider();
+}
+
+/// Only knows which barcodes have local changes that are not uploaded yet.
+class _UpToDateProductProvider extends Mock implements UpToDateProductProvider {
+  final Set<String> pendingChanges = <String>{};
+
+  @override
+  bool hasPendingChanges(String barcode) => pendingChanges.contains(barcode);
 }
 
 void main() {
@@ -77,6 +90,18 @@ void main() {
       // which dropped the new product.
       await model.refresh();
       expect(model.getBarcodes(), <String>[barcode]);
+    });
+
+    test('keeps a new product that is not uploaded yet (offline)', () async {
+      // The product only reaches the local database once uploaded.
+      localDatabase.upToDate.pendingChanges.add(barcode);
+
+      await model.onProductAdded(barcode);
+
+      expect(model.getBarcodes(), <String>[barcode]);
+      expect(model.getBarcodeState(barcode), ScannedProductState.CACHED);
+      expect(model.latestConsultedBarcode, barcode);
+      expect(await getList(ProductList.scanSession()), <String>[barcode]);
     });
 
     test('ignores a product that was not created', () async {
