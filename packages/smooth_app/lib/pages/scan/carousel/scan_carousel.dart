@@ -161,6 +161,7 @@ class _ScanPageCarouselState extends State<ScanPageCarousel> {
         return ScanProductCardLoader(
           barcode: barcode,
           onRemoveProduct: (_) => _model.removeBarcode(barcode),
+          onProductUnavailable: () => _model.retryBarcodeFetch(barcode),
         );
       case ScannedProductState.LOADING:
         return ScanProductCardLoading(
