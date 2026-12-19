@@ -34,6 +34,7 @@ class _FoodPreferencesPageState extends State<FoodPreferencesPage> {
   List<AttributeGroup>? _attributeGroups;
   bool _isInitialized = false;
   bool _isLoading = true;
+  bool _isSaving = false; // prevents two saves from running at the same time
 
   @override
   void initState() {
@@ -82,6 +83,9 @@ class _FoodPreferencesPageState extends State<FoodPreferencesPage> {
       attributeGroups: _attributeGroups!,
       showIntroduction: true,
       showSummary: true,
+      startAtSummary: userPreferences.hasCompletedPreferencesWizard(
+        widget.project,
+      ),
     )..addListener(_onControllerChanged);
 
     _pendingPreferences = PendingPreferences(
@@ -149,7 +153,10 @@ class _FoodPreferencesPageState extends State<FoodPreferencesPage> {
             final int pageIndex = _controller.getPageIndexForGroupIndex(
               groupIndex,
             );
-            _controller.goToPage(pageIndex);
+            _controller.goToPage(
+              pageIndex,
+              animate: false,
+            );
           },
         ),
       );
@@ -244,6 +251,7 @@ class _FoodPreferencesPageState extends State<FoodPreferencesPage> {
                 isFirstPage: _controller.isFirstPage,
                 isLastPage: _controller.isLastPage,
                 isSummaryPage: _controller.isSummaryPage,
+                isSaving: _isSaving,
                 onPrevious: _controller.previousPage,
                 onNext: _controller.nextPage,
                 onFinish: _onFinish,
@@ -257,10 +265,45 @@ class _FoodPreferencesPageState extends State<FoodPreferencesPage> {
   }
 
   Future<void> _onFinish() async {
-    await _pendingPreferences.saveAll();
-    AnalyticsHelper.trackEvent(AnalyticsEvent.foodPreferenceSaved);
-    if (mounted) {
-      Navigator.of(context).pop();
+    if (_isSaving) {
+      // there is already an active save
+      return;
+    }
+    setState(() {
+      _isSaving = true;
+    });
+    try {
+      final UserPreferences userPreferences = context.read<UserPreferences>();
+      if (!userPreferences.hasCompletedPreferencesWizard(widget.project)) {
+        // Keep an interrupted first save from looking like a completed wizard
+        await userPreferences.setPreferencesWizardCompleted(
+          false,
+          widget.project,
+        );
+      }
+      await _pendingPreferences.saveAll();
+      await userPreferences.setPreferencesWizardCompleted(true, widget.project);
+      AnalyticsHelper.trackEvent(AnalyticsEvent.foodPreferenceSaved);
+      if (mounted) {
+        Navigator.of(context).pop();
+      }
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context).food_preferences_save_error,
+            ),
+          ),
+        );
+      }
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isSaving =
+              false; // make sure the user can retry saving his preferences
+        });
+      }
     }
   }
 }
