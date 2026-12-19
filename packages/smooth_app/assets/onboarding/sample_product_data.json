@@ -290,15 +290,16 @@
                   "title" : "Green-Score A+"
                },
                {
-                  "description" : "The Forest Footprint cannot be computed because the ingredient list is missing.",
-                  "description_short" : "Missing ingredients list",
-                  "grade" : "unknown",
-                  "icon_url" : "https://static.openfoodfacts.org/images/attributes/dist/forest-footprint-2026-white-bg-unknown.svg",
+                  "description" : "No ingredient associated with a deforestation risk.",
+                  "description_short" : "No deforestation risk",
+                  "grade" : "a",
+                  "icon_url" : "https://static.openfoodfacts.org/images/attributes/dist/forest-footprint-2026-white-bg-a.svg",
                   "id" : "forest_footprint",
-                  "match" : 0,
+                  "match" : 100,
                   "name" : "Forest Footprint",
-                  "status" : "unknown",
-                  "title" : "Forest Footprint not available"
+                  "panel_id" : "forest_footprint",
+                  "status" : "known",
+                  "title" : "Forest Footprint A"
                }
             ],
             "id" : "environment",
@@ -338,9 +339,11 @@
          "Plant-based foods and beverages",
          "Plant-based foods",
          "Fruits and vegetables based foods",
-         "Meals",
-         "Soups",
-         "Vegetable soups"
+         "Vegetable-based foods and beverages",
+         "Vegetables based foods",
+         "Tomatoes and their products",
+         "Vegetables",
+         "Tomatoes"
       ],
       "code" : "93270067481501",
       "ecoscore_data" : {
@@ -350,7 +353,7 @@
                   {
                      "epi_score" : 93,
                      "origin" : "en:france",
-                     "percent" : 69.78,
+                     "percent" : 100,
                      "transportation_score" : 0
                   }
                ],
@@ -364,201 +367,201 @@
                ],
                "transportation_score" : 0,
                "transportation_scores" : {
-                  "ad" : 39.7746,
+                  "ad" : 57,
                   "al" : 0,
-                  "at" : 26.5164,
-                  "ax" : 46.7526,
-                  "ba" : 9.7692,
-                  "be" : 59.313,
-                  "bg" : 14.6538,
-                  "ch" : 48.1482,
-                  "cy" : 27.912,
-                  "cz" : 33.4944,
-                  "de" : 42.5658,
-                  "dk" : 27.2142,
-                  "dz" : 31.401,
-                  "ee" : 49.5438,
-                  "eg" : 24.423,
-                  "es" : 25.8186,
-                  "fi" : 48.1482,
-                  "fo" : 43.2636,
-                  "fr" : 69.78,
-                  "gg" : 54.4284,
-                  "gi" : 2.7912,
-                  "gr" : 34.1922,
-                  "hr" : 20.934,
-                  "hu" : 18.1428,
-                  "ie" : 32.7966,
-                  "il" : 23.7252,
-                  "im" : 34.89,
-                  "is" : 36.9834,
-                  "it" : 32.7966,
-                  "je" : 53.0328,
-                  "lb" : 27.2142,
-                  "li" : 44.6592,
-                  "lt" : 43.9614,
-                  "lu" : 57.2196,
-                  "lv" : 49.5438,
-                  "ly" : 39.0768,
-                  "ma" : 41.868,
-                  "mc" : 36.2856,
-                  "md" : 20.2362,
-                  "me" : 25.8186,
-                  "mk" : 20.2362,
-                  "mt" : 39.7746,
-                  "nl" : 53.7306,
-                  "no" : 13.956,
-                  "pl" : 17.445,
-                  "ps" : 29.3076,
-                  "pt" : 9.0714,
-                  "ro" : 21.6318,
-                  "rs" : 4.8846,
-                  "se" : 10.467,
-                  "si" : 26.5164,
-                  "sj" : 36.9834,
-                  "sk" : 16.7472,
-                  "sm" : 27.912,
-                  "sy" : 18.1428,
-                  "tn" : 6.2802,
-                  "tr" : 4.8846,
-                  "ua" : 27.912,
-                  "uk" : 47.4504,
+                  "at" : 38,
+                  "ax" : 67,
+                  "ba" : 14,
+                  "be" : 85,
+                  "bg" : 21,
+                  "ch" : 69,
+                  "cy" : 40,
+                  "cz" : 48,
+                  "de" : 61,
+                  "dk" : 39,
+                  "dz" : 45,
+                  "ee" : 71,
+                  "eg" : 35,
+                  "es" : 37,
+                  "fi" : 69,
+                  "fo" : 62,
+                  "fr" : 100,
+                  "gg" : 78,
+                  "gi" : 4,
+                  "gr" : 49,
+                  "hr" : 30,
+                  "hu" : 26,
+                  "ie" : 47,
+                  "il" : 34,
+                  "im" : 50,
+                  "is" : 53,
+                  "it" : 47,
+                  "je" : 76,
+                  "lb" : 39,
+                  "li" : 64,
+                  "lt" : 63,
+                  "lu" : 82,
+                  "lv" : 71,
+                  "ly" : 56,
+                  "ma" : 60,
+                  "mc" : 52,
+                  "md" : 29,
+                  "me" : 37,
+                  "mk" : 29,
+                  "mt" : 57,
+                  "nl" : 77,
+                  "no" : 20,
+                  "pl" : 25,
+                  "ps" : 42,
+                  "pt" : 13,
+                  "ro" : 31,
+                  "rs" : 7,
+                  "se" : 15,
+                  "si" : 38,
+                  "sj" : 53,
+                  "sk" : 24,
+                  "sm" : 40,
+                  "sy" : 26,
+                  "tn" : 9,
+                  "tr" : 7,
+                  "ua" : 40,
+                  "uk" : 68,
                   "us" : 0,
-                  "va" : 20.2362,
+                  "va" : 29,
                   "world" : 0,
-                  "xk" : 19.5384
+                  "xk" : 28
                },
                "transportation_value" : 0,
                "transportation_values" : {
-                  "ad" : 6,
+                  "ad" : 9,
                   "al" : 0,
-                  "at" : 4,
-                  "ax" : 7,
-                  "ba" : 1,
-                  "be" : 9,
-                  "bg" : 2,
-                  "ch" : 7,
-                  "cy" : 4,
-                  "cz" : 5,
-                  "de" : 6,
-                  "dk" : 4,
-                  "dz" : 5,
-                  "ee" : 7,
-                  "eg" : 4,
-                  "es" : 4,
-                  "fi" : 7,
-                  "fo" : 6,
-                  "fr" : 10,
-                  "gg" : 8,
-                  "gi" : 0,
-                  "gr" : 5,
-                  "hr" : 3,
-                  "hu" : 3,
-                  "ie" : 5,
-                  "il" : 4,
-                  "im" : 5,
-                  "is" : 6,
-                  "it" : 5,
-                  "je" : 8,
-                  "lb" : 4,
-                  "li" : 7,
-                  "lt" : 7,
-                  "lu" : 9,
-                  "lv" : 7,
-                  "ly" : 6,
-                  "ma" : 6,
-                  "mc" : 5,
-                  "md" : 3,
-                  "me" : 4,
-                  "mk" : 3,
-                  "mt" : 6,
-                  "nl" : 8,
-                  "no" : 2,
-                  "pl" : 3,
-                  "ps" : 4,
-                  "pt" : 1,
-                  "ro" : 3,
+                  "at" : 6,
+                  "ax" : 10,
+                  "ba" : 2,
+                  "be" : 13,
+                  "bg" : 3,
+                  "ch" : 10,
+                  "cy" : 6,
+                  "cz" : 7,
+                  "de" : 9,
+                  "dk" : 6,
+                  "dz" : 7,
+                  "ee" : 11,
+                  "eg" : 5,
+                  "es" : 6,
+                  "fi" : 10,
+                  "fo" : 9,
+                  "fr" : 15,
+                  "gg" : 12,
+                  "gi" : 1,
+                  "gr" : 7,
+                  "hr" : 5,
+                  "hu" : 4,
+                  "ie" : 7,
+                  "il" : 5,
+                  "im" : 8,
+                  "is" : 8,
+                  "it" : 7,
+                  "je" : 11,
+                  "lb" : 6,
+                  "li" : 10,
+                  "lt" : 9,
+                  "lu" : 12,
+                  "lv" : 11,
+                  "ly" : 8,
+                  "ma" : 9,
+                  "mc" : 8,
+                  "md" : 4,
+                  "me" : 6,
+                  "mk" : 4,
+                  "mt" : 9,
+                  "nl" : 12,
+                  "no" : 3,
+                  "pl" : 4,
+                  "ps" : 6,
+                  "pt" : 2,
+                  "ro" : 5,
                   "rs" : 1,
                   "se" : 2,
-                  "si" : 4,
-                  "sj" : 6,
-                  "sk" : 3,
-                  "sm" : 4,
-                  "sy" : 3,
+                  "si" : 6,
+                  "sj" : 8,
+                  "sk" : 4,
+                  "sm" : 6,
+                  "sy" : 4,
                   "tn" : 1,
                   "tr" : 1,
-                  "ua" : 4,
-                  "uk" : 7,
+                  "ua" : 6,
+                  "uk" : 10,
                   "us" : 0,
-                  "va" : 3,
+                  "va" : 4,
                   "world" : 0,
-                  "xk" : 3
+                  "xk" : 4
                },
                "value" : 0,
                "values" : {
-                  "ad" : 6,
+                  "ad" : 9,
                   "al" : 0,
-                  "at" : 4,
-                  "ax" : 7,
-                  "ba" : 1,
-                  "be" : 9,
-                  "bg" : 2,
-                  "ch" : 7,
-                  "cy" : 4,
-                  "cz" : 5,
-                  "de" : 6,
-                  "dk" : 4,
-                  "dz" : 5,
-                  "ee" : 7,
-                  "eg" : 4,
-                  "es" : 4,
-                  "fi" : 7,
-                  "fo" : 6,
-                  "fr" : 10,
-                  "gg" : 8,
-                  "gi" : 0,
-                  "gr" : 5,
-                  "hr" : 3,
-                  "hu" : 3,
-                  "ie" : 5,
-                  "il" : 4,
-                  "im" : 5,
-                  "is" : 6,
-                  "it" : 5,
-                  "je" : 8,
-                  "lb" : 4,
-                  "li" : 7,
-                  "lt" : 7,
-                  "lu" : 9,
-                  "lv" : 7,
-                  "ly" : 6,
-                  "ma" : 6,
-                  "mc" : 5,
-                  "md" : 3,
-                  "me" : 4,
-                  "mk" : 3,
-                  "mt" : 6,
-                  "nl" : 8,
-                  "no" : 2,
-                  "pl" : 3,
-                  "ps" : 4,
-                  "pt" : 1,
-                  "ro" : 3,
+                  "at" : 6,
+                  "ax" : 10,
+                  "ba" : 2,
+                  "be" : 13,
+                  "bg" : 3,
+                  "ch" : 10,
+                  "cy" : 6,
+                  "cz" : 7,
+                  "de" : 9,
+                  "dk" : 6,
+                  "dz" : 7,
+                  "ee" : 11,
+                  "eg" : 5,
+                  "es" : 6,
+                  "fi" : 10,
+                  "fo" : 9,
+                  "fr" : 15,
+                  "gg" : 12,
+                  "gi" : 1,
+                  "gr" : 7,
+                  "hr" : 5,
+                  "hu" : 4,
+                  "ie" : 7,
+                  "il" : 5,
+                  "im" : 8,
+                  "is" : 8,
+                  "it" : 7,
+                  "je" : 11,
+                  "lb" : 6,
+                  "li" : 10,
+                  "lt" : 9,
+                  "lu" : 12,
+                  "lv" : 11,
+                  "ly" : 8,
+                  "ma" : 9,
+                  "mc" : 8,
+                  "md" : 4,
+                  "me" : 6,
+                  "mk" : 4,
+                  "mt" : 9,
+                  "nl" : 12,
+                  "no" : 3,
+                  "pl" : 4,
+                  "ps" : 6,
+                  "pt" : 2,
+                  "ro" : 5,
                   "rs" : 1,
                   "se" : 2,
-                  "si" : 4,
-                  "sj" : 6,
-                  "sk" : 3,
-                  "sm" : 4,
-                  "sy" : 3,
+                  "si" : 6,
+                  "sj" : 8,
+                  "sk" : 4,
+                  "sm" : 6,
+                  "sy" : 4,
                   "tn" : 1,
                   "tr" : 1,
-                  "ua" : 4,
-                  "uk" : 7,
+                  "ua" : 6,
+                  "uk" : 10,
                   "us" : 0,
-                  "va" : 3,
+                  "va" : 4,
                   "world" : 0,
-                  "xk" : 3
+                  "xk" : 4
                }
             },
             "packaging" : {
@@ -567,6 +570,7 @@
                   {
                      "environmental_score_material_score" : 81,
                      "environmental_score_shape_ratio" : 1,
+                     "food_contact" : 1,
                      "material" : "en:glass",
                      "number_of_units" : 1,
                      "recycling" : "en:recycle",
@@ -576,6 +580,7 @@
                   {
                      "environmental_score_material_score" : 76,
                      "environmental_score_shape_ratio" : 0.1,
+                     "food_contact" : 1,
                      "material" : "en:steel",
                      "number_of_units" : 1,
                      "recycling" : "en:recycle",
@@ -595,26 +600,26 @@
             "threatened_species" : {}
          },
          "agribalyse" : {
-            "agribalyse_proxy_food_code" : "25903",
-            "co2_agriculture" : 0.0874,
-            "co2_consumption" : 0.0113,
-            "co2_distribution" : 0.0167,
-            "co2_packaging" : 0.0964,
-            "co2_processing" : 0.151,
-            "co2_total" : 0.504,
-            "co2_transportation" : 0.142,
-            "code" : "25903",
-            "dqr" : "1.6899016265830376",
-            "ef_agriculture" : 0.0151,
-            "ef_consumption" : 0.00428,
-            "ef_distribution" : 0.00462,
-            "ef_packaging" : 0.00836,
-            "ef_processing" : 0.0289,
-            "ef_total" : 0.0721,
-            "ef_transportation" : 0.0109,
+            "agribalyse_food_code" : "20047_1",
+            "co2_agriculture" : 0.325,
+            "co2_consumption" : 0.0806,
+            "co2_distribution" : 0.025,
+            "co2_packaging" : 0,
+            "co2_processing" : 0,
+            "co2_total" : 0.75,
+            "co2_transportation" : 0.319,
+            "code" : "20047_1",
+            "dqr" : "2.768353850790451",
+            "ef_agriculture" : 0.0533,
+            "ef_consumption" : 0.00329,
+            "ef_distribution" : 0.00426,
+            "ef_packaging" : 0,
+            "ef_processing" : 0,
+            "ef_total" : 0.0854,
+            "ef_transportation" : 0.0246,
             "is_beverage" : 0,
-            "name_en" : "Soup, mixed vegetables, prepacked, to be reheated",
-            "name_fr" : "Soupe aux légumes variés, préemballée à réchauffer",
+            "name_en" : "Tomato, raw",
+            "name_fr" : "Tomate, crue",
             "score" : 98,
             "version" : "3.2"
          },
@@ -714,69 +719,69 @@
          },
          "score" : 111,
          "scores" : {
-            "ad" : 117,
+            "ad" : 120,
             "al" : 111,
-            "at" : 115,
-            "ax" : 118,
-            "ba" : 112,
-            "be" : 120,
-            "bg" : 113,
-            "ch" : 118,
-            "cy" : 115,
-            "cz" : 116,
-            "de" : 117,
-            "dk" : 115,
-            "dz" : 116,
-            "ee" : 118,
-            "eg" : 115,
-            "es" : 115,
-            "fi" : 118,
-            "fo" : 117,
-            "fr" : 121,
-            "gg" : 119,
-            "gi" : 111,
-            "gr" : 116,
-            "hr" : 114,
-            "hu" : 114,
-            "ie" : 116,
-            "il" : 115,
-            "im" : 116,
-            "is" : 117,
-            "it" : 116,
-            "je" : 119,
-            "lb" : 115,
-            "li" : 118,
-            "lt" : 118,
-            "lu" : 120,
-            "lv" : 118,
-            "ly" : 117,
-            "ma" : 117,
-            "mc" : 116,
-            "md" : 114,
-            "me" : 115,
-            "mk" : 114,
-            "mt" : 117,
-            "nl" : 119,
-            "no" : 113,
-            "pl" : 114,
-            "ps" : 115,
-            "pt" : 112,
-            "ro" : 114,
+            "at" : 117,
+            "ax" : 121,
+            "ba" : 113,
+            "be" : 123,
+            "bg" : 114,
+            "ch" : 121,
+            "cy" : 117,
+            "cz" : 118,
+            "de" : 120,
+            "dk" : 117,
+            "dz" : 118,
+            "ee" : 122,
+            "eg" : 116,
+            "es" : 117,
+            "fi" : 121,
+            "fo" : 120,
+            "fr" : 123,
+            "gg" : 123,
+            "gi" : 112,
+            "gr" : 118,
+            "hr" : 116,
+            "hu" : 115,
+            "ie" : 118,
+            "il" : 116,
+            "im" : 119,
+            "is" : 119,
+            "it" : 118,
+            "je" : 122,
+            "lb" : 117,
+            "li" : 121,
+            "lt" : 120,
+            "lu" : 123,
+            "lv" : 122,
+            "ly" : 119,
+            "ma" : 120,
+            "mc" : 119,
+            "md" : 115,
+            "me" : 117,
+            "mk" : 115,
+            "mt" : 120,
+            "nl" : 123,
+            "no" : 114,
+            "pl" : 115,
+            "ps" : 117,
+            "pt" : 113,
+            "ro" : 116,
             "rs" : 112,
             "se" : 113,
-            "si" : 115,
-            "sj" : 117,
-            "sk" : 114,
-            "sm" : 115,
-            "sy" : 114,
+            "si" : 117,
+            "sj" : 119,
+            "sk" : 115,
+            "sm" : 117,
+            "sy" : 115,
             "tn" : 112,
             "tr" : 112,
-            "ua" : 115,
-            "uk" : 118,
+            "ua" : 117,
+            "uk" : 121,
             "us" : 111,
-            "va" : 114,
+            "va" : 115,
             "world" : 111,
-            "xk" : 114
+            "xk" : 115
          },
          "status" : "known"
       },
@@ -805,7 +810,7 @@
                {
                   "element_type" : "text",
                   "text_element" : {
-                     "html" : "\n                    <p>The carbon emission figure comes from ADEME's Agribalyse database, for the category: \n                    <a href=\"https://agribalyse.ademe.fr/app/aliments/25903\">Soup, mixed vegetables, prepacked, to be reheated</a>\n                    (Source: ADEME Agribalyse Database)\n                    </p>\n                    ",
+                     "html" : "\n                    <p>The carbon emission figure comes from ADEME's Agribalyse database, for the category: \n                    <a href=\"https://agribalyse.ademe.fr/app/aliments/20047_1\">Tomato, raw</a>\n                    (Source: ADEME Agribalyse Database)\n                    </p>\n                    ",
                      "type" : "summary"
                   }
                },
@@ -832,8 +837,8 @@
                                  "text" : "Agriculture"
                               },
                               {
-                                 "percent" : 17.3412698412698,
-                                 "text" : "17.3 %"
+                                 "percent" : 43.3333333333333,
+                                 "text" : "43.3 %"
                               }
                            ]
                         },
@@ -845,8 +850,8 @@
                                  "text" : "Processing"
                               },
                               {
-                                 "percent" : 29.9603174603175,
-                                 "text" : "30.0 %"
+                                 "percent" : 0,
+                                 "text" : "0.0 %"
                               }
                            ]
                         },
@@ -858,8 +863,8 @@
                                  "text" : "Packaging"
                               },
                               {
-                                 "percent" : 19.1269841269841,
-                                 "text" : "19.1 %"
+                                 "percent" : 0,
+                                 "text" : "0.0 %"
                               }
                            ]
                         },
@@ -871,8 +876,8 @@
                                  "text" : "Transportation"
                               },
                               {
-                                 "percent" : 28.1746031746032,
-                                 "text" : "28.2 %"
+                                 "percent" : 42.5333333333333,
+                                 "text" : "42.5 %"
                               }
                            ]
                         },
@@ -884,7 +889,7 @@
                                  "text" : "Distribution"
                               },
                               {
-                                 "percent" : 3.31349206349206,
+                                 "percent" : 3.33333333333333,
                                  "text" : "3.3 %"
                               }
                            ]
@@ -897,8 +902,8 @@
                                  "text" : "Consumption"
                               },
                               {
-                                 "percent" : 2.24206349206349,
-                                 "text" : "2.2 %"
+                                 "percent" : 10.7466666666667,
+                                 "text" : "10.7 %"
                               }
                            ]
                         }
@@ -914,8 +919,8 @@
             "title_element" : {
                "icon_color_from_evaluation" : true,
                "icon_url" : "https://static.openfoodfacts.org/images/icons/dist/car.svg",
-               "subtitle" : "50 g CO₂e per 100g of product",
-               "title" : "Equal to driving 0.3 km in a petrol car"
+               "subtitle" : "75 g CO₂e per 100g of product",
+               "title" : "Equal to driving 0.4 km in a petrol car"
             },
             "topics" : [
                "environment"
@@ -956,6 +961,12 @@
                         "origins_of_ingredients"
                      ],
                      "title" : "Transportation"
+                  }
+               },
+               {
+                  "element_type" : "panel",
+                  "panel_element" : {
+                     "panel_id" : "forest_footprint"
                   }
                },
                {
@@ -1088,7 +1099,7 @@
                {
                   "element_type" : "text",
                   "text_element" : {
-                     "html" : "\n                    <p>Category: \n                    <a href=\"https://agribalyse.ademe.fr/app/aliments/25903\">Soup, mixed vegetables, prepacked, to be reheated</a>\n                    </p>\n                    <ul>\n                        <li>\n                            PEF environmental score: 0.07\n                            (the lower the score, the lower the impact)\n                        </li>\n                        <li>\n                            including impact on climate change: 0.50\n                            kg CO2 eq/kg of product\n                        </li>\n                    </ul>\n                    ",
+                     "html" : "\n                    <p>Category: \n                    <a href=\"https://agribalyse.ademe.fr/app/aliments/20047_1\">Tomato, raw</a>\n                    </p>\n                    <ul>\n                        <li>\n                            PEF environmental score: 0.09\n                            (the lower the score, the lower the impact)\n                        </li>\n                        <li>\n                            including impact on climate change: 0.75\n                            kg CO2 eq/kg of product\n                        </li>\n                    </ul>\n                    ",
                      "type" : "summary"
                   }
                },
@@ -1115,8 +1126,8 @@
                                  "text" : "Agriculture"
                               },
                               {
-                                 "percent" : 20.9431345353675,
-                                 "text" : "20.9 %"
+                                 "percent" : 62.4121779859485,
+                                 "text" : "62.4 %"
                               }
                            ]
                         },
@@ -1128,8 +1139,8 @@
                                  "text" : "Processing"
                               },
                               {
-                                 "percent" : 40.0832177531207,
-                                 "text" : "40.1 %"
+                                 "percent" : 0,
+                                 "text" : "0.0 %"
                               }
                            ]
                         },
@@ -1141,8 +1152,8 @@
                                  "text" : "Packaging"
                               },
                               {
-                                 "percent" : 11.5950069348128,
-                                 "text" : "11.6 %"
+                                 "percent" : 0,
+                                 "text" : "0.0 %"
                               }
                            ]
                         },
@@ -1154,8 +1165,8 @@
                                  "text" : "Transportation"
                               },
                               {
-                                 "percent" : 15.1178918169209,
-                                 "text" : "15.1 %"
+                                 "percent" : 28.8056206088993,
+                                 "text" : "28.8 %"
                               }
                            ]
                         },
@@ -1167,8 +1178,8 @@
                                  "text" : "Distribution"
                               },
                               {
-                                 "percent" : 6.40776699029126,
-                                 "text" : "6.4 %"
+                                 "percent" : 4.98829039812646,
+                                 "text" : "5.0 %"
                               }
                            ]
                         },
@@ -1180,8 +1191,8 @@
                                  "text" : "Consumption"
                               },
                               {
-                                 "percent" : 5.93619972260749,
-                                 "text" : "5.9 %"
+                                 "percent" : 3.85245901639344,
+                                 "text" : "3.9 %"
                               }
                            ]
                         }
@@ -1197,7 +1208,7 @@
                "icon_color_from_evaluation" : true,
                "icon_size" : "small",
                "icon_url" : "https://static.openfoodfacts.org/images/icons/dist/lca.svg",
-               "subtitle" : "Category: Soup, mixed vegetables, prepacked, to be reheated",
+               "subtitle" : "Category: Tomato, raw",
                "title" : "Average impact of products of the same category: A+ (Score: 98/100)",
                "type" : "grade"
             },
@@ -1240,8 +1251,8 @@
                               },
                               {
                                  "evaluation" : "neutral",
-                                 "percent" : 70,
-                                 "text" : "70 %"
+                                 "percent" : 100,
+                                 "text" : "100 %"
                               },
                               {
                                  "evaluation" : "neutral",
@@ -1397,6 +1408,37 @@
                "icon_url" : "https://static.openfoodfacts.org/images/attributes/dist/green-score-a-plus.svg",
                "subtitle" : "Product: A good product for you – Open Food Facts – 200 gr",
                "title" : "Impact for this product: A+ (Score: 100/100)",
+               "type" : "grade"
+            },
+            "topics" : [
+               "environment"
+            ]
+         },
+         "forest_footprint" : {
+            "elements" : [
+               {
+                  "element_type" : "text",
+                  "text_element" : {
+                     "html" : "\n                <p><strong>Forest Footprint</strong></p>\n                <p>The Forest Footprint is a methodology developed by the association <a href=\"https://envol-vert.org/\">Envol Vert</a> to estimate the risk of deforestation related to our consumption.\n                &rarr; <a href=\"https://envol-vert.org/actu/2026/09/lempreinte-foret-sinvite-dans-les-telephones-des-francais/\">More information on the methodology</a></p>\n\n                \n                <p><strong>Forest Footprint grade:</strong> \n                    A\n                </p>\n                <p>No ingredient associated with a deforestation risk.</p>\n                <p><strong>Total Forest Footprint:</strong> \n                    0.000 \n                    m² per kg of food\n                </p>\n                \n                ",
+                     "type" : "summary"
+                  }
+               },
+               {
+                  "element_type" : "text",
+                  "text_element" : {
+                     "html" : "\n                <h3>Labels</h3>\n                <p>The presence of certain labels can greatly help reduce the risk of deforestation, through the presence of environmental criteria and/or through better remuneration of producers.</p>\n                ",
+                     "type" : "summary"
+                  }
+               }
+            ],
+            "expanded" : false,
+            "level" : "info",
+            "title_element" : {
+               "grade" : "a",
+               "icon_url" : "https://static.openfoodfacts.org/images/attributes/dist/forest-footprint-2026-white-bg-a.svg",
+               "name" : "Forest Footprint",
+               "subtitle" : "No ingredient associated with a deforestation risk.",
+               "title" : "No deforestation risk",
                "type" : "grade"
             },
             "topics" : [
@@ -1584,7 +1626,7 @@
             "level" : "info",
             "size" : "small",
             "title_element" : {
-               "title" : "water: 9.5% (estimate)"
+               "title" : "water: 25.3% (estimate)"
             },
             "topics" : [
                "health"
@@ -1606,7 +1648,7 @@
             "level" : "info",
             "size" : "small",
             "title_element" : {
-               "title" : "sweet potato: < 2% (estimate)"
+               "title" : "sweet potato: 4.4% (estimate)"
             },
             "topics" : [
                "health"
@@ -1617,7 +1659,7 @@
             "level" : "info",
             "size" : "small",
             "title_element" : {
-               "title" : "leek: < 2% (estimate)"
+               "title" : "leek: 4.4% (estimate)"
             },
             "topics" : [
                "health"
@@ -1628,7 +1670,7 @@
             "level" : "info",
             "size" : "small",
             "title_element" : {
-               "title" : "potato: < 2% (estimate)"
+               "title" : "potato: 4.4% (estimate)"
             },
             "topics" : [
                "health"
@@ -1723,7 +1765,7 @@
                {
                   "element_type" : "text",
                   "text_element" : {
-                     "html" : "<table id=\"ordered_ingredients_list\" style=\"border-collapse:collapse;width:100%;font-size:0.85rem\">\n<thead><tr><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">ingredient</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">taxonomy_id</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">vegan</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">vegetarian</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">palm_oil</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">ciqual</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">ciqual_proxy</th><th style=\"text-align:right;border-bottom:2px solid #ccc;padding:2px 6px\">percent</th><th style=\"text-align:right;border-bottom:2px solid #ccc;padding:2px 6px\">min</th><th style=\"text-align:right;border-bottom:2px solid #ccc;padding:2px 6px\">max</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">origin</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">labels</th></tr></thead>\n<tbody>\n<tr><td style=\"padding:2px 6px\"><span>Butternut squash</span></td><td style=\"padding:2px 6px\">en:butternut-squash</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">20128</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">50.0</td><td style=\"text-align:right;padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>water</span></td><td style=\"padding:2px 6px\">en:water</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">18066</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">9.5</td><td style=\"text-align:right;padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>carrots</span></td><td style=\"padding:2px 6px\">en:carrot</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">20009</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">10.0</td><td style=\"text-align:right;padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>sweet potato</span></td><td style=\"padding:2px 6px\">en:sweet-potato</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">4101</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">0.2</td><td style=\"text-align:right;padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>leeks</span></td><td style=\"padding:2px 6px\">en:leek</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">20039</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">0.2</td><td style=\"text-align:right;padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>potatoes</span></td><td style=\"padding:2px 6px\">en:potato</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">4003</td><td style=\"padding:2px 6px\">4003</td><td style=\"text-align:right;padding:2px 6px\">0.2</td><td style=\"text-align:right;padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>salt</span></td><td style=\"padding:2px 6px\">en:salt</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">11058</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">0.2</td><td style=\"text-align:right;padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n</tbody></table>\n"
+                     "html" : "<table id=\"ordered_ingredients_list\" style=\"border-collapse:collapse;width:100%;font-size:0.85rem\">\n<thead><tr><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">ingredient</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">taxonomy_id</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">vegan</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">vegetarian</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">palm_oil</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">ciqual</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">ciqual_proxy</th><th style=\"text-align:right;border-bottom:2px solid #ccc;padding:2px 6px\">percent</th><th style=\"text-align:right;border-bottom:2px solid #ccc;padding:2px 6px\">min</th><th style=\"text-align:right;border-bottom:2px solid #ccc;padding:2px 6px\">max</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">origin</th><th style=\"text-align:left;border-bottom:2px solid #ccc;padding:2px 6px\">labels</th></tr></thead>\n<tbody>\n<tr><td style=\"padding:2px 6px\"><span>Butternut squash</span></td><td style=\"padding:2px 6px\">en:butternut-squash</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">20128</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">50.0</td><td style=\"text-align:right;padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>water</span></td><td style=\"padding:2px 6px\">en:water</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">18066</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">25.3</td><td style=\"text-align:right;padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>carrots</span></td><td style=\"padding:2px 6px\">en:carrot</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">20009</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">10.0</td><td style=\"text-align:right;padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>sweet potato</span></td><td style=\"padding:2px 6px\">en:sweet-potato</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">4101</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">4.4</td><td style=\"text-align:right;padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>leeks</span></td><td style=\"padding:2px 6px\">en:leek</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">20039</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">4.4</td><td style=\"text-align:right;padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>potatoes</span></td><td style=\"padding:2px 6px\">en:potato</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">4003</td><td style=\"padding:2px 6px\">4003</td><td style=\"text-align:right;padding:2px 6px\">4.4</td><td style=\"text-align:right;padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n<tr><td style=\"padding:2px 6px\"><span>salt</span></td><td style=\"padding:2px 6px\">en:salt</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\">yes</td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\">11058</td><td style=\"padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\">0.5</td><td style=\"text-align:right;padding:2px 6px\"></td><td style=\"text-align:right;padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td><td style=\"padding:2px 6px\"></td></tr>\n</tbody></table>\n"
                   }
                },
                {
@@ -1903,7 +1945,7 @@
                {
                   "element_type" : "text",
                   "text_element" : {
-                     "html" : "\n\n    \n        \n            <p>Elements that indicate the product is in the 3 - Processed foods group:</p>\n            <ul>\n            \n                <li>Category: Meals</li>\n            \n                <li>Ingredient: salt</li>\n            \n            </ul>\n        \n    \n\n"
+                     "html" : "\n\n    \n        \n            <p>Elements that indicate the product is in the 3 - Processed foods group:</p>\n            <ul>\n            \n                <li>Ingredient: salt</li>\n            \n            </ul>\n        \n    \n\n"
                   }
                },
                {
@@ -2101,7 +2143,7 @@
                {
                   "element_type" : "text",
                   "text_element" : {
-                     "html" : "Warning: the amount of fruits, vegetables and nuts is not specified on the label, it was estimated from the list of ingredients: 60\n                    ",
+                     "html" : "Warning: the amount of fruits, vegetables and nuts is not specified on the label, it was estimated from the list of ingredients: 64\n                    ",
                      "type" : "warning"
                   }
                },
@@ -2220,7 +2262,7 @@
             "size" : "small",
             "title_element" : {
                "icon_url" : "https://static.openfoodfacts.org/images/attributes/dist/points-positive-2-5.svg",
-               "subtitle" : "2/5 points (60.2%)",
+               "subtitle" : "2/5 points (64.4%)",
                "title" : "Fruits, vegetables and legumes"
             },
             "topics" : [
@@ -2339,7 +2381,7 @@
                {
                   "element_type" : "text",
                   "text_element" : {
-                     "html" : "Warning: the amount of fruits, vegetables and nuts is not specified on the label, it was estimated from the list of ingredients: 60\n                    ",
+                     "html" : "Warning: the amount of fruits, vegetables and nuts is not specified on the label, it was estimated from the list of ingredients: 64\n                    ",
                      "type" : "warning"
                   }
                },
@@ -2409,7 +2451,7 @@
                         {
                            "column_group_id" : "comparisons",
                            "shown_by_default" : true,
-                           "text" : "Compared to: Vegetable soups",
+                           "text" : "Compared to: Tomatoes",
                            "type" : "text"
                         }
                      ],
@@ -2426,7 +2468,7 @@
                                  "text" : "120 kJ<br>(30 kcal)"
                               },
                               {
-                                 "text" : "322.059 kj (68 kcal) (-63%)"
+                                 "text" : "126.077 kJ (29 kcal) (-5%)"
                               }
                            ]
                         },
@@ -2441,7 +2483,7 @@
                                  "text" : "0.5 g"
                               },
                               {
-                                 "text" : "2.181 g (-77%)"
+                                 "text" : "0.033 g (+1,406%)"
                               }
                            ]
                         },
@@ -2456,7 +2498,7 @@
                                  "text" : "0.2 g"
                               },
                               {
-                                 "text" : "0.626 g (-68%)"
+                                 "text" : "0.005 g (+4,304%)"
                               }
                            ]
                         },
@@ -2471,7 +2513,7 @@
                                  "text" : "0.4 g"
                               },
                               {
-                                 "text" : "0.681 g (-41%)"
+                                 "text" : "0.366 g (+9%)"
                               }
                            ]
                         },
@@ -2486,7 +2528,7 @@
                                  "text" : "0.16 g"
                               },
                               {
-                                 "text" : "0.271 g (-41%)"
+                                 "text" : "0.146 g (+9%)"
                               }
                            ]
                         },
@@ -2516,7 +2558,7 @@
                                  "text" : "3 g"
                               },
                               {
-                                 "text" : "1.459 g (+106%)"
+                                 "text" : "1.236 g (+143%)"
                               }
                            ]
                         },
@@ -2531,7 +2573,7 @@
                                  "text" : "0.5 g"
                               },
                               {
-                                 "text" : "3.2 g (-84%)"
+                                 "text" : "3.625 g (-86%)"
                               }
                            ]
                         },
@@ -2546,7 +2588,7 @@
                                  "text" : "1 g"
                               },
                               {
-                                 "text" : "2.639 g (-62%)"
+                                 "text" : "1.123 g (-11%)"
                               }
                            ]
                         },
@@ -2573,10 +2615,10 @@
                                  "text" : "Fruits, vegetables, legumes"
                               },
                               {
-                                 "text" : "~ 60.19 %"
+                                 "text" : "~ 64.39 %"
                               },
                               {
-                                 "text" : "39.501 % (+52%)"
+                                 "text" : "79.314 % (-19%)"
                               }
                            ]
                         },
@@ -2591,7 +2633,7 @@
                                  "text" : "4 g"
                               },
                               {
-                                 "text" : "9.663 g (-59%)"
+                                 "text" : "5.603 g (-29%)"
                               }
                            ]
                         }
@@ -2662,7 +2704,7 @@
                                  "text" : "120 kJ<br>(29 kcal)"
                               },
                               {
-                                 "text" : "~ 65.731 kJ<br>(16 kcal)"
+                                 "text" : "~ 99.216 kJ<br>(23 kcal)"
                               }
                            ]
                         },
@@ -2680,7 +2722,7 @@
                                  "text" : "0.5 g"
                               },
                               {
-                                 "text" : "~ 0.075 g"
+                                 "text" : "~ 0.107 g"
                               }
                            ]
                         },
@@ -2698,7 +2740,7 @@
                                  "text" : "0.2 g"
                               },
                               {
-                                 "text" : "~ 0.009 g"
+                                 "text" : "~ 0.015 g"
                               }
                            ]
                         },
@@ -2716,7 +2758,7 @@
                                  "text" : "0.4 g"
                               },
                               {
-                                 "text" : "~ 0.214 g"
+                                 "text" : "~ 0.543 g"
                               }
                            ]
                         },
@@ -2734,7 +2776,7 @@
                                  "text" : "0.16 g"
                               },
                               {
-                                 "text" : "~ 0.085 g"
+                                 "text" : "~ 0.217 g"
                               }
                            ]
                         },
@@ -2770,7 +2812,7 @@
                                  "text" : "3 g"
                               },
                               {
-                                 "text" : "~ 0.77 g"
+                                 "text" : "~ 1.099 g"
                               }
                            ]
                         },
@@ -2788,7 +2830,7 @@
                                  "text" : "0.5 g"
                               },
                               {
-                                 "text" : "~ 1.529 g"
+                                 "text" : "~ 0.902 g"
                               }
                            ]
                         },
@@ -2806,7 +2848,7 @@
                                  "text" : "1 g"
                               },
                               {
-                                 "text" : "~ 0.344 g"
+                                 "text" : "~ 0.573 g"
                               }
                            ]
                         },
@@ -2836,13 +2878,13 @@
                                  "text" : "Fruits, vegetables, legumes"
                               },
                               {
-                                 "text" : "~ 60.19 %"
+                                 "text" : "~ 64.39 %"
                               },
                               {
                                  "text" : "?"
                               },
                               {
-                                 "text" : "~ 60.19 %"
+                                 "text" : "~ 64.39 %"
                               }
                            ]
                         },
@@ -2860,7 +2902,7 @@
                                  "text" : "4 g"
                               },
                               {
-                                 "text" : "~ 3.098 g"
+                                 "text" : "~ 4.553 g"
                               }
                            ]
                         }
@@ -2907,8 +2949,8 @@
                               },
                               {
                                  "evaluation" : "neutral",
-                                 "percent" : 70,
-                                 "text" : "70 %"
+                                 "percent" : 100,
+                                 "text" : "100 %"
                               },
                               {
                                  "evaluation" : "neutral",
@@ -3361,8 +3403,8 @@
          "fiber_serving" : 3,
          "fiber_unit" : "g",
          "fiber_value" : 3,
-         "fruits-vegetables-legumes-estimate-from-ingredients_100g" : 60.19,
-         "fruits-vegetables-nuts-estimate-from-ingredients_100g" : 60.19,
+         "fruits-vegetables-legumes-estimate-from-ingredients_100g" : 64.39,
+         "fruits-vegetables-nuts-estimate-from-ingredients_100g" : 64.39,
          "nova-group" : 3,
          "nova-group_100g" : 3,
          "nova-group_serving" : 3,
@@ -3395,39 +3437,58 @@
          "sugars_value" : 0.5
       },
       "nutriments_estimated" : {
-         "beta-carotene_100g" : 0.0009390136,
-         "calcium_100g" : 0.012409937,
+         "alpha-linolenic-acid_100g" : 0.0099383,
+         "arachidonic-acid_100g" : 0.007875,
+         "beta-carotene_100g" : 0.0018035768,
+         "butyric-acid_100g" : 0.007875,
+         "calcium_100g" : 0.019079917,
+         "capric-acid_100g" : 0.0079189,
+         "caproic-acid_100g" : 0.007875,
+         "caprylic-acid_100g" : 0.007875,
+         "chloride_100g" : 0.3312914,
          "cholesterol_100g" : 0,
-         "copper_100g" : 3.87573e-05,
-         "fructose_100g" : 0.483926,
+         "copper_100g" : 2.49504e-05,
+         "crude-ash_100g" : 1.007418,
+         "docosahexaenoic-acid_100g" : 0.007875,
+         "eicosapentaenoic-acid_100g" : 0.007875,
+         "fructose_100g" : 0.231863,
          "galactose_100g" : 0,
-         "glucose_100g" : 0.458345,
-         "iodine_100g" : 4.74094e-06,
-         "iron_100g" : 0.000246094,
-         "lactose_100g" : 0.05952,
-         "magnesium_100g" : 0.004283255,
-         "maltose_100g" : 0.0596625,
-         "manganese_100g" : 9.61205e-05,
-         "pantothenic-acid_100g" : 0.000115368,
-         "phosphorus_100g" : 0.01149541,
-         "phylloquinone_100g" : 2.805462e-06,
-         "polyols_100g" : 0.1489064,
-         "potassium_100g" : 0.14129206,
-         "selenium_100g" : 2.17448e-06,
-         "starch_100g" : 0.567682,
-         "sucrose_100g" : 0.436157,
-         "vitamin-a_100g" : 0,
+         "glucose_100g" : 0.180372,
+         "iodine_100g" : 1.1311516e-05,
+         "iron_100g" : 0.000368687,
+         "lactose_100g" : 0.00525,
+         "lauric-acid_100g" : 0.00788378,
+         "linoleic-acid_100g" : 0.0155575,
+         "magnesium_100g" : 0.007937585,
+         "maltose_100g" : 0.0085425,
+         "manganese_100g" : 4.623206e-05,
+         "monounsaturated-fat_100g" : 0.0081823,
+         "myristic-acid_100g" : 0.00792329,
+         "oleic-acid_100g" : 0.0081823,
+         "palmitic-acid_100g" : 0.0130113,
+         "pantothenic-acid_100g" : 9.1489e-05,
+         "phosphorus_100g" : 0.01707838,
+         "phylloquinone_100g" : 2.91701e-06,
+         "polyols_100g" : 0.0029834,
+         "polyunsaturated-fat_100g" : 0.0178403,
+         "potassium_100g" : 0.18635126,
+         "selenium_100g" : 3.2234e-07,
+         "starch_100g" : 1.7477,
+         "stearic-acid_100g" : 0.008970305,
+         "sucrose_100g" : 0.399486,
+         "vitamin-a_100g" : 0.000150289433,
          "vitamin-b12_100g" : 0,
-         "vitamin-b1_100g" : 7.9356e-06,
-         "vitamin-b2_100g" : 2.16449e-05,
-         "vitamin-b6_100g" : 5.83172e-05,
-         "vitamin-b9_100g" : 2.684919e-05,
-         "vitamin-c_100g" : 0.002540928,
-         "vitamin-d_100g" : 0,
-         "vitamin-e_100g" : 0.000107601,
-         "vitamin-pp_100g" : 0.000229075,
-         "water_100g" : 65.0031413,
-         "zinc_100g" : 0.0001245132
+         "vitamin-b1_100g" : 1.98263e-05,
+         "vitamin-b2_100g" : 8.0229e-06,
+         "vitamin-b6_100g" : 4.8942e-05,
+         "vitamin-c_100g" : 0.003474998,
+         "vitamin-d2_100g" : 5.25e-09,
+         "vitamin-d3_100g" : 0,
+         "vitamin-d_100g" : 5.25e-09,
+         "vitamin-e_100g" : 7.4291e-05,
+         "vitamin-pp_100g" : 0.000161141,
+         "water_100g" : 92.6660431,
+         "zinc_100g" : 5.4056e-05
       },
       "nutrition_data" : "on",
       "nutrition_data_per" : "100g",
