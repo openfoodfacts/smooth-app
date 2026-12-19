@@ -12,6 +12,8 @@ import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/prices/get_prices_model.dart';
 import 'package:smooth_app/pages/prices/price_meta_product.dart';
 import 'package:smooth_app/pages/prices/product_price_refresher.dart';
+import 'package:smooth_app/pages/product/product_page/header/product_page_tabs_order.dart';
+import 'package:smooth_app/pages/product/product_page/header/product_page_tabs_settings.dart';
 import 'package:smooth_app/pages/product/product_page/tabs/folksonomy/product_folksonomy_tab.dart';
 import 'package:smooth_app/pages/product/product_page/tabs/for_me/product_for_me_tab.dart';
 import 'package:smooth_app/pages/product/product_page/tabs/prices/product_prices_tab.dart';
@@ -43,7 +45,7 @@ enum ProductPageHarcodedTabs {
 }
 
 class ProductPageTab {
-  const ProductPageTab({
+  ProductPageTab({
     required this.id,
     required this.labelBuilder,
     required this.builder,
@@ -56,6 +58,12 @@ class ProductPageTab {
   final Widget Function(BuildContext, Product) builder;
   final Widget? prefix;
   final Widget? suffix;
+
+  /// Position of the tab when the user didn't change the order.
+  late final int defaultPosition;
+
+  /// Id of the tab in the order saved in the preferences.
+  String get orderId => ProductPageTabsOrder.getOrderId(id);
 }
 
 class ProductPageTabBar extends StatelessWidget {
@@ -93,6 +101,7 @@ class ProductPageTabBar extends StatelessWidget {
                 ? Theme.of(context).tabBarTheme.unselectedLabelColor
                 : Theme.of(context).scaffoldBackgroundColor,
             unselectedTabColor: lightTheme ? Colors.black87 : Colors.white70,
+            endButton: ProductPageTabsSettingsButton(tabs),
           ),
         ),
       ),
@@ -176,23 +185,14 @@ class ProductPageTabsGenerator {
 
     _addHardCodedTabs(context, product, tabs);
 
-    final List<String> order = context.read<UserPreferences>().productPageTabs;
-
-    if (order.isNotEmpty) {
-      tabs.sort((ProductPageTab a, ProductPageTab b) {
-        final int indexA = order.indexOf(a.id);
-        final int indexB = order.indexOf(b.id);
-        if (indexA < 0) {
-          return 1;
-        }
-        if (indexB < 0) {
-          return -1;
-        }
-        return indexA - indexB;
-      });
+    for (int i = 0; i < tabs.length; i++) {
+      tabs[i].defaultPosition = i;
     }
 
-    return tabs;
+    return ProductPageTabsOrder.sort(
+      tabs,
+      context.read<UserPreferences>().productPageTabs,
+    );
   }
 
   List<ProductPageTab> _addHardCodedTabs(
