@@ -649,7 +649,7 @@
   "@search_location_favorite_add": {
     "description": "Tooltip of the heart of a location in the search history, when it is not a favorite"
   },
-  "search_location_favorite_remove": "Retirer des favoris",
+  "search_location_favorite_remove": "Supprimer des favoris",
   "@search_location_favorite_remove": {
     "description": "Tooltip of the heart of a location in the search history, when it is a favorite"
   },
@@ -4045,7 +4045,7 @@
   "@offline_product_data_title": {
     "description": "Offline Product Data"
   },
-  "available_for_download": "{num} produits disponibles pour une numérisation immédiate",
+  "available_for_download": "{num} produits disponibles pour un scan immédiat",
   "@available_for_download": {
     "description": "text to show details of products available for download",
     "placeholders": {
