@@ -1,11 +1,11 @@
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mockito/mockito.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:provider/provider.dart';
@@ -17,6 +17,7 @@ import 'package:smooth_app/database/dao_osm_location.dart';
 import 'package:smooth_app/database/dao_string_list.dart';
 import 'package:smooth_app/database/local_database.dart';
 import 'package:smooth_app/generic_lib/buttons/smooth_large_button_with_icon.dart';
+import 'package:smooth_app/helpers/app_localizations_delegates.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/locations/favorite_location_helper.dart';
 import 'package:smooth_app/pages/locations/favorite_locations_page.dart';
@@ -32,6 +33,8 @@ import 'package:smooth_app/themes/color_provider.dart';
 import 'package:smooth_app/themes/contrast_provider.dart';
 import 'package:smooth_app/themes/smooth_theme.dart';
 import 'package:smooth_app/themes/theme_provider.dart';
+import 'package:smooth_app/widgets/smooth_menu_button.dart';
+import 'package:smooth_app/widgets/smooth_view_padding.dart';
 
 import '../../tests_utils/favorite_locations_test_database.dart';
 import '../../tests_utils/mocks.dart';
@@ -104,7 +107,8 @@ void main() {
         ],
         child: MaterialApp.router(
           routerConfig: router,
-          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          builder: (_, Widget? child) => SmoothViewPadding(child: child!),
+          localizationsDelegates: appLocalizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           locale: const Locale('en'),
           theme: SmoothTheme.getThemeData(
@@ -143,7 +147,7 @@ void main() {
     await pumpPage(tester);
     expect(find.textContaining('No favorite stores yet.'), findsOneWidget);
 
-    await tester.tap(find.byType(SmoothLargeButtonWithIcon));
+    await tester.tap(find.byType(FloatingActionButton));
     await settleStorage(tester);
     expect(find.byType(SearchPage), findsOneWidget);
 
@@ -156,6 +160,22 @@ void main() {
     );
   });
 
+  testWidgets('two add presses before a rebuild open only one search', (
+    WidgetTester tester,
+  ) async {
+    await pumpPage(tester);
+    final FloatingActionButton add = tester.widget(
+      find.byType(FloatingActionButton),
+    );
+    add.onPressed!();
+    add.onPressed!();
+    await settleStorage(tester);
+    expect(find.byType(SearchPage, skipOffstage: false), findsOneWidget);
+    await tester.tap(find.byTooltip('Close'));
+    await settleStorage(tester);
+    expect(find.byType(FavoriteLocationsPage), findsOneWidget);
+  });
+
   testWidgets(
     'selecting a recent store adds it once and removal keeps history',
     (WidgetTester tester) async {
@@ -163,7 +183,7 @@ void main() {
       await pumpPage(tester);
 
       for (int i = 0; i < 2; i++) {
-        await tester.tap(find.byType(SmoothLargeButtonWithIcon));
+        await tester.tap(find.byType(FloatingActionButton));
         await settleStorage(tester);
         await tester.tap(find.text(_store.name!));
         await settleStorage(tester);
@@ -173,7 +193,19 @@ void main() {
 
       await tester.tap(find.byTooltip('Remove from favorites'));
       await settleStorage(tester);
-      expect(find.textContaining('No favorite stores yet.'), findsOneWidget);
+      expect(find.text(_store.name!), findsOneWidget);
+      expect(find.byTooltip('Add to favorites'), findsOneWidget);
+      expect(
+        FavoriteLocationHelper().isFavorite(storage.localDatabase, _store),
+        isFalse,
+      );
+      await tester.tap(find.byTooltip('Add to favorites'));
+      await settleStorage(tester);
+      expect(find.byTooltip('Remove from favorites'), findsOneWidget);
+      expect(
+        FavoriteLocationHelper().isFavorite(storage.localDatabase, _store),
+        isTrue,
+      );
       expect(
         await DaoOsmLocation(storage.localDatabase).getAll(),
         hasLength(1),
@@ -187,7 +219,7 @@ void main() {
     await http.runWithClient(
       () async {
         await pumpPage(tester);
-        await tester.tap(find.byType(SmoothLargeButtonWithIcon));
+        await tester.tap(find.byType(FloatingActionButton));
         await settleStorage(tester);
         await tester.enterText(find.byType(TextField), 'Local store Paris');
         await tester.testTextInput.receiveAction(TextInputAction.search);
@@ -204,8 +236,8 @@ void main() {
           isTrue,
         );
         expect(
-          (await DaoOsmLocation(storage.localDatabase).getAll()).single.name,
-          _store.name,
+          await DaoOsmLocation(storage.localDatabase).getAll(),
+          isEmpty,
         );
       },
       () => MockClient((http.Request request) async {
@@ -234,48 +266,82 @@ void main() {
     );
   });
 
-  testWidgets('missing details remain visible and removable', (
-    WidgetTester tester,
-  ) async {
-    await DaoStringList(
-      storage.localDatabase,
-    ).add(DaoStringList.keyPriceStores, 'LocationOSMType.node-123');
-    await pumpPage(tester);
-    expect(
-      find.textContaining('Store details are unavailable.'),
-      findsOneWidget,
-    );
-    await tester.tap(find.byTooltip('Remove from favorites'));
-    await settleStorage(tester);
-    expect(find.textContaining('No favorite stores yet.'), findsOneWidget);
-  });
+  testWidgets(
+    'missing details do not expose an unknown store or drop its key',
+    (
+      WidgetTester tester,
+    ) async {
+      await DaoStringList(
+        storage.localDatabase,
+      ).add(DaoStringList.keyPriceStores, 'LocationOSMType.node-123');
+      await pumpPage(tester);
+      expect(find.textContaining('No favorite stores yet.'), findsOneWidget);
+      expect(
+        FavoriteLocationHelper().isFavorite(storage.localDatabase, _store),
+        isTrue,
+      );
+    },
+  );
 
-  testWidgets('existing search favorite control updates the settings page', (
-    WidgetTester tester,
-  ) async {
-    await DaoOsmLocation(storage.localDatabase).put(_store);
-    await pumpPage(tester);
-    await tester.tap(find.byType(SmoothLargeButtonWithIcon));
-    await settleStorage(tester);
-    final Finder tile = find.widgetWithText(ListTile, _store.name!);
-    await tester.tap(
-      find.descendant(of: tile, matching: find.byType(IconButton)).first,
-    );
-    await settleStorage(tester);
-    await tester.tap(find.byTooltip('Close'));
-    await settleStorage(tester);
-    expect(find.text(_store.name!), findsOneWidget);
+  testWidgets(
+    'closing search synchronizes both heart states and retains the row',
+    (
+      WidgetTester tester,
+    ) async {
+      await DaoOsmLocation(storage.localDatabase).put(_store);
+      await pumpPage(tester);
+      for (final bool add in <bool>[true, false]) {
+        await tester.tap(find.byType(FloatingActionButton));
+        await settleStorage(tester);
+        await tester.tap(
+          find.byTooltip(add ? 'Add to favorites' : 'Remove from favorites'),
+        );
+        await settleStorage(tester);
+        await tester.tap(find.byTooltip('Close'));
+        await settleStorage(tester);
+        expect(find.text(_store.name!), findsOneWidget);
+        expect(
+          find.byTooltip(add ? 'Remove from favorites' : 'Add to favorites'),
+          findsOneWidget,
+        );
+      }
+      await tester.pumpWidget(const MaterialApp(home: Scaffold()));
+      await pumpPage(tester);
+      expect(find.text(_store.name!), findsNothing);
+    },
+  );
 
-    await tester.runAsync(
-      () => FavoriteLocationHelper().setFavorite(
+  testWidgets(
+    'picker clears history for a favorite and then hides the remove action',
+    (
+      WidgetTester tester,
+    ) async {
+      final DaoOsmLocation dao = DaoOsmLocation(storage.localDatabase);
+      await dao.put(_store);
+      await FavoriteLocationHelper().setFavorite(
         storage.localDatabase,
         _store,
-        false,
-      ),
-    );
-    await settleStorage(tester);
-    expect(find.textContaining('No favorite stores yet.'), findsOneWidget);
-  });
+        true,
+      );
+      await pumpPage(tester);
+      await tester.tap(find.byType(FloatingActionButton));
+      await settleStorage(tester);
+      final Finder menu = find.byType(SmoothRoundMenuButton);
+
+      await tester.tap(menu);
+      await settleStorage(tester);
+      await tester.tap(find.text('Remove from history'));
+      await settleStorage(tester);
+      expect(find.text(_store.name!), findsOneWidget);
+      expect(find.byTooltip('Remove from favorites'), findsOneWidget);
+      expect(await dao.getAll(), isEmpty);
+
+      await tester.tap(menu);
+      await settleStorage(tester);
+      expect(find.text('Remove from favorites'), findsOneWidget);
+      expect(find.text('Remove from history'), findsNothing);
+    },
+  );
 
   testWidgets('stores added from settings are available in the price picker', (
     WidgetTester tester,
@@ -304,13 +370,25 @@ void main() {
         ),
       ),
     );
+    expect(await DaoOsmLocation(storage.localDatabase).getAll(), isEmpty);
     await tester.tap(find.byType(SmoothLargeButtonWithIcon));
     await settleStorage(tester);
     expect(find.text(_store.name!), findsOneWidget);
+    await tester.tap(find.byTooltip('Close'));
+    await settleStorage(tester);
+    expect(selected, isNull);
+    expect(await DaoOsmLocation(storage.localDatabase).getAll(), isEmpty);
+
+    await tester.tap(find.byType(SmoothLargeButtonWithIcon));
+    await settleStorage(tester);
     await tester.tap(find.text(_store.name!));
     await settleStorage(tester);
     expect(selected?.osmId, _store.osmId);
     expect(selected?.osmType, _store.osmType);
+    expect(
+      (await DaoOsmLocation(storage.localDatabase).getAll()).single.name,
+      _store.name,
+    );
     priceModel.dispose();
   });
 }

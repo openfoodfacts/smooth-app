@@ -187,10 +187,8 @@ class SearchLocationPreloadedItem extends SearchPreloadedItem {
   );
 
   @override
-  Future<void> delete(BuildContext context) async {
-    final LocalDatabase localDatabase = context.read<LocalDatabase>();
-    await DaoOsmLocation(localDatabase).delete(osmLocation);
-  }
+  Future<bool> delete(BuildContext context) => FavoriteLocationHelper()
+      .removeFromHistory(context.read<LocalDatabase>(), osmLocation);
 }
 
 enum _SearchLocationAction { select, favorite, openMap, delete }
@@ -218,8 +216,13 @@ class _SearchLocationMenu extends StatelessWidget {
 
   Future<void> show(BuildContext context) async {
     final AppLocalizations appLocalizations = AppLocalizations.of(context);
-    final bool canDelete = onDeleteItem != null;
     final LocalDatabase localDatabase = context.read<LocalDatabase>();
+    final bool canDelete =
+        onDeleteItem != null &&
+        await DaoOsmLocation(localDatabase).hasHistory(osmLocation);
+    if (!context.mounted) {
+      return;
+    }
     final bool isFavorite = FavoriteLocationHelper().isFavorite(
       localDatabase,
       osmLocation,
@@ -326,17 +329,9 @@ class _SearchLocationFavoriteItem extends StatelessWidget {
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
           onPressed: () async {
-            // Read at tap time: the build snapshot may be stale after a
-            // quick double tap.
-            final bool target = !FavoriteLocationHelper().isFavorite(
+            await FavoriteLocationHelper().toggleFavorite(
               localDatabase,
               osmLocation,
-            );
-
-            await FavoriteLocationHelper().setFavorite(
-              localDatabase,
-              osmLocation,
-              target,
             );
 
             onTap?.call();

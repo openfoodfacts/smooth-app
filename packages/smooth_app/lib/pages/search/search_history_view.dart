@@ -235,16 +235,20 @@ class _SearchHistoryViewState extends State<SearchHistoryView> {
   }
 
   Future<void> _onDeleteItem(SearchPreloadedItem item) async {
+    final List<SearchPreloadedItem> preloadedList = widget.preloadedList;
+    if (!await item.delete(context)) {
+      return;
+    }
+    preloadedList.remove(item);
+    if (!mounted) {
+      return;
+    }
     final int index = _items.indexOf(item);
     if (index < 0) {
       return;
     }
 
     setState(() => _removeItemAt(index, item));
-    // and the item must not come back when this view is re-created
-    widget.preloadedList.remove(item);
-    // and we need to impact the database too
-    await item.delete(context);
   }
 
   void _onFavoriteChanged(SearchPreloadedItem item) {

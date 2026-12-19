@@ -41,16 +41,137 @@ void main() {
     await helper.setFavorite(storage.localDatabase, _store, true);
 
     expect(helper.isFavorite(storage.localDatabase, _store), isTrue);
-    final Map<String, OsmLocation?> favorites = await helper.getFavorites(
+    final Map<String, OsmLocation> favorites = await helper.getFavorites(
       storage.localDatabase,
     );
-    expect(favorites.values.single?.name, _store.name);
-    expect(favorites.values.single?.city, _store.city);
+    expect(favorites.values.single.name, _store.name);
+    expect(favorites.values.single.city, _store.city);
+    expect(await DaoOsmLocation(storage.localDatabase).getAll(), isEmpty);
     expect(
-      (await DaoOsmLocation(storage.localDatabase).getAll()).single.osmId,
+      (await helper.getSearchLocations(storage.localDatabase)).single.osmId,
       _store.osmId,
     );
   });
+
+  test(
+    'favoriting a partial result preserves address, access time and order',
+    () async {
+      final DaoOsmLocation dao = DaoOsmLocation(storage.localDatabase);
+      await dao.put(_store);
+      await storage.localDatabase.database.execute(
+        'UPDATE osm_location SET last_access = 1',
+      );
+      await dao.put(_otherStore);
+      const OsmLocation partial = OsmLocation(
+        osmId: 123,
+        osmType: LocationOSMType.node,
+        longitude: 0,
+        latitude: 0,
+      );
+
+      await helper.setFavorite(storage.localDatabase, partial, true);
+      await helper.setFavorite(storage.localDatabase, partial, false);
+      await helper.setFavorite(storage.localDatabase, partial, true);
+
+      final List<OsmLocation> recent = await dao.getAll();
+      expect(recent.map((OsmLocation item) => item.name), <String?>[
+        _otherStore.name,
+        _store.name,
+      ]);
+      expect(recent.last.city, _store.city);
+      expect(recent.last.longitude, _store.longitude);
+      expect(
+        (await storage.localDatabase.database.query(
+          'osm_location',
+          orderBy: 'last_access',
+        )).first['last_access'],
+        1,
+      );
+    },
+  );
+
+  test('only selecting a favorite records it in history', () async {
+    final DaoOsmLocation dao = DaoOsmLocation(storage.localDatabase);
+    await dao.put(_otherStore);
+    await helper.setFavorite(storage.localDatabase, _store, true);
+    expect(
+      await helper.getSearchLocations(storage.localDatabase),
+      hasLength(2),
+    );
+    expect((await dao.getAll()).single.name, _otherStore.name);
+    await dao.put(_store);
+    await helper.setFavorite(storage.localDatabase, _store, false);
+    expect(await dao.getAll(), hasLength(2));
+    expect(
+      await helper.getSearchLocations(storage.localDatabase),
+      hasLength(2),
+    );
+  });
+
+  test(
+    'overlapping toggles are applied in order and visible to the next read',
+    () async {
+      final Future<void> first = helper.toggleFavorite(
+        storage.localDatabase,
+        _store,
+      );
+      final Future<void> second = helper.toggleFavorite(
+        storage.localDatabase,
+        _store,
+      );
+      expect(await helper.getFavorites(storage.localDatabase), isEmpty);
+      await Future.wait(<Future<void>>[first, second]);
+
+      final List<Future<void>> toggles = <Future<void>>[
+        helper.toggleFavorite(storage.localDatabase, _store),
+        helper.toggleFavorite(storage.localDatabase, _store),
+        helper.toggleFavorite(storage.localDatabase, _store),
+        helper.toggleFavorite(storage.localDatabase, _otherStore),
+      ];
+      expect(await helper.getFavorites(storage.localDatabase), hasLength(2));
+      await Future.wait(toggles);
+      expect(await DaoOsmLocation(storage.localDatabase).getAll(), isEmpty);
+    },
+  );
+
+  test(
+    'removing legacy history keeps favorites and deletes ordinary locations',
+    () async {
+      final DaoOsmLocation dao = DaoOsmLocation(storage.localDatabase);
+      await dao.put(_store);
+      await dao.put(_otherStore);
+      await DaoStringList(storage.localDatabase).add(
+        DaoStringList.keyPriceStores,
+        'LocationOSMType.node-123',
+      );
+
+      expect(
+        await helper.removeFromHistory(storage.localDatabase, _store),
+        isFalse,
+      );
+      expect(await dao.hasHistory(_store), isFalse);
+      expect((await dao.getAll()).single.osmType, _otherStore.osmType);
+      expect(
+        await helper.removeFromHistory(storage.localDatabase, _otherStore),
+        isTrue,
+      );
+
+      await storage.close();
+      await storage.open();
+      final OsmLocation favorite = (await helper.getSearchLocations(
+        storage.localDatabase,
+      )).single;
+      expect(favorite.city, _store.city);
+      expect(favorite.longitude, _store.longitude);
+      expect(helper.isFavorite(storage.localDatabase, _store), isTrue);
+      expect(await DaoOsmLocation(storage.localDatabase).getAll(), isEmpty);
+      expect(
+        (await storage.localDatabase.database.query('osm_location'))
+            .single['last_access'],
+        0,
+      );
+    },
+  );
 
   test('duplicates keep saved order and OSM types remain distinct', () async {
     await helper.setFavorite(storage.localDatabase, _store, true);
@@ -72,7 +193,7 @@ void main() {
 
     expect(helper.isFavorite(storage.localDatabase, _store), isTrue);
     expect(
-      (await helper.getFavorites(storage.localDatabase)).values.single?.name,
+      (await helper.getFavorites(storage.localDatabase)).values.single.name,
       _store.name,
     );
 
@@ -81,7 +202,8 @@ void main() {
     await storage.open();
     expect(helper.isFavorite(storage.localDatabase, _store), isFalse);
     expect(await helper.getFavorites(storage.localDatabase), isEmpty);
-    expect(await DaoOsmLocation(storage.localDatabase).getAll(), hasLength(1));
+    expect(await DaoOsmLocation(storage.localDatabase).getAll(), isEmpty);
+    expect(await helper.getSearchLocations(storage.localDatabase), isEmpty);
   });
 
   test('legacy keys resolve without rewriting the saved identifiers', () async {
@@ -91,7 +213,7 @@ void main() {
       storage.localDatabase,
     ).add(DaoStringList.keyPriceStores, key);
 
-    final Map<String, OsmLocation?> favorites = await helper.getFavorites(
+    final Map<String, OsmLocation> favorites = await helper.getFavorites(
       storage.localDatabase,
     );
     expect(favorites.keys, <String>[key]);
@@ -99,22 +221,18 @@ void main() {
     expect(helper.isFavorite(storage.localDatabase, _store), isTrue);
   });
 
-  test('missing details remain removable and can be restored', () async {
+  test('missing details are hidden without losing the saved key', () async {
     await helper.setFavorite(storage.localDatabase, _store, true);
     await DaoOsmLocation(storage.localDatabase).delete(_store);
-    Map<String, OsmLocation?> favorites = await helper.getFavorites(
+    expect(await helper.getFavorites(storage.localDatabase), isEmpty);
+    expect(helper.isFavorite(storage.localDatabase, _store), isTrue);
+
+    await helper.setFavorite(storage.localDatabase, _store, true);
+    final Map<String, OsmLocation> favorites = await helper.getFavorites(
       storage.localDatabase,
     );
-    expect(favorites, hasLength(1));
-    expect(favorites.values.single, isNull);
-
-    await helper.setFavorite(storage.localDatabase, _store, true);
-    favorites = await helper.getFavorites(storage.localDatabase);
-    expect(favorites.values.single?.name, _store.name);
-
-    await DaoOsmLocation(storage.localDatabase).delete(_store);
-    await helper.removeFavorite(storage.localDatabase, favorites.keys.single);
-    expect(await helper.getFavorites(storage.localDatabase), isEmpty);
+    expect(favorites.values.single.name, _store.name);
+    expect(await DaoOsmLocation(storage.localDatabase).getAll(), isEmpty);
   });
 
   test('changes notify existing location consumers after saving', () async {
@@ -124,8 +242,8 @@ void main() {
     await helper.setFavorite(storage.localDatabase, _store, true);
     expect(notifications, 1);
     await helper.setFavorite(storage.localDatabase, _store, true);
-    expect(notifications, 2);
+    expect(notifications, 1);
     await helper.setFavorite(storage.localDatabase, _store, false);
-    expect(notifications, 3);
+    expect(notifications, 2);
   });
 }

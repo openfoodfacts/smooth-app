@@ -16,6 +16,6 @@ abstract class SearchPreloadedItem {
   /// Whether this item must be displayed before the others.
   bool isPinned(BuildContext context) => false;
 
-  /// Deletes this item from the preload list.
-  Future<void> delete(BuildContext context);
+  /// Removes this item from history and returns whether to remove it from the list.
+  Future<bool> delete(BuildContext context);
 }

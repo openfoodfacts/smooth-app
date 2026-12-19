@@ -1,18 +1,15 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:smooth_app/database/dao_osm_location.dart';
 import 'package:smooth_app/database/local_database.dart';
-import 'package:smooth_app/generic_lib/buttons/smooth_large_button_with_icon.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/generic_lib/widgets/smooth_card.dart';
-import 'package:smooth_app/generic_lib/widgets/smooth_error_card.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/locations/favorite_location_helper.dart';
 import 'package:smooth_app/pages/locations/osm_location.dart';
+import 'package:smooth_app/pages/locations/osm_location_kind.dart';
 import 'package:smooth_app/pages/locations/search_location_helper.dart';
-import 'package:smooth_app/pages/locations/search_location_preloaded_item.dart';
-import 'package:smooth_app/pages/search/search_page.dart';
 import 'package:smooth_app/resources/app_icons.dart' as icons;
+import 'package:smooth_app/themes/smooth_theme_colors.dart';
 import 'package:smooth_app/widgets/smooth_app_bar.dart';
 import 'package:smooth_app/widgets/smooth_scaffold.dart';
 
@@ -24,178 +21,129 @@ class FavoriteLocationsPage extends StatefulWidget {
 }
 
 class _FavoriteLocationsPageState extends State<FavoriteLocationsPage> {
-  late Future<Map<String, OsmLocation?>> _favorites;
+  final FavoriteLocationHelper _helper = FavoriteLocationHelper();
+  late final LocalDatabase _database = context.read<LocalDatabase>();
+  final Map<String, OsmLocation> _stores = <String, OsmLocation>{};
   bool _busy = false;
+  bool _loadFailed = false;
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _favorites = FavoriteLocationHelper().getFavorites(
-      context.watch<LocalDatabase>(),
-    );
+  void initState() {
+    super.initState();
+    _syncFavorites();
   }
 
-  void _reload() {
-    setState(() {
-      _favorites = FavoriteLocationHelper().getFavorites(
-        context.read<LocalDatabase>(),
-      );
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final AppLocalizations appLocalizations = AppLocalizations.of(context);
-
-    return SmoothScaffold(
-      appBar: SmoothAppBar(
-        title: Text(appLocalizations.prices_favorite_stores),
-      ),
-      body: SafeArea(
-        child: Column(
-          children: <Widget>[
-            Padding(
-              padding: const EdgeInsets.all(SMALL_SPACE),
-              child: SmoothLargeButtonWithIcon(
-                text: appLocalizations.prices_favorite_stores_add,
-                leadingIcon: const icons.Add(),
-                onPressed: _busy ? null : _addStore,
-              ),
-            ),
-            Expanded(
-              child: FutureBuilder<Map<String, OsmLocation?>>(
-                future: _favorites,
-                builder:
-                    (
-                      BuildContext context,
-                      AsyncSnapshot<Map<String, OsmLocation?>> snapshot,
-                    ) {
-                      if (snapshot.hasError) {
-                        return SingleChildScrollView(
-                          child: SmoothErrorCard(
-                            errorMessage: snapshot.error.toString(),
-                            tryAgainFunction: _reload,
-                          ),
-                        );
-                      }
-                      if (!snapshot.hasData) {
-                        return const Center(
-                          child: CircularProgressIndicator.adaptive(),
-                        );
-                      }
-                      final List<MapEntry<String, OsmLocation?>> favorites =
-                          snapshot.data!.entries.toList();
-                      if (favorites.isEmpty) {
-                        return Center(
-                          child: Padding(
-                            padding: const EdgeInsets.all(LARGE_SPACE),
-                            child: Text(
-                              appLocalizations.prices_favorite_stores_empty,
-                              textAlign: TextAlign.center,
-                            ),
-                          ),
-                        );
-                      }
-                      return ListView.builder(
-                        itemCount: favorites.length,
-                        itemBuilder: (BuildContext context, int index) {
-                          final MapEntry<String, OsmLocation?> favorite =
-                              favorites[index];
-                          final OsmLocation? location = favorite.value;
-                          final String? subtitle = location?.getSubtitle();
-                          return SmoothCard(
-                            child: ListTile(
-                              title: Text(
-                                location?.getTitle() ??
-                                    appLocalizations
-                                        .prices_favorite_stores_unknown,
-                              ),
-                              subtitle: location == null
-                                  ? Text(
-                                      appLocalizations
-                                          .prices_favorite_stores_unavailable,
-                                    )
-                                  : subtitle == null
-                                  ? null
-                                  : Text(subtitle),
-                              trailing: IconButton(
-                                tooltip: appLocalizations
-                                    .prices_favorite_stores_remove,
-                                icon: const icons.Heart.filled(),
-                                style: IconButton.styleFrom(
-                                  foregroundColor: Theme.of(
-                                    context,
-                                  ).colorScheme.error,
-                                ),
-                                onPressed: _busy
-                                    ? null
-                                    : () => _update(
-                                        () => FavoriteLocationHelper()
-                                            .removeFavorite(
-                                              context.read<LocalDatabase>(),
-                                              favorite.key,
-                                            ),
-                                      ),
-                              ),
-                            ),
-                          );
-                        },
-                      );
-                    },
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Future<void> _addStore() async {
-    await _update(() async {
-      final LocalDatabase localDatabase = context.read<LocalDatabase>();
-      final List<OsmLocation> locations = await DaoOsmLocation(
-        localDatabase,
-      ).getAll();
-      if (!mounted) {
-        return;
-      }
-      final OsmLocation? location = await Navigator.of(context)
-          .push<OsmLocation>(
-            MaterialPageRoute<OsmLocation>(
-              builder: (BuildContext context) => SearchPage(
-                SearchLocationHelper(),
-                preloadedList: <SearchLocationPreloadedItem>[
-                  for (final OsmLocation location in locations)
-                    SearchLocationPreloadedItem(location, popFirst: false),
-                ],
-                autofocus: false,
-              ),
-            ),
-          );
-      if (location != null) {
-        await FavoriteLocationHelper().setFavorite(
-          localDatabase,
-          location,
-          true,
-        );
-      }
-    });
-  }
-
-  Future<void> _update(final Future<void> Function() action) async {
+  Future<void> _syncFavorites({bool search = false}) async {
+    if (_busy) {
+      return;
+    }
     setState(() => _busy = true);
     try {
-      await action();
-    } catch (_) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(AppLocalizations.of(context).error)),
-        );
+      if (search) {
+        final OsmLocation? location = await SearchLocationHelper.pick(context);
+        if (location != null) {
+          await _helper.setFavorite(_database, location, true);
+        }
       }
+      // Search can change hearts even when dismissed without a selection.
+      // Merge so accidental removals can be undone until this page closes.
+      _stores.addAll(await _helper.getFavorites(_database));
+      _loadFailed = false;
+    } catch (_) {
+      _loadFailed = _stores.isEmpty;
+      _showError();
     } finally {
       if (mounted) {
         setState(() => _busy = false);
       }
     }
+  }
+
+  Future<void> _toggle(OsmLocation location) async {
+    if (_busy) {
+      return;
+    }
+    setState(() => _busy = true);
+    try {
+      await _helper.toggleFavorite(_database, location);
+    } catch (_) {
+      _showError();
+    } finally {
+      if (mounted) {
+        setState(() => _busy = false);
+      }
+    }
+  }
+
+  void _showError() {
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context).error)),
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final AppLocalizations strings = AppLocalizations.of(context);
+    return SmoothScaffold(
+      appBar: SmoothAppBar(title: Text(strings.prices_favorite_stores)),
+      floatingActionButton: FloatingActionButton(
+        tooltip: strings.prices_favorite_stores_add,
+        onPressed: _busy ? null : () => _syncFavorites(search: true),
+        child: const icons.Add(),
+      ),
+      body: SafeArea(child: _buildStores(strings)),
+    );
+  }
+
+  Widget _buildStores(AppLocalizations strings) {
+    if (_stores.isEmpty) {
+      if (_busy) {
+        return const Center(child: CircularProgressIndicator.adaptive());
+      }
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(LARGE_SPACE),
+          child: Text(
+            _loadFailed ? strings.error : strings.prices_favorite_stores_empty,
+            textAlign: TextAlign.center,
+          ),
+        ),
+      );
+    }
+
+    final List<OsmLocation> stores = _stores.values.toList();
+    final Color heartColor = context
+        .extension<SmoothColorsThemeExtension>()
+        .secondaryVibrant;
+    return ListView.builder(
+      padding: const EdgeInsets.only(
+        bottom: kToolbarHeight + 2 * kFloatingActionButtonMargin,
+      ),
+      itemCount: stores.length,
+      itemBuilder: (BuildContext context, int index) {
+        final OsmLocation location = stores[index];
+        final bool favorite = _helper.isFavorite(_database, location);
+        final String? subtitle = location.getSubtitle();
+        return SmoothCard(
+          child: ListTile(
+            leading: OsmLocationKind.of(location).icon,
+            title: Text(location.getTitle() ?? location.primaryKey),
+            subtitle: subtitle == null ? null : Text(subtitle),
+            trailing: IconButton(
+              tooltip: favorite
+                  ? strings.search_location_favorite_remove
+                  : strings.search_location_favorite_add,
+              icon: favorite
+                  ? const icons.Heart.filled()
+                  : const icons.Heart.outline(),
+              color: favorite ? heartColor : null,
+              onPressed: _busy ? null : () => _toggle(location),
+            ),
+          ),
+        );
+      },
+    );
   }
 }
