@@ -71,17 +71,23 @@ class LocationMapPage extends StatelessWidget {
               ),
             ],
           ),
-          RichAttributionWidget(
-            popupInitialDisplayDuration: const Duration(seconds: 5),
-            animationConfig: const ScaleRAWA(),
-            attributions: <SourceAttribution>[
-              TextSourceAttribution(
-                'OpenStreetMap contributors',
-                onTap: () => LaunchUrlHelper.launchURL(
-                  'https://www.openstreetmap.org/copyright',
+          ExpandableAttributionLayer(
+            initialExpansionDuration: const Duration(seconds: 5),
+            expandedBuilder: (BuildContext context) => GestureDetector(
+              onTap: () => LaunchUrlHelper.launchURL(
+                'https://www.openstreetmap.org/copyright',
+              ),
+              child: MouseRegion(
+                cursor: SystemMouseCursors.click,
+                child: Text(
+                  '© OpenStreetMap contributors',
+                  style: TextStyle(
+                    decoration: TextDecoration.underline,
+                    decorationColor: DefaultTextStyle.of(context).style.color,
+                  ),
                 ),
               ),
-            ],
+            ),
           ),
         ],
       ),
