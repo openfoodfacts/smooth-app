@@ -1283,10 +1283,11 @@ packages:
   openfoodfacts:
     dependency: "direct main"
     description:
-      name: openfoodfacts
-      sha256: "20875cc92af0dbff93e78487949aea1ccef4d0f3f5acd5b014355238dc3589cf"
-      url: "https://pub.dev"
-    source: hosted
+      path: "."
+      ref: "stitch/fix-invalid-barcode-permanent-error-jm0-f74ea9e8-c5b0-4684-bac4-1eaaf9d6985f"
+      resolved-ref: "8a98d3be9ff2641df70c6c31a131a07999f6f4e5"
+      url: "https://github.com/openfoodfacts/openfoodfacts-dart.git"
+    source: git
     version: "3.32.0"
   openfoodfacts_flutter_lints:
     dependency: "direct dev"
