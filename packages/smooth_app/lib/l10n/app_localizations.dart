@@ -5838,6 +5838,12 @@ abstract class AppLocalizations {
   /// **'Your search of {search} is in progress.\n\nPlease wait a few seconds…'**
   String product_search_loading_message(Object search);
 
+  /// Product search list - Error message shown when loading the next page of results fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load more results'**
+  String get product_search_could_not_load_more_results;
+
   /// User search (contributor): list tile title
   ///
   /// In en, this message translates to:
