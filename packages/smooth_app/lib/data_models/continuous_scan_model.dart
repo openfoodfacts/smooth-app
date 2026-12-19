@@ -8,7 +8,6 @@ import 'package:smooth_app/data_models/product_list.dart';
 import 'package:smooth_app/database/dao_product.dart';
 import 'package:smooth_app/database/dao_product_list.dart';
 import 'package:smooth_app/database/local_database.dart';
-import 'package:smooth_app/generic_lib/duration_constants.dart';
 import 'package:smooth_app/helpers/analytics_helper.dart';
 import 'package:smooth_app/helpers/collections_helper.dart';
 import 'package:smooth_app/query/barcode_product_query.dart';
@@ -40,6 +39,18 @@ class ContinuousScanModel with ChangeNotifier {
   String? _latestConsultedBarcode;
   late DaoProduct _daoProduct;
   late DaoProductList _daoProductList;
+
+  @visibleForTesting
+  Future<FetchedProduct> Function(String barcode)? queryBarcodeOverride;
+
+  @visibleForTesting
+  void initForTesting({
+    required DaoProduct daoProduct,
+    required DaoProductList daoProductList,
+  }) {
+    _daoProduct = daoProduct;
+    _daoProductList = daoProductList;
+  }
 
   ProductList get productList => _productList;
 
@@ -180,42 +191,21 @@ class ContinuousScanModel with ChangeNotifier {
   Future<bool> _cachedBarcode(String barcode) async {
     final Product? product = await _daoProduct.get(barcode);
     if (product != null) {
-      try {
-        // We try to load the fresh copy of product from the server
-        final FetchedProduct fetchedProduct = await _queryBarcode(
-          barcode,
-        ).timeout(SnackBarDuration.long);
-        if (fetchedProduct.product != null) {
-          if (fetchedProduct.isValid) {
-            _addProduct(barcode, ScannedProductState.CACHED);
-            return true;
-          } else {
-            _setBarcodeState(
-              barcode,
-              ScannedProductState.FOUND_BUT_CONSIDERED_AS_NOT_FOUND,
-            );
-            return true;
-          }
-        }
-      } on TimeoutException {
-        // We tried to load the product from the server,
-        // but it was taking more than 5 seconds.
-        // So we'll just show the already cached product.
-        _addProduct(barcode, ScannedProductState.CACHED);
-        return true;
-      }
-      _addProduct(barcode, ScannedProductState.CACHED);
+      await _addProduct(barcode, ScannedProductState.CACHED);
+      unawaited(_updateBarcode(barcode));
       return true;
     }
     return false;
   }
 
   Future<FetchedProduct> _queryBarcode(String barcode) async =>
-      BarcodeProductQuery(
-        barcode: barcode,
-        daoProduct: _daoProduct,
-        isScanned: true,
-      ).getFetchedProduct();
+      queryBarcodeOverride != null
+      ? queryBarcodeOverride!(barcode)
+      : BarcodeProductQuery(
+          barcode: barcode,
+          daoProduct: _daoProduct,
+          isScanned: true,
+        ).getFetchedProduct();
 
   Future<void> _loadBarcode(String barcode) async {
     final FetchedProduct fetchedProduct = await _queryBarcode(barcode);
@@ -259,7 +249,9 @@ class ContinuousScanModel with ChangeNotifier {
         _setBarcodeState(barcode, ScannedProductState.NOT_FOUND);
         return;
       case FetchedProductStatus.internetError:
-        _setBarcodeState(barcode, ScannedProductState.ERROR_INTERNET);
+        if (getBarcodeState(barcode) != ScannedProductState.CACHED) {
+          _setBarcodeState(barcode, ScannedProductState.ERROR_INTERNET);
+        }
         return;
       case FetchedProductStatus.userCancelled:
         // we do nothing

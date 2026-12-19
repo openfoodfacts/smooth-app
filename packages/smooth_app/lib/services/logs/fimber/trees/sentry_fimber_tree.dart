@@ -2,9 +2,28 @@ import 'package:fimber/fimber.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:smooth_app/services/logs/fimber/trees/base_fimber_tree.dart';
 
+typedef SentryCaptureExceptionCallback = Future<SentryId> Function(
+  dynamic throwable, {
+  dynamic stackTrace,
+  Hint? hint,
+});
+
+typedef SentryAddBreadcrumbCallback = Future<void> Function(
+  Breadcrumb crumb, {
+  Hint? hint,
+});
+
 /// Custom Fimber [LogTree] that send logs to Sentry
 class SentryFimberTree extends BaseFimberTree {
-  SentryFimberTree({required super.logLevels});
+  SentryFimberTree({
+    required super.logLevels,
+    SentryCaptureExceptionCallback? captureException,
+    SentryAddBreadcrumbCallback? addBreadcrumb,
+  }) : _captureException = captureException ?? Sentry.captureException,
+       _addBreadcrumb = addBreadcrumb ?? Sentry.addBreadcrumb;
+
+  final SentryCaptureExceptionCallback _captureException;
+  final SentryAddBreadcrumbCallback _addBreadcrumb;
 
   @override
   void log(
@@ -16,9 +35,9 @@ class SentryFimberTree extends BaseFimberTree {
   }) {
     final SentryLevel sentryLevel = _convertLevel(level);
 
-    if (ex != null || sentryLevel == SentryLevel.error) {
-      Sentry.captureException(
-        ex,
+    if (sentryLevel == SentryLevel.error || sentryLevel == SentryLevel.fatal) {
+      _captureException(
+        ex ?? message,
         stackTrace: stacktrace,
         hint: Hint.withMap(<String, Object>{
           'tag': tag ?? '-',
@@ -26,11 +45,12 @@ class SentryFimberTree extends BaseFimberTree {
         }),
       );
     } else {
-      Sentry.addBreadcrumb(
+      _addBreadcrumb(
         Breadcrumb(
           message: message,
           timestamp: DateTime.now(),
           level: sentryLevel,
+          data: ex != null ? <String, dynamic>{'exception': '$ex'} : null,
         ),
         hint: tag != null ? Hint.withMap(<String, Object>{'tag': tag}) : null,
       );

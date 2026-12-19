@@ -1,12 +1,18 @@
+import 'dart:async';
+import 'dart:io';
 import 'dart:ui' as ui;
 
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
+import 'package:path/path.dart' as path;
+import 'package:path_provider/path_provider.dart';
 import 'package:smooth_app/cards/category_cards/asset_cache_helper.dart';
 import 'package:smooth_app/cards/category_cards/svg_async_asset.dart';
 import 'package:smooth_app/cards/category_cards/svg_cache.dart';
+import 'package:smooth_app/helpers/app_helper.dart';
+import 'package:smooth_app/helpers/network_error_helper.dart';
 import 'package:smooth_app/services/smooth_services.dart';
 
 /// Widget with async load of SVG network file.
@@ -29,6 +35,29 @@ class SvgSafeNetwork extends StatefulWidget {
   final WidgetBuilder? loadingBuilder;
   final WidgetErrorBuilder? errorBuilder;
 
+  /// Maximum age for disk-cached SVG files.
+  static const Duration diskCacheMaxAge = Duration(days: 30);
+
+  /// Maximum number of SVG files kept in the disk cache directory.
+  static const int diskCacheMaxFiles = 200;
+
+  /// Timeout for downloading an SVG from the network.
+  static const Duration networkTimeout = Duration(seconds: 15);
+
+  @visibleForTesting
+  static http.Client? httpClientOverride;
+
+  @visibleForTesting
+  static Future<Directory> Function()? cacheDirectoryOverride;
+
+  @visibleForTesting
+  static AssetBundle? assetBundleOverride;
+
+  @visibleForTesting
+  static void clearMemoryCacheForTesting() {
+    _networkCache.clear();
+  }
+
   @override
   State<SvgSafeNetwork> createState() => _SvgSafeNetworkState();
 }
@@ -38,8 +67,133 @@ class _SvgSafeNetworkState extends State<SvgSafeNetwork> {
 
   String get _url => widget.helper.url;
 
+  /// Computes a deterministic, filesystem-safe cache filename for [url]
+  /// using 64-bit FNV-1a hashing without requiring extra dependencies.
+  static String _cacheFileName(String url) {
+    int hash1 = 0x811c9dc5;
+    int hash2 = 0x9e3779b9;
+    for (int i = 0; i < url.length; i++) {
+      final int codeUnit = url.codeUnitAt(i);
+      hash1 ^= codeUnit;
+      hash1 = (hash1 * 0x01000193) & 0xFFFFFFFF;
+      hash2 ^= codeUnit;
+      hash2 = (hash2 * 0x85ebca6b) & 0xFFFFFFFF;
+    }
+    return 'svg_${hash1.toRadixString(16).padLeft(8, '0')}_${hash2.toRadixString(16).padLeft(8, '0')}.svg';
+  }
+
+  Future<Directory?> _getDiskCacheDir() async {
+    try {
+      final Directory baseDir = SvgSafeNetwork.cacheDirectoryOverride != null
+          ? await SvgSafeNetwork.cacheDirectoryOverride!()
+          : await getTemporaryDirectory();
+      final Directory cacheDir = Directory(
+        path.join(baseDir.path, 'svg_cache'),
+      );
+      if (!cacheDir.existsSync()) {
+        cacheDir.createSync(recursive: true);
+      }
+      return cacheDir;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<String?> _readFromDiskCache(String url) async {
+    try {
+      final Directory? cacheDir = await _getDiskCacheDir();
+      if (cacheDir == null) {
+        return null;
+      }
+      final File file = File(path.join(cacheDir.path, _cacheFileName(url)));
+      if (!file.existsSync()) {
+        return null;
+      }
+      final FileStat stat = file.statSync();
+      if (DateTime.now().difference(stat.modified) >
+          SvgSafeNetwork.diskCacheMaxAge) {
+        unawaited(file.delete().catchError((_) => file));
+        return null;
+      }
+      final String content = file.readAsStringSync();
+      if (content.isEmpty) {
+        return null;
+      }
+      return content;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  Future<void> _writeToDiskCache(String url, String content) async {
+    try {
+      final Directory? cacheDir = await _getDiskCacheDir();
+      if (cacheDir == null) {
+        return;
+      }
+      final File file = File(path.join(cacheDir.path, _cacheFileName(url)));
+      await file.writeAsString(content, flush: true);
+      await _pruneDiskCache(cacheDir);
+    } catch (_) {
+      // Disk cache write failures are non-fatal.
+    }
+  }
+
+  Future<void> _pruneDiskCache(Directory cacheDir) async {
+    try {
+      final List<File> files = cacheDir.listSync().whereType<File>().toList(
+        growable: true,
+      );
+      final DateTime now = DateTime.now();
+      final List<(File, DateTime)> validEntries = <(File, DateTime)>[];
+      for (final File file in files) {
+        final FileStat stat = file.statSync();
+        if (now.difference(stat.modified) > SvgSafeNetwork.diskCacheMaxAge) {
+          await file.delete().catchError((_) => file);
+        } else {
+          validEntries.add((file, stat.modified));
+        }
+      }
+      if (validEntries.length > SvgSafeNetwork.diskCacheMaxFiles) {
+        validEntries.sort(
+          ((File, DateTime) a, (File, DateTime) b) => a.$2.compareTo(b.$2),
+        );
+        final int removeCount =
+            validEntries.length - SvgSafeNetwork.diskCacheMaxFiles;
+        for (int i = 0; i < removeCount; i++) {
+          await validEntries[i].$1.delete().catchError(
+            (_) => validEntries[i].$1,
+          );
+        }
+      }
+    } catch (_) {
+      // Ignore pruning failures.
+    }
+  }
+
+  Future<String?> _loadBundledAsset() async {
+    final AssetBundle bundle = SvgSafeNetwork.assetBundleOverride ?? rootBundle;
+    for (final String cachedFilename in widget.helper.cachedFilenames) {
+      try {
+        return await bundle.loadString(AppHelper.getAssetPath(cachedFilename));
+      } catch (_) {
+        // Try next bundled candidate.
+      }
+    }
+    return null;
+  }
+
+  Future<http.Response> _httpGet(Uri uri) {
+    final http.Client? client = SvgSafeNetwork.httpClientOverride;
+    final Future<http.Response> future = client != null
+        ? client.get(uri)
+        : http.get(uri);
+    return future.timeout(SvgSafeNetwork.networkTimeout);
+  }
+
   // TODO(monsieurtanuki): Change /dist/ url to be the first try when the majority of products have been updated
-  /// Loads the SVG file from url or from alternate url.
+  /// Loads the SVG file from memory cache, bundled assets, disk cache,
+  /// or network (primary URL or alternate /dist/ URL).
   ///
   /// In Autumn 2023, the web image folders were moved to a /dist/ subfolder.
   /// Before:
@@ -54,12 +208,11 @@ class _SvgSafeNetworkState extends State<SvgSafeNetwork> {
 
     final String? alternateUrl = _getAlternateUrl();
 
-    // is the url already cached?
+    // 1. In-memory cache
     String? cached = _networkCache[_url];
     if (cached != null) {
       return cached;
     }
-    // is the alternate url already cached?
     if (alternateUrl != null) {
       cached = _networkCache[alternateUrl];
       if (cached != null) {
@@ -67,18 +220,40 @@ class _SvgSafeNetworkState extends State<SvgSafeNetwork> {
       }
     }
 
-    // try with the url
-    final http.Response response1 = await http.get(Uri.parse(_url));
+    // 2. Bundled app assets (avoids network requests completely when bundled)
+    final String? bundled = await _loadBundledAsset();
+    if (bundled != null) {
+      _networkCache[_url] = bundled;
+      return bundled;
+    }
+
+    // 3. Persistent disk cache (survives app cold starts)
+    cached = await _readFromDiskCache(_url);
+    if (cached != null) {
+      _networkCache[_url] = cached;
+      return cached;
+    }
+    if (alternateUrl != null) {
+      cached = await _readFromDiskCache(alternateUrl);
+      if (cached != null) {
+        _networkCache[alternateUrl] = cached;
+        return cached;
+      }
+    }
+
+    // 4. Network download with fallback to /dist/ alternate URL
+    final http.Response response1 = await _httpGet(Uri.parse(_url));
     if (response1.statusCode == statusOk) {
       _networkCache[_url] = cached = response1.body;
+      unawaited(_writeToDiskCache(_url, cached));
       return cached;
     }
     if (response1.statusCode == statusNotFound) {
       if (alternateUrl != null) {
-        // try with the alternate url
-        final http.Response response2 = await http.get(Uri.parse(alternateUrl));
+        final http.Response response2 = await _httpGet(Uri.parse(alternateUrl));
         if (response2.statusCode == statusOk) {
           _networkCache[alternateUrl] = cached = response2.body;
+          unawaited(_writeToDiskCache(alternateUrl, cached));
           return cached;
         }
         throw Exception(
@@ -134,24 +309,8 @@ class _SvgSafeNetworkState extends State<SvgSafeNetwork> {
         }
       }
       if (snapshot.error != null) {
-        String? findWarningLabel() {
-          const List<String> warningLabels = <String>[
-            'Failed host lookup',
-            'Connection timed out',
-            'Connection reset by peer',
-          ];
-          final String error = snapshot.error.toString();
-          for (final String warningLabel in warningLabels) {
-            if (error.contains(warningLabel)) {
-              return warningLabel;
-            }
-          }
-          return null;
-        }
-
-        final String? warningLabel = findWarningLabel();
-        if (warningLabel != null) {
-          Logs.w('$warningLabel for "$_url"', ex: snapshot.error);
+        if (NetworkErrorHelper.isOfflineOrRateLimitError(snapshot.error!)) {
+          Logs.w('Could not download "$_url"', ex: snapshot.error);
         } else {
           Logs.e('Could really not download "$_url"', ex: snapshot.error);
         }
