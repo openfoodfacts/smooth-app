@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:smooth_app/data_models/continuous_scan_model.dart';
 import 'package:smooth_app/data_models/preferences/user_preferences.dart';
+import 'package:smooth_app/generic_lib/bottom_sheets/smooth_bottom_sheet.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/generic_lib/dialogs/smooth_alert_dialog.dart';
 import 'package:smooth_app/generic_lib/widgets/smooth_card.dart';
@@ -234,33 +235,26 @@ class _PermissionDeniedCard extends StatelessWidget {
       listen: false,
     ).askPermission(
       onRationaleNotAvailable: () async {
-        return showDialog(
+        final AppLocalizations localizations = AppLocalizations.of(context);
+        // Closing the sheet doesn't open the settings (null).
+        return showSmoothAlertModalSheet<bool>(
           context: context,
-          builder: (BuildContext context) {
-            final AppLocalizations localizations = AppLocalizations.of(context);
-
-            return SmoothAlertDialog(
-              title:
-                  localizations.permission_photo_denied_dialog_settings_title,
-              body: Text(
-                localizations.permission_photo_denied_dialog_settings_message,
-                style: const TextStyle(height: 1.6),
-              ),
-              negativeAction: SmoothActionButton(
-                text: localizations
-                    .permission_photo_denied_dialog_settings_button_cancel,
-                onPressed: () => Navigator.of(context).pop(false),
-                lines: 2,
-              ),
-              positiveAction: SmoothActionButton(
-                text: localizations
-                    .permission_photo_denied_dialog_settings_button_open,
-                onPressed: () => Navigator.of(context).pop(true),
-                lines: 2,
-              ),
-              actionsAxis: Axis.vertical,
-            );
-          },
+          title: localizations.permission_photo_denied_dialog_settings_title,
+          message: SizedBox(
+            width: double.infinity,
+            child: Text(
+              localizations.permission_photo_denied_dialog_settings_message,
+            ),
+          ),
+          actionLabels: <String>[
+            localizations.permission_photo_denied_dialog_settings_button_cancel,
+            localizations.permission_photo_denied_dialog_settings_button_open,
+          ],
+          actionIcons: const <Widget>[
+            Icon(Icons.close_rounded),
+            Icon(Icons.settings_rounded),
+          ],
+          actionValues: const <bool>[false, true],
         );
       },
     );
