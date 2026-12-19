@@ -341,23 +341,3 @@ class HomePageState extends State<HomePage> {
     }
   }
 }
-
-class SliverListBldr extends StatelessWidget {
-  const SliverListBldr({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return SliverList(
-      delegate: SliverChildBuilderDelegate((BuildContext context, int index) {
-        return Padding(
-          padding: const EdgeInsets.only(left: 10.0, bottom: 20, right: 10),
-          child: SizedBox(
-            height: 200,
-            width: MediaQuery.widthOf(context),
-            child: const Text('Text'),
-          ),
-        );
-      }, childCount: 20),
-    );
-  }
-}
