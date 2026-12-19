@@ -10,6 +10,7 @@ import 'package:smooth_app/database/dao_product_list.dart';
 import 'package:smooth_app/database/local_database.dart';
 import 'package:smooth_app/generic_lib/duration_constants.dart';
 import 'package:smooth_app/helpers/analytics_helper.dart';
+import 'package:smooth_app/helpers/barcode_utils.dart';
 import 'package:smooth_app/helpers/collections_helper.dart';
 import 'package:smooth_app/query/barcode_product_query.dart';
 import 'package:smooth_app/services/smooth_services.dart';
@@ -27,6 +28,14 @@ enum ScannedProductState {
 
 class ContinuousScanModel with ChangeNotifier {
   ContinuousScanModel();
+
+  static final RegExp _digitsOnlyRegExp = RegExp(r'^\d+$');
+
+  static bool isValidScannedCode(String code) =>
+      code.length >= 4 &&
+      (_digitsOnlyRegExp.hasMatch(code) ||
+          code.isBarcode ||
+          code.containsGs1Barcode);
 
   final Map<String, ScannedProductState> _states =
       <String, ScannedProductState>{};
@@ -115,7 +124,7 @@ class ContinuousScanModel with ChangeNotifier {
     }
 
     code = _fixBarcodeIfNecessary(code);
-    if (code.length < 4) {
+    if (!isValidScannedCode(code)) {
       return false;
     }
 
