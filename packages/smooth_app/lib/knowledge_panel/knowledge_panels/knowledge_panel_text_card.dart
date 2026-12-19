@@ -62,31 +62,41 @@ class KnowledgePanelTextCard extends StatelessWidget {
         const SizedBox(height: MEDIUM_SPACE),
         // TODO(g123k): Would it be difficult to remove the Icon directly?
         // Remove Icon
-        IconTheme.merge(
-          data: const IconThemeData(size: 0.0),
-          child: addPanelButton(
-            appLocalizations.knowledge_panel_text_source(
-              textElement.sourceText!,
-            ),
-            trailingIcon: DecoratedBox(
-              decoration: const BoxDecoration(
-                shape: BoxShape.circle,
-                color: Colors.black12,
+        // Same side padding as the text above and the other KP buttons.
+        Padding(
+          padding: const EdgeInsetsDirectional.symmetric(
+            horizontal: SMALL_SPACE,
+          ),
+          child: IconTheme.merge(
+            data: const IconThemeData(size: 0.0),
+            child: addPanelButton(
+              appLocalizations.knowledge_panel_text_source(
+                textElement.sourceText!,
               ),
-              child: Padding(
-                padding: const EdgeInsetsDirectional.all(BALANCED_SPACE),
-                child: icons.Chevron.horizontalDirectional(context, size: 15.0),
+              trailingIcon: DecoratedBox(
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.black12,
+                ),
+                child: Padding(
+                  padding: const EdgeInsetsDirectional.all(BALANCED_SPACE),
+                  child: icons.Chevron.horizontalDirectional(
+                    context,
+                    size: 15.0,
+                  ),
+                ),
               ),
-            ),
-            onPressed: () async => LaunchUrlHelper.launchURLInWebViewOrBrowser(
-              context,
-              textElement.sourceUrl!,
-            ),
-            borderRadius: ANGULAR_BORDER_RADIUS,
-            elevation: const WidgetStatePropertyAll<double>(0.5),
-            padding: const EdgeInsetsDirectional.symmetric(
-              horizontal: 0,
-              vertical: BALANCED_SPACE,
+              onPressed: () async =>
+                  LaunchUrlHelper.launchURLInWebViewOrBrowser(
+                    context,
+                    textElement.sourceUrl!,
+                  ),
+              borderRadius: ANGULAR_BORDER_RADIUS,
+              elevation: const WidgetStatePropertyAll<double>(0.5),
+              padding: const EdgeInsetsDirectional.symmetric(
+                horizontal: 0,
+                vertical: BALANCED_SPACE,
+              ),
             ),
           ),
         ),
