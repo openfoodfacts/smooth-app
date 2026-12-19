@@ -148,9 +148,11 @@ class _MessageOverlay extends StatelessWidget {
   }
 
   Widget _buildFoundCard(ContinuousScanModel model) {
+    final String barcode = model.latestConsultedBarcode!;
     return ScanProductCardLoader(
-      barcode: model.latestConsultedBarcode!,
+      barcode: barcode,
       onRemoveProduct: (_) => _onRemoveProduct(model),
+      onProductUnavailable: () => model.retryBarcodeFetch(barcode),
     );
   }
 
@@ -162,9 +164,10 @@ class _MessageOverlay extends StatelessWidget {
   }
 
   Widget _buildNotFoundCard(ContinuousScanModel model) {
+    final String barcode = model.latestConsultedBarcode!;
     return ScanProductCardNotFound(
-      barcode: model.latestConsultedBarcode!,
-      onAddProduct: () => model.refresh(),
+      barcode: barcode,
+      onAddProduct: () => model.onProductAdded(barcode),
       onRemoveProduct: (_) => _onRemoveProduct(model),
     );
   }
