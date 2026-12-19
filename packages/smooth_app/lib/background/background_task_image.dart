@@ -178,6 +178,7 @@ class BackgroundTaskImage extends BackgroundTaskUpload {
     bool success,
   ) async {
     await super.postExecute(localDatabase, success);
+    final File? uploadedImage = success ? await copyUploadedImage() : null;
     try {
       (await BackgroundTaskUpload.getFile(fullPath)).deleteSync();
     } catch (e) {
@@ -195,7 +196,13 @@ class BackgroundTaskImage extends BackgroundTaskUpload {
     } catch (e) {
       // possible, but let's not spoil the task for that either.
     }
-    removeTransientImage(localDatabase);
+    // Otherwise, that's the image of a more recent task: let's keep it.
+    if (isCurrentTransientImage()) {
+      removeTransientImage(localDatabase);
+      if (uploadedImage != null) {
+        putUploadedImage(localDatabase, uploadedImage);
+      }
+    }
     if (success) {
       await BackgroundTaskRefreshLater.addTask(
         barcode,
