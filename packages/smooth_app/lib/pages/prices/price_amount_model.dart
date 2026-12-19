@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/prices/price_meta_product.dart';
@@ -59,10 +59,19 @@ class PriceAmountModel extends ChangeNotifier {
     _discountType = value;
   }
 
+  /// Plain decimal number, with "." or "," as decimal separator.
+  ///
+  /// [double.tryParse] alone also accepts "Infinity", "NaN" or "1e3".
+  static final RegExp _decimalNumber = RegExp(r'^(\d+([.,]\d*)?|[.,]\d+)$');
+
   /// Returns the value as a valid strictly positive `double`, or `null`.
   static double? validateDouble(String value) {
-    final double? res = double.tryParse(value.replaceAll(',', '.'));
-    if (res == null || res <= 0) {
+    final String trimmed = value.trim();
+    if (!_decimalNumber.hasMatch(trimmed)) {
+      return null;
+    }
+    final double? res = double.tryParse(trimmed.replaceAll(',', '.'));
+    if (res == null || !res.isFinite || res <= 0) {
       return null;
     } else {
       return res;

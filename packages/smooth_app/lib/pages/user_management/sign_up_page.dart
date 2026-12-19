@@ -1,5 +1,5 @@
 import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:matomo_tracker/matomo_tracker.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:provider/provider.dart';
@@ -52,6 +52,21 @@ class _SignUpPageState extends State<SignUpPage> with TraceableClientMixin {
 
   @override
   String get actionName => 'Opened sign_up_page';
+
+  @override
+  void dispose() {
+    _displayNameController.dispose();
+    _emailController.dispose();
+    _userController.dispose();
+    _password1Controller.dispose();
+    _password2Controller.dispose();
+    _brandController.dispose();
+    _userFocusNode.dispose();
+    _emailFocusNode.dispose();
+    _password1FocusNode.dispose();
+    _password2FocusNode.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {

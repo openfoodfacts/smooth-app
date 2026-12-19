@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
+import 'package:material_ui/material_ui.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/preferences_v2/roots/faq_root.dart';
@@ -11,6 +11,16 @@ enum PreferencesPageProjects {
   products,
   beauty,
   pets;
+
+  /// Project with the preferences for products of that [productType].
+  static PreferencesPageProjects? fromProductType(ProductType? productType) {
+    for (final PreferencesPageProjects project in values) {
+      if (project.productType == productType) {
+        return project;
+      }
+    }
+    return null;
+  }
 
   ProductType get productType => switch (this) {
     PreferencesPageProjects.food => ProductType.food,

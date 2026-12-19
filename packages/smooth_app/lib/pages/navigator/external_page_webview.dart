@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
@@ -53,16 +53,26 @@ class _ExternalPageInAWebViewState extends State<ExternalPageInAWebView> {
       ..setNavigationDelegate(
         NavigationDelegate(
           onProgress: (int progress) async {
+            if (!mounted) {
+              return;
+            }
             if (progress < 100) {
               _pageTitle = AppLocalizations.of(context).loading;
             } else {
               _pageTitle = await _controller.getTitle();
             }
+            if (!mounted) {
+              return;
+            }
             _progress = progress;
             setState(() {});
           },
           onPageFinished: (String url) async {
-            _pageTitle = await _controller.getTitle();
+            final String? pageTitle = await _controller.getTitle();
+            if (!mounted) {
+              return;
+            }
+            _pageTitle = pageTitle;
             setState(() {});
           },
         ),
@@ -71,11 +81,18 @@ class _ExternalPageInAWebViewState extends State<ExternalPageInAWebView> {
     Future.wait(<Future<void>>[
       _setUserAgent(),
       _fixUrl(),
-    ]).then((_) => setState(() {}));
+    ]).then((_) {
+      if (mounted) {
+        setState(() {});
+      }
+    });
   }
 
   Future<void> _fixUrl() async {
     _initialUrl = await ExternalPage.rewritePath(widget.path);
+    if (!mounted) {
+      return;
+    }
     _controller.loadRequest(Uri.parse(_initialUrl!));
     setState(() {});
   }

@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:provider/provider.dart';
 import 'package:smooth_app/cards/product_cards/smooth_product_image.dart';
@@ -220,7 +220,7 @@ class _ImageGalleryPhotoRowState extends State<ImageGalleryPhotoRow> {
         pictureSource: UserPictureSource.SELECT,
       );
 
-      if (file != null) {
+      if (file != null && mounted) {
         setState(() => _temporaryFile = file);
       }
     }
@@ -240,7 +240,7 @@ class _ImageGalleryPhotoRowState extends State<ImageGalleryPhotoRow> {
       transientFile: transientFile,
     );
 
-    if (file != null) {
+    if (file != null && mounted) {
       setState(() => _temporaryFile = file);
     }
   }

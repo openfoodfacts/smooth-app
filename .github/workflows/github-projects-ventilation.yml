@@ -5,7 +5,7 @@ permissions:
   contents: read
   pull-requests: write
 on:
-  pull_request_target:
+  pull_request:
     types:
     - assigned
     - unassigned
@@ -45,6 +45,8 @@ on:
 jobs:
   add-to-project:
     name: Add issues to the relevant GitHub projects
+    # Dependabot PRs do not receive repository secrets such as ADD_TO_PROJECT_PAT.
+    if: ${{ github.actor != 'dependabot[bot]' }}
     runs-on: ubuntu-slim
     steps:
       - uses: actions/add-to-project@main

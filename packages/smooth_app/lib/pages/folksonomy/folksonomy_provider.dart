@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:collection/collection.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:smooth_app/background/background_task_folksonomy.dart';
 import 'package:smooth_app/database/dao_folksonomy.dart';
@@ -179,6 +179,7 @@ class FolksonomyProvider extends ValueNotifier<FolksonomyState> {
           }
           break;
         case FolksonomyAction.visitUrl:
+        case FolksonomyAction.report:
           break;
       }
     }
@@ -229,4 +230,4 @@ class FolksonomyStateError extends FolksonomyState {
   final FolksonomyAction? action;
 }
 
-enum FolksonomyAction { add, edit, remove, visitUrl }
+enum FolksonomyAction { add, edit, remove, visitUrl, report }

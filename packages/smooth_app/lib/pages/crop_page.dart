@@ -4,10 +4,10 @@ import 'dart:math';
 import 'dart:ui' as ui;
 
 import 'package:crop_image/crop_image.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:image_size_getter/file_input.dart';
 import 'package:image_size_getter/image_size_getter.dart' as size_getter;
+import 'package:material_ui/material_ui.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:provider/provider.dart';
 import 'package:smooth_app/background/background_task_image.dart';
@@ -458,10 +458,10 @@ class _CropPageState extends State<CropPage> {
       sequenceNumber,
     );
 
-    setState(() => _progress = appLocalizations.crop_page_action_server);
     if (!mounted) {
       return null;
     }
+    setState(() => _progress = appLocalizations.crop_page_action_server);
     return widget.cropHelper.process(
       context: context,
       controller: _controller,
@@ -480,6 +480,9 @@ class _CropPageState extends State<CropPage> {
       context,
       isLoggedInMandatory: widget.isLoggedInMandatory,
     )) {
+      return null;
+    }
+    if (!mounted) {
       return null;
     }
 
@@ -587,7 +590,7 @@ class _CropPageState extends State<CropPage> {
       // not likely to happen, but you never know...
       return LoadingDialog.error(
         context: context,
-        title: 'Could not prepare picture with exception $e',
+        title: AppLocalizations.of(context).crop_page_action_local_failed_title,
       );
     }
   }

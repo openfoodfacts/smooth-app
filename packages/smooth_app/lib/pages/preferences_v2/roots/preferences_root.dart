@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:matomo_tracker/matomo_tracker.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
@@ -75,6 +75,8 @@ abstract class PreferencesRoot extends StatefulWidget {
   final String? title;
   final Widget? customAppBar;
 
+  String? titleText(BuildContext context) => title;
+
   /// The screen view reported when this root is opened.
   String? get actionName => null;
 
@@ -120,7 +122,7 @@ abstract class PreferencesRoot extends StatefulWidget {
 
     return SliverPinnedHeader(
       child: SmoothAppBar(
-        title: Text(title!),
+        title: Text(titleText(context)!),
         leading: const SmoothBackButton(),
         actions: menu != null ? <Widget>[menu] : null,
       ),

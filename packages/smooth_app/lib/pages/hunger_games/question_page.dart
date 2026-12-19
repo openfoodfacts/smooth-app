@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:async/async.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:matomo_tracker/matomo_tracker.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:provider/provider.dart';
@@ -194,6 +194,9 @@ class _QuestionsPageState extends State<QuestionsPage>
             },
           );
           await _saveAnswer(question, answer);
+          if (!mounted) {
+            return;
+          }
           setState(() {
             _lastAnswer = answer;
             _currentQuestionIndex++;

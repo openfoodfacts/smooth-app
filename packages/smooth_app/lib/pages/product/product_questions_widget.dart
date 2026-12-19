@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:provider/provider.dart';
 import 'package:shimmer/shimmer.dart';
@@ -130,6 +130,9 @@ class _ProductQuestionsWidgetState extends State<ProductQuestionsWidget>
       _annotationVoted = await robotoffInsightHelper.areQuestionsAlreadyVoted(
         questions,
       );
+      if (!mounted) {
+        return;
+      }
     }
 
     if (questions.isNotEmpty == true && !_annotationVoted) {

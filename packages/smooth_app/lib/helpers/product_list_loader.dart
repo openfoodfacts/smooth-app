@@ -79,11 +79,16 @@ class _ProductListLoaderState extends State<ProductListLoader> {
         }
       }
 
+      if (!mounted) {
+        return;
+      }
       setState(() {
         _state = _ProductListLoadedState(products);
       });
     } catch (e) {
-      setState(() => _state = _ProductListErrorState(e));
+      if (mounted) {
+        setState(() => _state = _ProductListErrorState(e));
+      }
     }
   }
 }
