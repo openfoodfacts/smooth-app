@@ -17,6 +17,21 @@ void main() {
       expect(remover.extract('&eacute;clair').trim(), 'éclair');
     });
 
+    // cf. https://github.com/openfoodfacts/smooth-app/issues/6988
+    test('links of a server error message are removed', () {
+      expect(
+        remover
+            .extract(
+              "L'adresse e-mail est déjà utilisée par un autre utilisateur. "
+              'Vous pouvez <a href="/cgi/reset_password.pl">réinitialiser le '
+              'mot de passe</a> de votre autre compte.',
+            )
+            .trim(),
+        "L'adresse e-mail est déjà utilisée par un autre utilisateur. "
+        'Vous pouvez réinitialiser le mot de passe de votre autre compte.',
+      );
+    });
+
     test('empty or whitespace-only input gives an empty string', () {
       expect(remover.extract('<br>').trim(), '');
       expect(remover.extract('   \n\t  ').trim(), '');
