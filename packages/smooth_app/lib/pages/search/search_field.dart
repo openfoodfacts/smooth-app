@@ -23,7 +23,7 @@ class SearchField extends StatefulWidget {
     this.foregroundColor,
     this.borderColor,
     this.focusNode,
-    this.enableSuggestions = false,
+    this.enableSuggestions = true,
     this.autocorrect = false,
     this.hintTextStyle,
   });
@@ -32,6 +32,10 @@ class SearchField extends StatefulWidget {
   final bool autofocus;
   final bool showClearButton;
   final bool searchOnChange;
+
+  /// Must stay enabled on Android: when suggestions are disabled, Flutter
+  /// flags the field with `TYPE_TEXT_VARIATION_VISIBLE_PASSWORD`, which some
+  /// IMEs treat as a password input and replace with a privacy/secure keyboard.
   final bool enableSuggestions;
   final bool autocorrect;
 
