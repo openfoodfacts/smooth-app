@@ -31,6 +31,9 @@ This script runs `flutter pub upgrade` for all packages in the repository. It up
 ### `testing.sh`
 Runs all tests in the repository with coverage.
 
+### `screenshot_test.sh`
+Regenerates localizations (`flutter gen-l10n`) and runs a widget test with `--update-goldens` (with `FLUTTER_ROOT` exported so `test/tests_utils/screenshot_helper.dart` can load `MaterialIcons` and `Roboto`). Useful for generating fast headless PR review screenshots without a simulator.
+
 ### `update_assets.sh`
 Updates assets in the repository.
 

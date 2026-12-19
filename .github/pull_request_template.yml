@@ -21,6 +21,7 @@ Following `type`s are allowed:
 
 ### Screenshot or video
 <!-- Insert a screenshot or a video to provide visual record of your changes (if visible) -->
+<!-- Tip: You can generate fast headless Light/Dark screenshots in seconds via `./ci/screenshot_test.sh <test_file>` using `test/tests_utils/screenshot_helper.dart`. -->
 
 ### Fixes bug(s)
 <!-- change by appropriate issues. -->
