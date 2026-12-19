@@ -10,7 +10,6 @@ import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/navigator/external_page.dart';
 import 'package:smooth_app/resources/app_icons.dart' as icons;
 import 'package:smooth_app/themes/theme_provider.dart';
-import 'package:smooth_app/widgets/autosize_text.dart';
 import 'package:smooth_app/widgets/smooth_app_bar.dart';
 import 'package:smooth_app/widgets/smooth_scaffold.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -113,10 +112,15 @@ class _ExternalPageInAWebViewState extends State<ExternalPageInAWebView> {
 
   @override
   Widget build(BuildContext context) {
+    final Widget title = Text(
+      _pageTitle ?? widget.pageName ?? AppLocalizations.of(context).loading,
+      maxLines: 1,
+      overflow: TextOverflow.ellipsis,
+    );
     if (_initialUrl == null) {
       return SmoothScaffold(
         appBar: SmoothAppBar(
-          title: Text(widget.pageName ?? AppLocalizations.of(context).loading),
+          title: title,
           leading: const SmoothBackButton(),
         ),
         body: const Center(child: CircularProgressIndicator.adaptive()),
@@ -124,11 +128,7 @@ class _ExternalPageInAWebViewState extends State<ExternalPageInAWebView> {
     } else {
       return SmoothScaffold(
         appBar: SmoothAppBar(
-          title: AutoSizeText(
-            _pageTitle ??
-                widget.pageName ??
-                AppLocalizations.of(context).loading,
-          ),
+          title: title,
           leading: const SmoothBackButton(
             backButtonType: BackButtonType.minimize,
           ),
