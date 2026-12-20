@@ -328,7 +328,10 @@ class _SmoothGoRouter {
                   return ErrorPage(url: state.uri.toString());
                 }
 
-                return UserProductsLoaderPage(type: type);
+                return UserProductsLoaderPage(
+                  key: ValueKey<UserSearchType>(type),
+                  type: type,
+                );
               },
             ),
             GoRoute(
