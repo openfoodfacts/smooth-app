@@ -4,6 +4,7 @@ import 'package:smooth_app/database/dao_osm_location.dart';
 import 'package:smooth_app/database/dao_string_list.dart';
 import 'package:smooth_app/pages/locations/favorite_location_helper.dart';
 import 'package:smooth_app/pages/locations/osm_location.dart';
+import 'package:sqflite/sqflite.dart';
 
 import '../../tests_utils/favorite_locations_test_database.dart';
 
@@ -24,6 +25,47 @@ const OsmLocation _otherStore = OsmLocation(
   name: 'Other store',
 );
 
+/// Finish a write after SQLite takes its snapshot but before the DAO sees it.
+class _OverlappingReadDatabase extends Fake implements Database {
+  _OverlappingReadDatabase(this.database);
+
+  @override
+  final Database database;
+  Future<void> Function()? afterRead;
+
+  @override
+  Future<List<Map<String, Object?>>> query(
+    String table, {
+    bool? distinct,
+    List<String>? columns,
+    String? where,
+    List<Object?>? whereArgs,
+    String? groupBy,
+    String? having,
+    String? orderBy,
+    int? limit,
+    int? offset,
+  }) async {
+    final List<Map<String, Object?>> rows = await database.query(
+      table,
+      columns: columns,
+      orderBy: orderBy,
+    );
+    final Future<void> Function()? write = afterRead;
+    afterRead = null;
+    await write?.call();
+    return rows;
+  }
+
+  @override
+  Future<int> insert(
+    String table,
+    Map<String, Object?> values, {
+    String? nullColumnHack,
+    ConflictAlgorithm? conflictAlgorithm,
+  }) => database.insert(table, values, conflictAlgorithm: conflictAlgorithm);
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   final FavoriteLocationHelper helper = FavoriteLocationHelper();
@@ -35,6 +77,33 @@ void main() {
   });
 
   tearDown(() => storage.delete());
+
+  test(
+    'reads include favorites saved entirely during a location query',
+    () async {
+      final _OverlappingReadDatabase sql = _OverlappingReadDatabase(
+        storage.localDatabase.database,
+      );
+      final FavoriteLocationsTestDatabase database =
+          FavoriteLocationsTestDatabase(sql);
+      addTearDown(database.dispose);
+      sql.afterRead = () => helper.setFavorite(database, _store, true);
+      final Map<String, OsmLocation?> favorites = await helper.getFavorites(
+        database,
+      );
+      expect(favorites['LocationOSMType.node-123']?.city, _store.city);
+
+      sql.afterRead = () => helper.setFavorite(database, _otherStore, true);
+      final List<OsmLocation> locations = await helper.getSearchLocations(
+        database,
+      );
+      expect(
+        locations.map((OsmLocation item) => item.name),
+        unorderedEquals(<String?>[_store.name, _otherStore.name]),
+      );
+      expect(await DaoOsmLocation(storage.localDatabase).getAll(), isEmpty);
+    },
+  );
 
   test('starts empty and caches details when adding a search result', () async {
     expect(await helper.getFavorites(storage.localDatabase), isEmpty);

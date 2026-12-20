@@ -258,11 +258,20 @@ class _SearchHistoryViewState extends State<SearchHistoryView> {
     if (!mounted) {
       return;
     }
-    final bool hasHistory = await item.hasHistory(context);
+    bool? hasHistory;
+    try {
+      hasHistory = await item.hasHistory(context);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(AppLocalizations.of(context).error)),
+        );
+      }
+    }
     if (!mounted) {
       return;
     }
-    if (!hasHistory && !item.isPinned(context)) {
+    if (hasHistory == false && !item.isPinned(context)) {
       _removeItem(item);
       return;
     }

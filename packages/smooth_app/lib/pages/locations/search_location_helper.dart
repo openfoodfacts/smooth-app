@@ -31,11 +31,12 @@ class SearchLocationHelper extends SearchHelper {
     if (!context.mounted) {
       return null;
     }
+    final SearchLocationHelper helper = SearchLocationHelper._(items);
     return Navigator.push<OsmLocation>(
       context,
       MaterialPageRoute<OsmLocation>(
         builder: (BuildContext context) => SearchPage(
-          SearchLocationHelper._(items),
+          helper,
           autofocus: false,
           backButtonType: BackButtonType.close,
         ),

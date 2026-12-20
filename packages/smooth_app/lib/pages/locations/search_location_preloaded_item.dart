@@ -221,9 +221,14 @@ class _SearchLocationMenu extends StatelessWidget {
   Future<void> show(BuildContext context) async {
     final AppLocalizations appLocalizations = AppLocalizations.of(context);
     final LocalDatabase localDatabase = context.read<LocalDatabase>();
-    final bool canDelete =
-        onDeleteItem != null &&
-        await DaoOsmLocation(localDatabase).hasHistory(osmLocation);
+    bool canDelete = false;
+    if (onDeleteItem != null) {
+      try {
+        canDelete = await DaoOsmLocation(localDatabase).hasHistory(osmLocation);
+      } catch (_) {
+        // Keep the other actions available when history cannot be verified.
+      }
+    }
     if (!context.mounted) {
       return;
     }

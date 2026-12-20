@@ -316,6 +316,7 @@ void main() {
       await tester.tap(find.byType(FloatingActionButton));
       await settleStorage(tester);
       final State<SearchPage> picker = tester.state(find.byType(SearchPage));
+      final Object helper = picker.widget.searchHelper;
       await tester.enterText(find.byType(TextField), 'Local store Paris');
       await tester.testTextInput.receiveAction(TextInputAction.search);
       await tester.pumpAndSettle();
@@ -324,6 +325,10 @@ void main() {
       await settleStorage(tester);
 
       expect(tester.state(find.byType(SearchPage)), same(picker));
+      expect(find.byTooltip('Remove from favorites'), findsOneWidget);
+      tester.binding.buildOwner!.reassemble(tester.binding.rootElement!);
+      await tester.pumpAndSettle();
+      expect(picker.widget.searchHelper, same(helper));
       expect(find.byTooltip('Remove from favorites'), findsOneWidget);
       expect(
         tester.getTopLeft(find.text(_store.name!)).dy,
@@ -396,6 +401,44 @@ void main() {
     expect(
       await DaoOsmLocation(storage.localDatabase).hasHistory(_store),
       isFalse,
+    );
+  });
+
+  testWidgets('menu keeps safe actions when history cannot be read', (
+    WidgetTester tester,
+  ) async {
+    await DaoOsmLocation(storage.localDatabase).put(_store);
+    await pumpPage(tester);
+    await tester.tap(find.byType(FloatingActionButton));
+    await settleStorage(tester);
+    await storage.localDatabase.database.execute('DROP TABLE osm_location');
+
+    await tester.tap(find.byType(SmoothRoundMenuButton));
+    await settleStorage(tester);
+    expect(find.text('Remove from history'), findsNothing);
+    expect(find.text('Select this shop'), findsOneWidget);
+    expect(find.text('Add to favorites'), findsOneWidget);
+    expect(find.text('View the shop on the map'), findsOneWidget);
+  });
+
+  testWidgets('unfavoriting keeps the row and reports a failed history read', (
+    WidgetTester tester,
+  ) async {
+    final FavoriteLocationHelper helper = FavoriteLocationHelper();
+    await helper.setFavorite(storage.localDatabase, _store, true);
+    await pumpPage(tester);
+    await tester.tap(find.byType(FloatingActionButton));
+    await settleStorage(tester);
+    await storage.localDatabase.database.execute('DROP TABLE osm_location');
+
+    await tester.tap(find.byTooltip('Remove from favorites'));
+    await settleStorage(tester);
+    expect(helper.isFavorite(storage.localDatabase, _store), isFalse);
+    expect(find.text(_store.name!), findsOneWidget);
+    expect(find.byTooltip('Add to favorites'), findsOneWidget);
+    expect(
+      find.widgetWithText(SnackBar, 'Something went wrong'),
+      findsOneWidget,
     );
   });
 
