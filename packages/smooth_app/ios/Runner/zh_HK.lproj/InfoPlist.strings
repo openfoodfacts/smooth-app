@@ -1,1 +1,1 @@
-NSCameraUsageDescription = "此应用需要访问相机来扫描条形码和拍摄产品照片";
+NSCameraUsageDescription = "此應用程式需要相機存取權限才能掃描條碼和拍攝產品相片";
