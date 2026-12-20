@@ -41,11 +41,11 @@ void main() {
     await helper.setFavorite(storage.localDatabase, _store, true);
 
     expect(helper.isFavorite(storage.localDatabase, _store), isTrue);
-    final Map<String, OsmLocation> favorites = await helper.getFavorites(
+    final Map<String, OsmLocation?> favorites = await helper.getFavorites(
       storage.localDatabase,
     );
-    expect(favorites.values.single.name, _store.name);
-    expect(favorites.values.single.city, _store.city);
+    expect(favorites.values.single?.name, _store.name);
+    expect(favorites.values.single?.city, _store.city);
     expect(await DaoOsmLocation(storage.localDatabase).getAll(), isEmpty);
     expect(
       (await helper.getSearchLocations(storage.localDatabase)).single.osmId,
@@ -193,7 +193,7 @@ void main() {
 
     expect(helper.isFavorite(storage.localDatabase, _store), isTrue);
     expect(
-      (await helper.getFavorites(storage.localDatabase)).values.single.name,
+      (await helper.getFavorites(storage.localDatabase)).values.single?.name,
       _store.name,
     );
 
@@ -213,7 +213,7 @@ void main() {
       storage.localDatabase,
     ).add(DaoStringList.keyPriceStores, key);
 
-    final Map<String, OsmLocation> favorites = await helper.getFavorites(
+    final Map<String, OsmLocation?> favorites = await helper.getFavorites(
       storage.localDatabase,
     );
     expect(favorites.keys, <String>[key]);
@@ -221,19 +221,34 @@ void main() {
     expect(helper.isFavorite(storage.localDatabase, _store), isTrue);
   });
 
-  test('missing details are hidden without losing the saved key', () async {
-    await helper.setFavorite(storage.localDatabase, _store, true);
-    await DaoOsmLocation(storage.localDatabase).delete(_store);
-    expect(await helper.getFavorites(storage.localDatabase), isEmpty);
-    expect(helper.isFavorite(storage.localDatabase, _store), isTrue);
+  test(
+    'cleanup preserves a favorite whose details recover before removal',
+    () async {
+      const String key = 'LocationOSMType.node-123';
+      await helper.setFavorite(storage.localDatabase, _store, true);
+      await DaoOsmLocation(storage.localDatabase).delete(_store);
+      expect(
+        await helper.getFavorites(storage.localDatabase),
+        <String, OsmLocation?>{key: null},
+      );
+      expect(await helper.getSearchLocations(storage.localDatabase), isEmpty);
 
-    await helper.setFavorite(storage.localDatabase, _store, true);
-    final Map<String, OsmLocation> favorites = await helper.getFavorites(
-      storage.localDatabase,
-    );
-    expect(favorites.values.single.name, _store.name);
-    expect(await DaoOsmLocation(storage.localDatabase).getAll(), isEmpty);
-  });
+      final Future<void> recovery = helper.setFavorite(
+        storage.localDatabase,
+        _store,
+        true,
+      );
+      await helper.removeUnavailableFavorites(storage.localDatabase, <String>[
+        key,
+      ]);
+      await recovery;
+      final Map<String, OsmLocation?> favorites = await helper.getFavorites(
+        storage.localDatabase,
+      );
+      expect(favorites[key]?.name, _store.name);
+      expect(await DaoOsmLocation(storage.localDatabase).getAll(), isEmpty);
+    },
+  );
 
   test('changes notify existing location consumers after saving', () async {
     int notifications = 0;

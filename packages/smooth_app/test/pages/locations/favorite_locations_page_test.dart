@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -47,6 +48,38 @@ const OsmLocation _store = OsmLocation(
   name: 'Local store',
   city: 'Paris',
 );
+
+const OsmLocation _recentStore = OsmLocation(
+  osmId: 456,
+  osmType: LocationOSMType.node,
+  longitude: 2.4,
+  latitude: 48.9,
+  name: 'Recent store',
+);
+
+MockClient _mockLocationSearch() => MockClient((http.Request request) async {
+  expect(request.url.host, 'photon.komoot.io');
+  return http.Response(
+    jsonEncode(<String, Object>{
+      'type': 'FeatureCollection',
+      'features': <Object>[
+        <String, Object>{
+          'geometry': <String, Object>{
+            'type': 'Point',
+            'coordinates': <double>[_store.longitude, _store.latitude],
+          },
+          'properties': <String, Object>{
+            'osm_type': 'N',
+            'osm_id': _store.osmId,
+            'name': _store.name!,
+            'city': _store.city!,
+          },
+        },
+      ],
+    }),
+    200,
+  );
+});
 
 class _UnavailableAnimations extends Mock implements rive.FileLoader {
   @override
@@ -240,48 +273,162 @@ void main() {
           isEmpty,
         );
       },
-      () => MockClient((http.Request request) async {
-        expect(request.url.host, 'photon.komoot.io');
-        return http.Response(
-          jsonEncode(<String, Object>{
-            'type': 'FeatureCollection',
-            'features': <Object>[
-              <String, Object>{
-                'geometry': <String, Object>{
-                  'type': 'Point',
-                  'coordinates': <double>[_store.longitude, _store.latitude],
-                },
-                'properties': <String, Object>{
-                  'osm_type': 'N',
-                  'osm_id': _store.osmId,
-                  'name': _store.name!,
-                  'city': _store.city!,
-                },
-              },
-            ],
-          }),
-          200,
-        );
-      }),
+      _mockLocationSearch,
     );
   });
 
   testWidgets(
-    'missing details do not expose an unknown store or drop its key',
+    'unavailable favorites can be removed without showing store rows',
     (
       WidgetTester tester,
     ) async {
-      await DaoStringList(
+      final DaoStringList dao = DaoStringList(storage.localDatabase);
+      const String orphan = 'LocationOSMType.node-123';
+      const String recentKey = 'LocationOSMType.node-456';
+      await dao.add(DaoStringList.keyPriceStores, orphan);
+      await dao.add(DaoStringList.keyPriceStores, 'unrecognized-key');
+      await FavoriteLocationHelper().setFavorite(
         storage.localDatabase,
-      ).add(DaoStringList.keyPriceStores, 'LocationOSMType.node-123');
-      await pumpPage(tester);
-      expect(find.textContaining('No favorite stores yet.'), findsOneWidget);
-      expect(
-        FavoriteLocationHelper().isFavorite(storage.localDatabase, _store),
-        isTrue,
+        _recentStore,
+        true,
       );
+      await pumpPage(tester);
+      expect(find.byType(ListTile), findsOneWidget);
+      expect(find.text(_recentStore.name!), findsOneWidget);
+      expect(dao.getAll(DaoStringList.keyPriceStores), contains(orphan));
+
+      final Finder cleanup = find.text('Remove unavailable favorites');
+      await tester.tap(cleanup);
+      await settleStorage(tester);
+      expect(cleanup, findsNothing);
+      expect(find.byTooltip('Remove from favorites'), findsOneWidget);
+      expect(dao.getAll(DaoStringList.keyPriceStores), <String>[recentKey]);
     },
   );
+
+  testWidgets('back from live search refreshes the open picker', (
+    WidgetTester tester,
+  ) async {
+    final DaoOsmLocation dao = DaoOsmLocation(storage.localDatabase);
+    await dao.put(_recentStore);
+    await http.runWithClient(() async {
+      await pumpPage(tester);
+      await tester.tap(find.byType(FloatingActionButton));
+      await settleStorage(tester);
+      final State<SearchPage> picker = tester.state(find.byType(SearchPage));
+      await tester.enterText(find.byType(TextField), 'Local store Paris');
+      await tester.testTextInput.receiveAction(TextInputAction.search);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Add to favorites'));
+      await tester.tap(find.byTooltip('Back'));
+      await settleStorage(tester);
+
+      expect(tester.state(find.byType(SearchPage)), same(picker));
+      expect(find.byTooltip('Remove from favorites'), findsOneWidget);
+      expect(
+        tester.getTopLeft(find.text(_store.name!)).dy,
+        lessThan(tester.getTopLeft(find.text(_recentStore.name!)).dy),
+      );
+      expect(await dao.hasHistory(_store), isFalse);
+    }, _mockLocationSearch);
+  });
+
+  testWidgets(
+    'failed live search refresh keeps the picker and shows an error',
+    (
+      WidgetTester tester,
+    ) async {
+      await DaoOsmLocation(storage.localDatabase).put(_recentStore);
+      await http.runWithClient(() async {
+        await pumpPage(tester);
+        await tester.tap(find.byType(FloatingActionButton));
+        await settleStorage(tester);
+        final State<SearchPage> picker = tester.state(find.byType(SearchPage));
+        await tester.enterText(find.byType(TextField), 'Local store Paris');
+        await tester.testTextInput.receiveAction(TextInputAction.search);
+        await tester.pumpAndSettle();
+        expect(find.text(_store.name!), findsOneWidget);
+
+        // Fail the refresh query in this test's isolated database.
+        await storage.localDatabase.database.execute('DROP TABLE osm_location');
+        await tester.tap(find.byTooltip('Back'));
+        await settleStorage(tester);
+
+        expect(tester.takeException(), isNull);
+        expect(tester.state(find.byType(SearchPage)), same(picker));
+        expect(find.text(_recentStore.name!), findsOneWidget);
+        expect(
+          find.widgetWithText(SnackBar, 'Something went wrong'),
+          findsOneWidget,
+        );
+      }, _mockLocationSearch);
+    },
+  );
+
+  testWidgets('re-favoriting during the history check keeps the picker row', (
+    WidgetTester tester,
+  ) async {
+    final FavoriteLocationHelper helper = FavoriteLocationHelper();
+    await helper.setFavorite(storage.localDatabase, _store, true);
+    await pumpPage(tester);
+    await tester.tap(find.byType(FloatingActionButton));
+    await settleStorage(tester);
+
+    // Queue the history read before the second tap's SQL insert.
+    final Completer<void> release = Completer<void>();
+    final Future<void> lock = storage.localDatabase.database.transaction(
+      (_) => release.future,
+    );
+    try {
+      await tester.tap(find.byTooltip('Remove from favorites'));
+      await tester.pump();
+      expect(helper.isFavorite(storage.localDatabase, _store), isFalse);
+      await tester.tap(find.byTooltip('Add to favorites'));
+    } finally {
+      release.complete();
+      await lock;
+    }
+    await settleStorage(tester);
+
+    expect(helper.isFavorite(storage.localDatabase, _store), isTrue);
+    expect(find.text(_store.name!), findsOneWidget);
+    expect(find.byTooltip('Remove from favorites'), findsOneWidget);
+    expect(
+      await DaoOsmLocation(storage.localDatabase).hasHistory(_store),
+      isFalse,
+    );
+  });
+
+  testWidgets('picker keeps unfavorited stores only when selected before', (
+    WidgetTester tester,
+  ) async {
+    final DaoOsmLocation dao = DaoOsmLocation(storage.localDatabase);
+    await dao.put(_recentStore);
+    final FavoriteLocationHelper helper = FavoriteLocationHelper();
+    await helper.setFavorite(storage.localDatabase, _store, true);
+    await helper.setFavorite(storage.localDatabase, _recentStore, true);
+
+    await pumpPage(tester);
+    await tester.tap(find.byType(FloatingActionButton));
+    await settleStorage(tester);
+    expect(find.text(_store.name!), findsOneWidget);
+
+    // Remove the recent store from favorites using the menu.
+    await tester.tap(find.byType(SmoothRoundMenuButton).first);
+    await settleStorage(tester);
+    await tester.tap(find.text('Remove from favorites'));
+    await settleStorage(tester);
+    expect(find.text(_recentStore.name!), findsOneWidget);
+    expect(find.byTooltip('Add to favorites'), findsOneWidget);
+    expect(await dao.hasHistory(_recentStore), isTrue);
+
+    await tester.tap(find.byTooltip('Remove from favorites'));
+    await settleStorage(tester);
+    expect(find.text(_store.name!), findsNothing);
+    expect(find.text(_recentStore.name!), findsOneWidget);
+    expect(await dao.hasHistory(_store), isFalse);
+    expect(helper.isFavorite(storage.localDatabase, _store), isFalse);
+  });
 
   testWidgets(
     'closing search synchronizes both heart states and retains the row',

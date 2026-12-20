@@ -24,6 +24,7 @@ class _FavoriteLocationsPageState extends State<FavoriteLocationsPage> {
   final FavoriteLocationHelper _helper = FavoriteLocationHelper();
   late final LocalDatabase _database = context.read<LocalDatabase>();
   final Map<String, OsmLocation> _stores = <String, OsmLocation>{};
+  final List<String> _unavailableKeys = <String>[];
   bool _busy = false;
   bool _loadFailed = false;
 
@@ -47,10 +48,41 @@ class _FavoriteLocationsPageState extends State<FavoriteLocationsPage> {
       }
       // Search can change hearts even when dismissed without a selection.
       // Merge so accidental removals can be undone until this page closes.
-      _stores.addAll(await _helper.getFavorites(_database));
+      await _loadFavorites();
       _loadFailed = false;
     } catch (_) {
       _loadFailed = _stores.isEmpty;
+      _showError();
+    } finally {
+      if (mounted) {
+        setState(() => _busy = false);
+      }
+    }
+  }
+
+  Future<void> _loadFavorites() async {
+    final Map<String, OsmLocation?> favorites = await _helper.getFavorites(
+      _database,
+    );
+    _unavailableKeys.clear();
+    for (final MapEntry<String, OsmLocation?> entry in favorites.entries) {
+      if (entry.value case final OsmLocation location) {
+        _stores[entry.key] = location;
+      } else if (!_stores.containsKey(entry.key)) {
+        _unavailableKeys.add(entry.key);
+      }
+    }
+  }
+
+  Future<void> _removeUnavailableFavorites() async {
+    if (_busy) {
+      return;
+    }
+    setState(() => _busy = true);
+    try {
+      await _helper.removeUnavailableFavorites(_database, _unavailableKeys);
+      await _loadFavorites();
+    } catch (_) {
       _showError();
     } finally {
       if (mounted) {
@@ -98,7 +130,7 @@ class _FavoriteLocationsPageState extends State<FavoriteLocationsPage> {
   }
 
   Widget _buildStores(AppLocalizations strings) {
-    if (_stores.isEmpty) {
+    if (_stores.isEmpty && _unavailableKeys.isEmpty) {
       if (_busy) {
         return const Center(child: CircularProgressIndicator.adaptive());
       }
@@ -121,8 +153,16 @@ class _FavoriteLocationsPageState extends State<FavoriteLocationsPage> {
       padding: const EdgeInsets.only(
         bottom: kToolbarHeight + 2 * kFloatingActionButtonMargin,
       ),
-      itemCount: stores.length,
+      itemCount: stores.length + (_unavailableKeys.isEmpty ? 0 : 1),
       itemBuilder: (BuildContext context, int index) {
+        if (index == stores.length) {
+          return Center(
+            child: TextButton(
+              onPressed: _busy ? null : _removeUnavailableFavorites,
+              child: Text(strings.prices_favorite_stores_remove_unavailable),
+            ),
+          );
+        }
         final OsmLocation location = stores[index];
         final bool favorite = _helper.isFavorite(_database, location);
         final String? subtitle = location.getSubtitle();

@@ -25,7 +25,7 @@ class FavoriteLocationHelper {
     bool isFavorite,
   ) => _serialize(
     localDatabase,
-    location,
+    _locationToString(location),
     () => _setFavorite(localDatabase, location, isFavorite),
   );
 
@@ -35,7 +35,7 @@ class FavoriteLocationHelper {
     OsmLocation location,
   ) => _serialize(
     localDatabase,
-    location,
+    _locationToString(location),
     () => _setFavorite(
       localDatabase,
       location,
@@ -43,11 +43,25 @@ class FavoriteLocationHelper {
     ),
   );
 
+  /// A second tap can queue another write while the picker checks history.
+  Future<bool> hasHistory(LocalDatabase database, OsmLocation location) async {
+    final (LocalDatabase, String) key = (database, _locationToString(location));
+    final DaoOsmLocation dao = DaoOsmLocation(database);
+    while (true) {
+      final bool selected = await dao.hasHistory(location);
+      final Future<void>? write = _pending[key];
+      if (write == null) {
+        return selected;
+      }
+      await write;
+    }
+  }
+
   /// Returns whether the location should also leave the picker.
   Future<bool> removeFromHistory(
     LocalDatabase localDatabase,
     OsmLocation location,
-  ) => _serialize(localDatabase, location, () async {
+  ) => _serialize(localDatabase, _locationToString(location), () async {
     final DaoOsmLocation dao = DaoOsmLocation(localDatabase);
     if (isFavorite(localDatabase, location)) {
       await dao.clearHistory(location);
@@ -59,10 +73,10 @@ class FavoriteLocationHelper {
 
   Future<T> _serialize<T>(
     LocalDatabase database,
-    OsmLocation location,
+    String locationKey,
     Future<T> Function() action,
   ) async {
-    final (LocalDatabase, String) key = (database, _locationToString(location));
+    final (LocalDatabase, String) key = (database, locationKey);
     final Future<T> result = (_pending[key] ?? Future<void>.value()).then(
       (_) => action(),
     );
@@ -115,8 +129,8 @@ class FavoriteLocationHelper {
     );
   }
 
-  /// Keep saved order and leave keys without details intact for later recovery.
-  Future<Map<String, OsmLocation>> getFavorites(
+  /// Saved favorites in order, including keys whose location details are missing.
+  Future<Map<String, OsmLocation?>> getFavorites(
     LocalDatabase localDatabase,
   ) async {
     final List<OsmLocation> locations = await getSearchLocations(localDatabase);
@@ -124,10 +138,29 @@ class FavoriteLocationHelper {
       for (final OsmLocation location in locations)
         _locationToString(location): location,
     };
-    return <String, OsmLocation>{
+    return <String, OsmLocation?>{
       for (final String key in DaoStringList(localDatabase).getAll(_key))
-        if (byKey[key] case final OsmLocation location) key: location,
+        key: byKey[key],
     };
+  }
+
+  /// Removes keys whose details are still missing when the cleanup runs.
+  Future<void> removeUnavailableFavorites(
+    LocalDatabase localDatabase,
+    Iterable<String> keys,
+  ) async {
+    for (final String key in keys) {
+      await _serialize(localDatabase, key, () async {
+        final List<OsmLocation> locations = await DaoOsmLocation(
+          localDatabase,
+        ).getAll(includeUnselected: (_) => true);
+        if (!locations.any(
+          (OsmLocation item) => _locationToString(item) == key,
+        )) {
+          await DaoStringList(localDatabase).remove(_key, key);
+        }
+      });
+    }
   }
 
   bool isFavorite(LocalDatabase localDatabase, OsmLocation location) =>

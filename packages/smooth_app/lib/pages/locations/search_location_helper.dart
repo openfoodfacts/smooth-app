@@ -15,12 +15,19 @@ import 'package:smooth_app/themes/smooth_theme_colors.dart';
 
 /// Search helper dedicated to location search.
 class SearchLocationHelper extends SearchHelper {
-  SearchLocationHelper();
+  SearchLocationHelper._(this._preloadedItems);
+
+  List<SearchLocationPreloadedItem> _preloadedItems;
+  int _searchGeneration = 0;
+
+  @override
+  List<SearchLocationPreloadedItem> get preloadedItems => _preloadedItems;
 
   /// Only the price entry flow records the returned store as a selection.
   static Future<OsmLocation?> pick(BuildContext context) async {
-    final List<OsmLocation> locations = await FavoriteLocationHelper()
-        .getSearchLocations(context.read<LocalDatabase>());
+    final List<SearchLocationPreloadedItem> items = await _loadItems(
+      context.read<LocalDatabase>(),
+    );
     if (!context.mounted) {
       return null;
     }
@@ -28,17 +35,21 @@ class SearchLocationHelper extends SearchHelper {
       context,
       MaterialPageRoute<OsmLocation>(
         builder: (BuildContext context) => SearchPage(
-          SearchLocationHelper(),
-          preloadedList: <SearchLocationPreloadedItem>[
-            for (final OsmLocation location in locations)
-              SearchLocationPreloadedItem(location, popFirst: false),
-          ],
+          SearchLocationHelper._(items),
           autofocus: false,
           backButtonType: BackButtonType.close,
         ),
       ),
     );
   }
+
+  static Future<List<SearchLocationPreloadedItem>> _loadItems(
+    LocalDatabase database,
+  ) async => <SearchLocationPreloadedItem>[
+    for (final OsmLocation location
+        in await FavoriteLocationHelper().getSearchLocations(database))
+      SearchLocationPreloadedItem(location, popFirst: false),
+  ];
 
   @override
   String get historyKey => DaoStringList.keySearchLocationHistory;
@@ -82,11 +93,11 @@ class SearchLocationHelper extends SearchHelper {
   }
 
   @override
-  void search(
+  Future<void> search(
     BuildContext context,
     String query, {
     required SearchQueryCallback searchQueryCallback,
-  }) {
+  }) async {
     query = query.trim();
     if (query.isEmpty) {
       return;
@@ -95,13 +106,36 @@ class SearchLocationHelper extends SearchHelper {
     final LocalDatabase localDatabase = context.read<LocalDatabase>();
     addQuery(localDatabase, query);
 
-    // await
-    Navigator.push<void>(
+    final int generation = ++_searchGeneration;
+    final ModalRoute<dynamic>? pickerRoute = ModalRoute.of(context);
+    await Navigator.push<void>(
       context,
       MaterialPageRoute<void>(
         builder: (BuildContext context) =>
             LocationQueryPage(query: query, editableAppBarTitle: true),
       ),
     );
+    if (!context.mounted || pickerRoute?.isActive != true) {
+      return;
+    }
+    final List<SearchLocationPreloadedItem> items;
+    try {
+      items = await _loadItems(localDatabase);
+    } catch (_) {
+      if (context.mounted &&
+          pickerRoute?.isCurrent == true &&
+          generation == _searchGeneration) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(AppLocalizations.of(context).error)),
+        );
+      }
+      return;
+    }
+    if (context.mounted &&
+        pickerRoute?.isActive == true &&
+        generation == _searchGeneration) {
+      _preloadedItems = items;
+      notifyListeners();
+    }
   }
 }

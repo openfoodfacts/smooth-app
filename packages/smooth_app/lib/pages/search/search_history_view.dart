@@ -20,6 +20,7 @@ import 'package:smooth_app/widgets/smooth_circle.dart';
 
 class SearchHistoryView extends StatefulWidget {
   const SearchHistoryView({
+    super.key,
     required this.onTap,
     required this.focusNode,
     required this.searchHelper,
@@ -77,8 +78,7 @@ class _SearchHistoryViewState extends State<SearchHistoryView> {
 
   @override
   Widget build(BuildContext context) {
-    final int count = _queries.length + _items.length;
-    if (count == 0) {
+    if (_queries.isEmpty && !_showItems) {
       return Padding(
         padding: EdgeInsetsDirectional.only(
           top: 2.0,
@@ -235,11 +235,14 @@ class _SearchHistoryViewState extends State<SearchHistoryView> {
   }
 
   Future<void> _onDeleteItem(SearchPreloadedItem item) async {
-    final List<SearchPreloadedItem> preloadedList = widget.preloadedList;
     if (!await item.delete(context)) {
       return;
     }
-    preloadedList.remove(item);
+    _removeItem(item);
+  }
+
+  void _removeItem(SearchPreloadedItem item) {
+    widget.preloadedList.remove(item);
     if (!mounted) {
       return;
     }
@@ -251,8 +254,16 @@ class _SearchHistoryViewState extends State<SearchHistoryView> {
     setState(() => _removeItemAt(index, item));
   }
 
-  void _onFavoriteChanged(SearchPreloadedItem item) {
+  Future<void> _onFavoriteChanged(SearchPreloadedItem item) async {
     if (!mounted) {
+      return;
+    }
+    final bool hasHistory = await item.hasHistory(context);
+    if (!mounted) {
+      return;
+    }
+    if (!hasHistory && !item.isPinned(context)) {
+      _removeItem(item);
       return;
     }
 
