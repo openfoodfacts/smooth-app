@@ -55,6 +55,12 @@ class _UserPreferencesFoodPageState extends State<UserPreferencesFoodPage>
   String get actionName => 'Opened user_preferences_food_page';
 
   @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final UserPreferences userPreferences = context.watch<UserPreferences>();
 
