@@ -7,17 +7,23 @@ pull_request_labels:
 files:
   - source: /packages/smooth_app/lib/l10n/app_en.arb
     translation: /packages/smooth_app/lib/l10n/app_%two_letters_code%.arb
+    ignore:
+      - /packages/smooth_app/lib/l10n/app_zh_HK.arb
     languages_mapping:
       two_letters_code:
         pt-BR: pt_BR
         pt-PT: pt
         zh-CN: zh_CN
+        zh-HK: zh_HK
         zh-TW: zh
   - source: /packages/smooth_app/ios/Runner/en.lproj/InfoPlist.strings
     translation: /packages/smooth_app/ios/Runner/%two_letters_code%.lproj/InfoPlist.strings
+    ignore:
+      - /packages/smooth_app/ios/Runner/zh_HK.lproj/InfoPlist.strings
     languages_mapping:
       two_letters_code:
         pt-BR: pt_BR
         pt-PT: pt
         zh-CN: zh_CN
+        zh-HK: zh_HK
         zh-TW: zh
