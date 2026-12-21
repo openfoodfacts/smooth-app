@@ -13,6 +13,7 @@ class ScanProductCardLoader extends StatefulWidget {
     required this.barcode,
     required this.onRemoveProduct,
     this.onProductUnavailable,
+    super.key,
   });
 
   final String barcode;
@@ -27,7 +28,15 @@ class ScanProductCardLoader extends StatefulWidget {
 }
 
 class _ScanProductCardLoaderState extends State<ScanProductCardLoader> {
-  bool _unavailableNotified = false;
+  String? _notifiedBarcode;
+
+  @override
+  void didUpdateWidget(covariant ScanProductCardLoader oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.barcode != widget.barcode) {
+      _notifiedBarcode = null;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -35,7 +44,7 @@ class _ScanProductCardLoaderState extends State<ScanProductCardLoader> {
     return FutureBuilder<Product?>(
       future: DaoProduct(localDatabase).get(widget.barcode),
       builder: (BuildContext context, AsyncSnapshot<Product?> snapshot) {
-        if (snapshot.data != null) {
+        if (snapshot.data != null && snapshot.data!.barcode == widget.barcode) {
           return ScanProductCardFound(
             product: snapshot.data!,
             onRemoveProduct: widget.onRemoveProduct,
@@ -65,12 +74,17 @@ class _ScanProductCardLoaderState extends State<ScanProductCardLoader> {
 
   /// Without that, the card would keep loading with no way to retry.
   void _notifyUnavailable() {
-    if (_unavailableNotified || widget.onProductUnavailable == null) {
+    final String barcode = widget.barcode;
+    final VoidCallback? onProductUnavailable = widget.onProductUnavailable;
+    if (_notifiedBarcode == barcode || onProductUnavailable == null) {
       return;
     }
-    _unavailableNotified = true;
-    WidgetsBinding.instance.addPostFrameCallback(
-      (_) => widget.onProductUnavailable?.call(),
-    );
+    _notifiedBarcode = barcode;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || widget.barcode != barcode) {
+        return;
+      }
+      onProductUnavailable();
+    });
   }
 }

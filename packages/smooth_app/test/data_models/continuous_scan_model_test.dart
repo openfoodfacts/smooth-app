@@ -10,6 +10,7 @@ import 'package:smooth_app/data_models/up_to_date_product_list_provider.dart';
 import 'package:smooth_app/data_models/up_to_date_product_provider.dart';
 import 'package:smooth_app/database/dao_product.dart';
 import 'package:smooth_app/database/dao_product_list.dart';
+import 'package:smooth_app/database/dao_transient_operation.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 import '../tests_utils/local_database_mock.dart';
@@ -111,5 +112,43 @@ void main() {
       expect(model.getBarcodeState(barcode), isNull);
       expect(await getList(ProductList.scanSession()), isEmpty);
     });
+  });
+
+  group('UpToDateProductProvider.getLastChangeId', () {
+    test(
+      'tracks only local user changes and survives loseInterest and terminate',
+      () async {
+        final DaoTransientOperation daoTransientOperation =
+            DaoTransientOperation(localDatabase);
+        daoTransientOperation.registerAdapter();
+        await daoTransientOperation.init();
+        final UpToDateProductProvider provider = UpToDateProductProvider(
+          localDatabase,
+        );
+
+        expect(provider.getLastChangeId(barcode), 0);
+
+        provider.showInterest(barcode);
+        provider.setLatestDownloadedProduct(
+          Product(barcode: barcode),
+          notify: false,
+        );
+        expect(provider.getLastChangeId(barcode), 0);
+
+        final Future<void> addFuture = provider.addChange(
+          'DETAILS;1',
+          Product(barcode: barcode, productName: 'Test'),
+        );
+        final int afterSyncUpdate = provider.getLastChangeId(barcode);
+        expect(afterSyncUpdate, greaterThan(0));
+        await addFuture;
+
+        provider.loseInterest(barcode);
+        expect(provider.getLastChangeId(barcode), afterSyncUpdate);
+
+        provider.terminate('DETAILS;1');
+        expect(provider.getLastChangeId(barcode), afterSyncUpdate);
+      },
+    );
   });
 }

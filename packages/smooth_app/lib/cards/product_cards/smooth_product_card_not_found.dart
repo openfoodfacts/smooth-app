@@ -112,7 +112,11 @@ class ScanProductCardNotFound extends StatelessWidget {
   }
 
   Future<void> _onTap(BuildContext context) async {
-    await AppNavigator.of(context).push(AppRoutes.PRODUCT_CREATOR(barcode));
-    await onAddProduct?.call();
+    final bool? productAdded = await AppNavigator.of(
+      context,
+    ).push<bool>(AppRoutes.PRODUCT_CREATOR(barcode));
+    if (productAdded == true) {
+      await onAddProduct?.call();
+    }
   }
 }
