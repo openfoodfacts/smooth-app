@@ -4,7 +4,7 @@ import 'package:smooth_app/query/paged_user_product_query.dart';
 
 void main() {
   UserSearchType? parse(String url, String? userId) =>
-      getUserSearchTypeFromDeepLink(Uri.parse(url).pathSegments, userId);
+      getUserSearchTypeFromDeepLink(Uri.parse(url), userId);
 
   group('User products deep links', () {
     test('/contributor/<me> opens "Products I added" (#4173)', () {
@@ -22,6 +22,36 @@ void main() {
         parse('https://fr.openfoodfacts.org/photographer/teolemon', 'teolemon'),
         UserSearchType.PHOTOGRAPHER,
       );
+    });
+
+    test('supports food hosts on .org, .net, and path-only URIs', () {
+      for (final String url in <String>[
+        'https://openfoodfacts.org/contributor/teolemon',
+        'https://WORLD.OPENFOODFACTS.ORG/contributor/teolemon',
+        'https://world.openfoodfacts.net/contributor/teolemon',
+        '/contributor/teolemon',
+      ]) {
+        expect(
+          parse(url, 'teolemon'),
+          UserSearchType.CONTRIBUTOR,
+          reason: url,
+        );
+      }
+    });
+
+    test('keeps non-food and untrusted hosts on the website', () {
+      for (final String url in <String>[
+        'https://world.openbeautyfacts.org/contributor/teolemon',
+        'https://fr.openbeautyfacts.org/photographer/teolemon',
+        'https://openbeautyfacts.org/contributor/teolemon',
+        'https://world.openpetfoodfacts.org/contributor/teolemon',
+        'https://world.openproductsfacts.org/contributor/teolemon',
+        'https://example.com/contributor/teolemon',
+        'https://openfoodfacts.org.evil.example/contributor/teolemon',
+        'https://evilopenfoodfacts.org/contributor/teolemon',
+      ]) {
+        expect(parse(url, 'teolemon'), isNull, reason: url);
+      }
     });
 
     test('ignores the case of the user id and a trailing slash', () {
@@ -91,6 +121,29 @@ void main() {
         ),
         isNull,
       );
+    });
+  });
+
+  group('isUserProductsDeepLinkPath', () {
+    test('identifies contributor and photographer profile paths', () {
+      for (final String url in <String>[
+        'https://world.openbeautyfacts.org/contributor/12345678',
+        'https://world.openfoodfacts.org/photographer/someone/',
+        'https://world.openfoodfacts.org/contributor/teolemon/2',
+      ]) {
+        expect(isUserProductsDeepLinkPath(Uri.parse(url)), isTrue, reason: url);
+      }
+      for (final String url in <String>[
+        'https://world.openfoodfacts.org/product/3017620422003',
+        'https://world.openfoodfacts.org/editor/teolemon',
+        'https://world.openfoodfacts.org/contributor',
+      ]) {
+        expect(
+          isUserProductsDeepLinkPath(Uri.parse(url)),
+          isFalse,
+          reason: url,
+        );
+      }
     });
   });
 }

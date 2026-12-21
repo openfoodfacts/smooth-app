@@ -328,7 +328,10 @@ class _SmoothGoRouter {
                   return ErrorPage(url: state.uri.toString());
                 }
 
-                return UserProductsLoaderPage(type: type);
+                return UserProductsLoaderPage(
+                  key: ValueKey<UserSearchType>(type),
+                  type: type,
+                );
               },
             ),
             GoRoute(
@@ -386,12 +389,14 @@ class _SmoothGoRouter {
 
           // Checked before barcodes, as a user id may only contain digits
           final UserSearchType? userSearchType = getUserSearchTypeFromDeepLink(
-            state.uri.pathSegments,
+            state.uri,
             OpenFoodAPIConfiguration.globalUser?.userId,
           );
 
           if (userSearchType != null) {
             return AppRoutes.USER_PRODUCTS(userSearchType);
+          } else if (isUserProductsDeepLinkPath(state.uri)) {
+            externalLink = true;
           } else if (subPaths > 1) {
             final String? barcode = _extractProductBarcode(path);
 
