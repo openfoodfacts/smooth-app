@@ -135,7 +135,14 @@ class SearchLocationHelper extends SearchHelper {
     if (context.mounted &&
         pickerRoute?.isActive == true &&
         generation == _searchGeneration) {
-      _preloadedItems = items;
+      // Keep unpinned rows for undo until this picker closes. Explicitly
+      // deleted rows have already been removed from _preloadedItems.
+      _preloadedItems = <String, SearchLocationPreloadedItem>{
+        for (final SearchLocationPreloadedItem item in _preloadedItems)
+          item.osmLocation.primaryKey: item,
+        for (final SearchLocationPreloadedItem item in items)
+          item.osmLocation.primaryKey: item,
+      }.values.toList();
       notifyListeners();
     }
   }

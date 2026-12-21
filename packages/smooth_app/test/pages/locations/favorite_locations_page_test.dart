@@ -278,7 +278,7 @@ void main() {
   });
 
   testWidgets(
-    'unavailable favorites can be removed without showing store rows',
+    'missing details are hidden without deleting saved keys',
     (
       WidgetTester tester,
     ) async {
@@ -287,22 +287,26 @@ void main() {
       const String recentKey = 'LocationOSMType.node-456';
       await dao.add(DaoStringList.keyPriceStores, orphan);
       await dao.add(DaoStringList.keyPriceStores, 'unrecognized-key');
+      await pumpPage(tester);
+      expect(find.textContaining('No favorite stores yet.'), findsOneWidget);
+      expect(find.text('Remove unavailable favorites'), findsNothing);
       await FavoriteLocationHelper().setFavorite(
         storage.localDatabase,
         _recentStore,
         true,
       );
-      await pumpPage(tester);
+      await tester.tap(find.byType(FloatingActionButton));
+      await settleStorage(tester);
+      await tester.tap(find.byTooltip('Close'));
+      await settleStorage(tester);
       expect(find.byType(ListTile), findsOneWidget);
       expect(find.text(_recentStore.name!), findsOneWidget);
-      expect(dao.getAll(DaoStringList.keyPriceStores), contains(orphan));
-
-      final Finder cleanup = find.text('Remove unavailable favorites');
-      await tester.tap(cleanup);
-      await settleStorage(tester);
-      expect(cleanup, findsNothing);
-      expect(find.byTooltip('Remove from favorites'), findsOneWidget);
-      expect(dao.getAll(DaoStringList.keyPriceStores), <String>[recentKey]);
+      expect(find.text('Remove unavailable favorites'), findsNothing);
+      expect(dao.getAll(DaoStringList.keyPriceStores), <String>[
+        orphan,
+        'unrecognized-key',
+        recentKey,
+      ]);
     },
   );
 
@@ -339,6 +343,42 @@ void main() {
   });
 
   testWidgets(
+    'live search refresh retains an unpinned row until the picker reopens',
+    (WidgetTester tester) async {
+      final FavoriteLocationHelper helper = FavoriteLocationHelper();
+      await helper.setFavorite(storage.localDatabase, _store, true);
+      await http.runWithClient(() async {
+        await pumpPage(tester);
+        await tester.tap(find.byType(FloatingActionButton));
+        await settleStorage(tester);
+        await tester.tap(find.byTooltip('Remove from favorites'));
+        await settleStorage(tester);
+        expect(find.byTooltip('Add to favorites'), findsOneWidget);
+        await tester.enterText(find.byType(TextField), 'Local store Paris');
+        await tester.testTextInput.receiveAction(TextInputAction.search);
+        await tester.pumpAndSettle();
+        expect(find.text(_store.name!), findsOneWidget);
+        await tester.tap(find.byTooltip('Back'));
+        await settleStorage(tester);
+        expect(find.text(_store.name!), findsOneWidget);
+        await tester.tap(find.byTooltip('Add to favorites'));
+        await settleStorage(tester);
+        expect(find.byTooltip('Remove from favorites'), findsOneWidget);
+        expect(helper.isFavorite(storage.localDatabase, _store), isTrue);
+        await tester.tap(find.byTooltip('Remove from favorites'));
+        await settleStorage(tester);
+        await tester.tap(find.byTooltip('Close'));
+        await settleStorage(tester);
+        await tester.tap(find.byType(FloatingActionButton));
+        await settleStorage(tester);
+        expect(find.byType(SearchPage), findsOneWidget);
+        expect(find.text(_store.name!), findsNothing);
+        expect(await DaoOsmLocation(storage.localDatabase).getAll(), isEmpty);
+      }, _mockLocationSearch);
+    },
+  );
+
+  testWidgets(
     'failed live search refresh keeps the picker and shows an error',
     (
       WidgetTester tester,
@@ -370,7 +410,7 @@ void main() {
     },
   );
 
-  testWidgets('re-favoriting during the history check keeps the picker row', (
+  testWidgets('rapid toggles keep the picker row while a write is pending', (
     WidgetTester tester,
   ) async {
     final FavoriteLocationHelper helper = FavoriteLocationHelper();
@@ -379,7 +419,7 @@ void main() {
     await tester.tap(find.byType(FloatingActionButton));
     await settleStorage(tester);
 
-    // Queue the history read before the second tap's SQL insert.
+    // Block SQLite while the heart is toggled back on.
     final Completer<void> release = Completer<void>();
     final Future<void> lock = storage.localDatabase.database.transaction(
       (_) => release.future,
@@ -388,6 +428,8 @@ void main() {
       await tester.tap(find.byTooltip('Remove from favorites'));
       await tester.pump();
       expect(helper.isFavorite(storage.localDatabase, _store), isFalse);
+      await tester.tap(find.byTooltip('Add to favorites'));
+      await tester.tap(find.byTooltip('Add to favorites'));
       await tester.tap(find.byTooltip('Add to favorites'));
     } finally {
       release.complete();
@@ -421,57 +463,85 @@ void main() {
     expect(find.text('View the shop on the map'), findsOneWidget);
   });
 
-  testWidgets('unfavoriting keeps the row and reports a failed history read', (
-    WidgetTester tester,
-  ) async {
-    final FavoriteLocationHelper helper = FavoriteLocationHelper();
-    await helper.setFavorite(storage.localDatabase, _store, true);
-    await pumpPage(tester);
-    await tester.tap(find.byType(FloatingActionButton));
-    await settleStorage(tester);
-    await storage.localDatabase.database.execute('DROP TABLE osm_location');
+  testWidgets(
+    'unfavoriting needs no SQL read and a failed page refresh reports an error',
+    (
+      WidgetTester tester,
+    ) async {
+      final FavoriteLocationHelper helper = FavoriteLocationHelper();
+      await helper.setFavorite(storage.localDatabase, _store, true);
+      await pumpPage(tester);
+      await tester.tap(find.byType(FloatingActionButton));
+      await settleStorage(tester);
+      await storage.localDatabase.database.execute('DROP TABLE osm_location');
 
-    await tester.tap(find.byTooltip('Remove from favorites'));
-    await settleStorage(tester);
-    expect(helper.isFavorite(storage.localDatabase, _store), isFalse);
-    expect(find.text(_store.name!), findsOneWidget);
-    expect(find.byTooltip('Add to favorites'), findsOneWidget);
-    expect(
-      find.widgetWithText(SnackBar, 'Something went wrong'),
-      findsOneWidget,
-    );
-  });
+      await tester.tap(find.byTooltip('Remove from favorites'));
+      await settleStorage(tester);
+      expect(helper.isFavorite(storage.localDatabase, _store), isFalse);
+      expect(find.text(_store.name!), findsOneWidget);
+      expect(find.byTooltip('Add to favorites'), findsOneWidget);
+      expect(find.byType(SnackBar), findsNothing);
+      await tester.tap(find.byTooltip('Close'));
+      await settleStorage(tester);
+      expect(find.text(_store.name!), findsOneWidget);
+      expect(
+        find.widgetWithText(SnackBar, 'Something went wrong'),
+        findsOneWidget,
+      );
+    },
+  );
 
-  testWidgets('picker keeps unfavorited stores only when selected before', (
-    WidgetTester tester,
-  ) async {
-    final DaoOsmLocation dao = DaoOsmLocation(storage.localDatabase);
-    await dao.put(_recentStore);
-    final FavoriteLocationHelper helper = FavoriteLocationHelper();
-    await helper.setFavorite(storage.localDatabase, _store, true);
-    await helper.setFavorite(storage.localDatabase, _recentStore, true);
+  testWidgets(
+    'picker keeps unpinned rows in history order until explicit deletion',
+    (
+      WidgetTester tester,
+    ) async {
+      final DaoOsmLocation dao = DaoOsmLocation(storage.localDatabase);
+      await dao.put(_recentStore);
+      final FavoriteLocationHelper helper = FavoriteLocationHelper();
+      await helper.setFavorite(storage.localDatabase, _store, true);
+      await helper.setFavorite(storage.localDatabase, _recentStore, true);
 
-    await pumpPage(tester);
-    await tester.tap(find.byType(FloatingActionButton));
-    await settleStorage(tester);
-    expect(find.text(_store.name!), findsOneWidget);
+      await pumpPage(tester);
+      await tester.tap(find.byType(FloatingActionButton));
+      await settleStorage(tester);
+      expect(find.text(_store.name!), findsOneWidget);
 
-    // Remove the recent store from favorites using the menu.
-    await tester.tap(find.byType(SmoothRoundMenuButton).first);
-    await settleStorage(tester);
-    await tester.tap(find.text('Remove from favorites'));
-    await settleStorage(tester);
-    expect(find.text(_recentStore.name!), findsOneWidget);
-    expect(find.byTooltip('Add to favorites'), findsOneWidget);
-    expect(await dao.hasHistory(_recentStore), isTrue);
+      // Remove the recent store from favorites using the menu.
+      await tester.tap(find.byType(SmoothRoundMenuButton).first);
+      await settleStorage(tester);
+      await tester.tap(find.text('Remove from favorites'));
+      await settleStorage(tester);
+      expect(find.text(_recentStore.name!), findsOneWidget);
+      expect(find.byTooltip('Add to favorites'), findsOneWidget);
+      expect(await dao.hasHistory(_recentStore), isTrue);
 
-    await tester.tap(find.byTooltip('Remove from favorites'));
-    await settleStorage(tester);
-    expect(find.text(_store.name!), findsNothing);
-    expect(find.text(_recentStore.name!), findsOneWidget);
-    expect(await dao.hasHistory(_store), isFalse);
-    expect(helper.isFavorite(storage.localDatabase, _store), isFalse);
-  });
+      await tester.tap(find.byTooltip('Remove from favorites'));
+      await settleStorage(tester);
+      expect(find.byTooltip('Add to favorites'), findsNWidgets(2));
+      expect(
+        tester.getTopLeft(find.text(_recentStore.name!)).dy,
+        lessThan(tester.getTopLeft(find.text(_store.name!)).dy),
+      );
+      await tester.tap(find.byTooltip('Add to favorites').last);
+      await settleStorage(tester);
+      expect(
+        tester.getTopLeft(find.text(_store.name!)).dy,
+        lessThan(tester.getTopLeft(find.text(_recentStore.name!)).dy),
+      );
+      await tester.tap(find.byTooltip('Remove from favorites'));
+      await settleStorage(tester);
+      await tester.tap(find.byType(SmoothRoundMenuButton).first);
+      await settleStorage(tester);
+      await tester.tap(find.text('Remove from history'));
+      await settleStorage(tester);
+      expect(find.text(_recentStore.name!), findsNothing);
+      expect(find.text(_store.name!), findsOneWidget);
+      expect(await dao.getAll(), isEmpty);
+      expect(await dao.hasHistory(_store), isFalse);
+      expect(helper.isFavorite(storage.localDatabase, _store), isFalse);
+    },
+  );
 
   testWidgets(
     'closing search synchronizes both heart states and retains the row',

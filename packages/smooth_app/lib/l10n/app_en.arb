@@ -2851,10 +2851,6 @@
   "@prices_favorite_stores_empty": {
     "description": "Shown when there are no favorite stores to display"
   },
-  "prices_favorite_stores_remove_unavailable": "Remove unavailable favorites",
-  "@prices_favorite_stores_remove_unavailable": {
-    "description": "Button to remove saved favorite stores whose location details are missing"
-  },
   "prices_favorite_stores_add": "Add a store",
   "@prices_favorite_stores_add": {
     "description": "Tooltip for the button to search for a favorite store"

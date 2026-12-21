@@ -44,20 +44,6 @@ class FavoriteLocationHelper {
     ),
   );
 
-  /// A second tap can queue another write while the picker checks history.
-  Future<bool> hasHistory(LocalDatabase database, OsmLocation location) async {
-    final (LocalDatabase, String) key = (database, _locationToString(location));
-    final DaoOsmLocation dao = DaoOsmLocation(database);
-    while (true) {
-      final bool selected = await dao.hasHistory(location);
-      final Future<void>? write = _pending[key];
-      if (write == null) {
-        return selected;
-      }
-      await write;
-    }
-  }
-
   /// Returns whether the location should also leave the picker.
   Future<bool> removeFromHistory(
     LocalDatabase localDatabase,
@@ -142,8 +128,8 @@ class FavoriteLocationHelper {
     }
   }
 
-  /// Saved favorites in order, including keys whose location details are missing.
-  Future<Map<String, OsmLocation?>> getFavorites(
+  /// Skip missing details without changing the saved keys or their order.
+  Future<Map<String, OsmLocation>> getFavorites(
     LocalDatabase localDatabase,
   ) async {
     final (:List<OsmLocation> locations, :Set<String> keys) =
@@ -152,28 +138,10 @@ class FavoriteLocationHelper {
       for (final OsmLocation location in locations)
         _locationToString(location): location,
     };
-    return <String, OsmLocation?>{
-      for (final String key in keys) key: byKey[key],
+    return <String, OsmLocation>{
+      for (final String key in keys)
+        if (byKey[key] case final OsmLocation location) key: location,
     };
-  }
-
-  /// Removes keys whose details are still missing when the cleanup runs.
-  Future<void> removeUnavailableFavorites(
-    LocalDatabase localDatabase,
-    Iterable<String> keys,
-  ) async {
-    for (final String key in keys) {
-      await _serialize(localDatabase, key, () async {
-        final List<OsmLocation> locations = await DaoOsmLocation(
-          localDatabase,
-        ).getAll(includeUnselected: (_) => true);
-        if (!locations.any(
-          (OsmLocation item) => _locationToString(item) == key,
-        )) {
-          await DaoStringList(localDatabase).remove(_key, key);
-        }
-      });
-    }
   }
 
   bool isFavorite(LocalDatabase localDatabase, OsmLocation location) =>

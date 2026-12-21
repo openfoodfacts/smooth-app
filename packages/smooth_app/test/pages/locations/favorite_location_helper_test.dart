@@ -88,7 +88,7 @@ void main() {
           FavoriteLocationsTestDatabase(sql);
       addTearDown(database.dispose);
       sql.afterRead = () => helper.setFavorite(database, _store, true);
-      final Map<String, OsmLocation?> favorites = await helper.getFavorites(
+      final Map<String, OsmLocation> favorites = await helper.getFavorites(
         database,
       );
       expect(favorites['LocationOSMType.node-123']?.city, _store.city);
@@ -110,11 +110,11 @@ void main() {
     await helper.setFavorite(storage.localDatabase, _store, true);
 
     expect(helper.isFavorite(storage.localDatabase, _store), isTrue);
-    final Map<String, OsmLocation?> favorites = await helper.getFavorites(
+    final Map<String, OsmLocation> favorites = await helper.getFavorites(
       storage.localDatabase,
     );
-    expect(favorites.values.single?.name, _store.name);
-    expect(favorites.values.single?.city, _store.city);
+    expect(favorites.values.single.name, _store.name);
+    expect(favorites.values.single.city, _store.city);
     expect(await DaoOsmLocation(storage.localDatabase).getAll(), isEmpty);
     expect(
       (await helper.getSearchLocations(storage.localDatabase)).single.osmId,
@@ -262,7 +262,7 @@ void main() {
 
     expect(helper.isFavorite(storage.localDatabase, _store), isTrue);
     expect(
-      (await helper.getFavorites(storage.localDatabase)).values.single?.name,
+      (await helper.getFavorites(storage.localDatabase)).values.single.name,
       _store.name,
     );
 
@@ -282,7 +282,7 @@ void main() {
       storage.localDatabase,
     ).add(DaoStringList.keyPriceStores, key);
 
-    final Map<String, OsmLocation?> favorites = await helper.getFavorites(
+    final Map<String, OsmLocation> favorites = await helper.getFavorites(
       storage.localDatabase,
     );
     expect(favorites.keys, <String>[key]);
@@ -291,31 +291,51 @@ void main() {
   });
 
   test(
-    'cleanup preserves a favorite whose details recover before removal',
+    'missing details stay hidden and recover without rewriting saved keys',
     () async {
       const String key = 'LocationOSMType.node-123';
       await helper.setFavorite(storage.localDatabase, _store, true);
+      await helper.setFavorite(storage.localDatabase, _otherStore, true);
       await DaoOsmLocation(storage.localDatabase).delete(_store);
-      expect(
-        await helper.getFavorites(storage.localDatabase),
-        <String, OsmLocation?>{key: null},
-      );
-      expect(await helper.getSearchLocations(storage.localDatabase), isEmpty);
-
-      final Future<void> recovery = helper.setFavorite(
-        storage.localDatabase,
-        _store,
-        true,
-      );
-      await helper.removeUnavailableFavorites(storage.localDatabase, <String>[
-        key,
+      await storage.close();
+      await storage.open();
+      final DaoStringList dao = DaoStringList(storage.localDatabase);
+      expect((await helper.getFavorites(storage.localDatabase)).keys, <String>[
+        'LocationOSMType.way-123',
       ]);
-      await recovery;
-      final Map<String, OsmLocation?> favorites = await helper.getFavorites(
+      expect(
+        (await helper.getSearchLocations(storage.localDatabase)).single.name,
+        _otherStore.name,
+      );
+      expect(dao.getAll(DaoStringList.keyPriceStores), <String>[
+        key,
+        'LocationOSMType.way-123',
+      ]);
+
+      await DaoOsmLocation(storage.localDatabase)
+          .put(_store, favoriteOnly: true);
+      final Map<String, OsmLocation> favorites = await helper.getFavorites(
         storage.localDatabase,
       );
-      expect(favorites[key]?.name, _store.name);
+      expect(favorites.keys, <String>[key, 'LocationOSMType.way-123']);
+      expect(favorites[key]?.city, _store.city);
       expect(await DaoOsmLocation(storage.localDatabase).getAll(), isEmpty);
+    },
+  );
+
+  test(
+    'failed writes reach the caller and do not block later writes',
+    () async {
+      final FavoriteLocationsTestDatabase database = storage.localDatabase;
+      await database.database.execute('DROP TABLE osm_location');
+      await expectLater(
+        helper.toggleFavorite(database, _store),
+        throwsA(isA<DatabaseException>()),
+      );
+      expect(helper.isFavorite(database, _store), isFalse);
+      await DaoOsmLocation.onUpgrade(database.database, 0, 9);
+      await helper.toggleFavorite(database, _store);
+      expect(helper.isFavorite(database, _store), isTrue);
     },
   );
 

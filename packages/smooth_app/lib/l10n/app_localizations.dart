@@ -5483,12 +5483,6 @@ abstract class AppLocalizations {
   /// **'No favorite stores yet. Search for a store to add it to your favorites.'**
   String get prices_favorite_stores_empty;
 
-  /// Button to remove saved favorite stores whose location details are missing
-  ///
-  /// In en, this message translates to:
-  /// **'Remove unavailable favorites'**
-  String get prices_favorite_stores_remove_unavailable;
-
   /// Tooltip for the button to search for a favorite store
   ///
   /// In en, this message translates to:

@@ -238,10 +238,6 @@ class _SearchHistoryViewState extends State<SearchHistoryView> {
     if (!await item.delete(context)) {
       return;
     }
-    _removeItem(item);
-  }
-
-  void _removeItem(SearchPreloadedItem item) {
     widget.preloadedList.remove(item);
     if (!mounted) {
       return;
@@ -254,28 +250,11 @@ class _SearchHistoryViewState extends State<SearchHistoryView> {
     setState(() => _removeItemAt(index, item));
   }
 
-  Future<void> _onFavoriteChanged(SearchPreloadedItem item) async {
+  // Only explicit deletion removes a row. Keep the heart available for undo.
+  void _onFavoriteChanged(SearchPreloadedItem item) {
     if (!mounted) {
       return;
     }
-    bool? hasHistory;
-    try {
-      hasHistory = await item.hasHistory(context);
-    } catch (_) {
-      if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(AppLocalizations.of(context).error)),
-        );
-      }
-    }
-    if (!mounted) {
-      return;
-    }
-    if (hasHistory == false && !item.isPinned(context)) {
-      _removeItem(item);
-      return;
-    }
-
     final int oldIndex = _items.indexOf(item);
     if (oldIndex < 0) {
       // Deleted in the meantime

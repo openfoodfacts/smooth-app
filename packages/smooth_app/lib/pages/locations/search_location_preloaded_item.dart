@@ -187,10 +187,6 @@ class SearchLocationPreloadedItem extends SearchPreloadedItem {
   );
 
   @override
-  Future<bool> hasHistory(BuildContext context) => FavoriteLocationHelper()
-      .hasHistory(context.read<LocalDatabase>(), osmLocation);
-
-  @override
   Future<bool> delete(BuildContext context) => FavoriteLocationHelper()
       .removeFromHistory(context.read<LocalDatabase>(), osmLocation);
 }

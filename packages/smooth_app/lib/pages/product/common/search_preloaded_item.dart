@@ -16,9 +16,6 @@ abstract class SearchPreloadedItem {
   /// Whether this item must be displayed before the others.
   bool isPinned(BuildContext context) => false;
 
-  /// Whether an unpinned item still belongs in the history list.
-  Future<bool> hasHistory(BuildContext context) async => true;
-
   /// Removes this item from history and returns whether to remove it from the list.
   Future<bool> delete(BuildContext context);
 }
