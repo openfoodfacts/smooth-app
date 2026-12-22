@@ -119,6 +119,9 @@ class FakeScanner extends zxing.ScannerController {
   /// The torch choice, applied again by every start.
   bool _torchWanted = false;
 
+  /// Whether the next start lights the torch.
+  bool get torchWanted => _torchWanted;
+
   int disposeCount = 0;
   int activeSwitches = 0;
   int maxActiveSwitches = 0;
@@ -321,8 +324,13 @@ void main() {
     testWidgets('camera view forwards non-empty scans, at most every 250 ms', (
       WidgetTester tester,
     ) async {
-      final CustomScannerController controller = const ScannerZXing()
-          .getController();
+      // A fake monotonic clock: nothing waits in real time.
+      Duration now = Duration.zero;
+      final CustomScannerController controller = ScannerZXing(
+        createScanner: (zxing.CameraFacing facing) =>
+            FakeScanner(facing: facing),
+        elapsed: () => now,
+      ).getController();
       final List<String> scanned = <String>[];
       await tester.pumpWidget(
         MaterialApp(home: controller.buildCameraView(onScan: scanned.add)),
@@ -335,14 +343,24 @@ void main() {
 
       scanner.onDetect!(capture(''));
       scanner.onDetect!(capture('3017620422003'));
+      expect(scanned, <String>['3017620422003']);
+
+      now = const Duration(milliseconds: 249);
       scanner.onDetect!(capture('5449000000996')); // within the delay
       expect(scanned, <String>['3017620422003']);
 
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 300)),
-      );
+      now = const Duration(milliseconds: 250);
       scanner.onDetect!(capture('5449000000996'));
       expect(scanned, <String>['3017620422003', '5449000000996']);
+
+      // The delay counts from the last forwarded scan, not from the last one.
+      now = const Duration(milliseconds: 499);
+      scanner.onDetect!(capture('7622210449283'));
+      expect(scanned, hasLength(2));
+
+      now = const Duration(milliseconds: 500);
+      scanner.onDetect!(capture('7622210449283'));
+      expect(scanned, hasLength(3));
 
       await controller.stop();
       await tester.pump();
@@ -363,6 +381,12 @@ void main() {
           .controller!;
 
       expect(scanner.scanWindow, const zxing.ScanWindow.full());
+      expect(
+        tester
+            .widget<zxing.BarcodeScanner>(find.byType(zxing.BarcodeScanner))
+            .fit,
+        BoxFit.cover,
+      );
       expect(scanner.detection, zxing.DetectionMode.continuous);
       expect(scanner.facing, zxing.CameraFacing.back);
       expect(scanner.stopInBackground, isTrue);
@@ -548,9 +572,7 @@ void main() {
 
     testWidgets(
       'a switch that throws is reported and does not block the next',
-      (
-        WidgetTester tester,
-      ) async {
+      (WidgetTester tester) async {
         await mountCameraView(tester, controller);
         fake.throwOnSwitch = true;
 
@@ -581,6 +603,208 @@ void main() {
 
       await controller.stop();
       await tester.pump();
+    });
+
+    testWidgets('the torch is turned off when the scanner stops', (
+      WidgetTester tester,
+    ) async {
+      await mountCameraView(tester, controller);
+      await controller.start();
+      await tester.pump();
+      controller.turnTorchOn();
+      expect(fake.torchWanted, isTrue);
+
+      await controller.stop();
+      await tester.pump();
+
+      expect(fake.calls, <String>[
+        'start',
+        'torch:true',
+        'torch:false',
+        'stop',
+      ]);
+      expect(fake.torchWanted, isFalse);
+      expect(fake.value.status, zxing.ScannerStatus.idle);
+    });
+
+    testWidgets('a scanner stopped with the torch off gets no torch request', (
+      WidgetTester tester,
+    ) async {
+      await mountCameraView(tester, controller);
+      await controller.start();
+      await tester.pump();
+
+      await controller.stop();
+      await tester.pump();
+
+      expect(fake.calls, <String>['start', 'stop']);
+    });
+
+    testWidgets('the torch can be turned on and off during a session', (
+      WidgetTester tester,
+    ) async {
+      await mountCameraView(tester, controller);
+      await controller.start();
+      await tester.pump();
+
+      controller.turnTorchOn();
+      await tester.pump();
+      expect(controller.isTorchOn, isTrue);
+      expect(fake.torchWanted, isTrue);
+      expect(fake.calls, <String>['start', 'torch:true']);
+
+      controller.turnTorchOff();
+      await tester.pump();
+      expect(controller.isTorchOn, isFalse);
+      expect(fake.calls, <String>['start', 'torch:true', 'torch:false']);
+
+      await controller.stop();
+      await tester.pump();
+    });
+
+    testWidgets('restarting the scanner does not restore the torch', (
+      WidgetTester tester,
+    ) async {
+      await mountCameraView(tester, controller);
+      await controller.start();
+      await tester.pump();
+      controller.turnTorchOn();
+      await controller.stop();
+      await tester.pump();
+
+      await controller.start();
+      await tester.pump();
+
+      expect(fake.value.status, zxing.ScannerStatus.running);
+      expect(fake.value.torch, zxing.TorchState.off);
+      expect(controller.isTorchOn, isFalse);
+
+      await controller.stop();
+      await tester.pump();
+    });
+
+    testWidgets('a start while the torch is turned off keeps the camera on', (
+      WidgetTester tester,
+    ) async {
+      await mountCameraView(tester, controller);
+      await controller.start();
+      await tester.pump();
+      controller.turnTorchOn();
+      fake.torchGate = Completer<void>();
+
+      await controller.stop();
+      await tester.pump();
+      await controller.start();
+      await tester.pump();
+      fake.torchGate!.complete();
+      await tester.pump();
+
+      expect(fake.calls, <String>['start', 'torch:true', 'torch:false']);
+      expect(fake.value.status, zxing.ScannerStatus.running);
+
+      await controller.stop();
+      await tester.pump();
+    });
+
+    testWidgets(
+      'a torch that cannot be turned off before a switch is reported',
+      (WidgetTester tester) async {
+        await mountCameraView(tester, controller);
+        await controller.start();
+        await tester.pump();
+        controller.turnTorchOn();
+        fake.failTorch = true;
+
+        controller.toggleCamera();
+        await tester.pump();
+
+        expect(tester.takeException(), isStateError);
+        // The switch goes on: closing the camera releases the torch anyway.
+        expect(fake.calls.last, 'switch');
+        expect(fake.value.facing, zxing.CameraFacing.front);
+
+        await controller.stop();
+        await tester.pump();
+      },
+    );
+
+    testWidgets('a camera that fails to open while the app is in the '
+        'background opens again when it returns', (WidgetTester tester) async {
+      await mountCameraView(tester, controller);
+      await controller.start();
+      await tester.pump();
+      fake.unopenable = zxing.CameraFacing.front;
+
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+      controller.toggleCamera();
+      await tester.pump();
+
+      expect(tester.takeException(), isA<zxing.CameraInUseException>());
+      expect(fake.calls, <String>['start', 'switch', 'switch']);
+      expect(fake.value.status, zxing.ScannerStatus.error);
+      expect(fake.value.facing, zxing.CameraFacing.back);
+
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump();
+      expect(fake.calls, <String>['start', 'switch', 'switch', 'start']);
+      expect(fake.value.status, zxing.ScannerStatus.running);
+      expect(fake.value.facing, zxing.CameraFacing.back);
+
+      // Not started a second time.
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump();
+      expect(fake.calls, hasLength(4));
+
+      await controller.stop();
+      await tester.pump();
+    });
+
+    testWidgets('a stop clears the restart waiting for the app to return', (
+      WidgetTester tester,
+    ) async {
+      await mountCameraView(tester, controller);
+      await controller.start();
+      await tester.pump();
+      fake.unopenable = zxing.CameraFacing.front;
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+      controller.toggleCamera();
+      await tester.pump();
+      expect(tester.takeException(), isA<zxing.CameraInUseException>());
+
+      await controller.stop();
+      await tester.pump();
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump();
+
+      expect(fake.calls, <String>['start', 'switch', 'switch', 'stop']);
+      expect(fake.value.status, zxing.ScannerStatus.idle);
+    });
+
+    testWidgets('removing the view clears the restart waiting for the app', (
+      WidgetTester tester,
+    ) async {
+      await mountCameraView(tester, controller);
+      await controller.start();
+      await tester.pump();
+      fake.unopenable = zxing.CameraFacing.front;
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+      controller.toggleCamera();
+      await tester.pump();
+      expect(tester.takeException(), isA<zxing.CameraInUseException>());
+
+      await tester.pumpWidget(const SizedBox());
+      // No frame is scheduled while the app is hidden: force the one that
+      // removes the view, so that it is gone before the app returns.
+      tester.binding.scheduleForcedFrame();
+      await tester.pump();
+      expect(fake.disposeCount, 1);
+
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pump();
+
+      expect(fake.calls, <String>['start', 'switch', 'switch']);
+      expect(fake.disposeCount, 1);
     });
 
     testWidgets('restart after stopping reuses the same scanner', (
@@ -663,10 +887,10 @@ void main() {
       fake.torchGate!.complete();
       await tester.pump();
 
-      expect(
-        fake.calls.sublist(fake.calls.length - 2),
-        <String>['torch:false', 'switch'],
-      );
+      expect(fake.calls.sublist(fake.calls.length - 2), <String>[
+        'torch:false',
+        'switch',
+      ]);
       expect(fake.value.torch, zxing.TorchState.off);
       expect(fake.value.facing, zxing.CameraFacing.front);
     });
@@ -813,79 +1037,71 @@ void main() {
       await tearDownScanner(tester);
     });
 
-    testWidgets(
-      'a camera that fails to open gives way to the one in use',
-      (WidgetTester tester) async {
-        reportVisibilityAtOnce();
+    testWidgets('a camera that fails to open gives way to the one in use', (
+      WidgetTester tester,
+    ) async {
+      reportVisibilityAtOnce();
 
-        final FakeScanner fake = FakeScanner()
-          ..unopenable = zxing.CameraFacing.front;
+      final FakeScanner fake = FakeScanner()
+        ..unopenable = zxing.CameraFacing.front;
 
-        await pumpScanner(
-          tester,
-          hasMoreThanOneCamera: true,
-          scanner: ScannerZXing(createScanner: (_) => fake),
-        );
-        await showScanner(tester);
+      await pumpScanner(
+        tester,
+        hasMoreThanOneCamera: true,
+        scanner: ScannerZXing(createScanner: (_) => fake),
+      );
+      await showScanner(tester);
 
-        expect(fake.value.status, zxing.ScannerStatus.running);
+      expect(fake.value.status, zxing.ScannerStatus.running);
 
-        await tester.tap(find.byTooltip('Toggle camera'));
-        await tester.pump();
+      await tester.tap(find.byTooltip('Toggle camera'));
+      await tester.pump();
 
-        expect(
-          tester.takeException(),
-          isA<zxing.CameraInUseException>(),
-        );
-        expect(
-          fake.calls,
-          <String>['start', 'switch', 'switch', 'start'],
-        );
-        expect(fake.value.status, zxing.ScannerStatus.running);
-        expect(fake.value.facing, zxing.CameraFacing.back);
-        expect(find.byIcon(Icons.camera_rear), findsOneWidget);
-        expect(find.byIcon(Icons.camera_front), findsNothing);
+      expect(tester.takeException(), isA<zxing.CameraInUseException>());
+      expect(fake.calls, <String>['start', 'switch', 'switch', 'start']);
+      expect(fake.value.status, zxing.ScannerStatus.running);
+      expect(fake.value.facing, zxing.CameraFacing.back);
+      expect(find.byIcon(Icons.camera_rear), findsOneWidget);
+      expect(find.byIcon(Icons.camera_front), findsNothing);
 
-        // Make the front camera available and try again.
-        fake.unopenable = null;
+      // Make the front camera available and try again.
+      fake.unopenable = null;
 
-        await tester.tap(find.byTooltip('Toggle camera'));
-        await tester.pump();
+      await tester.tap(find.byTooltip('Toggle camera'));
+      await tester.pump();
 
-        expect(fake.value.status, zxing.ScannerStatus.running);
-        expect(fake.value.facing, zxing.CameraFacing.front);
-        expect(find.byIcon(Icons.camera_front), findsOneWidget);
+      expect(fake.value.status, zxing.ScannerStatus.running);
+      expect(fake.value.facing, zxing.CameraFacing.front);
+      expect(find.byIcon(Icons.camera_front), findsOneWidget);
 
-        await tearDownScanner(tester);
-      },
-    );
+      await tearDownScanner(tester);
+    });
 
-    testWidgets(
-      'a torch that fails calls onCameraFlashError',
-      (WidgetTester tester) async {
-        reportVisibilityAtOnce();
-        int errors = 0;
+    testWidgets('a torch that fails calls onCameraFlashError', (
+      WidgetTester tester,
+    ) async {
+      reportVisibilityAtOnce();
+      int errors = 0;
 
-        final FakeScanner fake = FakeScanner()..failTorch = true;
+      final FakeScanner fake = FakeScanner()..failTorch = true;
 
-        await pumpScanner(
-          tester,
-          hasMoreThanOneCamera: false,
-          onCameraFlashError: (_) => errors++,
-          scanner: ScannerZXing(createScanner: (_) => fake),
-        );
-        await showScanner(tester);
+      await pumpScanner(
+        tester,
+        hasMoreThanOneCamera: false,
+        onCameraFlashError: (_) => errors++,
+        scanner: ScannerZXing(createScanner: (_) => fake),
+      );
+      await showScanner(tester);
 
-        await tester.tap(find.byIcon(Icons.flash_off));
-        await tester.pump();
+      await tester.tap(find.byIcon(Icons.flash_off));
+      await tester.pump();
 
-        expect(errors, 1);
-        expect(fake.calls, <String>['start', 'torch:true']);
-        expect(find.byIcon(Icons.flash_off), findsNothing);
+      expect(errors, 1);
+      expect(fake.calls, <String>['start', 'torch:true']);
+      expect(find.byIcon(Icons.flash_off), findsNothing);
 
-        await tearDownScanner(tester);
-      },
-    );
+      await tearDownScanner(tester);
+    });
 
     testWidgets('taps while a switch is running are not dropped', (
       WidgetTester tester,
@@ -927,6 +1143,96 @@ void main() {
       await tearDownScanner(tester);
 
       expect(fake.disposeCount, 1);
+    });
+  });
+
+  group('preview of a frame that does not fit the view', () {
+    late FakeScanner fake;
+    late CustomScannerController controller;
+
+    setUp(() {
+      controller = ScannerZXing(
+        createScanner: (zxing.CameraFacing facing) =>
+            fake = FakeScanner(facing: facing),
+      ).getController();
+    });
+
+    Future<void> mountView(WidgetTester tester, {Size? preview}) async {
+      tester.view.physicalSize = const Size(400, 800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+      await mountCameraView(tester, controller);
+      await controller.start();
+      await tester.pump();
+      if (preview != null) {
+        fake.value = fake.value.copyWith(previewSize: preview);
+        await tester.pump();
+      }
+    }
+
+    Finder scanner() => find.byType(zxing.BarcodeScanner);
+
+    testWidgets('shows the whole frame, cut off only by the view', (
+      WidgetTester tester,
+    ) async {
+      // A 3:4 frame in a 1:2 view: BoxFit.cover alone would decode only the
+      // 400 middle pixels of the 600 wide picture, 100 on each side are lost.
+      await mountView(tester, preview: const Size(1080, 1440));
+
+      final Rect rect = tester.getRect(scanner());
+      expect(rect.width, closeTo(600, 0.01));
+      expect(rect.height, closeTo(800, 0.01));
+      expect(rect.width / rect.height, closeTo(1080 / 1440, 0.0001));
+      // The part cover cuts off lies outside the view: it is not drawn...
+      expect(rect.left, closeTo(-100, 0.01));
+      expect(rect.right, closeTo(500, 0.01));
+      expect(
+        tester.getSize(
+          find.ancestor(of: scanner(), matching: find.byType(ClipRect)).first,
+        ),
+        const Size(400, 800),
+      );
+      // ...but the scanner's view of the frame is whole: nothing is cropped.
+      expect(tester.widget<zxing.BarcodeScanner>(scanner()).fit, BoxFit.cover);
+      // The window of the app's scanner (the fake has its own) is all of
+      // that box.
+      final zxing.ScannerController real = const ScannerZXing().createScanner(
+        zxing.CameraFacing.back,
+      );
+      addTearDown(real.dispose);
+      expect(real.scanWindow.resolve(rect.size), Offset.zero & rect.size);
+    });
+
+    testWidgets('follows a frame that turns', (WidgetTester tester) async {
+      await mountView(tester, preview: const Size(1080, 1440));
+
+      fake.value = fake.value.copyWith(previewSize: const Size(1440, 1080));
+      await tester.pump();
+
+      final Rect rect = tester.getRect(scanner());
+      expect(rect.height, closeTo(800, 0.01));
+      expect(rect.width, closeTo(800 * 1440 / 1080, 0.01));
+      expect(rect.width / rect.height, closeTo(1440 / 1080, 0.0001));
+    });
+
+    testWidgets('keeps the view when the shapes match', (
+      WidgetTester tester,
+    ) async {
+      await mountView(tester, preview: const Size(600, 1200));
+
+      final Rect rect = tester.getRect(scanner());
+      expect(rect.left, closeTo(0, 0.01));
+      expect(rect.top, closeTo(0, 0.01));
+      expect(rect.width, closeTo(400, 0.01));
+      expect(rect.height, closeTo(800, 0.01));
+    });
+
+    testWidgets('keeps the view while the preview size is unknown', (
+      WidgetTester tester,
+    ) async {
+      await mountView(tester);
+
+      expect(tester.getRect(scanner()), const Rect.fromLTWH(0, 0, 400, 800));
     });
   });
 }

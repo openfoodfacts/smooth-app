@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 
 import 'package:camera/camera.dart'
     show CameraDescription, CameraLensDirection, availableCameras;
@@ -24,6 +25,14 @@ const Set<zxing.BarcodeFormat> _formats = <zxing.BarcodeFormat>{
 /// Minimum delay between two scans forwarded to the app.
 const Duration _scanDelay = Duration(milliseconds: 250);
 
+/// Elapsed time of a monotonic clock, unlike [DateTime.now] not moved by a
+/// change of the wall clock. Only tests replace the default.
+typedef ZXingElapsed = Duration Function();
+
+final Stopwatch _monotonicClock = Stopwatch()..start();
+
+Duration _monotonicElapsed() => _monotonicClock.elapsed;
+
 /// Creates the camera scanner of a camera view, opening [facing]. Only tests
 /// replace the default.
 typedef ZXingScannerFactory = zxing.ScannerController Function(
@@ -34,7 +43,9 @@ zxing.ScannerController _newScanner(zxing.CameraFacing facing) =>
     zxing.ScannerController(
       formats: _formats,
       detection: zxing.DetectionMode.continuous,
-      // Previously `cropPercent: 0`: the whole frame is decoded.
+      // Previously `cropPercent: 0`: the whole frame is decoded. The camera
+      // view gives the preview the frame's shape (see [_frameFill]), as
+      // this window is only the visible part of it.
       scanWindow: const zxing.ScanWindow.full(),
       facing: facing,
       // The camera view starts and stops it (see [_ZXingCameraViewState]).
@@ -55,15 +66,20 @@ void _reportError(Object error, StackTrace stackTrace, String action) =>
 
 /// Scanner implementation using ZXing
 class ScannerZXing extends Scanner {
-  const ScannerZXing({this.createScanner = _newScanner});
+  const ScannerZXing({
+    this.createScanner = _newScanner,
+    this.elapsed = _monotonicElapsed,
+  });
 
   final ZXingScannerFactory createScanner;
+  final ZXingElapsed elapsed;
 
   @override
   String getType() => 'ZXing';
 
   @override
-  CustomScannerController getController() => _ZXingController(createScanner);
+  CustomScannerController getController() =>
+      _ZXingController(createScanner, elapsed);
 
   @override
   Future<bool> hasCamera({required bool front}) async {
@@ -97,6 +113,7 @@ class ScannerZXing extends Scanner {
   }) {
     return _SmoothBarcodeScannerZXing(
       createScanner: createScanner,
+      elapsed: elapsed,
       onScan: onScan,
       hapticFeedback: hapticFeedback,
       onCameraFlashError: onCameraFlashError,
@@ -113,11 +130,7 @@ class ScannerZXing extends Scanner {
 
 /// What the UI shows of the camera: a change of it notifies
 /// [_ZXingController.hasTorchState].
-typedef _Shown = ({
-  bool hasTorch,
-  bool isTorchOn,
-  zxing.CameraFacing facing,
-});
+typedef _Shown = ({bool hasTorch, bool isTorchOn, zxing.CameraFacing facing});
 
 /// The controller the app (the homepage, the scanner widget) talks to.
 ///
@@ -130,9 +143,10 @@ typedef _Shown = ({
 /// [zxing.ScannerController]. What the UI shows (camera, torch) is read from
 /// that scanner, so it cannot disagree with the camera.
 class _ZXingController implements CustomScannerController {
-  _ZXingController(this._createScanner);
+  _ZXingController(this._createScanner, this._elapsed);
 
   final ZXingScannerFactory _createScanner;
+  final ZXingElapsed _elapsed;
   final _Changes _changes = _Changes();
 
   _ZXingCameraViewState? _view;
@@ -243,11 +257,8 @@ class _ZXingController implements CustomScannerController {
 
   void _onScannerChanged() => _publish();
 
-  _Shown get _shown => (
-    hasTorch: hasTorch,
-    isTorchOn: isTorchOn,
-    facing: facing,
-  );
+  _Shown get _shown =>
+      (hasTorch: hasTorch, isTorchOn: isTorchOn, facing: facing);
 
   void _publish({bool force = false}) {
     final _Shown shown = _shown;
@@ -271,11 +282,7 @@ class _ZXingController implements CustomScannerController {
 
   @override
   Widget buildCameraView({required void Function(String barcode) onScan}) =>
-      _ZXingCameraView(
-        key: ObjectKey(this),
-        controller: this,
-        onScan: onScan,
-      );
+      _ZXingCameraView(key: ObjectKey(this), controller: this, onScan: onScan);
 }
 
 /// The camera preview. It owns the [zxing.ScannerController] and disposes it,
@@ -294,16 +301,31 @@ class _ZXingCameraView extends StatefulWidget {
   State<_ZXingCameraView> createState() => _ZXingCameraViewState();
 }
 
-class _ZXingCameraViewState extends State<_ZXingCameraView> {
+class _ZXingCameraViewState extends State<_ZXingCameraView>
+    with WidgetsBindingObserver {
   late final zxing.ScannerController _scanner;
 
   /// Whether the scanner was last asked to run.
   bool _applied = false;
   bool _applyScheduled = false;
 
+  /// Bumped by every start and stop request: a stop that waited for the
+  /// torch gives way to a later request.
+  int _lifecycleRequest = 0;
+
+  /// Whether the torch was asked to be on since it was last asked to be off.
+  bool _torchRequested = false;
+
+  /// Counts torch requests: only the last one reports a failure, as the
+  /// torch state it checks is the outcome of the last request.
+  int _torchRequests = 0;
+
+  /// The camera that was in use must open again once the app returns.
+  bool _restartPending = false;
+
   int _pendingSwitches = 0;
   bool _switching = false;
-  DateTime? _lastScan;
+  Duration? _lastScan;
 
   @override
   void initState() {
@@ -313,11 +335,13 @@ class _ZXingCameraViewState extends State<_ZXingCameraView> {
     _scanner.addListener(_onScannerChanged);
     controller._changes.addListener(_scheduleApply);
     controller._attach(this);
+    WidgetsBinding.instance.addObserver(this);
     _scheduleApply();
   }
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     final _ZXingController controller = widget.controller;
     controller._changes.removeListener(_scheduleApply);
     controller._detach(this);
@@ -329,6 +353,26 @@ class _ZXingCameraViewState extends State<_ZXingCameraView> {
   }
 
   void _onScannerChanged() => widget.controller._onScannerChanged();
+
+  bool get _inBackground {
+    final AppLifecycleState? app = WidgetsBinding.instance.lifecycleState;
+    return app == AppLifecycleState.hidden || app == AppLifecycleState.paused;
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (!_restartPending ||
+        !mounted ||
+        (state != AppLifecycleState.resumed &&
+            state != AppLifecycleState.inactive)) {
+      return;
+    }
+    _restartPending = false;
+    if (widget.controller._started) {
+      // Ignored by the scanner if it already starts or runs.
+      unawaited(_observe(_scanner.start(), 'starting the camera'));
+    }
+  }
 
   /// Applies [_ZXingController.isStarted] to the scanner once per turn of the
   /// event loop: a `stop(); start();` in one turn asks the camera for
@@ -354,11 +398,42 @@ class _ZXingCameraViewState extends State<_ZXingCameraView> {
       return;
     }
     _applied = wanted;
-    unawaited(
-      wanted
-          ? _observe(_scanner.start(), 'starting the camera')
-          : _observe(_scanner.stop(), 'stopping the camera'),
-    );
+    final int request = ++_lifecycleRequest;
+    if (wanted) {
+      unawaited(_observe(_scanner.start(), 'starting the camera'));
+    } else {
+      _restartPending = false;
+      unawaited(_observe(_stopCamera(request), 'stopping the camera'));
+    }
+  }
+
+  /// The scanner keeps the torch choice across a stop: turned off first, the
+  /// next start does not light it again.
+  Future<void> _stopCamera(int request) async {
+    if (_torchNeedsOff) {
+      await _turnTorchOff('turning the torch off');
+    }
+    // Disposed, or started or stopped again meanwhile.
+    if (!mounted || request != _lifecycleRequest) {
+      return;
+    }
+    await _scanner.stop();
+  }
+
+  /// Whether the torch is, or is about to be, lit. Checked before awaiting
+  /// [_turnTorchOff], which would otherwise delay what follows by a turn.
+  bool get _torchNeedsOff {
+    final zxing.TorchState torch = _scanner.value.torch;
+    return torch != zxing.TorchState.unavailable &&
+        (torch == zxing.TorchState.on || _torchRequested);
+  }
+
+  Future<void> _turnTorchOff(String action) async {
+    try {
+      await setTorch(false);
+    } catch (error, stackTrace) {
+      _reportError(error, stackTrace, action);
+    }
   }
 
   Future<void> _observe(Future<void> operation, String action) async {
@@ -386,8 +461,8 @@ class _ZXingCameraViewState extends State<_ZXingCameraView> {
         _pendingSwitches--;
 
         try {
-          if (_scanner.value.torch == zxing.TorchState.on) {
-            await _scanner.setTorch(false);
+          if (_torchNeedsOff) {
+            await _turnTorchOff('turning the torch off before switching');
             if (!mounted) {
               return;
             }
@@ -428,35 +503,38 @@ class _ZXingCameraViewState extends State<_ZXingCameraView> {
     final Object? error = _scanner.value.error;
 
     if (error != null) {
-      _reportError(
-        error,
-        StackTrace.current,
-        'switching the camera',
-      );
+      _reportError(error, StackTrace.current, 'switching the camera');
     }
 
     // The scanner has closed after the failed camera switch.
     // Switching now only changes the selected facing.
     await _scanner.switchCamera(previous);
 
-    final AppLifecycleState? app = WidgetsBinding.instance.lifecycleState;
-
-    if (mounted &&
-        widget.controller._started &&
-        app != AppLifecycleState.hidden &&
-        app != AppLifecycleState.paused) {
-      await _scanner.start();
+    if (!mounted || !widget.controller._started) {
+      return;
     }
+    if (_inBackground) {
+      // Opened by [didChangeAppLifecycleState] when the app returns.
+      _restartPending = true;
+      return;
+    }
+    await _scanner.start();
   }
 
   Future<void> setTorch(bool on) async {
     if (!mounted) {
       return;
     }
+    _torchRequested = on;
+    final int request = ++_torchRequests;
     final zxing.CameraFacing facing = _scanner.value.facing;
     await _scanner.setTorch(on);
+    if (_scanner.value.torch == zxing.TorchState.unavailable) {
+      _torchRequested = false;
+    }
     // The scanner does not throw when the torch fails: it reports no torch.
-    if (mounted &&
+    if (request == _torchRequests &&
+        mounted &&
         _scanner.value.status == zxing.ScannerStatus.running &&
         _scanner.value.facing == facing &&
         _scanner.value.torch == zxing.TorchState.unavailable) {
@@ -469,13 +547,38 @@ class _ZXingCameraViewState extends State<_ZXingCameraView> {
     if (text.isEmpty) {
       return;
     }
-    final DateTime now = DateTime.now();
-    final DateTime? last = _lastScan;
-    if (last != null && now.difference(last) < _scanDelay) {
+    final Duration now = widget.controller._elapsed();
+    final Duration? last = _lastScan;
+    if (last != null && now - last < _scanDelay) {
       return;
     }
     _lastScan = now;
     widget.onScan(text);
+  }
+
+  /// The frame's shape, as small as it can be while covering [view]: with
+  /// [BoxFit.cover] it shows the whole camera frame.
+  ///
+  /// [zxing.ScanWindow.full] is the whole *visible* preview, so the scanner
+  /// decodes only what [BoxFit.cover] leaves visible. Given this size and
+  /// clipped to [view], the picture looks the same, and all of it is decoded.
+  Size? _frameFill(Size view, zxing.ScannerState state) {
+    final Size? preview = state.previewSize;
+    final bool open =
+        state.status == zxing.ScannerStatus.running ||
+        state.status == zxing.ScannerStatus.paused;
+    if (!open ||
+        preview == null ||
+        preview.isEmpty ||
+        !view.isFinite ||
+        view.isEmpty) {
+      return null;
+    }
+    final double scale = math.max(
+      view.width / preview.width,
+      view.height / preview.height,
+    );
+    return Size(preview.width * scale, preview.height * scale);
   }
 
   @override
@@ -485,14 +588,32 @@ class _ZXingCameraViewState extends State<_ZXingCameraView> {
       if (!widget.controller._started) {
         return SCANNER_EMPTY_WIDGET;
       }
-      return zxing.BarcodeScanner(
-        key: ObjectKey(_scanner),
-        controller: _scanner,
-        onDetect: _onDetect,
-        overlayBuilder: (BuildContext _, zxing.ScannerLayout _) =>
-            const SizedBox.shrink(),
-        placeholderBuilder: (BuildContext _) => SCANNER_EMPTY_WIDGET,
-        pinchToZoom: false,
+      return LayoutBuilder(
+        builder: (BuildContext context, BoxConstraints constraints) =>
+            ValueListenableBuilder<zxing.ScannerState>(
+              valueListenable: _scanner,
+              builder: (BuildContext context, zxing.ScannerState state, _) {
+                final Size? fill = _frameFill(constraints.biggest, state);
+                return ClipRect(
+                  child: OverflowBox(
+                    minWidth: fill?.width,
+                    maxWidth: fill?.width,
+                    minHeight: fill?.height,
+                    maxHeight: fill?.height,
+                    child: zxing.BarcodeScanner(
+                      key: ObjectKey(_scanner),
+                      controller: _scanner,
+                      onDetect: _onDetect,
+                      overlayBuilder: (BuildContext _, zxing.ScannerLayout _) =>
+                          const SizedBox.shrink(),
+                      placeholderBuilder: (BuildContext _) =>
+                          SCANNER_EMPTY_WIDGET,
+                      pinchToZoom: false,
+                    ),
+                  ),
+                );
+              },
+            ),
       );
     },
   );
@@ -502,6 +623,7 @@ class _ZXingCameraViewState extends State<_ZXingCameraView> {
 class _SmoothBarcodeScannerZXing extends StatefulWidget {
   const _SmoothBarcodeScannerZXing({
     required this.createScanner,
+    required this.elapsed,
     required this.onScan,
     required this.hapticFeedback,
     required this.onCameraFlashError,
@@ -515,6 +637,7 @@ class _SmoothBarcodeScannerZXing extends StatefulWidget {
   });
 
   final ZXingScannerFactory createScanner;
+  final ZXingElapsed elapsed;
   final Future<bool> Function(String) onScan;
   final Future<void> Function() hapticFeedback;
   final Function(BuildContext)? onCameraFlashError;
@@ -536,6 +659,7 @@ class _SmoothBarcodeScannerZXingState
     extends State<_SmoothBarcodeScannerZXing> {
   late final _ZXingController _controller = _ZXingController(
     widget.createScanner,
+    widget.elapsed,
   );
 
   @override
