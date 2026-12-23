@@ -64,10 +64,10 @@
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">ProductDialogHelper({
-  required this.barcode,
+  required String barcode,
   required this.context,
   required this.localDatabase,
-});</code></pre>
+}) : barcode = normalizeScannedBarcode(barcode);</code></pre>
 </section>
 
 

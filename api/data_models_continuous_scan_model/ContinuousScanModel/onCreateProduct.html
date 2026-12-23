@@ -69,7 +69,11 @@
   if (barcode == null) {
     return false;
   }
-  return _addBarcode(barcode);
+  final String normalized = normalizeScannedBarcode(barcode);
+  if (normalized.length &lt; 4) {
+    return false;
+  }
+  return _addBarcode(normalized);
 }</code></pre>
 </section>
 

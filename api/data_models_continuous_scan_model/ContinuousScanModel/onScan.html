@@ -74,20 +74,20 @@ Will return <code>true</code> if this barcode is successfully added</p>
     return false;
   }
 
-  code = _fixBarcodeIfNecessary(code);
-  if (code.length &lt; 4) {
+  final String barcode = normalizeScannedBarcode(code);
+  if (barcode.length &lt; 4) {
     return false;
   }
 
-  if (_latestScannedBarcode == code || _barcodes.contains(code)) {
-    lastConsultedBarcode = code;
+  if (_latestScannedBarcode == barcode || _barcodes.contains(barcode)) {
+    lastConsultedBarcode = barcode;
     return false;
   }
 
-  AnalyticsHelper.trackEvent(AnalyticsEvent.scanAction, barcode: code);
+  AnalyticsHelper.trackEvent(AnalyticsEvent.scanAction, barcode: barcode);
 
-  _latestScannedBarcode = code;
-  return _addBarcode(code);
+  _latestScannedBarcode = barcode;
+  return _addBarcode(barcode);
 }</code></pre>
 </section>
 
