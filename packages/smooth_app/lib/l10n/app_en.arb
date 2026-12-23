@@ -3794,6 +3794,74 @@
   "@owner_field_image": {
     "description": "An image is directly provided by the producer. It may be locked and not be editable."
   },
+  "product_report_photo": "Report this photo",
+  "@product_report_photo": {
+    "description": "Menu item to report a photo of a product to the moderators"
+  },
+  "report_product_photo_title": "Report a photo",
+  "@report_product_photo_title": {
+    "description": "Title of the page to report a photo to the moderators"
+  },
+  "report_product_header_title": "Reported photo",
+  "@report_product_header_title": {
+    "description": "Title of the section displaying the reported photo"
+  },
+  "report_product_reason_title": "Select a reason",
+  "@report_product_reason_title": {
+    "description": "Title of the section listing the reasons to report a photo"
+  },
+  "report_product_reasons_photo_dont_match_product": "The photo doesn't match the product",
+  "@report_product_reasons_photo_dont_match_product": {
+    "description": "Reason to report a photo: the photo doesn't match the product"
+  },
+  "report_product_reasons_photo_inappropriate": "The photo is inappropriate",
+  "@report_product_reasons_photo_inappropriate": {
+    "description": "Reason to report a photo: the photo is inappropriate"
+  },
+  "report_product_reasons_photo_other": "Another reason",
+  "@report_product_reasons_photo_other": {
+    "description": "Reason to report a photo: another reason"
+  },
+  "report_product_comment_title": "Comment (optional)",
+  "@report_product_comment_title": {
+    "description": "Title of the comment section when reporting a photo"
+  },
+  "report_product_comment_hint": "Explain your report as precisely as possible",
+  "@report_product_comment_hint": {
+    "description": "Hint of the comment field when reporting a photo"
+  },
+  "report_product_send": "Send the report",
+  "@report_product_send": {
+    "description": "Button to send the report of a photo to the moderators"
+  },
+  "report_product_sending": "Sending your report…",
+  "@report_product_sending": {
+    "description": "Message displayed while the report is being sent"
+  },
+  "report_product_success_title": "Report sent",
+  "@report_product_success_title": {
+    "description": "Title of the message displayed when the report has been sent"
+  },
+  "report_product_success_thanks": "Thank you for your report!",
+  "@report_product_success_thanks": {
+    "description": "Short message to thank the user for the report"
+  },
+  "report_product_success_secondary": "Our moderators will review it soon.",
+  "@report_product_success_secondary": {
+    "description": "Second sentence of the message displayed when the report has been sent"
+  },
+  "report_product_error_already_reported": "You have already reported this photo for this reason.",
+  "@report_product_error_already_reported": {
+    "description": "Error message when the user has already sent the same report"
+  },
+  "report_product_error_not_logged_in": "Your session has expired. Please sign in again to send your report.",
+  "@report_product_error_not_logged_in": {
+    "description": "Error message when the server refuses the credentials of the user"
+  },
+  "report_product_error": "Your report couldn't be sent. Please try again later.",
+  "@report_product_error": {
+    "description": "Generic error message when the report could not be sent"
+  },
   "edit_packagings_title": "Packaging components",
   "@edit_packagings_title": {
     "description": "Title of the structured packagings page"
