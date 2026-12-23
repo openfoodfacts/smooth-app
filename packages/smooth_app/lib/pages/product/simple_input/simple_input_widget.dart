@@ -125,6 +125,8 @@ class _SimpleInputWidgetState extends State<SimpleInputWidget>
                                     ),
                                     productType: widget.product.productType,
                                     borderRadius: CIRCULAR_BORDER_RADIUS,
+                                    getExcludedSuggestions: () =>
+                                        widget.helper.terms,
                                   ),
                                 ),
                                 Tooltip(

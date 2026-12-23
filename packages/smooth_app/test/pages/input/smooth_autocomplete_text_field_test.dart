@@ -16,15 +16,33 @@ import '../../tests_utils/mocks.dart';
 
 class _FakeAutocompleter implements Autocompleter {
   @override
-  Future<List<String>> getSuggestions(String input) async =>
-      List<String>.generate(15, (int i) => '$input $i');
+  Future<List<String>> getSuggestions(String input) async {
+    await Future<void>.delayed(delay);
+    return List<String>.generate(15, (int i) => '$input $i');
+  }
+
+  /// Like a real server, never as fast as a frame.
+  static const Duration delay = Duration(milliseconds: 100);
 }
 
 void main() {
   const Key barKey = Key('bar');
 
-  /// Returns the options box, for a field [top] pixels down the list.
-  Future<Rect> showOptions(WidgetTester tester, double top) async {
+  /// Types [text] and waits for the suggestions.
+  Future<void> type(WidgetTester tester, String text) async {
+    await tester.enterText(find.byType(TextField), text);
+    // Small steps, to get frames between the debounce, loading and results.
+    for (int i = 0; i < 30; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+  }
+
+  /// Shows a field [top] pixels down the list, and searches for "choc".
+  Future<void> search(
+    WidgetTester tester, {
+    double top = 0.0,
+    Iterable<String> Function()? getExcludedSuggestions,
+  }) async {
     SharedPreferences.setMockInitialValues(mockSharedPreferences());
     final UserPreferences prefs = await UserPreferences.getUserPreferences();
     final ThemeProvider themeProvider = ThemeProvider(prefs);
@@ -56,6 +74,7 @@ void main() {
                         hintText: 'category',
                         constraints: constraints,
                         manager: AutocompleteManager(_FakeAutocompleter()),
+                        getExcludedSuggestions: getExcludedSuggestions,
                       ),
                 ),
               ],
@@ -66,9 +85,12 @@ void main() {
       ),
     );
 
-    await tester.enterText(find.byType(TextField), 'choc');
-    await tester.pump(const Duration(seconds: 1));
-    await tester.pump();
+    await type(tester, 'choc');
+  }
+
+  /// Returns the options box, for a field [top] pixels down the list.
+  Future<Rect> showOptions(WidgetTester tester, double top) async {
+    await search(tester, top: top);
 
     final Finder options = find
         .descendant(
@@ -95,5 +117,52 @@ void main() {
   ) async {
     final Rect options = await showOptions(tester, 440.0);
     expect(options.height, greaterThanOrEqualTo(MINIMUM_TOUCH_SIZE * 2));
+  });
+
+  /// Returns the suggestions given to the options box.
+  List<String> suggestions(WidgetTester tester) => tester
+      .widget<AutocompleteOptions<String>>(
+        find.byType(AutocompleteOptions<String>),
+      )
+      .options
+      .toList();
+
+  testWidgets('items already selected are not suggested', (
+    WidgetTester tester,
+  ) async {
+    await search(
+      tester,
+      getExcludedSuggestions: () => <String>['choc 0', ' CHOC 2 '],
+    );
+    expect(suggestions(tester), hasLength(13));
+    expect(suggestions(tester), isNot(contains('choc 0')));
+    expect(suggestions(tester), contains('choc 1'));
+    expect(suggestions(tester), isNot(contains('choc 2')));
+  });
+
+  testWidgets('an item is suggested again once removed from the selection', (
+    WidgetTester tester,
+  ) async {
+    final List<String> selected = <String>['choc 0'];
+    await search(tester, getExcludedSuggestions: () => selected);
+    expect(suggestions(tester), isNot(contains('choc 0')));
+
+    selected.clear();
+    for (final String text in <String>['cho', 'choc']) {
+      await type(tester, text);
+    }
+    expect(suggestions(tester), contains('choc 0'));
+  });
+
+  testWidgets('no options and no spinner if everything is already selected', (
+    WidgetTester tester,
+  ) async {
+    await search(
+      tester,
+      getExcludedSuggestions: () =>
+          List<String>.generate(15, (int i) => 'choc $i'),
+    );
+    expect(find.byType(AutocompleteOptions<String>), findsNothing);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
   });
 }

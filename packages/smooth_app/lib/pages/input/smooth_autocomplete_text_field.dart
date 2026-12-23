@@ -30,6 +30,7 @@ class SmoothAutocompleteTextField extends StatefulWidget {
     this.textCapitalization,
     this.onSelected,
     this.enabled,
+    this.getExcludedSuggestions,
   });
 
   final FocusNode focusNode;
@@ -51,6 +52,11 @@ class SmoothAutocompleteTextField extends StatefulWidget {
 
   /// Additional specific action when a suggested item is selected.
   final Function(String)? onSelected;
+
+  /// Returns the items that should not be suggested, e.g. already selected.
+  ///
+  /// Called for each search, as the user may add or remove items meanwhile.
+  final Iterable<String> Function()? getExcludedSuggestions;
 
   @override
   State<SmoothAutocompleteTextField> createState() =>
@@ -236,7 +242,7 @@ class _SmoothAutocompleteTextFieldState
     final DateTime start = DateTime.now();
 
     if (_suggestions[search] != null) {
-      return _suggestions[search]!;
+      return _withoutExcluded(_suggestions[search]!);
     } else if (widget.manager == null ||
         search.length < widget.minLengthForSuggestions) {
       _suggestions[search] = _SearchResults.empty();
@@ -251,7 +257,13 @@ class _SmoothAutocompleteTextFieldState
       );
     } catch (_) {}
 
-    if (_suggestions[search]?.isEmpty ?? true && search == _searchInput) {
+    final _SearchResults results = _withoutExcluded(
+      _suggestions[search] ?? _SearchResults.empty(),
+    );
+
+    if (_suggestions[search] == null
+        ? search == _searchInput
+        : results.isEmpty) {
       _setLoading(false);
     }
 
@@ -260,17 +272,45 @@ class _SmoothAutocompleteTextFieldState
       // Ignore this request, it's too long and this is not even the current search
       return _SearchResults.empty();
     } else {
-      return _suggestions[search] ?? _SearchResults.empty();
+      return results;
     }
   }
+
+  /// Removes the items that should not be suggested, ignoring the case.
+  ///
+  /// The cached [results] are left untouched: an item that is excluded now may
+  /// be suggested again later, if the user removes it from the selection.
+  _SearchResults _withoutExcluded(_SearchResults results) {
+    final Set<String>? excluded = widget.getExcludedSuggestions
+        ?.call()
+        .map(_normalize)
+        .toSet();
+    if (excluded == null || excluded.isEmpty) {
+      return results;
+    }
+    return _SearchResults.filtered(
+      results,
+      (String suggestion) => !excluded.contains(_normalize(suggestion)),
+    );
+  }
+
+  static String _normalize(String value) => value.trim().toLowerCase();
 }
 
 @immutable
 class _SearchResults extends DelegatingList<String> {
-  _SearchResults(List<String>? results) : super(results ?? <String>[]);
+  _SearchResults(List<String>? results)
+    : _uniqueId = DateTime.now().millisecondsSinceEpoch,
+      super(results ?? <String>[]);
 
-  _SearchResults.empty() : super(<String>[]);
-  final int _uniqueId = DateTime.now().millisecondsSinceEpoch;
+  _SearchResults.empty() : this(null);
+
+  /// Keeps the id of [source], as it's still the result of the same search.
+  _SearchResults.filtered(_SearchResults source, bool Function(String) test)
+    : _uniqueId = source._uniqueId,
+      super(source.where(test).toList());
+
+  final int _uniqueId;
 
   @override
   bool operator ==(Object other) =>
