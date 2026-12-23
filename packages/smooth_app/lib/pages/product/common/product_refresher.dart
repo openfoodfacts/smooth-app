@@ -13,6 +13,7 @@ import 'package:smooth_app/database/dao_folksonomy.dart';
 import 'package:smooth_app/database/dao_product.dart';
 import 'package:smooth_app/database/local_database.dart';
 import 'package:smooth_app/generic_lib/dialogs/smooth_alert_dialog.dart';
+import 'package:smooth_app/generic_lib/duration_constants.dart';
 import 'package:smooth_app/generic_lib/loading_dialog.dart';
 import 'package:smooth_app/generic_lib/widgets/smooth_snackbar.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
@@ -211,23 +212,39 @@ class ProductRefresher {
         return FetchedProduct.found(result.product!);
       }
       return const FetchedProduct.internetNotFound();
-    } catch (e) {
-      Logs.e('Refresh from server error', ex: e);
-      final List<ConnectivityResult> connectivityResult = await Connectivity()
-          .checkConnectivity();
-      if (connectivityResult.contains(ConnectivityResult.none)) {
+    } catch (e, stacktrace) {
+      Logs.e('Refresh from server error', ex: e, stacktrace: stacktrace);
+      try {
+        final List<ConnectivityResult> connectivityResult = await Connectivity()
+            .checkConnectivity()
+            .timeout(SnackBarDuration.long);
+        if (connectivityResult.contains(ConnectivityResult.none)) {
+          return FetchedProduct.error(
+            exceptionString: e.toString(),
+            isConnected: false,
+          );
+        }
+        final String host = uriProductHelper.host;
+        final PingEvent pingEvent = await Ping(
+          host,
+          count: 1,
+        ).stream.first.timeout(SnackBarDuration.long);
         return FetchedProduct.error(
           exceptionString: e.toString(),
-          isConnected: false,
+          isConnected: true,
+          failedPingedHost: pingEvent is! PingError ? null : host,
+        );
+      } catch (diagnosticError, diagnosticStacktrace) {
+        Logs.e(
+          'Product refresh connectivity check failed',
+          ex: diagnosticError,
+          stacktrace: diagnosticStacktrace,
+        );
+        return FetchedProduct.error(
+          exceptionString: e.toString(),
+          isConnected: true,
         );
       }
-      final String host = uriProductHelper.host;
-      final PingEvent pingEvent = await Ping(host, count: 1).stream.first;
-      return FetchedProduct.error(
-        exceptionString: e.toString(),
-        isConnected: true,
-        failedPingedHost: pingEvent is! PingError ? null : host,
-      );
     }
   }
 

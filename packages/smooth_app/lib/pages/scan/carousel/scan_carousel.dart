@@ -180,9 +180,11 @@ class _ScanPageCarouselState extends State<ScanPageCarousel> {
           onRemoveProduct: (_) => _model.removeBarcode(barcode),
         );
       case ScannedProductState.ERROR_INTERNET:
+      case ScannedProductState.CANCELLED:
         return ScanProductCardError(
           barcode: barcode,
-          errorType: ScannedProductState.ERROR_INTERNET,
+          errorType: _model.getBarcodeState(barcode)!,
+          canRetry: _model.canRetryBarcodeFetch(barcode),
           onRemoveProduct: (_) => _model.removeBarcode(barcode),
         );
     }

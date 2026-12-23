@@ -23,17 +23,24 @@ enum ScannedProductState {
   LOADING,
   CACHED,
   ERROR_INTERNET,
+  CANCELLED,
 }
 
 class ContinuousScanModel with ChangeNotifier {
-  ContinuousScanModel();
+  ContinuousScanModel({this._barcodeFetcher});
+
+  static const int maxBarcodeFetchRetries = 3;
+  static const Duration _retryBaseDelay = Duration(milliseconds: 100);
 
   final Map<String, ScannedProductState> _states =
       <String, ScannedProductState>{};
   final List<String> _barcodes = <String>[];
+  final Map<String, int> _barcodeFetchRetries = <String, int>{};
+  final Set<String> _inFlightBarcodeFetches = <String>{};
   final ProductList _productList = ProductList.scanSession();
   final ProductList _scanHistory = ProductList.scanHistory();
   final ProductList _history = ProductList.history();
+  final Future<FetchedProduct> Function(String barcode)? _barcodeFetcher;
 
   String? _latestScannedBarcode;
   String? _latestFoundBarcode;
@@ -137,9 +144,37 @@ class ContinuousScanModel with ChangeNotifier {
     return _addBarcode(barcode);
   }
 
-  Future<void> retryBarcodeFetch(String barcode) async {
+  bool canRetryBarcodeFetch(String barcode) =>
+      (_barcodeFetchRetries[barcode] ?? 0) < maxBarcodeFetchRetries;
+
+  Future<bool> retryBarcodeFetch(String barcode) async {
+    if (_inFlightBarcodeFetches.contains(barcode) ||
+        !canRetryBarcodeFetch(barcode) ||
+        (getBarcodeState(barcode) != ScannedProductState.ERROR_INTERNET &&
+            getBarcodeState(barcode) != ScannedProductState.CANCELLED)) {
+      return false;
+    }
+
+    _inFlightBarcodeFetches.add(barcode);
+    final int retryNumber = (_barcodeFetchRetries[barcode] ?? 0) + 1;
+    _barcodeFetchRetries[barcode] = retryNumber;
     _setBarcodeState(barcode, ScannedProductState.LOADING);
-    await _updateBarcode(barcode);
+    try {
+      await Future<void>.delayed(
+        Duration(
+          milliseconds:
+              _retryBaseDelay.inMilliseconds * (1 << (retryNumber - 1)),
+        ),
+      );
+      await _updateBarcodeState(barcode);
+      return true;
+    } catch (error, stacktrace) {
+      _logBarcodeFetchError(barcode, error, stacktrace);
+      _setBarcodeState(barcode, ScannedProductState.ERROR_INTERNET);
+      return false;
+    } finally {
+      _inFlightBarcodeFetches.remove(barcode);
+    }
   }
 
   Future<bool> _addBarcode(String barcode) async {
@@ -171,9 +206,19 @@ class ContinuousScanModel with ChangeNotifier {
   }
 
   Future<void> _cacheOrLoadBarcode(String barcode) async {
-    final bool cached = await _cachedBarcode(barcode);
-    if (!cached) {
-      _loadBarcode(barcode);
+    if (!_inFlightBarcodeFetches.add(barcode)) {
+      return;
+    }
+    try {
+      final bool cached = await _cachedBarcode(barcode);
+      if (!cached) {
+        await _loadBarcode(barcode);
+      }
+    } catch (error, stacktrace) {
+      _logBarcodeFetchError(barcode, error, stacktrace);
+      _setBarcodeState(barcode, ScannedProductState.ERROR_INTERNET);
+    } finally {
+      _inFlightBarcodeFetches.remove(barcode);
     }
   }
 
@@ -210,17 +255,50 @@ class ContinuousScanModel with ChangeNotifier {
     return false;
   }
 
-  Future<FetchedProduct> _queryBarcode(String barcode) async =>
-      BarcodeProductQuery(
-        barcode: barcode,
-        daoProduct: _daoProduct,
-        isScanned: true,
-      ).getFetchedProduct();
+  Future<FetchedProduct> _queryBarcode(String barcode) async {
+    final Future<FetchedProduct> Function(String barcode)? barcodeFetcher =
+        _barcodeFetcher;
+    if (barcodeFetcher != null) {
+      return barcodeFetcher(barcode);
+    }
+    return BarcodeProductQuery(
+      barcode: barcode,
+      daoProduct: _daoProduct,
+      isScanned: true,
+    ).getFetchedProduct();
+  }
 
   Future<void> _loadBarcode(String barcode) async {
     final FetchedProduct fetchedProduct = await _queryBarcode(barcode);
+    await _applyBarcodeFetchResult(barcode, fetchedProduct);
+  }
+
+  Future<void> _updateBarcode(String barcode) async {
+    if (!_inFlightBarcodeFetches.add(barcode)) {
+      return;
+    }
+    try {
+      await _updateBarcodeState(barcode);
+    } catch (error, stacktrace) {
+      _logBarcodeFetchError(barcode, error, stacktrace);
+      _setBarcodeState(barcode, ScannedProductState.ERROR_INTERNET);
+    } finally {
+      _inFlightBarcodeFetches.remove(barcode);
+    }
+  }
+
+  Future<void> _updateBarcodeState(String barcode) async {
+    final FetchedProduct fetchedProduct = await _queryBarcode(barcode);
+    await _applyBarcodeFetchResult(barcode, fetchedProduct);
+  }
+
+  Future<void> _applyBarcodeFetchResult(
+    String barcode,
+    FetchedProduct fetchedProduct,
+  ) async {
     switch (fetchedProduct.status) {
       case FetchedProductStatus.ok:
+        _barcodeFetchRetries.remove(barcode);
         if (fetchedProduct.isValid) {
           _addProduct(barcode, ScannedProductState.FOUND);
         } else {
@@ -231,40 +309,28 @@ class ContinuousScanModel with ChangeNotifier {
         }
         return;
       case FetchedProductStatus.internetNotFound:
+        _barcodeFetchRetries.remove(barcode);
         _setBarcodeState(barcode, ScannedProductState.NOT_FOUND);
         return;
       case FetchedProductStatus.internetError:
         _setBarcodeState(barcode, ScannedProductState.ERROR_INTERNET);
         return;
       case FetchedProductStatus.userCancelled:
-        // we do nothing
+        _setBarcodeState(barcode, ScannedProductState.CANCELLED);
         return;
     }
   }
 
-  Future<void> _updateBarcode(String barcode) async {
-    final FetchedProduct fetchedProduct = await _queryBarcode(barcode);
-    switch (fetchedProduct.status) {
-      case FetchedProductStatus.ok:
-        if (fetchedProduct.isValid) {
-          _addProduct(barcode, ScannedProductState.FOUND);
-        } else {
-          _setBarcodeState(
-            barcode,
-            ScannedProductState.FOUND_BUT_CONSIDERED_AS_NOT_FOUND,
-          );
-        }
-        return;
-      case FetchedProductStatus.internetNotFound:
-        _setBarcodeState(barcode, ScannedProductState.NOT_FOUND);
-        return;
-      case FetchedProductStatus.internetError:
-        _setBarcodeState(barcode, ScannedProductState.ERROR_INTERNET);
-        return;
-      case FetchedProductStatus.userCancelled:
-        // we do nothing
-        return;
-    }
+  void _logBarcodeFetchError(
+    String barcode,
+    Object error,
+    StackTrace stacktrace,
+  ) {
+    Logs.e(
+      'Barcode lookup failed for $barcode',
+      ex: error,
+      stacktrace: stacktrace,
+    );
   }
 
   Future<void> _addProduct(
@@ -291,6 +357,7 @@ class ContinuousScanModel with ChangeNotifier {
 
     _barcodes.remove(barcode);
     _states.remove(barcode);
+    _barcodeFetchRetries.remove(barcode);
 
     if (barcode == _latestScannedBarcode) {
       _latestScannedBarcode = null;
