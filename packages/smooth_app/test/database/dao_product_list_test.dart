@@ -3,16 +3,9 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:smooth_app/data_models/product_list.dart';
-import 'package:smooth_app/data_models/up_to_date_product_list_provider.dart';
 import 'package:smooth_app/database/dao_product_list.dart';
 
 import '../tests_utils/local_database_mock.dart';
-
-class _LocalDatabase extends MockLocalDatabase {
-  @override
-  late final UpToDateProductListProvider upToDateProductList =
-      UpToDateProductListProvider(this);
-}
 
 void main() {
   late Directory directory;
@@ -21,7 +14,7 @@ void main() {
   setUp(() async {
     directory = await Directory.systemTemp.createTemp('product_lists_test_');
     Hive.init(directory.path);
-    dao = DaoProductList(_LocalDatabase());
+    dao = DaoProductList(MockLocalDatabase());
     dao.registerAdapter();
     await dao.init();
   });
