@@ -173,7 +173,9 @@ class _ScanPageCarouselState extends State<ScanPageCarousel> {
           barcode: barcode,
           onAddProduct: () async {
             await _model.refresh();
-            setState(() {});
+            if (mounted) {
+              setState(() {});
+            }
           },
           onRemoveProduct: (_) => _model.removeBarcode(barcode),
         );

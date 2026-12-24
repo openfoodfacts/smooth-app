@@ -19,9 +19,9 @@ class RiveAnimationPlayer extends StatefulWidget {
 }
 
 class _RiveAnimationPlayerState extends State<RiveAnimationPlayer> {
-  late File _file;
-  late RiveWidgetController _controller;
-  bool _isInitialized = false;
+  /// Null until the animation is loaded.
+  File? _file;
+  RiveWidgetController? _controller;
 
   @override
   void initState() {
@@ -30,18 +30,29 @@ class _RiveAnimationPlayerState extends State<RiveAnimationPlayer> {
   }
 
   Future<void> initRive() async {
-    _file = (await File.asset(widget.path, riveFactory: Factory.flutter))!;
-    _controller = RiveWidgetController(_file);
-    setState(() => _isInitialized = true);
+    final File file = (await File.asset(
+      widget.path,
+      riveFactory: Factory.flutter,
+    ))!;
+    if (!mounted) {
+      // The widget was removed while the file was loading.
+      file.dispose();
+      return;
+    }
+    setState(() {
+      _file = file;
+      _controller = RiveWidgetController(file);
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final Widget child;
-    if (!_isInitialized) {
+    final RiveWidgetController? controller = _controller;
+    if (controller == null) {
       child = const Center(child: CircularProgressIndicator.adaptive());
     } else {
-      child = RiveWidget(controller: _controller, fit: Fit.cover);
+      child = RiveWidget(controller: controller, fit: Fit.cover);
     }
 
     return SizedBox.fromSize(size: widget.size, child: child);
@@ -49,8 +60,8 @@ class _RiveAnimationPlayerState extends State<RiveAnimationPlayer> {
 
   @override
   void dispose() {
-    _file.dispose();
-    _controller.dispose();
+    _controller?.dispose();
+    _file?.dispose();
     super.dispose();
   }
 }

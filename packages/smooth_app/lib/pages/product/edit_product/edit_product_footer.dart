@@ -276,6 +276,7 @@ class _EditProductFooterState extends State<EditProductFooter>
   void dispose() {
     _menuController.dispose();
     _loadingController.dispose();
+    _scrollController.dispose();
     super.dispose();
   }
 }

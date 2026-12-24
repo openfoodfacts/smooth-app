@@ -10,8 +10,8 @@ import 'package:smooth_app/database/dao_product_list.dart';
 import 'package:smooth_app/database/local_database.dart';
 import 'package:smooth_app/generic_lib/duration_constants.dart';
 import 'package:smooth_app/helpers/analytics_helper.dart';
-import 'package:smooth_app/helpers/barcode_utils.dart';
 import 'package:smooth_app/helpers/collections_helper.dart';
+import 'package:smooth_app/helpers/gs1_helper.dart';
 import 'package:smooth_app/query/barcode_product_query.dart';
 import 'package:smooth_app/services/smooth_services.dart';
 
@@ -28,14 +28,6 @@ enum ScannedProductState {
 
 class ContinuousScanModel with ChangeNotifier {
   ContinuousScanModel();
-
-  static final RegExp _digitsOnlyRegExp = RegExp(r'^\d+$');
-
-  static bool isValidScannedCode(String code) =>
-      code.length >= 4 &&
-      (_digitsOnlyRegExp.hasMatch(code) ||
-          code.isBarcode ||
-          code.containsGs1Barcode);
 
   final Map<String, ScannedProductState> _states =
       <String, ScannedProductState>{};
@@ -123,27 +115,42 @@ class ContinuousScanModel with ChangeNotifier {
       return false;
     }
 
-    code = _fixBarcodeIfNecessary(code);
-    if (!isValidScannedCode(code)) {
+    final String barcode = normalizeScannedBarcode(code);
+    if (barcode.length < 4) {
       return false;
     }
 
-    if (_latestScannedBarcode == code || _barcodes.contains(code)) {
-      lastConsultedBarcode = code;
+    // A URL that survived normalization is not a barcode. A real GS1
+    // Digital Link normalizes to its GTIN before this point.
+    if (barcode.contains('://')) {
       return false;
     }
 
-    AnalyticsHelper.trackEvent(AnalyticsEvent.scanAction, barcode: code);
+    if (_latestScannedBarcode == barcode || _barcodes.contains(barcode)) {
+      lastConsultedBarcode = barcode;
+      return false;
+    }
 
-    _latestScannedBarcode = code;
-    return _addBarcode(code);
+    AnalyticsHelper.trackEvent(AnalyticsEvent.scanAction, barcode: barcode);
+
+    _latestScannedBarcode = barcode;
+    return _addBarcode(barcode);
   }
 
   Future<bool> onCreateProduct(String? barcode) async {
     if (barcode == null) {
       return false;
     }
-    return _addBarcode(barcode);
+    final String normalized = normalizeScannedBarcode(barcode);
+    if (normalized.length < 4) {
+      return false;
+    }
+    // A URL that survived normalization is not a barcode. A real GS1
+    // Digital Link normalizes to its GTIN before this point.
+    if (normalized.contains('://')) {
+      return false;
+    }
+    return _addBarcode(normalized);
   }
 
   Future<void> retryBarcodeFetch(String barcode) async {
@@ -282,9 +289,9 @@ class ContinuousScanModel with ChangeNotifier {
   ) async {
     if (_latestFoundBarcode != barcode) {
       _latestFoundBarcode = barcode;
-      await _daoProductList.push(productList, _latestFoundBarcode!);
-      await _daoProductList.push(_scanHistory, _latestFoundBarcode!);
-      await _daoProductList.push(_history, _latestFoundBarcode!);
+      await _daoProductList.push(productList, barcode);
+      await _daoProductList.push(_scanHistory, barcode);
+      await _daoProductList.push(_history, barcode);
       _daoProductList.localDatabase.notifyListeners();
     }
     _setBarcodeState(barcode, state);
@@ -305,24 +312,16 @@ class ContinuousScanModel with ChangeNotifier {
       _latestScannedBarcode = null;
     }
 
+    if (barcode == _latestFoundBarcode) {
+      _latestFoundBarcode = null;
+    }
+
     notifyListeners();
   }
 
   Future<void> refresh() async {
     await _refresh();
     notifyListeners();
-  }
-
-  /// Sometimes the scanner may fail, this is a simple fix for now
-  /// But could be improved in the future
-  String _fixBarcodeIfNecessary(String code) {
-    code = code.replaceAll('-', '').trim();
-
-    if (code.length == 12) {
-      return '0$code';
-    } else {
-      return code;
-    }
   }
 
   /// Whether we can show the user an interface to compare products

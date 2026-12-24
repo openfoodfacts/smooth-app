@@ -49,27 +49,28 @@ void main() {
   group('isBarcode - GS1 barcodes with FNC1 characters', () {
     test(
       r'Valid GS1 barcode with \x1D FNC1 character',
-      () => expect('01123456789012\x1D17270101'.isBarcode, isTrue),
+      () => expect('0104260392550101\x1D17270101'.isBarcode, isTrue),
     );
 
     test(
       r'Valid GS1 barcode with \u241D FNC1 character',
-      () => expect('01123456789012\u241D17270101'.isBarcode, isTrue),
+      () => expect('0104260392550101\u241D17270101'.isBarcode, isTrue),
     );
 
     test(
       'Valid GS1 barcode with multiple FNC1 characters',
-      () => expect('01123456789012\x1D17270101\x1D10ABC123'.isBarcode, isTrue),
+      () =>
+          expect('0104260392550101\x1D17270101\x1D10ABC123'.isBarcode, isTrue),
     );
 
     test(
-      'Valid short string with FNC1 character',
-      () => expect('01\x1D17'.isBarcode, isTrue),
+      'Invalid GS1 data with FNC1 character',
+      () => expect('01\x1D17'.isBarcode, isFalse),
     );
 
     test(
       'Valid GS1 barcode with mixed FNC1 characters',
-      () => expect('01123456789012\x1D17270101\u241D10ABC'.isBarcode, isTrue),
+      () => expect('0104260392550101\x1D17270101\u241D10ABC'.isBarcode, isTrue),
     );
   });
 
@@ -85,13 +86,13 @@ void main() {
     );
 
     test(
-      'Valid bracketed AI with 3-digit AI',
-      () => expect('(310)123456'.isBarcode, isTrue),
+      'Invalid bracketed AI with malformed 3-digit AI data',
+      () => expect('(310)123456'.isBarcode, isFalse),
     );
 
     test(
-      'Valid bracketed AI with 4-digit AI',
-      () => expect('(8005)12345'.isBarcode, isTrue),
+      'Invalid bracketed AI with malformed 4-digit AI data',
+      () => expect('(8005)12345'.isBarcode, isFalse),
     );
 
     test(
@@ -171,13 +172,13 @@ void main() {
     );
 
     test(
-      'Valid Digital Link with 3-digit AI',
-      () => expect('https://example.com/310/123456'.isBarcode, isTrue),
+      'Invalid Digital Link with malformed 3-digit AI data',
+      () => expect('https://example.com/310/123456'.isBarcode, isFalse),
     );
 
     test(
-      'Valid Digital Link with 4-digit AI',
-      () => expect('https://example.com/8005/12345'.isBarcode, isTrue),
+      'Invalid Digital Link with malformed 4-digit AI data',
+      () => expect('https://example.com/8005/12345'.isBarcode, isFalse),
     );
 
     test(
@@ -255,6 +256,29 @@ void main() {
       () => expect('https://12345678'.isBarcode, isFalse),
     );
 
+    test('Short search words are not barcodes', () {
+      for (final String query in <String>[
+        '100g',
+        '10kg',
+        '21st',
+        '1000',
+        'null',
+        'true',
+      ]) {
+        expect(query.isBarcode, isFalse, reason: query);
+      }
+    });
+
+    test('GS1 without GTIN is not a barcode', () {
+      for (final String query in <String>[
+        '10ABC123',
+        '(10)ABC123',
+        '(21)SERIAL',
+      ]) {
+        expect(query.isBarcode, isFalse, reason: query);
+      }
+    });
+
     test(
       'Very long numeric barcode',
       () => expect(('1' * 100).isBarcode, isTrue),
@@ -298,48 +322,6 @@ void main() {
     test(
       'Case sensitivity - HTTPS uppercase',
       () => expect('HTTPS://example.com/01/12345678901234'.isBarcode, isFalse),
-    );
-  });
-
-  group('containsGs1Barcode', () {
-    test(
-      'Separator-less GS1 element string with GTIN and lot',
-      () => expect('010404478231711210ABC123'.containsGs1Barcode, isTrue),
-    );
-
-    test(
-      'GS1 Digital Link with uppercase scheme',
-      () => expect(
-        'HTTPS://id.gs1.org/01/04044782317112'.containsGs1Barcode,
-        isTrue,
-      ),
-    );
-
-    test(
-      'URL without GS1 Application Identifiers',
-      () => expect('https://openfoodfacts.app/'.containsGs1Barcode, isFalse),
-    );
-
-    test(
-      'Unrelated text',
-      () => expect('random text here'.containsGs1Barcode, isFalse),
-    );
-
-    test(
-      'Malformed GTIN length (AI 01 followed by 13 digits)',
-      () => expect('010404478231711'.containsGs1Barcode, isFalse),
-    );
-  });
-
-  group('URL decoding failures', () {
-    test(
-      'isBarcode returns false for malformed percent-encoding',
-      () => expect('https://example.com/%FF'.isBarcode, isFalse),
-    );
-
-    test(
-      'containsGs1Barcode returns false for malformed percent-encoding',
-      () => expect('HTTPS://example.com/%FF'.containsGs1Barcode, isFalse),
     );
   });
 }

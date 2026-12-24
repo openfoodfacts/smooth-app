@@ -209,10 +209,10 @@ packages:
     dependency: "direct main"
     description:
       name: cached_network_image
-      sha256: "0cb71977516a1354434893163d74bf5f79b3055d1a7e936fb75095aef0d8a3a9"
+      sha256: "0becf4bda824759d5e1a0b3b6a7cdd5e195fa22ddd44a0ec4aa6665059f5928c"
       url: "https://pub.dev"
     source: hosted
-    version: "4.0.7"
+    version: "4.1.1"
   cached_network_image_platform_interface:
     dependency: transitive
     description:
@@ -899,6 +899,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.3.2"
+  gs1_barcode_parser_plus:
+    dependency: "direct main"
+    description:
+      name: gs1_barcode_parser_plus
+      sha256: a881fe33b9a6ac65c94a3068e7dedf52b57be92d82118642074d86ddbee571d9
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.2.0"
   hashcodes:
     dependency: transitive
     description:
@@ -1180,10 +1188,10 @@ packages:
     dependency: "direct main"
     description:
       name: material_ui
-      sha256: "222670e8b0340f8dd873b21e7a5fcc7fd1872402faa3b21848cd6d96366a3c88"
+      sha256: a18af9f26adffed477925df0217e9a34e0ec932c5a67cc5588a7fa1e21e1cad7
       url: "https://pub.dev"
     source: hosted
-    version: "1.12.0"
+    version: "1.13.0"
   matomo_tracker:
     dependency: "direct main"
     description:
@@ -1919,10 +1927,10 @@ packages:
     dependency: "direct main"
     description:
       name: vector_graphics
-      sha256: "06081e4f2d8f17c306aa58989520694b463ad411bc7c7b93e76afa3e41ca17ac"
+      sha256: "51a00c9930636deb1c03e2ea7d47145fcc86e04a8824184f60596f4c94fd125a"
       url: "https://pub.dev"
     source: hosted
-    version: "1.3.1"
+    version: "1.3.2"
   vector_graphics_codec:
     dependency: transitive
     description:
