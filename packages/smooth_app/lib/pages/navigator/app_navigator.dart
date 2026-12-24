@@ -65,8 +65,8 @@ class AppNavigator extends InheritedWidget {
   final _SmoothGoRouter _router;
 
   static AppNavigator of(BuildContext context) {
-    final AppNavigator? result =
-        context.dependOnInheritedWidgetOfExactType<AppNavigator>();
+    final AppNavigator? result = context
+        .dependOnInheritedWidgetOfExactType<AppNavigator>();
     assert(result != null, 'No AppNavigator found in context');
     return result!;
   }
@@ -181,9 +181,9 @@ class _SmoothGoRouter {
                   state.uri.queryParameters['transition'],
                 )) {
                   ProductPageTransition.standard => MaterialPage<void>(
-                      key: state.pageKey,
-                      child: widget,
-                    ),
+                    key: state.pageKey,
+                    child: widget,
+                  ),
                   ProductPageTransition.slideUp =>
                     OpenUpwardsPage.getTransition<void>(
                       key: state.pageKey,
@@ -245,9 +245,9 @@ class _SmoothGoRouter {
                   state.uri.queryParameters['transition'],
                 )) {
                   ProductPageTransition.standard => MaterialPage<void>(
-                      key: state.pageKey,
-                      child: page,
-                    ),
+                    key: state.pageKey,
+                    child: page,
+                  ),
                   ProductPageTransition.slideUp =>
                     OpenUpwardsPage.getTransition<void>(
                       key: state.pageKey,
@@ -317,11 +317,11 @@ class _SmoothGoRouter {
             GoRoute(
               path: '${_InternalAppRoutes.USER_PRODUCTS_PAGE}/:type',
               builder: (BuildContext context, GoRouterState state) {
-                final UserSearchType? type =
-                    UserSearchType.values.firstWhereOrNull(
-                  (UserSearchType type) =>
-                      type.name == state.pathParameters['type'],
-                );
+                final UserSearchType? type = UserSearchType.values
+                    .firstWhereOrNull(
+                      (UserSearchType type) =>
+                          type.name == state.pathParameters['type'],
+                    );
 
                 // Those lists only exist for the logged in user
                 if (type == null || !ProductQuery.isLoggedIn()) {

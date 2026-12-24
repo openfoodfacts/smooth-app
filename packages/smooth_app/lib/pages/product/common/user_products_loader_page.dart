@@ -55,12 +55,12 @@ class _UserProductsLoaderPageState extends State<UserProductsLoaderPage> {
   }
 
   String _getTitle(AppLocalizations appLocalizations) => switch (widget.type) {
-        UserSearchType.CONTRIBUTOR =>
-          appLocalizations.user_search_contributor_title,
-        UserSearchType.INFORMER => appLocalizations.user_search_informer_title,
-        UserSearchType.PHOTOGRAPHER =>
-          appLocalizations.user_search_photographer_title,
-        UserSearchType.TO_BE_COMPLETED =>
-          appLocalizations.user_search_to_be_completed_title,
-      };
+    UserSearchType.CONTRIBUTOR =>
+      appLocalizations.user_search_contributor_title,
+    UserSearchType.INFORMER => appLocalizations.user_search_informer_title,
+    UserSearchType.PHOTOGRAPHER =>
+      appLocalizations.user_search_photographer_title,
+    UserSearchType.TO_BE_COMPLETED =>
+      appLocalizations.user_search_to_be_completed_title,
+  };
 }
