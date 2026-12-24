@@ -380,11 +380,18 @@ class _SmoothGoRouter {
               }
             } else if (path == _ExternalRoutes.PRODUCT_EDITION) {
               // Support cgi/product.pl?type=edit&code=XXXX
+              // Support cgi/product.pl?type=search_or_add[&code=XXXX]
               final String? barcode = state.uri.queryParameters['code'];
+              final String? type = state.uri.queryParameters['type'];
 
-              if (barcode != null &&
-                  state.uri.queryParameters['type'] == 'edit') {
+              if (barcode != null && barcode.isNotEmpty && type == 'edit') {
                 return AppRoutes.PRODUCT_LOADER(barcode, edit: true);
+              } else if (type == 'search_or_add') {
+                if (barcode != null && barcode.isNotEmpty) {
+                  return AppRoutes.PRODUCT_LOADER(barcode);
+                } else {
+                  return AppRoutes.SEARCH();
+                }
               } else {
                 externalLink = true;
               }
