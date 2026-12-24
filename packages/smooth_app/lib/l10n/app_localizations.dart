@@ -576,6 +576,12 @@ abstract class AppLocalizations {
   /// **'No attributes available for this category.'**
   String get food_preferences_empty_state;
 
+  /// Message shown when saving preferences in the wizard fails; the user can try again.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save your preferences. Please try again.'**
+  String get food_preferences_save_error;
+
   /// Error message shown when the food preferences fail to load from the server
   ///
   /// In en, this message translates to:
