@@ -1,0 +1,137 @@
+name: 📸 PR Screenshots
+
+permissions:
+  contents: read
+
+on:
+  pull_request:
+    paths:
+      - 'packages/smooth_app/lib/**'
+      - 'packages/smooth_app/test/**'
+      - 'ci/screenshot_test.sh'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  generate-screenshots:
+    name: Generate impacted widget screenshots
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash
+
+    steps:
+      - name: 📂 Checkout code
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: 🔍 Find impacted screenshot tests
+        id: find-tests
+        run: |
+          BASE_SHA="${{ github.event.pull_request.base.sha }}"
+          CHANGED_FILES=$(git diff --name-only "$BASE_SHA"...HEAD)
+
+          TESTS=()
+          while IFS= read -r file; do
+            [[ -z "$file" ]] && continue
+            if [[ "$file" == packages/smooth_app/test/*_test.dart ]] && [[ -f "$file" ]]; then
+              if grep -qE "captureGoldenScreenshot|matchesGoldenFile" "$file"; then
+                TESTS+=("${file#packages/smooth_app/}")
+              fi
+            elif [[ "$file" == packages/smooth_app/lib/* ]]; then
+              rel_dir="${file#packages/smooth_app/lib/}"
+              rel_dir="$(dirname "$rel_dir")"
+              test_dir="packages/smooth_app/test/$rel_dir"
+              if [[ -d "$test_dir" ]]; then
+                while IFS= read -r candidate; do
+                  [[ -n "$candidate" ]] && TESTS+=("${candidate#packages/smooth_app/}")
+                done < <(find "$test_dir" -maxdepth 2 -name "*_screenshot_test.dart" 2>/dev/null || true)
+              fi
+            fi
+          done <<< "$CHANGED_FILES"
+
+          # Deduplicate
+          UNIQUE_TESTS=$(printf '%s\n' "${TESTS[@]}" | awk 'NF && !seen[$0]++')
+          if [[ -z "$UNIQUE_TESTS" ]]; then
+            echo "has_tests=false" >> "$GITHUB_OUTPUT"
+            echo "No impacted screenshot tests found."
+          else
+            echo "has_tests=true" >> "$GITHUB_OUTPUT"
+            {
+              echo "tests<<EOF"
+              echo "$UNIQUE_TESTS"
+              echo "EOF"
+            } >> "$GITHUB_OUTPUT"
+            echo "Impacted screenshot tests:"
+            echo "$UNIQUE_TESTS"
+          fi
+
+      - name: 🪺 Setup Flutter
+        if: steps.find-tests.outputs.has_tests == 'true'
+        uses: subosito/flutter-action@v2
+        with:
+          cache: true
+          flutter-version-file: flutter-version.txt
+          cache-key: flutter-${{ hashFiles('flutter-version.txt') }}-${{ hashFiles('packages/smooth_app/pubspec.lock') }}
+
+      - name: 📦 Cache Pub dependencies
+        if: steps.find-tests.outputs.has_tests == 'true'
+        uses: actions/cache@v6
+        with:
+          path: ~/.pub-cache
+          key: pub-cache-${{ runner.os }}-${{ hashFiles('packages/smooth_app/pubspec.lock') }}
+          restore-keys: |
+            pub-cache-${{ runner.os }}-
+
+      - name: 📦 Get dependencies
+        if: steps.find-tests.outputs.has_tests == 'true'
+        run: ci/pub_get.sh
+
+      - name: 📸 Generate screenshots
+        if: steps.find-tests.outputs.has_tests == 'true'
+        run: |
+          mkdir -p pr-screenshots-out/images
+          echo "${{ github.event.pull_request.number }}" > pr-screenshots-out/pr_number.txt
+
+          while IFS= read -r test_path; do
+            [[ -z "$test_path" ]] && continue
+            echo "Running ./ci/screenshot_test.sh $test_path"
+            ./ci/screenshot_test.sh "$test_path"
+          done <<< "${{ steps.find-tests.outputs.tests }}"
+
+          # Collect generated/updated golden PNGs
+          COUNT=0
+          {
+            echo "<!-- pr-screenshots-comment -->"
+            echo "### 📸 Generated UI Screenshots"
+            echo ""
+            echo "| Test | Screenshot |"
+            echo "| --- | --- |"
+          } > pr-screenshots-out/summary.md
+
+          while IFS= read -r png_file; do
+            [[ -z "$png_file" ]] && continue
+            rel_png="${png_file#packages/smooth_app/test/}"
+            flat_name="${rel_png//\//__}"
+            cp "$png_file" "pr-screenshots-out/images/$flat_name"
+            echo "| \`$rel_png\` | \`$flat_name\` |" >> pr-screenshots-out/summary.md
+            COUNT=$((COUNT + 1))
+          done < <(find packages/smooth_app/test -path "*/goldens/*.png" -type f | sort)
+
+          echo "count=$COUNT" >> "$GITHUB_OUTPUT"
+          if [[ "$COUNT" -eq 0 ]]; then
+            echo "No golden PNG files produced."
+            rm -rf pr-screenshots-out
+          fi
+        id: run-screenshots
+
+      - name: 📤 Upload screenshot artifacts
+        if: steps.find-tests.outputs.has_tests == 'true' && steps.run-screenshots.outputs.count != '0'
+        uses: actions/upload-artifact@v6
+        with:
+          name: pr-screenshots
+          path: pr-screenshots-out
+          retention-days: 14

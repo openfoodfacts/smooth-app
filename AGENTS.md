@@ -225,9 +225,13 @@ If you encounter build issues:
 
 ### Screenshot Requirements
 
-- **ALWAYS** include before/after screenshots for UI changes
-- Use integration tests to generate consistent screenshots
-- Store screenshots in appropriate test directories
+- **ALWAYS** include before/after screenshots for UI changes (Light and Dark mode when relevant)
+- **Fast headless screenshots for PR reviews (recommended):** Use `packages/smooth_app/test/tests_utils/screenshot_helper.dart` (`loadTestFonts()`, `setPhoneViewport()`, `wrapWithSmoothTheme()`, `captureGoldenScreenshot()`) in a widget test and run:
+  ```bash
+  ./ci/screenshot_test.sh test/path/to/your_widget_test.dart
+  ```
+  This regenerates `l10n`, loads `OpenSans` / `SmoothIcons` / `FoodIcons` / `MaterialIcons` / `Roboto` (avoiding `Ahem` placeholder boxes), and outputs PNGs in seconds with no emulator required.
+- For full-app store screenshots, use `integration_test/app_test.dart` with `test_driver/screenshot_driver.dart`.
 
 ## Common Issues and Solutions
 
