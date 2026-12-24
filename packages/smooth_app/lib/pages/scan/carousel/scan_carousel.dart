@@ -155,12 +155,16 @@ class _ScanPageCarouselState extends State<ScanPageCarousel> {
   }
 
   Widget _cardWidget(String barcode) {
-    switch (_model.getBarcodeState(barcode)!) {
+    final ScannedProductState state = _model.getBarcodeState(barcode)!;
+    switch (state) {
       case ScannedProductState.FOUND:
       case ScannedProductState.CACHED:
         return ScanProductCardLoader(
           barcode: barcode,
           onRemoveProduct: (_) => _model.removeBarcode(barcode),
+          onProductUnavailable: state == ScannedProductState.CACHED
+              ? () => _model.retryBarcodeFetch(barcode)
+              : null,
         );
       case ScannedProductState.LOADING:
         return ScanProductCardLoading(
@@ -172,7 +176,7 @@ class _ScanPageCarouselState extends State<ScanPageCarousel> {
         return ScanProductCardNotFound(
           barcode: barcode,
           onAddProduct: () async {
-            await _model.refresh();
+            await _model.onProductAdded(barcode);
             if (mounted) {
               setState(() {});
             }

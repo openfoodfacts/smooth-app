@@ -113,6 +113,8 @@ class _AddNewProductPageState extends State<AddNewProductPage>
   late ColorScheme _colorScheme;
 
   late DaoProductList _daoProductList;
+  late LocalDatabase _localDatabase;
+  late int _initialChangeId;
 
   final ProductList _history = ProductList.history();
 
@@ -151,8 +153,9 @@ class _AddNewProductPageState extends State<AddNewProductPage>
   @override
   void initState() {
     super.initState();
-    final LocalDatabase localDatabase = context.read<LocalDatabase>();
-    initUpToDate(widget.product, localDatabase);
+    _localDatabase = context.read<LocalDatabase>();
+    initUpToDate(widget.product, _localDatabase);
+    _initialChangeId = _localDatabase.upToDate.getLastChangeId(barcode);
 
     _editors = <ProductFieldEditor>[
       _packagingEditor,
@@ -186,7 +189,7 @@ class _AddNewProductPageState extends State<AddNewProductPage>
             _otherCount > 0 || _helper.isOneMainImagePopulated(upToDateProduct),
       ),
     ];
-    _daoProductList = DaoProductList(localDatabase);
+    _daoProductList = DaoProductList(_localDatabase);
     AnalyticsHelper.trackProductEvent(
       widget.events[EditProductAction.openPage]!,
       product: upToDateProduct,
@@ -257,7 +260,10 @@ class _AddNewProductPageState extends State<AddNewProductPage>
       AppLocalizations.of(context),
     );
     return WillPopScope2(
-      onWillPop: () async => (await _onWillPop(), null),
+      onWillPop: () async {
+        final bool shouldClose = await _onWillPop();
+        return (shouldClose, shouldClose ? _hasSavedChanges : null);
+      },
       child: SmoothScaffold(
         appBar: SmoothTopBar2(
           title: appBarTitles[_pageNumber],
@@ -363,6 +369,11 @@ class _AddNewProductPageState extends State<AddNewProductPage>
     }
   }
 
+  /// Returns true if the user saved at least one change during this visit.
+  bool get _hasSavedChanges =>
+      _localDatabase.upToDate.getLastChangeId(barcode) != _initialChangeId ||
+      _otherCount > 0;
+
   /// Returns true if at least one field is populated.
   bool get _isPopulated {
     for (final ProductFieldEditor editor in _editors) {
@@ -411,7 +422,7 @@ class _AddNewProductPageState extends State<AddNewProductPage>
             return;
           }
           if (widget.displayProductType && _pageNumber == 1) {
-            Navigator.of(context).pop();
+            Navigator.of(context).pop(_hasSavedChanges);
           } else {
             _pageController.previousPage(
               duration: SmoothAnimationsDuration.short,
@@ -426,7 +437,7 @@ class _AddNewProductPageState extends State<AddNewProductPage>
             : appLocalizations.next_label,
         onPressed: () async {
           if (_isLastPage) {
-            Navigator.of(context).pop();
+            Navigator.of(context).pop(_hasSavedChanges);
             return;
           }
           if (widget.displayProductType && _pageNumber == 0) {
@@ -453,6 +464,7 @@ class _AddNewProductPageState extends State<AddNewProductPage>
               stamp: BackgroundTaskDetailsStamp.productType,
               productType: _inputProductType,
             );
+            _initialChangeId = _localDatabase.upToDate.getLastChangeId(barcode);
           }
           _pageController.nextPage(
             duration: SmoothAnimationsDuration.short,
