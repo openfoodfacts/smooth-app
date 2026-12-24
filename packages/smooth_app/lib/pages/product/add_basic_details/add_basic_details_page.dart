@@ -60,7 +60,9 @@ class _AddBasicDetailsPageState extends State<AddBasicDetailsPage> {
     super.initState();
     _product = widget.product;
 
-    _brandsHelper = SimpleInputPageBrandsHelper()..addListener(_onValueChanged);
+    _brandsHelper = SimpleInputPageBrandsHelper(
+      productType: _product.productType,
+    )..addListener(_onValueChanged);
     _brandsController = TextEditingController()..addListener(_onValueChanged);
     _productNameEditorProvider.addListener(_onValueChanged);
     _weightController = TextEditingControllerWithHistory(
