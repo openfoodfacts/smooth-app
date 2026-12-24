@@ -348,8 +348,7 @@ class _ProductQueryPageState extends State<ProductQueryPage>
     // +x loading tiles
     // +2 further indicator that more products are loading and some space below
     // but only while more are possible
-    if (_model.totalSize >
-        _model.displayBarcodes.length) {
+    if (_model.totalSize > _model.displayBarcodes.length) {
       return count + _OVERSCROLL_TEMPLATE_COUNT + 1;
     }
     return count;
