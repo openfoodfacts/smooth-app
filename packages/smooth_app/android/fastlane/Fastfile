@@ -52,10 +52,22 @@ platform :android do
   desc "Deploy to internal"
   lane :release do
     begin
+      require 'fileutils'
       # Use PACKAGE_NAME from environment if available, otherwise default to org.openfoodfacts.scanner
       package_name = ENV["PACKAGE_NAME"] || "org.openfoodfacts.scanner"
       puts "Releasing to package: #{package_name}"
-      
+
+      version_code = flutter_version(pubspec_location: '../pubspec.yaml')["version_code"]
+      release_notes = ENV["RELEASE_NOTES"].to_s.strip
+      has_release_notes = !release_notes.empty?
+
+      if has_release_notes
+        release_notes = "#{release_notes[0, 497].rstrip}..." if release_notes.length > 500
+        changelog_dir = "./fastlane/metadata/android/en-US/changelogs"
+        FileUtils.mkdir_p(changelog_dir)
+        File.write("#{changelog_dir}/#{version_code}.txt", release_notes)
+      end
+
       #gradle(task: "clean")
       #gradle(
       #  task: "bundle",
@@ -64,13 +76,14 @@ platform :android do
       upload_to_play_store(
         track: 'internal',
         aab: '../build/app/outputs/bundle/release/app-release.aab',
+        metadata_path: './fastlane/metadata/android',
         skip_upload_metadata: true,
         package_name: package_name,
         skip_upload_images: true,
         skip_upload_screenshots: true,
-        skip_upload_changelogs: true,
+        skip_upload_changelogs: !has_release_notes,
         skip_upload_apk: true,
-        version_code: flutter_version(pubspec_location: '../pubspec.yaml')["version_code"],
+        version_code: version_code,
       )
     end
   end
