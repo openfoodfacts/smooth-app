@@ -58,6 +58,7 @@
 <li><span class="parameter" id="showSmoothModalSheetForTextField-param-bodyBuilder"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/WidgetBuilder.html">WidgetBuilder</a></span> <span class="parameter-name">bodyBuilder</span>, </span></li>
 <li><span class="parameter" id="showSmoothModalSheetForTextField-param-minHeight"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">minHeight</span>, </span></li>
 <li><span class="parameter" id="showSmoothModalSheetForTextField-param-maxHeight"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/double-class.html">double</a>?</span> <span class="parameter-name">maxHeight</span>, </span></li>
+<li><span class="parameter" id="showSmoothModalSheetForTextField-param-useRootNavigator"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a>?</span> <span class="parameter-name">useRootNavigator</span>, </span></li>
 </ol>})
 
         
@@ -75,11 +76,13 @@
   required WidgetBuilder bodyBuilder,
   double? minHeight,
   double? maxHeight,
+  bool? useRootNavigator,
 }) {
   return showSmoothModalSheet&lt;T&gt;(
     context: context,
     minHeight: minHeight,
     maxHeight: maxHeight,
+    useRootNavigator: useRootNavigator,
     builder: (BuildContext context) =&gt; SizedBox(
       width: double.infinity,
       child: ClipRRect(

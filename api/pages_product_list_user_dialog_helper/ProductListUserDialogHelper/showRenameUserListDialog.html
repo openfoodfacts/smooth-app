@@ -74,51 +74,27 @@
   ProductList initialProductList,
 ) async {
   final AppLocalizations appLocalizations = AppLocalizations.of(context);
-  final TextEditingController textEditingController = TextEditingController();
-  final GlobalKey&lt;FormState&gt; formKey = GlobalKey&lt;FormState&gt;();
 
   final String initialName = initialProductList.parameters;
-  textEditingController.text = initialName;
   final List&lt;String&gt; lists = daoProductList.getUserLists();
-  final String? newName = await showDialog&lt;String&gt;(
-    context: context,
-    builder: (BuildContext context) =&gt; SmoothAlertDialog(
-      title: appLocalizations.user_list_dialog_rename_title,
-      body: Form(
-        key: formKey,
-        child: SmoothTextFormField(
-          type: TextFieldTypes.PLAIN_TEXT,
-          controller: textEditingController,
-          hintText: appLocalizations.user_list_name_hint,
-          textInputAction: TextInputAction.done,
-          validator: (String? value) {
-            if (value == null || value.isEmpty) {
-              return appLocalizations.user_list_name_error_empty;
-            }
-            if (lists.contains(value)) {
-              if (value != initialName) {
-                return appLocalizations.user_list_name_error_already;
-              }
-              return appLocalizations.user_list_name_error_same;
-            }
-            return null;
-          },
-        ),
-      ),
-      negativeAction: SmoothActionButton(
-        onPressed: () =&gt; Navigator.pop(context),
-        text: appLocalizations.cancel,
-      ),
-      positiveAction: SmoothActionButton(
-        onPressed: () {
-          if (!formKey.currentState!.validate()) {
-            return;
-          }
-          Navigator.pop(context, textEditingController.text);
-        },
-        text: appLocalizations.okay,
-      ),
-    ),
+  final String? newName = await _showUserListNameSheet(
+    context,
+    title: appLocalizations.user_list_dialog_rename_title,
+    actionLabel: appLocalizations.okay,
+    initialValue: initialName,
+    trim: false,
+    validator: (String? value) {
+      if (value == null || value.isEmpty) {
+        return appLocalizations.user_list_name_error_empty;
+      }
+      if (lists.contains(value)) {
+        if (value != initialName) {
+          return appLocalizations.user_list_name_error_already;
+        }
+        return appLocalizations.user_list_name_error_same;
+      }
+      return null;
+    },
   );
   if (newName == null) {
     return null;

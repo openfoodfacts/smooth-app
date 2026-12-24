@@ -74,12 +74,16 @@
   ProductList productList,
 ) async {
   final AppLocalizations appLocalizations = AppLocalizations.of(context);
+  final SmoothColorsThemeExtension extension = context
+      .extension&lt;SmoothColorsThemeExtension&gt;();
 
-  final bool? deleted = await showDialog&lt;bool&gt;(
+  final bool? deleted = await showSmoothAlertModalSheet&lt;bool&gt;(
     context: context,
-    builder: (BuildContext context) =&gt; SmoothAlertDialog(
-      title: appLocalizations.confirm_delete_user_list_title,
-      body: Text(
+    title: appLocalizations.confirm_delete_user_list_title,
+    &#47;&#47; Full width, even when the message is short.
+    message: SizedBox(
+      width: double.infinity,
+      child: Text(
         appLocalizations.confirm_delete_user_list_message(
           ProductQueryPageHelper.getProductListLabel(
             productList,
@@ -87,18 +91,19 @@
           ),
         ),
       ),
-      negativeAction: SmoothActionButton(
-        onPressed: () =&gt; Navigator.pop(context),
-        text: appLocalizations.no,
-      ),
-      positiveAction: SmoothActionButton(
-        onPressed: () =&gt; Navigator.pop(context, true),
-        text: appLocalizations.confirm_delete_user_list_button,
-      ),
-      actionsAxis: Axis.vertical,
     ),
+    type: SmoothModalSheetType.error,
+    actionLabels: &lt;String&gt;[
+      appLocalizations.confirm_delete_user_list_keep,
+      appLocalizations.confirm_delete_user_list_delete,
+    ],
+    actionIcons: &lt;Widget&gt;[
+      Icon(Icons.check_circle_rounded, color: extension.success),
+      Icon(Icons.cancel_rounded, color: extension.error),
+    ],
+    actionValues: &lt;bool&gt;[false, true],
   );
-  if (deleted == null) {
+  if (deleted != true) {
     return false;
   }
   final bool result = await daoProductList.delete(productList);

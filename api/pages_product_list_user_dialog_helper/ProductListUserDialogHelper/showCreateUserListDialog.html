@@ -72,56 +72,21 @@
   BuildContext context,
 ) async {
   final AppLocalizations appLocalizations = AppLocalizations.of(context);
-  final TextEditingController textEditingController = TextEditingController();
-  final GlobalKey&lt;FormState&gt; formKey = GlobalKey&lt;FormState&gt;();
 
   final List&lt;String&gt; lists = daoProductList.getUserLists();
-  final String? title = await showDialog&lt;String&gt;(
-    context: context,
-    builder: (BuildContext context) {
-      return SmoothAlertDialog(
-        title: appLocalizations.user_list_dialog_new_title,
-        body: Form(
-          key: formKey,
-          child: SmoothTextFormField(
-            type: TextFieldTypes.PLAIN_TEXT,
-            controller: textEditingController,
-            hintText: appLocalizations.user_list_name_hint,
-            autofocus: true,
-            textInputAction: TextInputAction.done,
-            validator: (String? value) {
-              value = value?.trim();
-              if (value == null || value.isEmpty) {
-                return appLocalizations.user_list_name_error_empty;
-              }
-              if (lists.contains(value)) {
-                return appLocalizations.user_list_name_error_already;
-              }
-              return null;
-            },
-            onFieldSubmitted: (_) {
-              if (!formKey.currentState!.validate()) {
-                return;
-              }
-              Navigator.pop(context, textEditingController.text.trim());
-            },
-          ),
-        ),
-        actionsAxis: Axis.vertical,
-        negativeAction: SmoothActionButton(
-          onPressed: () =&gt; Navigator.pop(context),
-          text: appLocalizations.cancel,
-        ),
-        positiveAction: SmoothActionButton(
-          onPressed: () {
-            if (!formKey.currentState!.validate()) {
-              return;
-            }
-            Navigator.pop(context, textEditingController.text.trim());
-          },
-          text: appLocalizations.create,
-        ),
-      );
+  final String? title = await _showUserListNameSheet(
+    context,
+    title: appLocalizations.user_list_dialog_new_title,
+    actionLabel: appLocalizations.create,
+    validator: (String? value) {
+      value = value?.trim();
+      if (value == null || value.isEmpty) {
+        return appLocalizations.user_list_name_error_empty;
+      }
+      if (lists.contains(value)) {
+        return appLocalizations.user_list_name_error_already;
+      }
+      return null;
     },
   );
 
