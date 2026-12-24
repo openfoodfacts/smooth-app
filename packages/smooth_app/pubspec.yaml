@@ -22,7 +22,7 @@ dependencies:
   material_ui: 1.13.0
   flutter_svg: 2.5.1
   vector_graphics: 1.3.2
-  flutter_map: 8.3.2
+  flutter_map: 8.4.0
   html: 0.15.7
   flutter_widget_from_html_core: 0.17.4
   flutter_secure_storage: 11.2.0
