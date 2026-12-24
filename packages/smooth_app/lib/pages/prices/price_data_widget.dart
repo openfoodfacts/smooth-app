@@ -108,7 +108,15 @@ class PriceDataWidget extends StatelessWidget {
                             ),
                           ),
                   ),
-                  SmoothRoundMenuButton(onPressed: showOptionsMenu),
+                  Semantics(
+                    container: true,
+                    label: MaterialLocalizations.of(context).showMenuTooltip,
+                    button: true,
+                    onTap: showOptionsMenu,
+                    child: ExcludeSemantics(
+                      child: SmoothRoundMenuButton(onPressed: showOptionsMenu),
+                    ),
+                  ),
                 ],
               ),
             ],
