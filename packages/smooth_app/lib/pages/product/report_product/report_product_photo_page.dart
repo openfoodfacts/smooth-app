@@ -238,15 +238,18 @@ class _ReportProductPhotoPageState extends State<ReportProductPhotoPage> {
     UserManagementProvider provider,
     UserPreferences userPreferences,
   ) async {
+    // The user may sign out, or change accounts, before or during the sign-in.
+    bool isStillSignedIn() =>
+        OpenFoodAPIConfiguration.globalUser?.userId == user.userId;
+
+    if (!isStillSignedIn()) {
+      return null;
+    }
     final LoginResult result = await LoginResult.getLoginResult(
       User(userId: user.userId, password: user.password),
       userPreferences,
     );
-    if (result.type != LoginResultType.successful) {
-      return null;
-    }
-    if (OpenFoodAPIConfiguration.globalUser?.userId != user.userId) {
-      // The user signed out, or changed accounts, in the meantime.
+    if (result.type != LoginResultType.successful || !isStillSignedIn()) {
       return null;
     }
     await provider.putUser(result.user!);

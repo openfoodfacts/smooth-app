@@ -168,7 +168,9 @@ void main() {
     /// Sends a report, stops, and lets the server say the session expired.
     Future<void> stopThenRefuse(
       WidgetTester tester, {
-      required Future<void> Function() beforeResponse,
+      required int expectedSignIns,
+      Future<void> Function()? beforeResponse,
+      Future<void> Function()? duringSignIn,
     }) async {
       int signIns = 0;
       final Completer<void> response = Completer<void>();
@@ -195,12 +197,13 @@ void main() {
 
           // The page is closed.
           await tester.pumpWidget(const SizedBox());
-          await beforeResponse();
+          await beforeResponse?.call();
           response.complete();
           await tester.pumpAndSettle();
         },
         () => MockClient((http.Request request) async {
           signIns++;
+          await duringSignIn?.call();
           return http.Response(
             '{"status":1,"status_verbose":"ok","user_id":"me","user":{}}',
             200,
@@ -208,13 +211,13 @@ void main() {
           );
         }),
       );
-      expect(signIns, 1);
+      expect(signIns, expectedSignIns);
     }
 
     testWidgets('the report is sent again with the new session', (
       WidgetTester tester,
     ) async {
-      await stopThenRefuse(tester, beforeResponse: () async {});
+      await stopThenRefuse(tester, expectedSignIns: 1);
 
       expect(
         requests.map((http.Request request) => request.headers['Cookie']),
@@ -222,12 +225,26 @@ void main() {
       );
     });
 
-    testWidgets('the user is not signed in again after signing out', (
+    testWidgets('the password is not used after signing out', (
       WidgetTester tester,
     ) async {
       await stopThenRefuse(
         tester,
         beforeResponse: () async => UserManagementProvider().logout(),
+        expectedSignIns: 0,
+      );
+
+      expect(requests, hasLength(1));
+      expect(OpenFoodAPIConfiguration.globalUser, isNull);
+    });
+
+    testWidgets('signing out during the new sign-in is respected', (
+      WidgetTester tester,
+    ) async {
+      await stopThenRefuse(
+        tester,
+        duringSignIn: () async => UserManagementProvider().logout(),
+        expectedSignIns: 1,
       );
 
       expect(requests, hasLength(1));
