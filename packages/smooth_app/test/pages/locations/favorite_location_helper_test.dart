@@ -32,6 +32,7 @@ class _OverlappingReadDatabase extends Fake implements Database {
   @override
   final Database database;
   Future<void> Function()? afterRead;
+  int queryCount = 0;
 
   @override
   Future<List<Map<String, Object?>>> query(
@@ -46,6 +47,7 @@ class _OverlappingReadDatabase extends Fake implements Database {
     int? limit,
     int? offset,
   }) async {
+    queryCount++;
     final List<Map<String, Object?>> rows = await database.query(
       table,
       columns: columns,
@@ -79,7 +81,7 @@ void main() {
   tearDown(() => storage.delete());
 
   test(
-    'reads include favorites saved entirely during a location query',
+    'reads query once and the next read sees overlapping writes',
     () async {
       final _OverlappingReadDatabase sql = _OverlappingReadDatabase(
         storage.localDatabase.database,
@@ -91,16 +93,27 @@ void main() {
       final Map<String, OsmLocation> favorites = await helper.getFavorites(
         database,
       );
-      expect(favorites['LocationOSMType.node-123']?.city, _store.city);
+      expect(sql.queryCount, 1);
+      expect(favorites, isEmpty);
+      expect(
+        (await helper.getFavorites(database))['LocationOSMType.node-123']?.city,
+        _store.city,
+      );
+      expect(sql.queryCount, 2);
 
       sql.afterRead = () => helper.setFavorite(database, _otherStore, true);
       final List<OsmLocation> locations = await helper.getSearchLocations(
         database,
       );
+      expect(sql.queryCount, 3);
+      expect(locations.single.name, _store.name);
       expect(
-        locations.map((OsmLocation item) => item.name),
+        (await helper.getSearchLocations(database)).map(
+          (OsmLocation item) => item.name,
+        ),
         unorderedEquals(<String?>[_store.name, _otherStore.name]),
       );
+      expect(sql.queryCount, 4);
       expect(await DaoOsmLocation(storage.localDatabase).getAll(), isEmpty);
     },
   );

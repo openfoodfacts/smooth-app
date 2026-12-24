@@ -17,7 +17,6 @@ class FavoriteLocationHelper {
 
   final Map<(LocalDatabase, String), Future<void>> _pending =
       <(LocalDatabase, String), Future<void>>{};
-  final Expando<int> _writeGeneration = Expando<int>();
 
   /// Sets a store as a favorite store (or not, depending on [isFavorite]).
   Future<void> setFavorite(
@@ -64,7 +63,6 @@ class FavoriteLocationHelper {
     Future<T> Function() action,
   ) async {
     final (LocalDatabase, String) key = (database, locationKey);
-    _writeGeneration[database] = (_writeGeneration[database] ?? 0) + 1;
     final Future<T> result = (_pending[key] ?? Future<void>.value()).then(
       (_) => action(),
     );
@@ -106,26 +104,20 @@ class FavoriteLocationHelper {
     LocalDatabase localDatabase,
   ) async => (await _readLocations(localDatabase)).locations;
 
-  /// Retry even if a write started and finished during the SQL query.
   Future<({List<OsmLocation> locations, Set<String> keys})> _readLocations(
     LocalDatabase database,
   ) async {
-    while (true) {
-      final int? generation = _writeGeneration[database];
-      await Future.wait(<Future<void>>[
-        for (final MapEntry<(LocalDatabase, String), Future<void>> entry
-            in _pending.entries)
-          if (identical(entry.key.$1, database)) entry.value,
-      ]);
-      final Set<String> keys = DaoStringList(database).getAll(_key).toSet();
-      final List<OsmLocation> locations = await DaoOsmLocation(database).getAll(
-        includeUnselected: (OsmLocation location) =>
-            keys.contains(_locationToString(location)),
-      );
-      if (generation == _writeGeneration[database]) {
-        return (locations: locations, keys: keys);
-      }
-    }
+    await Future.wait(<Future<void>>[
+      for (final MapEntry<(LocalDatabase, String), Future<void>> entry
+          in _pending.entries)
+        if (identical(entry.key.$1, database)) entry.value,
+    ]);
+    final Set<String> keys = DaoStringList(database).getAll(_key).toSet();
+    final List<OsmLocation> locations = await DaoOsmLocation(database).getAll(
+      includeUnselected: (OsmLocation location) =>
+          keys.contains(_locationToString(location)),
+    );
+    return (locations: locations, keys: keys);
   }
 
   /// Skip missing details without changing the saved keys or their order.
