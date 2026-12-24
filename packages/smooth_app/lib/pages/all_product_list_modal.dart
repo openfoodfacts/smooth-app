@@ -37,7 +37,10 @@ class AllProductsListModal extends StatelessWidget {
       future: _loadLists(daoProductList),
       builder:
           (BuildContext context, AsyncSnapshot<List<ProductList>> snapshot) {
-            if (snapshot.connectionState != ConnectionState.done) {
+            // Not while loading again: the rows must stay, as their menu may be
+            // opened.
+            if (snapshot.connectionState != ConnectionState.done &&
+                !snapshot.hasData) {
               return const SliverToBoxAdapter(
                 child: Center(child: CircularProgressIndicator.adaptive()),
               );
