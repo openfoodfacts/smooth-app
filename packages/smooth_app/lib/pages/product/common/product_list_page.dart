@@ -34,6 +34,7 @@ import 'package:smooth_app/query/product_query.dart';
 import 'package:smooth_app/query/search_products_manager.dart';
 import 'package:smooth_app/resources/app_icons.dart' as icons;
 import 'package:smooth_app/themes/smooth_theme_colors.dart';
+import 'package:smooth_app/themes/theme_provider.dart';
 import 'package:smooth_app/widgets/autosize_text.dart';
 import 'package:smooth_app/widgets/smooth_app_bar.dart';
 import 'package:smooth_app/widgets/smooth_expandable_floating_action_button.dart';
@@ -144,6 +145,9 @@ class _ProductListPageState extends State<ProductListPage>
     final bool enableRename = productList.listType == ProductListType.USER;
 
     return SmoothScaffold(
+      backgroundColor: context.lightTheme()
+          ? context.extension<SmoothColorsThemeExtension>().primaryLight
+          : null,
       appBar: SmoothAppBar(
         centerTitle: false,
         animateActionMode: true,
