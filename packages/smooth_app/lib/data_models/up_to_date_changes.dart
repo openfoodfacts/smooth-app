@@ -46,6 +46,22 @@ class UpToDateChanges {
   void terminate(String operationKey) =>
       _daoTransientProduct.delete(operationKey);
 
+  static NutritionSetKey? _parseNutritionSetKey(Map<String, dynamic> rawSet) {
+    if (rawSet['preparation'] is! String || rawSet['source'] is! String) {
+      return null;
+    }
+    final Map<String, dynamic> sanitized = Map<String, dynamic>.of(rawSet);
+    final dynamic rawPerQuantity = sanitized['per_quantity'];
+    if (rawPerQuantity is String) {
+      sanitized['per_quantity'] = num.tryParse(rawPerQuantity);
+    }
+    final dynamic rawLastUpdatedT = sanitized['last_updated_t'];
+    if (rawLastUpdatedT is String) {
+      sanitized['last_updated_t'] = int.tryParse(rawLastUpdatedT);
+    }
+    return NutritionSetKey.fromJson(sanitized);
+  }
+
   /// Returns the [initial] nutrition with the input sets of [change] on top.
   ///
   /// A cleared nutrient keeps its empty `value_string` until the refresh.
@@ -62,11 +78,11 @@ class UpToDateChanges {
     if (changedSets != null) {
       for (final dynamic changedSet in changedSets) {
         final Map<String, dynamic> newSet = changedSet as Map<String, dynamic>;
-        final NutritionSetKey? newKey = NutritionSetKey.fromJson(newSet);
+        final NutritionSetKey? newKey = _parseNutritionSetKey(newSet);
         final int index = inputSets.indexWhere((
           Map<String, dynamic> inputSet,
         ) {
-          final NutritionSetKey? key = NutritionSetKey.fromJson(inputSet);
+          final NutritionSetKey? key = _parseNutritionSetKey(inputSet);
           return key != null &&
               newKey != null &&
               key.source == newKey.source &&
