@@ -56,8 +56,10 @@ class ProductQueryPage extends StatefulWidget {
 class _ProductQueryPageState extends State<ProductQueryPage>
     with TraceableClientMixin {
   static const int _OVERSCROLL_TEMPLATE_COUNT = 3;
+  static const double _FOOTER_BOTTOM_FAB_CLEARANCE = 60.0;
 
   bool _showBackToTopButton = false;
+  bool _nextPageFailed = false;
   late ScrollController _scrollController;
 
   late ProductQueryModel _model;
@@ -98,6 +100,8 @@ class _ProductQueryPageState extends State<ProductQueryPage>
     if (oldWidget.productListSupplier != widget.productListSupplier) {
       _model = _getModel(widget.productListSupplier);
       _country = widget.productListSupplier.productQuery.country;
+      _nextPageFailed = false;
+      _loadingNext = false;
     }
   }
 
@@ -115,11 +119,14 @@ class _ProductQueryPageState extends State<ProductQueryPage>
         switch (_model.loadingStatus) {
           // TODO(m123): Don't block the whole screen, just the not loaded part
           case LoadingStatus.ERROR:
-            return _getErrorWidget(
-              screenSize,
-              themeData,
-              _model.loadingError ?? '',
-            );
+            if (!_nextPageFailed) {
+              return _getErrorWidget(
+                screenSize,
+                themeData,
+                _model.loadingError ?? '',
+              );
+            }
+            break;
           case LoadingStatus.LOADING:
             if (_model.isEmpty()) {
               return SearchLoadingScreen(title: widget.name);
@@ -197,12 +204,44 @@ class _ProductQueryPageState extends State<ProductQueryPage>
 
             final int barcodesCount = _model.displayBarcodes.length;
 
-            // TODO(monsieurtanuki): maybe call it earlier, like for first unknown page index - 5?
             if (index >= barcodesCount) {
+              if (_nextPageFailed) {
+                return SafeArea(
+                  top: false,
+                  child: Padding(
+                    padding: const EdgeInsetsDirectional.only(
+                      start: LARGE_SPACE,
+                      end: LARGE_SPACE,
+                      top: VERY_LARGE_SPACE,
+                      bottom: VERY_LARGE_SPACE + _FOOTER_BOTTOM_FAB_CLEARANCE,
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: <Widget>[
+                        Expanded(
+                          child: Text(
+                            appLocalizations
+                                .product_search_could_not_load_more_results,
+                          ),
+                        ),
+                        const SizedBox(width: SMALL_SPACE),
+                        TextButton(
+                          onPressed: () {
+                            setState(() {
+                              _nextPageFailed = false;
+                            });
+                            _downloadNextPage(retry: true);
+                          },
+                          child: Text(appLocalizations.retry_button_label),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              }
+              // TODO(monsieurtanuki): maybe call it earlier, like for first unknown page index - 5?
               _downloadNextPage();
-            }
 
-            if (index >= barcodesCount) {
               // When scrolling below the last loaded item (index > barcodesCount)
               // We first show a [SmoothProductCardTemplate]
               // and after that a loading indicator + some space below it as the next item.
@@ -221,7 +260,7 @@ class _ProductQueryPageState extends State<ProductQueryPage>
                   child: Padding(
                     padding: EdgeInsetsDirectional.only(
                       top: VERY_LARGE_SPACE,
-                      bottom: VERY_LARGE_SPACE + 60.0,
+                      bottom: VERY_LARGE_SPACE + _FOOTER_BOTTOM_FAB_CLEARANCE,
                     ),
                     child: Center(child: CircularProgressIndicator()),
                   ),
@@ -302,11 +341,14 @@ class _ProductQueryPageState extends State<ProductQueryPage>
     //  1 additional widget, on top of ALL expected products
     final int count = _model.displayBarcodes.length + 1;
 
+    if (_nextPageFailed) {
+      return count + 1;
+    }
+
     // +x loading tiles
     // +2 further indicator that more products are loading and some space below
     // but only while more are possible
-    if (_model.supplier.partialProductList.totalSize >
-        _model.displayBarcodes.length) {
+    if (_model.totalSize > _model.displayBarcodes.length) {
       return count + _OVERSCROLL_TEMPLATE_COUNT + 1;
     }
     return count;
@@ -475,7 +517,7 @@ class _ProductQueryPageState extends State<ProductQueryPage>
     final AppLocalizations appLocalizations = AppLocalizations.of(context);
 
     String counting = appLocalizations.user_list_length(
-      _model.supplier.partialProductList.totalSize,
+      _model.totalSize,
     );
     if (pagedProductQuery.hasDifferentCountryWorldData()) {
       if (pagedProductQuery.world) {
@@ -538,7 +580,11 @@ class _ProductQueryPageState extends State<ProductQueryPage>
 
   void retryConnection() {
     if (mounted) {
-      setState(() => _model = _getModel(widget.productListSupplier));
+      setState(() {
+        _model = _getModel(widget.productListSupplier);
+        _nextPageFailed = false;
+        _loadingNext = false;
+      });
     }
   }
 
@@ -555,6 +601,7 @@ class _ProductQueryPageState extends State<ProductQueryPage>
       }
     } finally {
       if (successfullyLoaded) {
+        _nextPageFailed = false;
         _scrollToTop(instant: true);
       }
       if (mounted) {
@@ -579,22 +626,30 @@ class _ProductQueryPageState extends State<ProductQueryPage>
   bool _loadingNext = false;
 
   /// Downloads the next page, asynchronously.
-  Future<void> _downloadNextPage() async {
+  Future<void> _downloadNextPage({bool retry = false}) async {
     if (_loadingNext) {
       return;
     }
+    final ProductQueryModel model = _model;
     _loadingNext = true;
     try {
-      final bool result = await _model.loadNextPage();
-      if (result) {
-        if (mounted) {
-          setState(() {});
-        }
+      final bool result = await model.loadNextPage(advancePage: !retry);
+      if (mounted && identical(model, _model)) {
+        setState(() {
+          _nextPageFailed = !result;
+        });
       }
     } catch (e) {
-      //
+      if (mounted && identical(model, _model)) {
+        setState(() {
+          _nextPageFailed = true;
+        });
+      }
+    } finally {
+      if (mounted && identical(model, _model)) {
+        _loadingNext = false;
+      }
     }
-    _loadingNext = false;
   }
 }
 
