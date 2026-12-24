@@ -9,6 +9,7 @@ import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/navigator/app_navigator.dart';
 import 'package:smooth_app/pages/product/common/product_refresher.dart';
+import 'package:smooth_app/services/smooth_services.dart';
 import 'package:smooth_app/widgets/smooth_scaffold.dart';
 
 /// A page to show when a [Product] is not in the database
@@ -45,11 +46,21 @@ class _ProductLoaderPageState extends State<ProductLoaderPage> {
       _state = _ProductLoaderState.loading;
     });
 
-    final FetchedProduct fetchedProduct = await ProductRefresher()
-        .silentFetchAndRefresh(
-          barcode: widget.barcode,
-          localDatabase: context.read<LocalDatabase>(),
-        );
+    late final FetchedProduct fetchedProduct;
+    try {
+      fetchedProduct = await ProductRefresher().silentFetchAndRefresh(
+        barcode: widget.barcode,
+        localDatabase: context.read<LocalDatabase>(),
+      );
+    } catch (error, stacktrace) {
+      Logs.e('Product loading failed', ex: error, stacktrace: stacktrace);
+      if (mounted) {
+        setState(() {
+          _state = _ProductLoaderState.serverError;
+        });
+      }
+      return;
+    }
 
     if (mounted) {
       if (fetchedProduct.product != null) {

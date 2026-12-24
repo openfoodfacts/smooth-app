@@ -14,11 +14,13 @@ class ScanProductCardError extends StatelessWidget {
   ScanProductCardError({
     required this.barcode,
     required this.errorType,
+    this.canRetry = true,
     this.onRemoveProduct,
   }) : assert(barcode.isNotEmpty);
 
   final String barcode;
   final ScannedProductState errorType;
+  final bool canRetry;
   final OnRemoveCallback? onRemoveProduct;
 
   @override
@@ -63,12 +65,11 @@ class ScanProductCardError extends StatelessWidget {
           if (dense) const Spacer() else const SizedBox(height: LARGE_SPACE),
           ScanProductBaseCardButton(
             text: appLocalizations.carousel_error_button,
-            onTap: () async {
-              final ContinuousScanModel model = context
-                  .read<ContinuousScanModel>();
-
-              model.retryBarcodeFetch(barcode);
-            },
+            onTap: canRetry
+                ? () => context.read<ContinuousScanModel>().retryBarcodeFetch(
+                    barcode,
+                  )
+                : null,
           ),
         ],
       ),

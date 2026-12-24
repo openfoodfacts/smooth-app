@@ -138,6 +138,7 @@ class _MessageOverlay extends StatelessWidget {
                   _buildNotFoundCard(model),
                 ScannedProductState.NOT_FOUND => _buildNotFoundCard(model),
                 ScannedProductState.ERROR_INTERNET => _buildErrorCard(model),
+                ScannedProductState.CANCELLED => _buildErrorCard(model),
                 _ => EMPTY_WIDGET,
               },
             ),
@@ -170,9 +171,11 @@ class _MessageOverlay extends StatelessWidget {
   }
 
   Widget _buildErrorCard(ContinuousScanModel model) {
+    final String barcode = model.latestConsultedBarcode!;
     return ScanProductCardError(
-      barcode: model.latestConsultedBarcode!,
-      errorType: ScannedProductState.ERROR_INTERNET,
+      barcode: barcode,
+      errorType: model.getBarcodeState(barcode)!,
+      canRetry: model.canRetryBarcodeFetch(barcode),
       onRemoveProduct: (_) => _onRemoveProduct(model),
     );
   }
