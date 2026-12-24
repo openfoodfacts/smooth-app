@@ -4,7 +4,6 @@ import 'package:provider/provider.dart';
 import 'package:smooth_app/cards/product_cards/smooth_product_image.dart';
 import 'package:smooth_app/data_models/login_result.dart';
 import 'package:smooth_app/data_models/preferences/user_preferences.dart';
-import 'package:smooth_app/data_models/user_management_provider.dart';
 import 'package:smooth_app/generic_lib/bottom_sheets/smooth_bottom_sheet.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/generic_lib/loading_dialog.dart';
@@ -172,8 +171,6 @@ class _ReportProductPhotoPageState extends State<ReportProductPhotoPage> {
           ),
         );
     // Read now: the user may leave the page while the report is being sent.
-    final UserManagementProvider userManagementProvider = context
-        .read<UserManagementProvider>();
     final UserPreferences userPreferences = context.read<UserPreferences>();
     final User user = ProductQuery.getWriteUser();
 
@@ -193,8 +190,7 @@ class _ReportProductPhotoPageState extends State<ReportProductPhotoPage> {
             reason: reason,
             comment: _commentController.text,
             user: user,
-            refreshUser: () =>
-                _refreshUser(user, userManagementProvider, userPreferences),
+            refreshUser: () => _refreshUser(user, userPreferences),
           ),
         );
     if (!mounted) {
@@ -232,10 +228,10 @@ class _ReportProductPhotoPageState extends State<ReportProductPhotoPage> {
 
   /// Signs in again with the saved credentials, to get a new session cookie.
   ///
-  /// Doesn't use the context, as the page may be closed.
+  /// Doesn't use the context, as the page may be closed. The new session is only
+  /// kept in memory: writing it could restore credentials deleted by a sign-out.
   static Future<User?> _refreshUser(
     User user,
-    UserManagementProvider provider,
     UserPreferences userPreferences,
   ) async {
     // The user may sign out, or change accounts, before or during the sign-in.
@@ -252,8 +248,7 @@ class _ReportProductPhotoPageState extends State<ReportProductPhotoPage> {
     if (result.type != LoginResultType.successful || !isStillSignedIn()) {
       return null;
     }
-    await provider.putUser(result.user!);
-    return result.user;
+    return OpenFoodAPIConfiguration.globalUser = result.user;
   }
 
   Future<void> _showSuccess(AppLocalizations appLocalizations) =>

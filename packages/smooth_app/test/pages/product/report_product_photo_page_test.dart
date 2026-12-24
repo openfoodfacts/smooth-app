@@ -223,6 +223,12 @@ void main() {
         requests.map((http.Request request) => request.headers['Cookie']),
         <String>['session=abc', 'session=new'],
       );
+      // For the next reports, but not written with the credentials.
+      expect(
+        OpenFoodAPIConfiguration.globalUser?.cookie,
+        contains('session=new'),
+      );
+      expect(await const FlutterSecureStorage().readAll(), isEmpty);
     });
 
     testWidgets('the password is not used after signing out', (
