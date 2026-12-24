@@ -2839,6 +2839,22 @@
   "prices_currency_subtitle": "Currency",
   "prices_date_subtitle": "Date",
   "prices_location_subtitle": "Shop",
+  "prices_favorite_stores": "Favorite stores",
+  "@prices_favorite_stores": {
+    "description": "Title of the Open Prices favorite stores settings page"
+  },
+  "prices_favorite_stores_subtitle": "Manage your favorite stores for Open Prices",
+  "@prices_favorite_stores_subtitle": {
+    "description": "Description of the favorite stores entry in Open Prices settings"
+  },
+  "prices_favorite_stores_empty": "No favorite stores yet. Search for a store to add it to your favorites.",
+  "@prices_favorite_stores_empty": {
+    "description": "Shown when there are no favorite stores to display"
+  },
+  "prices_favorite_stores_add": "Add a store",
+  "@prices_favorite_stores_add": {
+    "description": "Tooltip for the button to search for a favorite store"
+  },
   "prices_location_find": "Find a shop",
   "prices_location_mandatory": "You need to select a shop!",
   "prices_location_search_broader": "Couldn't find what you were looking for? Let's try a broader search!",

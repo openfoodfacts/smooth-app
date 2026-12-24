@@ -20,6 +20,7 @@ import 'package:smooth_app/widgets/smooth_circle.dart';
 
 class SearchHistoryView extends StatefulWidget {
   const SearchHistoryView({
+    super.key,
     required this.onTap,
     required this.focusNode,
     required this.searchHelper,
@@ -77,8 +78,7 @@ class _SearchHistoryViewState extends State<SearchHistoryView> {
 
   @override
   Widget build(BuildContext context) {
-    final int count = _queries.length + _items.length;
-    if (count == 0) {
+    if (_queries.isEmpty && !_showItems) {
       return Padding(
         padding: EdgeInsetsDirectional.only(
           top: 2.0,
@@ -235,23 +235,26 @@ class _SearchHistoryViewState extends State<SearchHistoryView> {
   }
 
   Future<void> _onDeleteItem(SearchPreloadedItem item) async {
+    if (!await item.delete(context)) {
+      return;
+    }
+    widget.preloadedList.remove(item);
+    if (!mounted) {
+      return;
+    }
     final int index = _items.indexOf(item);
     if (index < 0) {
       return;
     }
 
     setState(() => _removeItemAt(index, item));
-    // and the item must not come back when this view is re-created
-    widget.preloadedList.remove(item);
-    // and we need to impact the database too
-    await item.delete(context);
   }
 
+  // Only explicit deletion removes a row. Keep the heart available for undo.
   void _onFavoriteChanged(SearchPreloadedItem item) {
     if (!mounted) {
       return;
     }
-
     final int oldIndex = _items.indexOf(item);
     if (oldIndex < 0) {
       // Deleted in the meantime

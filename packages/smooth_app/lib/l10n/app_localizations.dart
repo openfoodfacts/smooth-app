@@ -5465,6 +5465,30 @@ abstract class AppLocalizations {
   /// **'Shop'**
   String get prices_location_subtitle;
 
+  /// Title of the Open Prices favorite stores settings page
+  ///
+  /// In en, this message translates to:
+  /// **'Favorite stores'**
+  String get prices_favorite_stores;
+
+  /// Description of the favorite stores entry in Open Prices settings
+  ///
+  /// In en, this message translates to:
+  /// **'Manage your favorite stores for Open Prices'**
+  String get prices_favorite_stores_subtitle;
+
+  /// Shown when there are no favorite stores to display
+  ///
+  /// In en, this message translates to:
+  /// **'No favorite stores yet. Search for a store to add it to your favorites.'**
+  String get prices_favorite_stores_empty;
+
+  /// Tooltip for the button to search for a favorite store
+  ///
+  /// In en, this message translates to:
+  /// **'Add a store'**
+  String get prices_favorite_stores_add;
+
   /// No description provided for @prices_location_find.
   ///
   /// In en, this message translates to:

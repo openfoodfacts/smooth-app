@@ -1,3 +1,4 @@
+import 'package:smooth_app/database/dao_osm_location.dart';
 import 'package:smooth_app/database/dao_string_list.dart';
 import 'package:smooth_app/database/local_database.dart';
 import 'package:smooth_app/pages/locations/osm_location.dart';
@@ -5,48 +6,140 @@ import 'package:smooth_app/pages/locations/osm_location.dart';
 /// Helper used to set/unset stores as user favorites.
 class FavoriteLocationHelper {
   factory FavoriteLocationHelper() {
-    _instance ??= const FavoriteLocationHelper._();
+    _instance ??= FavoriteLocationHelper._();
     return _instance!;
   }
 
-  const FavoriteLocationHelper._();
+  FavoriteLocationHelper._();
 
   static FavoriteLocationHelper? _instance;
   static const String _key = DaoStringList.keyPriceStores;
+
+  final Map<(LocalDatabase, String), Future<void>> _pending =
+      <(LocalDatabase, String), Future<void>>{};
 
   /// Sets a store as a favorite store (or not, depending on [isFavorite]).
   Future<void> setFavorite(
     LocalDatabase localDatabase,
     OsmLocation location,
     bool isFavorite,
+  ) => _serialize(
+    localDatabase,
+    _locationToString(location),
+    () => _setFavorite(localDatabase, location, isFavorite),
+  );
+
+  /// Evaluate each tap after the previous write for this store has finished.
+  Future<void> toggleFavorite(
+    LocalDatabase localDatabase,
+    OsmLocation location,
+  ) => _serialize(
+    localDatabase,
+    _locationToString(location),
+    () => _setFavorite(
+      localDatabase,
+      location,
+      !isFavorite(localDatabase, location),
+    ),
+  );
+
+  /// Returns whether the location should also leave the picker.
+  Future<bool> removeFromHistory(
+    LocalDatabase localDatabase,
+    OsmLocation location,
+  ) => _serialize(localDatabase, _locationToString(location), () async {
+    final DaoOsmLocation dao = DaoOsmLocation(localDatabase);
+    if (isFavorite(localDatabase, location)) {
+      await dao.clearHistory(location);
+      return false;
+    }
+    await dao.delete(location);
+    return true;
+  });
+
+  Future<T> _serialize<T>(
+    LocalDatabase database,
+    String locationKey,
+    Future<T> Function() action,
+  ) async {
+    final (LocalDatabase, String) key = (database, locationKey);
+    final Future<T> result = (_pending[key] ?? Future<void>.value()).then(
+      (_) => action(),
+    );
+    // A failed write still reaches its caller. Later operations must be able to proceed.
+    final Future<void> completion = result.then<void>(
+      (_) {},
+      onError: (Object _, StackTrace _) {},
+    );
+    _pending[key] = completion;
+    try {
+      return await result;
+    } finally {
+      if (_pending[key] == completion) {
+        _pending.remove(key);
+      }
+    }
+  }
+
+  Future<void> _setFavorite(
+    LocalDatabase localDatabase,
+    OsmLocation location,
+    bool isFavorite,
   ) async {
     final DaoStringList daoStringList = DaoStringList(localDatabase);
     final String locationKey = _locationToString(location);
-    await daoStringList.remove(_key, locationKey);
-    if (isFavorite) {
+    if (!isFavorite) {
+      await daoStringList.remove(_key, locationKey);
+      return;
+    }
+    // Search results can be favorited without first selecting the location.
+    await DaoOsmLocation(localDatabase).put(location, favoriteOnly: true);
+    if (!daoStringList.getAll(_key).contains(locationKey)) {
       await daoStringList.add(_key, locationKey);
     }
   }
 
-  /// Returns true if a store was flagged as favorite.
-  bool isFavorite(
+  /// Include active favorites alongside history, even before first selection.
+  Future<List<OsmLocation>> getSearchLocations(
     LocalDatabase localDatabase,
-    OsmLocation location,
-  ) {
-    final DaoStringList daoStringList = DaoStringList(localDatabase);
-    final List<String> favorites = daoStringList.getAll(_key);
-    return _isFavorite(favorites, location);
+  ) async => (await _readLocations(localDatabase)).locations;
+
+  Future<({List<OsmLocation> locations, Set<String> keys})> _readLocations(
+    LocalDatabase database,
+  ) async {
+    await Future.wait(<Future<void>>[
+      for (final MapEntry<(LocalDatabase, String), Future<void>> entry
+          in _pending.entries)
+        if (identical(entry.key.$1, database)) entry.value,
+    ]);
+    final Set<String> keys = DaoStringList(database).getAll(_key).toSet();
+    final List<OsmLocation> locations = await DaoOsmLocation(database).getAll(
+      includeUnselected: (OsmLocation location) =>
+          keys.contains(_locationToString(location)),
+    );
+    return (locations: locations, keys: keys);
   }
 
-  /// Returns true if a store was flagged as favorite, from stored keys.
-  bool _isFavorite(List<String> favorites, OsmLocation location) {
-    for (final String favorite in favorites) {
-      if (favorite == _locationToString(location)) {
-        return true;
-      }
-    }
-    return false;
+  /// Skip missing details without changing the saved keys or their order.
+  Future<Map<String, OsmLocation>> getFavorites(
+    LocalDatabase localDatabase,
+  ) async {
+    final (:List<OsmLocation> locations, :Set<String> keys) =
+        await _readLocations(localDatabase);
+    final Map<String, OsmLocation> byKey = <String, OsmLocation>{
+      for (final OsmLocation location in locations)
+        _locationToString(location): location,
+    };
+    return <String, OsmLocation>{
+      for (final String key in keys)
+        if (byKey[key] case final OsmLocation location) key: location,
+    };
   }
+
+  bool isFavorite(LocalDatabase localDatabase, OsmLocation location) =>
+      DaoStringList(localDatabase)
+          .getAll(_key)
+          .contains(_locationToString(location));
 
   String _locationToString(OsmLocation location) =>
       '${location.osmType}-${location.osmId}';
