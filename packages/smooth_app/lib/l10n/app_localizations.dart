@@ -7028,6 +7028,12 @@ abstract class AppLocalizations {
   /// **'Sending your report…'**
   String get report_product_sending;
 
+  /// Message displayed when the user closes the loading dialog before the report is sent
+  ///
+  /// In en, this message translates to:
+  /// **'Your report may still be sent.'**
+  String get report_product_stopped;
+
   /// Title of the message displayed when the report has been sent
   ///
   /// In en, this message translates to:

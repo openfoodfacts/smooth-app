@@ -45,12 +45,15 @@ class NutriPatrolReportHelper {
 
   /// Reports the photo of a [product] to the moderators.
   ///
+  /// The server refuses a report without the [imageUrl].
+  ///
   /// The server needs a valid session cookie. If it refuses the one of the
   /// [user], we try again once, with the user returned by [refreshUser].
   Future<NutriPatrolReportStatus> reportPhoto({
     required Product product,
     required ImageField imageField,
     required OpenFoodFactsLanguage language,
+    required String imageUrl,
     required NutriPatrolPhotoReason reason,
     required User user,
     required Future<User?> Function() refreshUser,
@@ -62,6 +65,7 @@ class NutriPatrolReportHelper {
         'barcode': product.barcode!,
         'type': 'image',
         'image_id': '${imageField.offTag}_${language.offTag}',
+        'url': imageUrl,
         'user_id': user.userId,
         'source': 'mobile',
         'flavor': (product.productType ?? ProductType.food).flavor.offTag,

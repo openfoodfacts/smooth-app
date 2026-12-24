@@ -3838,6 +3838,10 @@
   "@report_product_sending": {
     "description": "Message displayed while the report is being sent"
   },
+  "report_product_stopped": "Your report may still be sent.",
+  "@report_product_stopped": {
+    "description": "Message displayed when the user closes the loading dialog before the report is sent"
+  },
   "report_product_success_title": "Report sent",
   "@report_product_success_title": {
     "description": "Title of the message displayed when the report has been sent"

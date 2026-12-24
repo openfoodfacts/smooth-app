@@ -31,6 +31,7 @@ class ReportProductPhotoPage extends StatefulWidget {
     super.key,
   });
 
+  /// The photo must be on the server: the moderators need its url.
   final Product product;
   final ImageField imageField;
   final OpenFoodFactsLanguage language;
@@ -170,6 +171,11 @@ class _ReportProductPhotoPageState extends State<ReportProductPhotoPage> {
             productType: ProductType.food,
           ),
         );
+    // Read now: the user may leave the page while the report is being sent.
+    final UserManagementProvider userManagementProvider = context
+        .read<UserManagementProvider>();
+    final UserPreferences userPreferences = context.read<UserPreferences>();
+    final User user = ProductQuery.getWriteUser();
 
     final NutriPatrolReportStatus? status =
         await LoadingDialog.run<NutriPatrolReportStatus>(
@@ -179,14 +185,28 @@ class _ReportProductPhotoPageState extends State<ReportProductPhotoPage> {
             product: widget.product,
             imageField: widget.imageField,
             language: widget.language,
+            imageUrl: getProductImageData(
+              widget.product,
+              widget.imageField,
+              widget.language,
+            ).imageUrl!,
             reason: reason,
             comment: _commentController.text,
-            user: ProductQuery.getWriteUser(),
-            refreshUser: _refreshUser,
+            user: user,
+            refreshUser: () =>
+                _refreshUser(user, userManagementProvider, userPreferences),
           ),
         );
-    if (status == null || !mounted) {
-      // The user stopped the loading dialog.
+    if (!mounted) {
+      return;
+    }
+    if (status == null) {
+      // The user stopped the loading dialog, but not the request.
+      ScaffoldMessenger.of(context).showSnackBar(
+        SmoothFloatingSnackbar(
+          content: Text(appLocalizations.report_product_stopped),
+        ),
+      );
       return;
     }
 
@@ -211,15 +231,22 @@ class _ReportProductPhotoPageState extends State<ReportProductPhotoPage> {
   }
 
   /// Signs in again with the saved credentials, to get a new session cookie.
-  Future<User?> _refreshUser() async {
-    final UserManagementProvider provider = context
-        .read<UserManagementProvider>();
-    final User user = ProductQuery.getWriteUser();
+  ///
+  /// Doesn't use the context, as the page may be closed.
+  static Future<User?> _refreshUser(
+    User user,
+    UserManagementProvider provider,
+    UserPreferences userPreferences,
+  ) async {
     final LoginResult result = await LoginResult.getLoginResult(
       User(userId: user.userId, password: user.password),
-      context.read<UserPreferences>(),
+      userPreferences,
     );
     if (result.type != LoginResultType.successful) {
+      return null;
+    }
+    if (OpenFoodAPIConfiguration.globalUser?.userId != user.userId) {
+      // The user signed out, or changed accounts, in the meantime.
       return null;
     }
     await provider.putUser(result.user!);
