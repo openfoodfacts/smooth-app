@@ -4,15 +4,21 @@ import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:provider/provider.dart';
 import 'package:smooth_app/data_models/up_to_date_mixin.dart';
 import 'package:smooth_app/database/local_database.dart';
+import 'package:smooth_app/database/transient_file.dart';
 import 'package:smooth_app/generic_lib/bottom_sheets/smooth_bottom_sheet.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/generic_lib/widgets/smooth_back_button.dart';
 import 'package:smooth_app/helpers/image_field_extension.dart';
+import 'package:smooth_app/helpers/product_cards_helper.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
+import 'package:smooth_app/pages/product/common/product_refresher.dart';
 import 'package:smooth_app/pages/product/owner_field_info.dart';
 import 'package:smooth_app/pages/product/product_image_viewer.dart';
+import 'package:smooth_app/pages/product/report_product/report_product_photo_page.dart';
 import 'package:smooth_app/query/product_query.dart';
+import 'package:smooth_app/resources/app_icons.dart' as icons;
 import 'package:smooth_app/widgets/smooth_app_bar.dart';
+import 'package:smooth_app/widgets/smooth_menu_button.dart';
 import 'package:smooth_app/widgets/smooth_scaffold.dart';
 
 /// Widget to display swipeable product images of particular category.
@@ -103,6 +109,12 @@ class _ProductImageSwipeableViewState extends State<ProductImageSwipeableView>
               return _lockedIcon(_imageFields[index]);
             },
           ),
+          ValueListenableBuilder<int>(
+            valueListenable: _currentImageDataIndex,
+            builder: (_, int index, _) {
+              return _menuButton(_imageFields[index]);
+            },
+          ),
         ],
       ),
       body: PageView.builder(
@@ -121,6 +133,60 @@ class _ProductImageSwipeableViewState extends State<ProductImageSwipeableView>
             setState(() => _currentLanguage = newLanguage);
           },
           isLoggedInMandatory: widget.isLoggedInMandatory,
+        ),
+      ),
+    );
+  }
+
+  /// Menu of the current photo, if it's on the server.
+  Widget _menuButton(ImageField imageField) {
+    if (!_isOnServer(imageField)) {
+      return EMPTY_WIDGET;
+    }
+    final AppLocalizations appLocalizations = AppLocalizations.of(context);
+    return SmoothPopupMenuButton<_ProductImageAction>(
+      onSelected: (_ProductImageAction action) => switch (action) {
+        _ProductImageAction.report => _reportPhoto(imageField),
+      },
+      itemBuilder: (_) => <SmoothPopupMenuItem<_ProductImageAction>>[
+        SmoothPopupMenuItem<_ProductImageAction>(
+          value: _ProductImageAction.report,
+          label: appLocalizations.product_report_photo,
+          icon: const icons.Flag(),
+        ),
+      ],
+    );
+  }
+
+  /// A photo that is still being uploaded cannot be reported.
+  bool _isOnServer(ImageField imageField) =>
+      getLocalizedProductImage(
+            upToDateProduct,
+            imageField,
+            _currentLanguage,
+          ) !=
+          null &&
+      !TransientFile.getImageLanguages(
+        imageField,
+        upToDateProduct.barcode!,
+      ).contains(_currentLanguage);
+
+  Future<void> _reportPhoto(ImageField imageField) async {
+    if (!await ProductRefresher().checkIfLoggedIn(
+      context,
+      isLoggedInMandatory: true,
+    )) {
+      return;
+    }
+    if (!mounted) {
+      return;
+    }
+    await Navigator.of(context).push<void>(
+      MaterialPageRoute<void>(
+        builder: (_) => ReportProductPhotoPage(
+          product: upToDateProduct,
+          imageField: imageField,
+          language: _currentLanguage,
         ),
       ),
     );
@@ -169,3 +235,5 @@ class _ProductImageSwipeableViewState extends State<ProductImageSwipeableView>
     }
   }
 }
+
+enum _ProductImageAction { report }

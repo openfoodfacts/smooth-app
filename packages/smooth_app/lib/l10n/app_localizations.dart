@@ -6962,6 +6962,114 @@ abstract class AppLocalizations {
   /// **'This image is provided by the producer. It may not be editable.'**
   String get owner_field_image;
 
+  /// Menu item to report a photo of a product to the moderators
+  ///
+  /// In en, this message translates to:
+  /// **'Report this photo'**
+  String get product_report_photo;
+
+  /// Title of the page to report a photo to the moderators
+  ///
+  /// In en, this message translates to:
+  /// **'Report a photo'**
+  String get report_product_photo_title;
+
+  /// Title of the section displaying the reported photo
+  ///
+  /// In en, this message translates to:
+  /// **'Reported photo'**
+  String get report_product_header_title;
+
+  /// Title of the section listing the reasons to report a photo
+  ///
+  /// In en, this message translates to:
+  /// **'Select a reason'**
+  String get report_product_reason_title;
+
+  /// Reason to report a photo: the photo doesn't match the product
+  ///
+  /// In en, this message translates to:
+  /// **'The photo doesn\'t match the product'**
+  String get report_product_reasons_photo_dont_match_product;
+
+  /// Reason to report a photo: the photo is inappropriate
+  ///
+  /// In en, this message translates to:
+  /// **'The photo is inappropriate'**
+  String get report_product_reasons_photo_inappropriate;
+
+  /// Reason to report a photo: another reason
+  ///
+  /// In en, this message translates to:
+  /// **'Another reason'**
+  String get report_product_reasons_photo_other;
+
+  /// Title of the comment section when reporting a photo
+  ///
+  /// In en, this message translates to:
+  /// **'Comment (optional)'**
+  String get report_product_comment_title;
+
+  /// Hint of the comment field when reporting a photo
+  ///
+  /// In en, this message translates to:
+  /// **'Explain your report as precisely as possible'**
+  String get report_product_comment_hint;
+
+  /// Button to send the report of a photo to the moderators
+  ///
+  /// In en, this message translates to:
+  /// **'Send the report'**
+  String get report_product_send;
+
+  /// Message displayed while the report is being sent
+  ///
+  /// In en, this message translates to:
+  /// **'Sending your report…'**
+  String get report_product_sending;
+
+  /// Message displayed when the user closes the loading dialog before the report is sent
+  ///
+  /// In en, this message translates to:
+  /// **'Your report may still be sent.'**
+  String get report_product_stopped;
+
+  /// Title of the message displayed when the report has been sent
+  ///
+  /// In en, this message translates to:
+  /// **'Report sent'**
+  String get report_product_success_title;
+
+  /// Short message to thank the user for the report
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for your report!'**
+  String get report_product_success_thanks;
+
+  /// Second sentence of the message displayed when the report has been sent
+  ///
+  /// In en, this message translates to:
+  /// **'Our moderators will review it soon.'**
+  String get report_product_success_secondary;
+
+  /// Error message when the user has already sent the same report
+  ///
+  /// In en, this message translates to:
+  /// **'You have already reported this photo for this reason.'**
+  String get report_product_error_already_reported;
+
+  /// Error message when the server refuses the credentials of the user
+  ///
+  /// In en, this message translates to:
+  /// **'Your session has expired. Please sign in again to send your report.'**
+  String get report_product_error_not_logged_in;
+
+  /// Generic error message when the report could not be sent
+  ///
+  /// In en, this message translates to:
+  /// **'Your report couldn\'t be sent. Please try again later.'**
+  String get report_product_error;
+
   /// Title of the structured packagings page
   ///
   /// In en, this message translates to:
