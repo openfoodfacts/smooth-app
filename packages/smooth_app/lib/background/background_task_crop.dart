@@ -165,7 +165,10 @@ class BackgroundTaskCrop extends BackgroundTaskUpload {
     } catch (e) {
       // not likely, but let's not spoil the task for that either.
     }
-    removeTransientImage(localDatabase);
+    // Otherwise, that's the image of a more recent task: let's keep it.
+    if (isCurrentTransientImage()) {
+      removeTransientImage(localDatabase);
+    }
     if (success) {
       await BackgroundTaskRefreshLater.addTask(
         barcode,
