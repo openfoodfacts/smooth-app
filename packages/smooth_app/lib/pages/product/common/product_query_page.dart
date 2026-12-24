@@ -348,7 +348,7 @@ class _ProductQueryPageState extends State<ProductQueryPage>
     // +x loading tiles
     // +2 further indicator that more products are loading and some space below
     // but only while more are possible
-    if (_model.supplier.partialProductList.totalSize >
+    if (_model.totalSize >
         _model.displayBarcodes.length) {
       return count + _OVERSCROLL_TEMPLATE_COUNT + 1;
     }
@@ -518,7 +518,7 @@ class _ProductQueryPageState extends State<ProductQueryPage>
     final AppLocalizations appLocalizations = AppLocalizations.of(context);
 
     String counting = appLocalizations.user_list_length(
-      _model.supplier.partialProductList.totalSize,
+      _model.totalSize,
     );
     if (pagedProductQuery.hasDifferentCountryWorldData()) {
       if (pagedProductQuery.world) {
