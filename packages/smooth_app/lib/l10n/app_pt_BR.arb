@@ -2928,15 +2928,15 @@
   "@prices_discount_type_expires_soon_subtitle": {
     "description": "Short description of a discount type, under its name in the discount type menu"
   },
-  "prices_discount_type_pick_it_yourself_subtitle": "On-site harvest, direct from the producer, 5% off for pick-up (click & collect)",
+  "prices_discount_type_pick_it_yourself_subtitle": "Colheita no local, direto do produtor, 5% de desconto para retirada (clique e retire)",
   "@prices_discount_type_pick_it_yourself_subtitle": {
     "description": "Short description of a discount type, under its name in the discount type menu"
   },
-  "prices_discount_type_second_hand_subtitle": "Second hand, refurbished, already used",
+  "prices_discount_type_second_hand_subtitle": "Em segunda mão, recondicionado, já usado",
   "@prices_discount_type_second_hand_subtitle": {
     "description": "Short description of a discount type, under its name in the discount type menu"
   },
-  "prices_discount_type_other_subtitle": "Other reason for a price reduction",
+  "prices_discount_type_other_subtitle": "Outro motivo para a redução de preço",
   "@prices_discount_type_other_subtitle": {
     "description": "Short description of a discount type, under its name in the discount type menu"
   },
@@ -3049,7 +3049,7 @@
       }
     }
   },
-  "proof_action_open_external": "Open the image in an external browser",
+  "proof_action_open_external": "Abra a imagem em um navegador externo.",
   "proof_action_experimental_assistant": "Assistente de prova aberta experimental",
   "user_any_search_prices_title": "Preços para colaboradores: {user}",
   "@user_any_search_prices_title": {
@@ -3904,7 +3904,7 @@
     "description": "Button: Copy the email adress to the clipboard. Shown when an automatic opening of an email application is not possible"
   },
   "please_send_us_an_email_to": "Por favor envie-nos um email para",
-  "email_copied_to_clip_board": "E-mail copied to clipboard!",
+  "email_copied_to_clip_board": "E-mail copiado para a área de transferência!",
   "select_accent_color": "Selecionar cor de destaque",
   "@select_accent_color": {
     "description": "Accent Color for the application in AMOLED mode."
@@ -4111,111 +4111,111 @@
   "@currency_selector_title": {
     "description": "Label written as the title of the dialog to select the user currency"
   },
-  "currency_name_aed": "UAE dirham",
+  "currency_name_aed": "Dirham dos Emirados Árabes Unidos",
   "@currency_name_aed": {
     "description": "Name of the AED currency, shown in the currency selector"
   },
-  "currency_name_afn": "Afghan afghani",
+  "currency_name_afn": "afegão afegão",
   "@currency_name_afn": {
     "description": "Name of the AFN currency, shown in the currency selector"
   },
-  "currency_name_all": "Albanian lek",
+  "currency_name_all": "Lek albanês",
   "@currency_name_all": {
     "description": "Name of the ALL currency, shown in the currency selector"
   },
-  "currency_name_amd": "Armenian dram",
+  "currency_name_amd": "Drama armênio",
   "@currency_name_amd": {
     "description": "Name of the AMD currency, shown in the currency selector"
   },
-  "currency_name_ang": "Netherlands Antillean guilder",
+  "currency_name_ang": "Florim das Antilhas Holandesas",
   "@currency_name_ang": {
     "description": "Name of the ANG currency, shown in the currency selector"
   },
-  "currency_name_aoa": "Angolan kwanza",
+  "currency_name_aoa": "Kwanza angolano",
   "@currency_name_aoa": {
     "description": "Name of the AOA currency, shown in the currency selector"
   },
-  "currency_name_ars": "Argentine peso",
+  "currency_name_ars": "peso argentino",
   "@currency_name_ars": {
     "description": "Name of the ARS currency, shown in the currency selector"
   },
-  "currency_name_aud": "Australian dollar",
+  "currency_name_aud": "Dólar australiano",
   "@currency_name_aud": {
     "description": "Name of the AUD currency, shown in the currency selector"
   },
-  "currency_name_awg": "Aruban florin",
+  "currency_name_awg": "Florim arubano",
   "@currency_name_awg": {
     "description": "Name of the AWG currency, shown in the currency selector"
   },
-  "currency_name_azn": "Azerbaijani manat",
+  "currency_name_azn": "manat azerbaijano",
   "@currency_name_azn": {
     "description": "Name of the AZN currency, shown in the currency selector"
   },
-  "currency_name_bam": "Bosnia-Herzegovina convertible mark",
+  "currency_name_bam": "marca conversível da Bósnia-Herzegovina",
   "@currency_name_bam": {
     "description": "Name of the BAM currency, shown in the currency selector"
   },
-  "currency_name_bbd": "Barbadian dollar",
+  "currency_name_bbd": "dólar barbadiano",
   "@currency_name_bbd": {
     "description": "Name of the BBD currency, shown in the currency selector"
   },
-  "currency_name_bdt": "Bangladeshi taka",
+  "currency_name_bdt": "taka de Bangladesh",
   "@currency_name_bdt": {
     "description": "Name of the BDT currency, shown in the currency selector"
   },
-  "currency_name_bgn": "Bulgarian lev",
+  "currency_name_bgn": "Lev búlgaro",
   "@currency_name_bgn": {
     "description": "Name of the BGN currency, shown in the currency selector"
   },
-  "currency_name_bhd": "Bahraini dinar",
+  "currency_name_bhd": "Dinar do Bahrein",
   "@currency_name_bhd": {
     "description": "Name of the BHD currency, shown in the currency selector"
   },
-  "currency_name_bif": "Burundian franc",
+  "currency_name_bif": "Franco burundês",
   "@currency_name_bif": {
     "description": "Name of the BIF currency, shown in the currency selector"
   },
-  "currency_name_bmd": "Bermudian dollar",
+  "currency_name_bmd": "Dólar bermudiano",
   "@currency_name_bmd": {
     "description": "Name of the BMD currency, shown in the currency selector"
   },
-  "currency_name_bnd": "Brunei dollar",
+  "currency_name_bnd": "Dólar de Brunei",
   "@currency_name_bnd": {
     "description": "Name of the BND currency, shown in the currency selector"
   },
-  "currency_name_bob": "Bolivian boliviano",
+  "currency_name_bob": "boliviano boliviano",
   "@currency_name_bob": {
     "description": "Name of the BOB currency, shown in the currency selector"
   },
-  "currency_name_brl": "Brazilian real",
+  "currency_name_brl": "Real brasileiro",
   "@currency_name_brl": {
     "description": "Name of the BRL currency, shown in the currency selector"
   },
-  "currency_name_bsd": "Bahamian dollar",
+  "currency_name_bsd": "Dólar bahamense",
   "@currency_name_bsd": {
     "description": "Name of the BSD currency, shown in the currency selector"
   },
-  "currency_name_btn": "Bhutanese ngultrum",
+  "currency_name_btn": "Ngultrum butanês",
   "@currency_name_btn": {
     "description": "Name of the BTN currency, shown in the currency selector"
   },
-  "currency_name_bwp": "Botswanan pula",
+  "currency_name_bwp": "Pula botsuana",
   "@currency_name_bwp": {
     "description": "Name of the BWP currency, shown in the currency selector"
   },
-  "currency_name_byn": "Belarusian ruble",
+  "currency_name_byn": "rublo bielorrusso",
   "@currency_name_byn": {
     "description": "Name of the BYN currency, shown in the currency selector"
   },
-  "currency_name_bzd": "Belize dollar",
+  "currency_name_bzd": "dólar de Belize",
   "@currency_name_bzd": {
     "description": "Name of the BZD currency, shown in the currency selector"
   },
-  "currency_name_cad": "Canadian dollar",
+  "currency_name_cad": "dólar canadense",
   "@currency_name_cad": {
     "description": "Name of the CAD currency, shown in the currency selector"
   },
-  "currency_name_cdf": "Congolese franc",
+  "currency_name_cdf": "franco congolês",
   "@currency_name_cdf": {
     "description": "Name of the CDF currency, shown in the currency selector"
   },
@@ -4239,19 +4239,19 @@
   "@currency_name_crc": {
     "description": "Name of the CRC currency, shown in the currency selector"
   },
-  "currency_name_cuc": "Cuban convertible peso",
+  "currency_name_cuc": "Peso conversível cubano",
   "@currency_name_cuc": {
     "description": "Name of the CUC currency, shown in the currency selector"
   },
-  "currency_name_cup": "Cuban peso",
+  "currency_name_cup": "peso cubano",
   "@currency_name_cup": {
     "description": "Name of the CUP currency, shown in the currency selector"
   },
-  "currency_name_cve": "Cape Verdean escudo",
+  "currency_name_cve": "escudo cabo-verdiano",
   "@currency_name_cve": {
     "description": "Name of the CVE currency, shown in the currency selector"
   },
-  "currency_name_czk": "Czech koruna",
+  "currency_name_czk": "Coroa checa",
   "@currency_name_czk": {
     "description": "Name of the CZK currency, shown in the currency selector"
   },
@@ -4667,35 +4667,35 @@
   "@currency_name_twd": {
     "description": "Name of the TWD currency, shown in the currency selector"
   },
-  "currency_name_tzs": "Tanzanian shilling",
+  "currency_name_tzs": "Xelim tanzaniano",
   "@currency_name_tzs": {
     "description": "Name of the TZS currency, shown in the currency selector"
   },
-  "currency_name_uah": "Ukrainian hryvnia",
+  "currency_name_uah": "Hryvnia ucraniana",
   "@currency_name_uah": {
     "description": "Name of the UAH currency, shown in the currency selector"
   },
-  "currency_name_ugx": "Ugandan shilling",
+  "currency_name_ugx": "Xelim ugandês",
   "@currency_name_ugx": {
     "description": "Name of the UGX currency, shown in the currency selector"
   },
-  "currency_name_usd": "US dollar",
+  "currency_name_usd": "dólar americano",
   "@currency_name_usd": {
     "description": "Name of the USD currency, shown in the currency selector"
   },
-  "currency_name_uyu": "Uruguayan peso",
+  "currency_name_uyu": "peso uruguaio",
   "@currency_name_uyu": {
     "description": "Name of the UYU currency, shown in the currency selector"
   },
-  "currency_name_uzs": "Uzbekistani som",
+  "currency_name_uzs": "Som uzbeque",
   "@currency_name_uzs": {
     "description": "Name of the UZS currency, shown in the currency selector"
   },
-  "currency_name_ves": "Venezuelan bolivar",
+  "currency_name_ves": "bolívar venezuelano",
   "@currency_name_ves": {
     "description": "Name of the VES currency, shown in the currency selector"
   },
-  "currency_name_vnd": "Vietnamese dong",
+  "currency_name_vnd": "dong vietnamita",
   "@currency_name_vnd": {
     "description": "Name of the VND currency, shown in the currency selector"
   },
@@ -4703,35 +4703,35 @@
   "@currency_name_vuv": {
     "description": "Name of the VUV currency, shown in the currency selector"
   },
-  "currency_name_wst": "Samoan tala",
+  "currency_name_wst": "Tala samoana",
   "@currency_name_wst": {
     "description": "Name of the WST currency, shown in the currency selector"
   },
-  "currency_name_xaf": "Central African CFA franc",
+  "currency_name_xaf": "Franco CFA da África Central",
   "@currency_name_xaf": {
     "description": "Name of the XAF currency, shown in the currency selector"
   },
-  "currency_name_xcd": "East Caribbean dollar",
+  "currency_name_xcd": "dólar do Caribe Oriental",
   "@currency_name_xcd": {
     "description": "Name of the XCD currency, shown in the currency selector"
   },
-  "currency_name_xof": "West African CFA franc",
+  "currency_name_xof": "Franco CFA da África Ocidental",
   "@currency_name_xof": {
     "description": "Name of the XOF currency, shown in the currency selector"
   },
-  "currency_name_xpf": "CFP franc",
+  "currency_name_xpf": "Franco CFP",
   "@currency_name_xpf": {
     "description": "Name of the XPF currency, shown in the currency selector"
   },
-  "currency_name_yer": "Yemeni rial",
+  "currency_name_yer": "rial iemenita",
   "@currency_name_yer": {
     "description": "Name of the YER currency, shown in the currency selector"
   },
-  "currency_name_zar": "South African rand",
+  "currency_name_zar": "Rand sul-africano",
   "@currency_name_zar": {
     "description": "Name of the ZAR currency, shown in the currency selector"
   },
-  "currency_name_zmw": "Zambian kwacha",
+  "currency_name_zmw": "Kwacha zambiano",
   "@currency_name_zmw": {
     "description": "Name of the ZMW currency, shown in the currency selector"
   },
@@ -5032,7 +5032,7 @@
   },
   "guide_open_pet_food_facts_features_title": "Recursos do Open Pet Food Facts",
   "guide_open_pet_food_facts_features_arg1_title": "Receba alerta sobre ingredientes que você deseja evitar",
-  "guide_open_pet_food_facts_features_arg1_paragraph1": "Is your pet allergic to any ingredients? You can set a list of pet food ingredients to avoid, right in the app!",
+  "guide_open_pet_food_facts_features_arg1_paragraph1": "Seu animal de estimação tem alergia a algum ingrediente? Você pode criar uma lista de ingredientes a serem evitados na ração, diretamente no aplicativo!",
   "guide_open_pet_food_facts_tips_title": "Dicas para tirar boas fotos\n",
   "guide_open_pet_food_facts_tips_arg1_title": "O que não fazer",
   "guide_open_pet_food_facts_tips_arg1_text1": "Evite sombras e reflexos.",
