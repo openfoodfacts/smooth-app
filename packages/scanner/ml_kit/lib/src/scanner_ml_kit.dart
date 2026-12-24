@@ -125,10 +125,16 @@ class _SmoothBarcodeScannerMLKitState extends State<_SmoothBarcodeScannerMLKit>
   late MLKitScannerController _cameraController;
   late final AppLifecycleListener _lifecycleListener;
   bool _screenVisible = false;
+  late bool _isAppResumed;
 
   @override
   void initState() {
     super.initState();
+
+    final AppLifecycleState? lifecycleState =
+        WidgetsBinding.instance.lifecycleState;
+    _isAppResumed =
+        lifecycleState == null || lifecycleState == AppLifecycleState.resumed;
 
     _cameraController = MLKitScannerController(
       MobileScannerController(
@@ -144,17 +150,33 @@ class _SmoothBarcodeScannerMLKitState extends State<_SmoothBarcodeScannerMLKit>
     );
     _lifecycleListener = AppLifecycleListener(
       onPause: _onPause,
+      onHide: _onPause,
+      onDetach: _onPause,
       onResume: _onResume,
     );
   }
 
-  Future<void> _onResume() async {
-    if (_screenVisible) {
-      return _cameraController.start();
-    }
+  void _onResume() {
+    _isAppResumed = true;
+    _updateCameraState();
   }
 
-  Future<void> _onPause() => _cameraController.stop();
+  void _onPause() {
+    _isAppResumed = false;
+    _updateCameraState();
+  }
+
+  void _updateCameraState() {
+    if (!mounted) {
+      return;
+    }
+
+    if (_screenVisible && _isAppResumed) {
+      unawaited(_cameraController.start());
+    } else {
+      unawaited(_cameraController.stop());
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -162,9 +184,12 @@ class _SmoothBarcodeScannerMLKitState extends State<_SmoothBarcodeScannerMLKit>
       value: _cameraController,
       child: VisibilityDetector(
         key: _visibilityKey,
-        onVisibilityChanged: (VisibilityInfo info) async {
+        onVisibilityChanged: (VisibilityInfo info) {
+          if (!mounted) {
+            return;
+          }
           _screenVisible = info.visibleFraction > 0;
-          _onScreenVisibilityChanged(_screenVisible);
+          _updateCameraState();
         },
         child: Stack(
           children: <Widget>[
@@ -218,18 +243,10 @@ class _SmoothBarcodeScannerMLKitState extends State<_SmoothBarcodeScannerMLKit>
     );
   }
 
-  void _onScreenVisibilityChanged(bool visible) {
-    if (visible) {
-      _cameraController.start();
-    } else {
-      _cameraController.stop();
-    }
-  }
-
   @override
   void dispose() {
     _lifecycleListener.dispose();
-    _cameraController.dispose();
+    unawaited(_cameraController.dispose());
     super.dispose();
   }
 }
