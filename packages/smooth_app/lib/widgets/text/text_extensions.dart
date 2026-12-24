@@ -2,6 +2,7 @@ import 'package:diacritic/diacritic.dart' as lib;
 import 'package:flutter/gestures.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:smooth_app/generic_lib/design_constants.dart';
 
 /// An extension on [String]
 extension StringExtension on String {
@@ -77,9 +78,24 @@ extension Selectable on Text {
             textScaler: textScaler,
             textAlign: textAlign,
             maxLines: maxLines,
-            // TODO(m123): Fix or remove alltogether
-            // ignore: deprecated_member_use
-            toolbarOptions: const ToolbarOptions(copy: true, selectAll: true),
+            contextMenuBuilder:
+                (BuildContext context, EditableTextState editableTextState) {
+                  final List<ContextMenuButtonItem> buttonItems =
+                      editableTextState.contextMenuButtonItems
+                          .where(
+                            (ContextMenuButtonItem item) =>
+                                item.type == ContextMenuButtonType.copy ||
+                                item.type == ContextMenuButtonType.selectAll,
+                          )
+                          .toList();
+                  if (buttonItems.isEmpty) {
+                    return EMPTY_WIDGET;
+                  }
+                  return AdaptiveTextSelectionToolbar.buttonItems(
+                    anchors: editableTextState.contextMenuAnchors,
+                    buttonItems: buttonItems,
+                  );
+                },
           )
         : Text(
             data!,
