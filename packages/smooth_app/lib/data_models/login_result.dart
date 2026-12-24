@@ -1,5 +1,6 @@
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:smooth_app/data_models/preferences/user_preferences.dart';
+import 'package:smooth_app/helpers/network_error_helper.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/preferences/user_preferences_dev_mode.dart';
 import 'package:smooth_app/query/product_query.dart';
@@ -27,8 +28,7 @@ class LoginResult {
   };
 
   static bool isNoNetworkException(String text) =>
-      text == 'Network is unreachable' ||
-      text.startsWith('Failed host lookup: ');
+      NetworkErrorHelper.isOfflineOrRateLimitMessage(text);
 
   /// Checks credentials. Returns null if OK, or an error message.
   static Future<LoginResult> getLoginResult(

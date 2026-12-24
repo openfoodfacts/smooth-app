@@ -1,16 +1,16 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/rendering.dart';
+import 'package:flutter/foundation.dart';
 import 'package:smooth_app/background/background_task.dart';
 import 'package:smooth_app/background/background_task_queue.dart';
 import 'package:smooth_app/background/background_task_refresh_later.dart';
 import 'package:smooth_app/background/operation_type.dart';
-import 'package:smooth_app/data_models/login_result.dart';
 import 'package:smooth_app/database/dao_instant_string.dart';
 import 'package:smooth_app/database/dao_int.dart';
 import 'package:smooth_app/database/dao_string_list.dart';
 import 'package:smooth_app/database/local_database.dart';
+import 'package:smooth_app/helpers/network_error_helper.dart';
 import 'package:smooth_app/services/smooth_services.dart';
 
 /// Management of background tasks: single thread, block, restart, display.
@@ -186,6 +186,14 @@ class BackgroundTaskManager {
 
   bool _running = false;
 
+  @visibleForTesting
+  bool get isRunning => _running;
+
+  @visibleForTesting
+  static void resetInstancesForTesting() {
+    _instances = null;
+  }
+
   /// Flag to say: I know you're running, please try again, it's worth it.
   bool _forceRunAgain = false;
 
@@ -199,6 +207,12 @@ class BackgroundTaskManager {
   void _run({bool forceNowIfPossible = false}) =>
       unawaited(_runAsync(forceNowIfPossible));
 
+  @visibleForTesting
+  Future<void> runAsyncForTesting({
+    bool forceNowIfPossible = false,
+    Future<List<BackgroundTask>> Function()? getTasksOverride,
+  }) => _runAsync(forceNowIfPossible, getTasksOverride: getTasksOverride);
+
   /// Runs all the pending tasks, and then smoothly ends.
   ///
   /// If a task fails, we continue with the other tasks: and we'll retry the
@@ -206,62 +220,76 @@ class BackgroundTaskManager {
   /// If a task fails and another task with the same stamp comes after,
   /// we can remove the failed task from the list: it would have been
   /// overwritten anyway.
-  Future<void> _runAsync(bool forceNowIfPossible) async {
+  Future<void> _runAsync(
+    bool forceNowIfPossible, {
+    Future<List<BackgroundTask>> Function()? getTasksOverride,
+  }) async {
     final int? now = _canStartNow(forceNowIfPossible);
     if (now == null) {
       return;
     }
     _running = true;
 
-    /// Will also set the "latest start timestamp".
-    /// With this, we can detect a run that went wrong.
-    /// Like, still running 1 hour later.
-    await localDatabase.daoIntPut(queue.tagLastStartTimestamp, now);
-    final DaoInt daoInt = DaoInt(localDatabase);
-    bool runAgain = true;
-    while (runAgain) {
-      runAgain = false;
-      final List<BackgroundTask> tasks = await _getAllTasks();
-      for (final BackgroundTask task in tasks) {
-        await task.recover(localDatabase);
-      }
-      for (final BackgroundTask task in tasks) {
-        final String taskId = task.uniqueId;
-        final int? staleStatus = daoInt.get(
-          taskIdToStaleStatusDaoIntKey(taskId),
-        );
-        if (staleStatus != null) {
-          _debugPrint('stale task $taskId');
-          continue;
+    try {
+      /// Will also set the "latest start timestamp".
+      /// With this, we can detect a run that went wrong.
+      /// Like, still running 1 hour later.
+      await localDatabase.daoIntPut(queue.tagLastStartTimestamp, now);
+      final DaoInt daoInt = DaoInt(localDatabase);
+      bool runAgain = true;
+      while (runAgain) {
+        runAgain = false;
+        final List<BackgroundTask> tasks = await (getTasksOverride != null
+            ? getTasksOverride()
+            : _getAllTasks());
+        for (final BackgroundTask task in tasks) {
+          await task.recover(localDatabase);
         }
-        try {
-          await _setTaskErrorStatus(taskId, taskStatusStarted);
-          await task.execute(localDatabase);
-          await _finishTask(taskId, success: true);
-          if (task.hasImmediateNextTask) {
+        for (final BackgroundTask task in tasks) {
+          final String taskId = task.uniqueId;
+          final int? staleStatus = daoInt.get(
+            taskIdToStaleStatusDaoIntKey(taskId),
+          );
+          if (staleStatus != null) {
+            _debugPrint('stale task $taskId');
+            continue;
+          }
+          try {
+            await _setTaskErrorStatus(taskId, taskStatusStarted);
+            await task.execute(localDatabase);
+            await _finishTask(taskId, success: true);
+            if (task.hasImmediateNextTask) {
+              runAgain = true;
+            }
+          } catch (e) {
+            // Most likely, no internet or rate limited, no reason to go on.
+            if (NetworkErrorHelper.isOfflineOrRateLimitError(e)) {
+              Logs.w(
+                'Background task paused due to offline/rate-limit error',
+                ex: e,
+              );
+              await _setTaskErrorStatus(taskId, taskStatusNoInternet);
+              return;
+            }
+            debugPrint('Background task error ($e)');
+            Logs.e('Background task error', ex: e);
+            await _setTaskErrorStatus(taskId, '$e');
+          }
+        }
+        if (!runAgain) {
+          if (_forceRunAgain) {
             runAgain = true;
+            _forceRunAgain = false;
           }
-        } catch (e) {
-          // Most likely, no internet, no reason to go on.
-          if (LoginResult.isNoNetworkException(e.toString())) {
-            await _setTaskErrorStatus(taskId, taskStatusNoInternet);
-            await _justFinished();
-            return;
-          }
-          debugPrint('Background task error ($e)');
-          Logs.e('Background task error', ex: e);
-          await _setTaskErrorStatus(taskId, '$e');
         }
       }
-      await _justFinished();
-      if (!runAgain) {
-        if (_forceRunAgain) {
-          runAgain = true;
-          _forceRunAgain = false;
-        }
+    } finally {
+      try {
+        await _justFinished();
+      } finally {
+        _running = false;
       }
     }
-    _running = false;
   }
 
   Future<void> _setTaskErrorStatus(
@@ -280,7 +308,9 @@ class BackgroundTaskManager {
       return;
     }
     await daoInstantString.put(key, status);
-    if (status != taskStatusStarted && status != taskStatusNoInternet) {
+    if (status != taskStatusStarted &&
+        status != taskStatusNoInternet &&
+        !NetworkErrorHelper.isOfflineOrRateLimitMessage(status)) {
       final int count = await daoInt.getNextSequenceNumber(
         taskIdToCountDaoIntKey(taskId),
       );
