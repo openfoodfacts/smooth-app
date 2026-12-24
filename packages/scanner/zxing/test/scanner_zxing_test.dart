@@ -436,14 +436,23 @@ void main() {
   group('homepage controller with a fake scanner', () {
     late FakeScanner fake;
     late int created;
+    late List<FakeScanner> scanners;
+    late List<bool> previousDisposed;
     late CustomScannerController controller;
 
     setUp(() {
       created = 0;
+      scanners = <FakeScanner>[];
+      previousDisposed = <bool>[];
       controller = ScannerZXing(
         createScanner: (zxing.CameraFacing facing) {
           created++;
-          return fake = FakeScanner(facing: facing);
+          previousDisposed.add(
+            scanners.isEmpty || scanners.last.disposeCount > 0,
+          );
+          fake = FakeScanner(facing: facing);
+          scanners.add(fake);
+          return fake;
         },
       ).getController();
     });
@@ -588,22 +597,39 @@ void main() {
       },
     );
 
-    testWidgets('a torch that fails is reported', (WidgetTester tester) async {
-      await mountCameraView(tester, controller);
-      await controller.start();
-      await tester.pump();
-      fake.failTorch = true;
+    testWidgets(
+      'a failed torch enable replaces the scanner and clears its saved preference',
+      (WidgetTester tester) async {
+        await mountCameraView(tester, controller);
+        await controller.start();
+        await tester.pump();
+        fake.failTorch = true;
 
-      controller.turnTorchOn();
-      await tester.pump();
+        controller.turnTorchOn();
+        await tester.pump();
 
-      expect(tester.takeException(), isStateError);
-      expect(controller.hasTorch, isFalse);
-      expect(controller.isTorchOn, isFalse);
+        expect(tester.takeException(), isStateError);
+        expect(created, 2);
+        expect(scanners.first.disposeCount, 1);
+        expect(scanners.first.torchWanted, isTrue);
 
-      await controller.stop();
-      await tester.pump();
-    });
+        final FakeScanner replacement = scanners.last;
+        expect(replacement.torchWanted, isFalse);
+        expect(replacement.value.status, zxing.ScannerStatus.running);
+        expect(replacement.value.torch, zxing.TorchState.off);
+        expect(controller.hasTorch, isTrue);
+        expect(controller.isTorchOn, isFalse);
+
+        // The fresh scanner can still toggle its torch normally.
+        controller.turnTorchOn();
+        await tester.pump();
+        expect(replacement.torchWanted, isTrue);
+        expect(controller.isTorchOn, isTrue);
+
+        await controller.stop();
+        await tester.pump();
+      },
+    );
 
     testWidgets('the torch is turned off when the scanner stops', (
       WidgetTester tester,
@@ -1083,22 +1109,42 @@ void main() {
       reportVisibilityAtOnce();
       int errors = 0;
 
-      final FakeScanner fake = FakeScanner()..failTorch = true;
+      final List<FakeScanner> scanners = <FakeScanner>[];
 
       await pumpScanner(
         tester,
         hasMoreThanOneCamera: false,
         onCameraFlashError: (_) => errors++,
-        scanner: ScannerZXing(createScanner: (_) => fake),
+        scanner: ScannerZXing(
+          createScanner: (zxing.CameraFacing facing) {
+            final FakeScanner scanner = FakeScanner(facing: facing)
+              ..failTorch = scanners.isEmpty;
+            scanners.add(scanner);
+            return scanner;
+          },
+        ),
       );
+
       await showScanner(tester);
 
       await tester.tap(find.byIcon(Icons.flash_off));
       await tester.pump();
+      await tester.pump();
 
       expect(errors, 1);
-      expect(fake.calls, <String>['start', 'torch:true']);
-      expect(find.byIcon(Icons.flash_off), findsNothing);
+      expect(scanners, hasLength(2));
+
+      final FakeScanner original = scanners.first;
+      final FakeScanner replacement = scanners.last;
+
+      expect(
+        original.calls,
+        <String>['start', 'torch:true', 'stop'],
+      );
+      expect(original.disposeCount, 1);
+      expect(replacement.calls, <String>['start']);
+      expect(replacement.value.torch, zxing.TorchState.off);
+      expect(find.byIcon(Icons.flash_off), findsOneWidget);
 
       await tearDownScanner(tester);
     });

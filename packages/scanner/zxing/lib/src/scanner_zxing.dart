@@ -303,7 +303,10 @@ class _ZXingCameraView extends StatefulWidget {
 
 class _ZXingCameraViewState extends State<_ZXingCameraView>
     with WidgetsBindingObserver {
-  late final zxing.ScannerController _scanner;
+  /// Owned by this state, which disposes it. Replaced when a failed attempt
+  /// to turn the torch on has left its torch choice behind (see
+  /// [_replaceScanner]).
+  late zxing.ScannerController _scanner;
 
   /// Whether the scanner was last asked to run.
   bool _applied = false;
@@ -322,6 +325,12 @@ class _ZXingCameraViewState extends State<_ZXingCameraView>
 
   /// The camera that was in use must open again once the app returns.
   bool _restartPending = false;
+
+  /// A new scanner is replacing [_scanner]: it is created once the old one
+  /// has closed its camera and is disposed, and nothing starts, or shows the
+  /// preview of, a scanner meanwhile. [_replacement] ends with it.
+  bool _replacing = false;
+  Completer<void>? _replacement;
 
   int _pendingSwitches = 0;
   bool _switching = false;
@@ -347,8 +356,11 @@ class _ZXingCameraViewState extends State<_ZXingCameraView>
     controller._detach(this);
     _scanner.removeListener(_onScannerChanged);
     // Releases the camera, also if it is still opening: the scanner drops a
-    // start that was stopped meanwhile.
-    _scanner.dispose();
+    // start that was stopped meanwhile. A scanner being replaced is disposed
+    // by [_replaceScanner], once its camera is closed.
+    if (!_replacing) {
+      _scanner.dispose();
+    }
     super.dispose();
   }
 
@@ -361,8 +373,10 @@ class _ZXingCameraViewState extends State<_ZXingCameraView>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
+    // Opened by [_replaceScanner] if a scanner is being replaced.
     if (!_restartPending ||
         !mounted ||
+        _replacing ||
         (state != AppLifecycleState.resumed &&
             state != AppLifecycleState.inactive)) {
       return;
@@ -400,7 +414,10 @@ class _ZXingCameraViewState extends State<_ZXingCameraView>
     _applied = wanted;
     final int request = ++_lifecycleRequest;
     if (wanted) {
-      unawaited(_observe(_scanner.start(), 'starting the camera'));
+      // Started by [_replaceScanner] if a scanner is being replaced.
+      if (!_replacing) {
+        unawaited(_observe(_scanner.start(), 'starting the camera'));
+      }
     } else {
       _restartPending = false;
       unawaited(_observe(_stopCamera(request), 'stopping the camera'));
@@ -417,7 +434,9 @@ class _ZXingCameraViewState extends State<_ZXingCameraView>
     if (!mounted || request != _lifecycleRequest) {
       return;
     }
-    await _scanner.stop();
+    if (!_replacing) {
+      await _scanner.stop();
+    }
   }
 
   /// Whether the torch is, or is about to be, lit. Checked before awaiting
@@ -460,11 +479,27 @@ class _ZXingCameraViewState extends State<_ZXingCameraView>
       while (_pendingSwitches > 0 && mounted) {
         _pendingSwitches--;
 
+        // Waits for the new scanner, which takes the switches from here.
+        final Completer<void>? replacement = _replacement;
+        if (replacement != null) {
+          await replacement.future;
+          if (!mounted) {
+            return;
+          }
+        }
+
         try {
           if (_torchNeedsOff) {
             await _turnTorchOff('turning the torch off before switching');
             if (!mounted) {
               return;
+            }
+            final Completer<void>? pendingReplacement = _replacement;
+            if (pendingReplacement != null) {
+              await pendingReplacement.future;
+              if (!mounted) {
+                return;
+              }
             }
           }
 
@@ -483,24 +518,26 @@ class _ZXingCameraViewState extends State<_ZXingCameraView>
   /// enters the error state without throwing. In that case, return to
   /// the camera that was previously in use and restart it.
   Future<void> _switchCamera() async {
-    final zxing.CameraFacing previous = _scanner.value.facing;
+    final zxing.ScannerController scanner = _scanner;
+    final zxing.CameraFacing previous = scanner.value.facing;
 
-    final bool wasOpen = switch (_scanner.value.status) {
+    final bool wasOpen = switch (scanner.value.status) {
       zxing.ScannerStatus.starting ||
       zxing.ScannerStatus.running ||
       zxing.ScannerStatus.paused => true,
       _ => false,
     };
 
-    await _scanner.switchCamera();
+    await scanner.switchCamera();
 
     if (!mounted ||
+        !identical(scanner, _scanner) ||
         !wasOpen ||
-        _scanner.value.status != zxing.ScannerStatus.error) {
+        scanner.value.status != zxing.ScannerStatus.error) {
       return;
     }
 
-    final Object? error = _scanner.value.error;
+    final Object? error = scanner.value.error;
 
     if (error != null) {
       _reportError(error, StackTrace.current, 'switching the camera');
@@ -508,9 +545,11 @@ class _ZXingCameraViewState extends State<_ZXingCameraView>
 
     // The scanner has closed after the failed camera switch.
     // Switching now only changes the selected facing.
-    await _scanner.switchCamera(previous);
+    await scanner.switchCamera(previous);
 
-    if (!mounted || !widget.controller._started) {
+    if (!mounted ||
+        !identical(scanner, _scanner) ||
+        !widget.controller._started) {
       return;
     }
     if (_inBackground) {
@@ -518,27 +557,90 @@ class _ZXingCameraViewState extends State<_ZXingCameraView>
       _restartPending = true;
       return;
     }
-    await _scanner.start();
+    await scanner.start();
   }
 
   Future<void> setTorch(bool on) async {
-    if (!mounted) {
+    if (!mounted || _replacing) {
       return;
     }
     _torchRequested = on;
     final int request = ++_torchRequests;
-    final zxing.CameraFacing facing = _scanner.value.facing;
-    await _scanner.setTorch(on);
-    if (_scanner.value.torch == zxing.TorchState.unavailable) {
+    final zxing.ScannerController scanner = _scanner;
+    final zxing.CameraFacing facing = scanner.value.facing;
+    await scanner.setTorch(on);
+    // Disposed, or the scanner was replaced meanwhile.
+    if (!mounted || _replacing || !identical(scanner, _scanner)) {
+      return;
+    }
+    if (scanner.value.torch == zxing.TorchState.unavailable) {
       _torchRequested = false;
     }
+    // A later request decides the outcome.
+    if (request != _torchRequests) {
+      return;
+    }
     // The scanner does not throw when the torch fails: it reports no torch.
-    if (request == _torchRequests &&
-        mounted &&
-        _scanner.value.status == zxing.ScannerStatus.running &&
-        _scanner.value.facing == facing &&
-        _scanner.value.torch == zxing.TorchState.unavailable) {
+    if (scanner.value.status == zxing.ScannerStatus.running &&
+        scanner.value.facing == facing &&
+        scanner.value.torch == zxing.TorchState.unavailable) {
+      if (on) {
+        unawaited(_replaceScanner());
+      }
       throw StateError('The camera torch could not be changed');
+    }
+  }
+
+  /// The scanner keeps its torch choice, also when turning the torch on
+  /// failed, and lights the torch at its next start. It cannot be reset (the
+  /// scanner ignores a torch request while it has no torch), so a new scanner
+  /// takes its place, on the same camera.
+  ///
+  /// In order: the preview is removed and the old scanner closes its camera
+  /// and is disposed (it is not used after that); only then is the new scanner
+  /// created, shown and, if the controller still runs and the app is in the
+  /// foreground, started. Nothing else starts a scanner meanwhile.
+  Future<void> _replaceScanner() async {
+    if (_replacing) {
+      return;
+    }
+    final Completer<void> done = Completer<void>();
+    final zxing.ScannerController failed = _scanner;
+    final zxing.CameraFacing facing = failed.value.facing;
+    _replacement = done;
+    _torchRequested = false;
+    setState(() => _replacing = true);
+    try {
+      await _observe(failed.stop(), 'stopping the camera');
+      failed.removeListener(_onScannerChanged);
+      failed.dispose();
+      if (!mounted) {
+        return;
+      }
+
+      final zxing.ScannerController fresh = widget.controller._createScanner(
+        facing,
+      );
+      fresh.addListener(_onScannerChanged);
+      setState(() {
+        _scanner = fresh;
+        _replacing = false;
+      });
+      widget.controller._onScannerChanged();
+
+      if (!widget.controller._started) {
+        return;
+      }
+      if (_inBackground) {
+        // Opened by [didChangeAppLifecycleState] when the app returns.
+        _restartPending = true;
+        return;
+      }
+      _restartPending = false;
+      unawaited(_observe(fresh.start(), 'starting the camera'));
+    } finally {
+      _replacement = null;
+      done.complete();
     }
   }
 
@@ -585,7 +687,7 @@ class _ZXingCameraViewState extends State<_ZXingCameraView>
   Widget build(BuildContext context) => ListenableBuilder(
     listenable: widget.controller._changes,
     builder: (BuildContext context, _) {
-      if (!widget.controller._started) {
+      if (!widget.controller._started || _replacing) {
         return SCANNER_EMPTY_WIDGET;
       }
       return LayoutBuilder(
