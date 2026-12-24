@@ -68,6 +68,23 @@ class DaoProductList extends AbstractDao {
   static const String _hiveBoxName = 'barcodeLists';
   static const String _keySeparator = '::';
 
+  final Map<String, Future<void>> _pendingWrites = <String, Future<void>>{};
+
+  Future<T> _synchronized<T>(String key, Future<T> Function() action) {
+    final Future<void> previous = _pendingWrites[key] ?? Future<void>.value();
+    final Future<T> next = previous
+        .catchError((Object _) {})
+        .then((_) => action());
+    final Future<void> tracked = next.then((_) {}, onError: (Object _) {});
+    _pendingWrites[key] = tracked;
+    tracked.whenComplete(() {
+      if (identical(_pendingWrites[key], tracked)) {
+        _pendingWrites.remove(key);
+      }
+    });
+    return next;
+  }
+
   @override
   Future<void> init() async => Hive.openLazyBox<_BarcodeList>(_hiveBoxName);
 
@@ -178,18 +195,21 @@ class DaoProductList extends AbstractDao {
   /// One barcode duplicate is potentially removed:
   /// * If the barcode was already there, it's moved to the end of the list.
   /// * If the barcode wasn't there, it's added to the end of the list.
-  Future<void> push(ProductList productList, String barcode) async {
-    final _BarcodeList? list = await _get(productList);
-    final List<String> barcodes;
-    if (list == null) {
-      barcodes = <String>[];
-    } else {
-      barcodes = _getSafeBarcodeListCopy(list.barcodes);
-    }
-    barcodes.remove(barcode); // removes a potential duplicate
-    barcodes.add(barcode);
-    final _BarcodeList newList = _BarcodeList.now(barcodes);
-    await _put(getKey(productList), newList);
+  Future<void> push(ProductList productList, String barcode) {
+    final String key = getKey(productList);
+    return _synchronized<void>(key, () async {
+      final _BarcodeList? list = await _get(productList);
+      final List<String> barcodes;
+      if (list == null) {
+        barcodes = <String>[];
+      } else {
+        barcodes = _getSafeBarcodeListCopy(list.barcodes);
+      }
+      barcodes.remove(barcode); // removes a potential duplicate
+      barcodes.add(barcode);
+      final _BarcodeList newList = _BarcodeList.now(barcodes);
+      await _put(key, newList);
+    });
   }
 
   Future<void> clear(ProductList productList) async {
@@ -204,28 +224,31 @@ class DaoProductList extends AbstractDao {
     ProductList productList,
     String barcode,
     bool include,
-  ) async {
-    final _BarcodeList? list = await _get(productList);
-    final List<String> barcodes;
-    if (list == null) {
-      barcodes = <String>[];
-    } else {
-      barcodes = _getSafeBarcodeListCopy(list.barcodes);
-    }
-    if (barcodes.contains(barcode)) {
-      if (include) {
-        return false;
+  ) {
+    final String key = getKey(productList);
+    return _synchronized<bool>(key, () async {
+      final _BarcodeList? list = await _get(productList);
+      final List<String> barcodes;
+      if (list == null) {
+        barcodes = <String>[];
+      } else {
+        barcodes = _getSafeBarcodeListCopy(list.barcodes);
       }
-      barcodes.remove(barcode);
-    } else {
-      if (!include) {
-        return false;
+      if (barcodes.contains(barcode)) {
+        if (include) {
+          return false;
+        }
+        barcodes.remove(barcode);
+      } else {
+        if (!include) {
+          return false;
+        }
+        barcodes.add(barcode);
       }
-      barcodes.add(barcode);
-    }
-    final _BarcodeList newList = _BarcodeList.now(barcodes);
-    await _put(getKey(productList), newList);
-    return true;
+      final _BarcodeList newList = _BarcodeList.now(barcodes);
+      await _put(key, newList);
+      return true;
+    });
   }
 
   /// Adds or removes list of barcodes to/from a [productList] in one go (depending on [include])

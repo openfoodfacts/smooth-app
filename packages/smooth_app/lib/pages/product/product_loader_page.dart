@@ -53,17 +53,19 @@ class _ProductLoaderPageState extends State<ProductLoaderPage> {
 
     if (mounted) {
       if (fetchedProduct.product != null) {
+        final String resolvedBarcode =
+            fetchedProduct.product!.barcode ?? widget.barcode;
         if (widget.mode == ProductLoaderMode.viewProduct) {
           navigator.pushReplacement(
             AppRoutes.PRODUCT(
-              widget.barcode,
-              heroTag: 'product_${widget.barcode}',
+              resolvedBarcode,
+              heroTag: 'product_$resolvedBarcode',
             ),
             extra: fetchedProduct.product,
           );
         } else if (widget.mode == ProductLoaderMode.editProduct) {
           navigator.pushReplacement(
-            AppRoutes.PRODUCT_EDITOR(widget.barcode),
+            AppRoutes.PRODUCT_EDITOR(resolvedBarcode),
             extra: fetchedProduct.product,
           );
         }
