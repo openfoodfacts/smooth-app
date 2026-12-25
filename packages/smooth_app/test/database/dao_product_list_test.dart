@@ -85,4 +85,60 @@ void main() {
       expect(await dao.getUserListsWithBarcodes(<String>['789']), isEmpty);
     },
   );
+
+  group('restore', () {
+    Future<List<String>> stored(ProductList productList) async {
+      await dao.get(productList);
+      return productList.barcodes;
+    }
+
+    Future<ProductList> createList(List<String> barcodes) async {
+      final ProductList productList = ProductList.user('Fruits');
+      productList.set(barcodes);
+      await dao.put(productList);
+      return productList;
+    }
+
+    test('puts the barcode back at its index', () async {
+      final ProductList fruits = await createList(<String>['1', '3']);
+
+      await dao.restore(fruits, '2', 1);
+
+      expect(await stored(fruits), <String>['1', '2', '3']);
+    });
+
+    test('keeps the changes made in the meantime', () async {
+      final ProductList fruits = await createList(<String>['1', '3']);
+      await dao.push(ProductList.user('Fruits'), '4');
+
+      await dao.restore(fruits, '2', 1);
+
+      expect(await stored(fruits), <String>['1', '2', '3', '4']);
+    });
+
+    test('puts the barcode at the end if the list is shorter now', () async {
+      final ProductList fruits = await createList(<String>['1']);
+
+      await dao.restore(fruits, '4', 3);
+
+      expect(await stored(fruits), <String>['1', '4']);
+    });
+
+    test('does not add the barcode twice', () async {
+      final ProductList fruits = await createList(<String>['1', '3', '2']);
+
+      await dao.restore(fruits, '2', 1);
+
+      expect(await stored(fruits), <String>['1', '3', '2']);
+    });
+
+    test('does not create a deleted list again', () async {
+      final ProductList fruits = await createList(<String>['1', '3']);
+      await dao.delete(fruits);
+
+      await dao.restore(fruits, '2', 1);
+
+      expect(dao.exist(fruits), isFalse);
+    });
+  });
 }

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
@@ -226,6 +227,25 @@ class DaoProductList extends AbstractDao {
     final _BarcodeList newList = _BarcodeList.now(barcodes);
     await _put(getKey(productList), newList);
     return true;
+  }
+
+  /// Puts a removed barcode back at its previous [index] (for "Undo").
+  ///
+  /// Only this barcode changes: the list may have been updated since then.
+  /// Nothing happens if the list was deleted or if the barcode is there again.
+  Future<void> restore(
+    ProductList productList,
+    String barcode,
+    int index,
+  ) async {
+    final _BarcodeList? list = await _get(productList);
+    if (list == null || list.barcodes.contains(barcode)) {
+      return;
+    }
+    final List<String> barcodes = _getSafeBarcodeListCopy(list.barcodes);
+    barcodes.insert(min(index, barcodes.length), barcode);
+    final _BarcodeList newList = _BarcodeList.now(barcodes);
+    await _put(getKey(productList), newList);
   }
 
   /// Adds or removes list of barcodes to/from a [productList] in one go (depending on [include])

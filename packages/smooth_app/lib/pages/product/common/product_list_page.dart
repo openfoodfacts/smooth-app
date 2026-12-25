@@ -382,7 +382,10 @@ class _ProductListPageState extends State<ProductListPage>
         ),
         key: Key(barcode),
         onDismissed: (DismissDirection direction) async {
-          final bool removed = productList.remove(barcode);
+          // Another list may be displayed when the user taps on "Undo".
+          final ProductList initialList = productList;
+          final int initialIndex = initialList.barcodes.indexOf(barcode);
+          final bool removed = initialList.remove(barcode);
           bool removedFromSelectedBarcodes = false;
           if (removed) {
             await DaoProductList(localDatabase).put(productList);
@@ -411,12 +414,13 @@ class _ProductListPageState extends State<ProductListPage>
                   : SnackBarAction(
                       label: appLocalizations.undo,
                       onPressed: () async {
-                        barcodes.insert(index, barcode);
-                        productList.set(barcodes);
-                        if (removedFromSelectedBarcodes) {
+                        if (removedFromSelectedBarcodes &&
+                            productList == initialList) {
                           _selectedBarcodes.add(barcode);
                         }
-                        await DaoProductList(localDatabase).put(productList);
+                        await DaoProductList(
+                          localDatabase,
+                        ).restore(initialList, barcode, initialIndex);
                         // The snackbar may outlive this page.
                         if (mounted) {
                           setState(() {});

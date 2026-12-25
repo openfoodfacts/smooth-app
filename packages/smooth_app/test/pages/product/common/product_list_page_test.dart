@@ -1,0 +1,265 @@
+import 'dart:io';
+
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:openfoodfacts/openfoodfacts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:smooth_app/data_models/preferences/user_preferences.dart';
+import 'package:smooth_app/data_models/product_list.dart';
+import 'package:smooth_app/data_models/product_preferences.dart';
+import 'package:smooth_app/data_models/up_to_date_product_list_provider.dart';
+import 'package:smooth_app/data_models/up_to_date_product_provider.dart';
+import 'package:smooth_app/data_models/user_management_provider.dart';
+import 'package:smooth_app/database/dao_product_list.dart';
+import 'package:smooth_app/pages/product/common/product_list_item_simple.dart';
+import 'package:smooth_app/pages/product/common/product_list_page.dart';
+import 'package:smooth_app/query/product_query.dart';
+import 'package:smooth_app/themes/color_provider.dart';
+import 'package:smooth_app/themes/contrast_provider.dart';
+import 'package:smooth_app/themes/theme_provider.dart';
+import 'package:smooth_app/widgets/autosize_text.dart';
+import 'package:smooth_app/widgets/smooth_view_padding.dart';
+import 'package:sqflite/sqflite.dart';
+
+import '../../../tests_utils/local_database_mock.dart';
+import '../../../tests_utils/mocks.dart';
+
+/// SQL database without any product.
+class _EmptyDatabase extends Fake implements Database {
+  @override
+  Future<List<Map<String, Object?>>> query(
+    String table, {
+    bool? distinct,
+    List<String>? columns,
+    String? where,
+    List<Object?>? whereArgs,
+    String? groupBy,
+    String? having,
+    String? orderBy,
+    int? limit,
+    int? offset,
+  }) async => <Map<String, Object?>>[];
+
+  @override
+  Future<int> rawInsert(String sql, [List<Object?>? arguments]) async => 0;
+}
+
+/// Pretends that all the products are known, so that nothing is downloaded.
+class _UpToDateProductProvider extends UpToDateProductProvider {
+  _UpToDateProductProvider(super.localDatabase);
+
+  @override
+  bool hasPendingChanges(String barcode) => true;
+
+  @override
+  Product getLocalUpToDate(Product initialProduct) => initialProduct;
+}
+
+class _LocalDatabase extends MockLocalDatabase {
+  @override
+  final Database database = _EmptyDatabase();
+
+  @override
+  late final UpToDateProductProvider upToDate = _UpToDateProductProvider(this);
+
+  @override
+  late final UpToDateProductListProvider upToDateProductList =
+      UpToDateProductListProvider(this);
+}
+
+void main() {
+  late Directory directory;
+  late _LocalDatabase localDatabase;
+  late DaoProductList dao;
+
+  setUp(() async {
+    directory = await Directory.systemTemp.createTemp('product_list_page_');
+    Hive.init(directory.path);
+    localDatabase = _LocalDatabase();
+    dao = DaoProductList(localDatabase);
+    dao.registerAdapter();
+    await dao.init();
+  });
+
+  tearDown(() async {
+    Hive.resetAdapters();
+    await directory.delete(recursive: true);
+  });
+
+  /// Lets the database (real time) and the animations (fake time) progress.
+  Future<void> settle(WidgetTester tester) async {
+    for (int i = 0; i < 20; i++) {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 5)),
+      );
+      await tester.pump(const Duration(milliseconds: 50));
+    }
+  }
+
+  /// Runs a database [action] in the zone of the test, like the page does.
+  Future<void> run(
+    WidgetTester tester,
+    Future<void> Function() action,
+  ) async {
+    final Future<void> future = action();
+    await settle(tester);
+    await future;
+  }
+
+  /// Test that closes the database itself: [tearDown] runs in another zone, and
+  /// would wait forever for the database operations of the page.
+  void testPage(String description, WidgetTesterCallback callback) =>
+      testWidgets(description, (WidgetTester tester) async {
+        try {
+          await callback(tester);
+        } finally {
+          await run(tester, Hive.close);
+        }
+      });
+
+  Future<void> store(
+    WidgetTester tester,
+    ProductList productList,
+    List<String> barcodes,
+  ) async {
+    productList.set(barcodes);
+    await run(tester, () => dao.put(productList));
+  }
+
+  Future<List<String>> stored(
+    WidgetTester tester,
+    ProductList productList,
+  ) async {
+    await run(tester, () => dao.get(productList));
+    return productList.barcodes;
+  }
+
+  List<String> displayed(WidgetTester tester) => tester
+      .widgetList<ProductListItemSimple>(find.byType(ProductListItemSimple))
+      .map((ProductListItemSimple item) => item.barcode)
+      .toList();
+
+  Future<void> pumpPage(WidgetTester tester, ProductList productList) async {
+    tester.view.physicalSize = const Size(411, 915);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    SharedPreferences.setMockInitialValues(mockSharedPreferences());
+    final UserPreferences userPreferences =
+        await UserPreferences.getUserPreferences();
+    final ProductPreferences productPreferences = ProductPreferences(
+      ProductPreferencesSelection(
+        setImportance: userPreferences.setImportance,
+        getImportance: userPreferences.getImportance,
+        notify: () {},
+      ),
+    );
+    await tester.runAsync(() => productPreferences.init(PlatformAssetBundle()));
+    await userPreferences.init(productPreferences);
+    await ProductQuery.setCountry(userPreferences, 'fr');
+    ProductQuery.setLanguage(null, userPreferences, languageCode: 'en');
+    ProductQuery.setQueryType(userPreferences);
+
+    await run(tester, () => dao.get(productList));
+    await tester.pumpWidget(
+      SmoothViewPadding(
+        child: MockSmoothApp(
+          userPreferences,
+          UserManagementProvider(),
+          productPreferences,
+          ThemeProvider(userPreferences),
+          TextContrastProvider(userPreferences),
+          ColorProvider(userPreferences),
+          ProductListPage(productList),
+          localDatabase: localDatabase,
+        ),
+      ),
+    );
+    await settle(tester);
+  }
+
+  Future<void> swipeAway(WidgetTester tester, String barcode) async {
+    await tester.drag(find.byKey(Key(barcode)), const Offset(-1000, 0));
+    await settle(tester);
+    expect(displayed(tester), isNot(contains(barcode)));
+  }
+
+  Future<void> undo(WidgetTester tester) async {
+    await tester.tap(find.text('Undo'));
+    await settle(tester);
+  }
+
+  testPage('Undo puts the product back at its place', (
+    WidgetTester tester,
+  ) async {
+    await store(tester, ProductList.user('Fruits'), <String>['1', '2', '3']);
+    await pumpPage(tester, ProductList.user('Fruits'));
+
+    await swipeAway(tester, '2');
+    await undo(tester);
+
+    expect(displayed(tester), <String>['1', '2', '3']);
+    expect(await stored(tester, ProductList.user('Fruits')), <String>[
+      '1',
+      '2',
+      '3',
+    ]);
+  });
+
+  testPage('Undo does not change another list opened since then', (
+    WidgetTester tester,
+  ) async {
+    await store(tester, ProductList.user('Fruits'), <String>['1', '2', '3']);
+    await store(tester, ProductList.user('Drinks'), <String>['4', '5', '6']);
+    await pumpPage(tester, ProductList.user('Fruits'));
+
+    await swipeAway(tester, '2');
+    await tester.tap(
+      find.byWidgetPredicate(
+        (Widget widget) => widget is AutoSizeText && widget.text == 'Fruits',
+      ),
+    );
+    await settle(tester);
+    await tester.tap(find.text('Drinks'));
+    await settle(tester);
+    expect(displayed(tester), <String>['4', '5', '6']);
+    await undo(tester);
+
+    expect(displayed(tester), <String>['4', '5', '6']);
+    expect(await stored(tester, ProductList.user('Drinks')), <String>[
+      '4',
+      '5',
+      '6',
+    ]);
+    expect(await stored(tester, ProductList.user('Fruits')), <String>[
+      '1',
+      '2',
+      '3',
+    ]);
+  });
+
+  testPage('Undo keeps the order of the history and its new products', (
+    WidgetTester tester,
+  ) async {
+    // The latest product is the last one in the database, and the first one on
+    // the page.
+    await store(tester, ProductList.history(), <String>['1', '2', '3', '4']);
+    await pumpPage(tester, ProductList.history());
+    expect(displayed(tester), <String>['4', '3', '2', '1']);
+
+    await swipeAway(tester, '2');
+    await run(tester, () => dao.push(ProductList.history(), '5'));
+    await undo(tester);
+
+    expect(displayed(tester), <String>['5', '4', '3', '2', '1']);
+    expect(await stored(tester, ProductList.history()), <String>[
+      '1',
+      '2',
+      '3',
+      '4',
+      '5',
+    ]);
+  });
+}
