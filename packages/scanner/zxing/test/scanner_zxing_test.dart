@@ -175,13 +175,13 @@ class FakeScanner extends zxing.ScannerController {
   Future<void> stop() async {
     calls.add('stop');
 
+    _session++;
+    value = zxing.ScannerState(facing: value.facing);
+
     final Completer<void>? gate = stopGate;
     if (gate != null) {
       await gate.future;
     }
-
-    _session++;
-    value = zxing.ScannerState(facing: value.facing);
   }
 
   @override
