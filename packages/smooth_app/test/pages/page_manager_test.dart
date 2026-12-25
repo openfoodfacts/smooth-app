@@ -11,6 +11,7 @@ import 'package:provider/single_child_widget.dart';
 import 'package:rive/rive.dart' show File, FileLoader;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:smooth_app/data_models/continuous_scan_model.dart';
+import 'package:smooth_app/data_models/news_feed/newsfeed_model.dart';
 import 'package:smooth_app/data_models/news_feed/newsfeed_provider.dart';
 import 'package:smooth_app/data_models/preferences/user_preferences.dart';
 import 'package:smooth_app/data_models/product_preferences.dart';
@@ -27,6 +28,7 @@ import 'package:smooth_app/pages/app_review.dart';
 import 'package:smooth_app/pages/navigator/app_navigator.dart';
 import 'package:smooth_app/pages/onboarding/onboarding_flow_navigator.dart';
 import 'package:smooth_app/pages/page_manager.dart';
+import 'package:smooth_app/pages/scan/carousel/main_card/scan_main_card.dart';
 import 'package:smooth_app/pages/scan/carousel/main_card/top_card/scan_search_card.dart';
 import 'package:smooth_app/pages/search/search_page.dart';
 import 'package:smooth_app/query/product_query.dart';
@@ -47,6 +49,27 @@ class _NoNewsProvider extends AppNewsProvider {
 
   @override
   Future<void> loadLatestNews({bool forceUpdate = false}) async {}
+}
+
+/// A news that is much longer than the screen.
+class _LongNewsProvider extends _NoNewsProvider {
+  _LongNewsProvider(super.preferences);
+
+  static final AppNewsItem _news = AppNewsItem(
+    id: 'news',
+    title: 'title',
+    message: 'A long message. ' * 200,
+    url: 'https://example.com',
+  );
+
+  @override
+  AppNewsState get state => AppNewsStateLoaded(
+    AppNews(
+      news: AppNewsList(<String, AppNewsItem>{'news': _news}),
+      feed: AppNewsFeed(<AppNewsFeedItem>[AppNewsFeedItem(news: _news)]),
+    ),
+    DateTime.now(),
+  );
 }
 
 /// The animations never load.
@@ -116,7 +139,7 @@ void main() {
   });
 
   /// Opens the app on the Scan tab.
-  Future<void> pumpApp(WidgetTester tester) async {
+  Future<void> pumpApp(WidgetTester tester, {bool longNews = false}) async {
     tester.view.physicalSize = const Size(400.0, 800.0);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.reset);
@@ -149,7 +172,9 @@ void main() {
           ChangeNotifierProvider<ContinuousScanModel>.value(value: scanModel),
           Provider<FileLoader>.value(value: _NoRiveFile()),
           ChangeNotifierProvider<AppNewsProvider>(
-            create: (_) => _NoNewsProvider(userPreferences),
+            create: (_) => longNews
+                ? _LongNewsProvider(userPreferences)
+                : _NoNewsProvider(userPreferences),
           ),
           ChangeNotifierProvider<AppReviewProvider>(
             create: (_) => AppReviewProvider(userPreferences),
@@ -217,6 +242,22 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
     expect(find.byType(ScanSearchCard), findsNothing);
+
+    await tapTab(tester, 'Scan');
+    expect(find.byType(SearchPage), findsOneWidget);
+    expect(tester.testTextInput.isVisible, isTrue);
+  });
+
+  testWidgets('Scan, with the news scrolled down, opens it too', (
+    WidgetTester tester,
+  ) async {
+    await pumpApp(tester, longNews: true);
+    final Finder card = find.byType(ScanSearchCard, skipOffstage: false);
+    expect(card, findsOneWidget);
+    // Far enough for the search card not to be built anymore
+    await tester.drag(find.byType(ScanMainCard), const Offset(0.0, -1200.0));
+    await tester.pump(const Duration(seconds: 1));
+    expect(card, findsNothing);
 
     await tapTab(tester, 'Scan');
     expect(find.byType(SearchPage), findsOneWidget);

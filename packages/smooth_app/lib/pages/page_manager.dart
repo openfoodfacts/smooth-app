@@ -158,8 +158,8 @@ class PageManagerState extends State<PageManager> {
                 carouselManager.showSearchCard();
               } else {
                 // Already on the first page of the tab: ready to type a query.
-                // No animation here, as the search field gets the focus after
-                // the transition from the search card, which must be visible.
+                // No animation here, as the search card must be visible for the
+                // transition to the search field.
                 carouselManager.moveToSearchCard();
                 ScanSearchCard.openSearch(context);
               }
