@@ -147,7 +147,7 @@ class _ProductTitleCardName extends StatelessWidget {
     );
 
     if (lng != ProductQuery.getLanguage() &&
-    lng != OpenFoodFactsLanguage.UNKNOWN_LANGUAGE) {
+        lng != OpenFoodFactsLanguage.UNKNOWN_LANGUAGE) {
       return Wrap(
         spacing: SMALL_SPACE,
         crossAxisAlignment: WrapCrossAlignment.center,
