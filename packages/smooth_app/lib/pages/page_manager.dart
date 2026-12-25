@@ -5,6 +5,7 @@ import 'package:smooth_app/helpers/analytics_helper.dart';
 import 'package:smooth_app/helpers/provider_helper.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/preferences/user_preferences_dev_mode.dart';
+import 'package:smooth_app/pages/scan/carousel/main_card/top_card/scan_search_card.dart';
 import 'package:smooth_app/pages/scan/carousel/scan_carousel_manager.dart';
 import 'package:smooth_app/resources/app_icons.dart' as icons;
 import 'package:smooth_app/widgets/smooth_navigation_bar.dart';
@@ -152,7 +153,16 @@ class PageManagerState extends State<PageManager> {
           onDestinationSelected: (int index) {
             if (_currentPage == BottomNavigationTab.Scan &&
                 _pageKeys[index] == BottomNavigationTab.Scan) {
-              carouselManager.showSearchCard();
+              if (_navigatorKeys[BottomNavigationTab.Scan]!.currentState!
+                  .canPop()) {
+                carouselManager.showSearchCard();
+              } else {
+                // Already on the first page of the tab: ready to type a query.
+                // No animation here, as the search card must be visible for the
+                // transition to the search field.
+                carouselManager.moveToSearchCard();
+                ScanSearchCard.openSearch(context);
+              }
             }
 
             if (_pageKeys[index] != _currentPage) {

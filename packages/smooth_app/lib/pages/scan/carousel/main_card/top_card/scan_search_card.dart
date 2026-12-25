@@ -31,6 +31,17 @@ class ScanSearchCard extends StatelessWidget {
   /// Expanded is when this card is the only one (no tagline, no app review…)
   final bool expandedMode;
 
+  /// Opens the search page, with the focus in the search field.
+  static void openSearch(BuildContext context) => AppNavigator.of(context).push(
+    AppRoutes.SEARCH(transition: ProductPageTransition.slideUp),
+    extra: SearchPageExtra(
+      searchHelper: SearchProductHelper(),
+      autofocus: true,
+      heroTag: _ScanSearchBar.HERO_TAG,
+      backButtonType: BackButtonType.minimize,
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final AppLocalizations localizations = AppLocalizations.of(context);
@@ -132,15 +143,7 @@ class _ScanSearchBar extends StatelessWidget {
           child: SizedBox(
             height: SearchFieldUIHelper.SEARCH_BAR_HEIGHT,
             child: InkWell(
-              onTap: () => AppNavigator.of(context).push(
-                AppRoutes.SEARCH(transition: ProductPageTransition.slideUp),
-                extra: SearchPageExtra(
-                  searchHelper: SearchProductHelper(),
-                  autofocus: true,
-                  heroTag: HERO_TAG,
-                  backButtonType: BackButtonType.minimize,
-                ),
-              ),
+              onTap: () => ScanSearchCard.openSearch(context),
               borderRadius: SearchFieldUIHelper.SEARCH_BAR_BORDER_RADIUS,
               child: Ink(
                 decoration: SearchFieldUIHelper.decoration(context),
