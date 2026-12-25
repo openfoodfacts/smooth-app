@@ -17,7 +17,11 @@ import '../../tests_utils/mocks.dart';
 class _FakeAutocompleter implements Autocompleter {
   @override
   Future<List<String>> getSuggestions(String input) async {
-    await Future<void>.delayed(delay);
+    await Future<void>.delayed(switch (input) {
+      'slow' => const Duration(seconds: 3),
+      'slower' => const Duration(seconds: 6),
+      _ => delay,
+    });
     return List<String>.generate(15, (int i) => '$input $i');
   }
 
@@ -164,5 +168,70 @@ void main() {
     );
     expect(find.byType(AutocompleteOptions<String>), findsNothing);
     expect(find.byType(CircularProgressIndicator), findsNothing);
+  });
+
+  group('spinner, while a slow search is running', () {
+    final Finder spinner = find.byType(CircularProgressIndicator);
+
+    /// Everything is excluded for [searches].
+    Iterable<String> Function() exclude(List<String> searches) =>
+        () => <String>[
+          for (final String search in searches)
+            for (int i = 0; i < 15; i++) '$search $i',
+        ];
+
+    testWidgets('stops when going back to a search with no options left', (
+      WidgetTester tester,
+    ) async {
+      await search(tester, getExcludedSuggestions: exclude(<String>['choc']));
+      await type(tester, 'slow');
+      expect(spinner, findsOneWidget);
+
+      await type(tester, 'choc');
+      expect(spinner, findsNothing);
+
+      // The slow search ends
+      await tester.pump(const Duration(seconds: 3));
+      await tester.pump();
+      expect(spinner, findsNothing);
+    });
+
+    testWidgets('stops when the text is removed', (WidgetTester tester) async {
+      await search(tester);
+      await type(tester, 'slow');
+      expect(spinner, findsOneWidget);
+
+      await type(tester, '');
+      expect(spinner, findsNothing);
+      await tester.pump(const Duration(seconds: 3));
+    });
+
+    testWidgets('goes on when an older search has no options left', (
+      WidgetTester tester,
+    ) async {
+      await search(tester, getExcludedSuggestions: exclude(<String>['slow']));
+      await type(tester, 'slow');
+      await type(tester, 'slower');
+
+      // "slow" ends, but not "slower"
+      await tester.pump(const Duration(seconds: 2));
+      await tester.pump();
+      expect(spinner, findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 4));
+      await tester.pump();
+      await tester.pump();
+      expect(spinner, findsNothing);
+      expect(suggestions(tester), contains('slower 0'));
+    });
+
+    testWidgets('stops with no options left and a space at the end', (
+      WidgetTester tester,
+    ) async {
+      await search(tester, getExcludedSuggestions: exclude(<String>['milk ']));
+      await type(tester, 'milk ');
+      expect(find.byType(AutocompleteOptions<String>), findsNothing);
+      expect(spinner, findsNothing);
+    });
   });
 }

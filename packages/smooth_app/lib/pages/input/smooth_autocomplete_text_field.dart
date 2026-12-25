@@ -242,10 +242,13 @@ class _SmoothAutocompleteTextFieldState
     final DateTime start = DateTime.now();
 
     if (_suggestions[search] != null) {
-      return _withoutExcluded(_suggestions[search]!);
+      final _SearchResults results = _withoutExcluded(_suggestions[search]!);
+      _stopLoadingIfEmpty(search, results);
+      return results;
     } else if (widget.manager == null ||
         search.length < widget.minLengthForSuggestions) {
       _suggestions[search] = _SearchResults.empty();
+      _stopLoadingIfEmpty(search, _suggestions[search]!);
       return _suggestions[search]!;
     }
 
@@ -261,11 +264,7 @@ class _SmoothAutocompleteTextFieldState
       _suggestions[search] ?? _SearchResults.empty(),
     );
 
-    if (_suggestions[search] == null
-        ? search == _searchInput
-        : results.isEmpty) {
-      _setLoading(false);
-    }
+    _stopLoadingIfEmpty(search, results);
 
     if (_searchInput != search &&
         start.difference(DateTime.now()).inSeconds > 5) {
@@ -273,6 +272,15 @@ class _SmoothAutocompleteTextFieldState
       return _SearchResults.empty();
     } else {
       return results;
+    }
+  }
+
+  /// Without results, the options are not built, and cannot stop the loading.
+  ///
+  /// Only for the current search: a more recent one may still be loading.
+  void _stopLoadingIfEmpty(String search, _SearchResults results) {
+    if (results.isEmpty && search.trim() == _searchInput) {
+      _setLoading(false);
     }
   }
 
