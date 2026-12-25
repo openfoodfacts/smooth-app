@@ -6816,5 +6816,9 @@
         "example": "€170,000"
       }
     }
+  },
+  "product_page_for_me_mandatory_preference_warning": "This product does not match one or more of your mandatory preferences.",
+  "@product_page_for_me_mandatory_preference_warning": {
+    "description": "Warning banner shown on non-food product pages when at least one mandatory user preference is violated"
   }
 }
