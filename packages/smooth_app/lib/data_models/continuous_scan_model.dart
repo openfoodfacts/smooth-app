@@ -120,6 +120,12 @@ class ContinuousScanModel with ChangeNotifier {
       return false;
     }
 
+    // A URL that survived normalization is not a barcode. A real GS1
+    // Digital Link normalizes to its GTIN before this point.
+    if (barcode.contains('://')) {
+      return false;
+    }
+
     if (_latestScannedBarcode == barcode || _barcodes.contains(barcode)) {
       lastConsultedBarcode = barcode;
       return false;
@@ -137,6 +143,11 @@ class ContinuousScanModel with ChangeNotifier {
     }
     final String normalized = normalizeScannedBarcode(barcode);
     if (normalized.length < 4) {
+      return false;
+    }
+    // A URL that survived normalization is not a barcode. A real GS1
+    // Digital Link normalizes to its GTIN before this point.
+    if (normalized.contains('://')) {
       return false;
     }
     return _addBarcode(normalized);
