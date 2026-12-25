@@ -96,6 +96,7 @@ class FakeScanner extends zxing.ScannerController {
 
   /// While set, the matching call waits for it.
   Completer<void>? startGate;
+  Completer<void>? stopGate;
   Completer<void>? switchGate;
   Completer<void>? torchGate;
 
@@ -173,6 +174,12 @@ class FakeScanner extends zxing.ScannerController {
   @override
   Future<void> stop() async {
     calls.add('stop');
+
+    final Completer<void>? gate = stopGate;
+    if (gate != null) {
+      await gate.future;
+    }
+
     _session++;
     value = zxing.ScannerState(facing: value.facing);
   }
@@ -628,6 +635,54 @@ void main() {
 
         await controller.stop();
         await tester.pump();
+      },
+    );
+
+    testWidgets(
+      'stop during scanner replacement does not start the fresh scanner',
+      (WidgetTester tester) async {
+        await mountCameraView(tester, controller);
+        await controller.start();
+        await tester.pump();
+
+        final FakeScanner original = fake;
+        original.failTorch = true;
+        original.stopGate = Completer<void>();
+
+        // A failed torch enable starts replacement, but the old scanner
+        // cannot finish stopping until the gate is released.
+        controller.turnTorchOn();
+        await tester.pump();
+
+        expect(tester.takeException(), isStateError);
+        expect(original.calls, <String>['start', 'torch:true', 'stop']);
+        expect(original.disposeCount, 0);
+        expect(created, 1);
+
+        // The homepage no longer wants the camera while replacement waits.
+        await controller.stop();
+        await tester.pump();
+
+        expect(controller.isStarted, isFalse);
+        expect(created, 1);
+
+        // Let the old scanner close. A fresh scanner is created, but the
+        // homepage has stopped, so it must not start.
+        original.stopGate!.complete();
+        await tester.pump();
+
+        expect(created, 2);
+        expect(scanners, hasLength(2));
+        expect(original.disposeCount, 1);
+        expect(previousDisposed.last, isTrue);
+
+        final FakeScanner replacement = scanners.last;
+
+        expect(replacement.calls, isEmpty);
+        expect(replacement.value.status, zxing.ScannerStatus.idle);
+        expect(replacement.torchWanted, isFalse);
+        expect(controller.isStarted, isFalse);
+        expect(find.byType(zxing.BarcodeScanner), findsNothing);
       },
     );
 
