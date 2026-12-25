@@ -67,6 +67,9 @@ class _SmoothAutocompleteTextFieldState
     extends State<SmoothAutocompleteTextField> {
   final Map<String, _SearchResults> _suggestions = <String, _SearchResults>{};
   bool _loading = false;
+
+  /// Last value asked for [_loading], which is only applied after the frame.
+  bool _requestedLoading = false;
   String? _selectedSearch;
 
   late DebouncedTextEditingController _debouncedController;
@@ -225,10 +228,11 @@ class _SmoothAutocompleteTextFieldState
   String get _searchInput => widget.controller.text.trim();
 
   void _setLoading(bool loading) {
-    if (_loading != loading) {
+    if (_requestedLoading != loading) {
+      _requestedLoading = loading;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) {
-          setState(() => _loading = loading);
+        if (mounted && _loading != _requestedLoading) {
+          setState(() => _loading = _requestedLoading);
         }
       });
     }
@@ -279,7 +283,7 @@ class _SmoothAutocompleteTextFieldState
   ///
   /// Only for the current search: a more recent one may still be loading.
   void _stopLoadingIfEmpty(String search, _SearchResults results) {
-    if (results.isEmpty && search.trim() == _searchInput) {
+    if (results.isEmpty && search == widget.controller.text) {
       _setLoading(false);
     }
   }

@@ -18,7 +18,8 @@ class _FakeAutocompleter implements Autocompleter {
   @override
   Future<List<String>> getSuggestions(String input) async {
     await Future<void>.delayed(switch (input) {
-      'slow' => const Duration(seconds: 3),
+      'instant' => Duration.zero,
+      'slow' || 'slow ' => const Duration(seconds: 3),
       'slower' => const Duration(seconds: 6),
       _ => delay,
     });
@@ -223,6 +224,35 @@ void main() {
       await tester.pump();
       expect(spinner, findsNothing);
       expect(suggestions(tester), contains('slower 0'));
+    });
+
+    testWidgets('goes on when only the space at the end was removed', (
+      WidgetTester tester,
+    ) async {
+      await search(tester, getExcludedSuggestions: exclude(<String>['slow ']));
+      await type(tester, 'slow ');
+      await type(tester, 'slow');
+
+      // "slow " ends, but not "slow"
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump();
+      expect(spinner, findsOneWidget);
+
+      await tester.pump(const Duration(seconds: 3));
+      await tester.pump();
+      await tester.pump();
+      expect(spinner, findsNothing);
+    });
+
+    testWidgets('does not start after an instant answer without options', (
+      WidgetTester tester,
+    ) async {
+      await search(
+        tester,
+        getExcludedSuggestions: exclude(<String>['instant']),
+      );
+      await type(tester, 'instant');
+      expect(spinner, findsNothing);
     });
 
     testWidgets('stops with no options left and a space at the end', (
