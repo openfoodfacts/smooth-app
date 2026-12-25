@@ -6440,11 +6440,17 @@ abstract class AppLocalizations {
   /// **'You\'re about to delete the list \"{name}\".\nAre you sure you want to continue?'**
   String confirm_delete_user_list_message(String name);
 
-  /// Button to delete a list
+  /// Button of the bottom sheet asking to confirm the deletion of a list: close it without deleting
   ///
   /// In en, this message translates to:
-  /// **'Yes, I confirm'**
-  String get confirm_delete_user_list_button;
+  /// **'Keep the list'**
+  String get confirm_delete_user_list_keep;
+
+  /// Button of the bottom sheet asking to confirm the deletion of a list: delete it
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the list'**
+  String get confirm_delete_user_list_delete;
 
   /// Used when user selects a food preference. example: Vegan importance; mandatory
   ///
