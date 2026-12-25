@@ -557,6 +557,14 @@
   "@confirmResetPreferences": {
     "description": "Pop up title: Reassuring if the food preferences should really be reset"
   },
+  "confirmResetPreferences_message": "Todas as suas escolhas retornarão à sua importância padrão.",
+  "@confirmResetPreferences_message": {
+    "description": "Message of the bottom sheet asking if the food preferences should really be reset"
+  },
+  "confirmResetPreferences_keep": "Manter minhas preferências",
+  "@confirmResetPreferences_keep": {
+    "description": "Button of the bottom sheet asking if the food preferences should really be reset: close it without resetting"
+  },
   "myPersonalizedRanking": "A minha classificação personalizada",
   "@myPersonalizedRanking": {
     "description": "When you press this button, all products (in list or category) are sorted according to your preferences."
@@ -624,15 +632,15 @@
     "description": "Title of the OxF selector."
   },
   "search_history": "Histórico de pesquisa",
-  "search_history_locations": "Location history",
+  "search_history_locations": "Histórico de localização",
   "@search_history_locations": {
     "description": "Title of the list of the locations previously selected, displayed above the search history"
   },
-  "search_location_select": "Select this shop",
+  "search_location_select": "Selecionar esta loja",
   "@search_location_select": {
     "description": "Menu entry of a location in the search history: selects it as the search result"
   },
-  "search_location_menu_title": "Shop: {name}",
+  "search_location_menu_title": "Loja: {name}",
   "@search_location_menu_title": {
     "description": "Title of the menu of a location in the search history",
     "placeholders": {
@@ -641,15 +649,15 @@
       }
     }
   },
-  "search_location_remove": "Remove from history",
+  "search_location_remove": "Remover do histórico",
   "@search_location_remove": {
     "description": "Menu entry of a location in the search history: removes it from the history"
   },
-  "search_location_favorite_add": "Add to favorites",
+  "search_location_favorite_add": "Adicionar aos favoritos",
   "@search_location_favorite_add": {
     "description": "Tooltip of the heart of a location in the search history, when it is not a favorite"
   },
-  "search_location_favorite_remove": "Remove from favorites",
+  "search_location_favorite_remove": "Remover dos favoritos",
   "@search_location_favorite_remove": {
     "description": "Tooltip of the heart of a location in the search history, when it is a favorite"
   },
@@ -757,6 +765,14 @@
   "new_product_leave_message": "Parece que não introduziu nada. Quer mesmo sair desta página?",
   "@new_product_leave_message": {
     "description": "Alert dialog message when a user landed on the 'add new product' page, didn't input anything and tried to leave the page."
+  },
+  "new_product_leave_confirm_button": "Sair desta página",
+  "@new_product_leave_confirm_button": {
+    "description": "Button in the 'Leave this page?' bottom sheet of the 'add new product' page, to leave the page."
+  },
+  "new_product_leave_keep_editing_button": "Continue editando",
+  "@new_product_leave_keep_editing_button": {
+    "description": "Button in the 'Leave this page?' bottom sheet of the 'add new product' page, to stay on the page."
   },
   "new_product_dialog_description": "Por favor fotografe a embalagem do produto para o adicionar à nossa base de dados",
   "@new_product_dialog_description": {
@@ -1282,11 +1298,11 @@
   "@currency_chooser_label": {
     "description": "Label shown above a selector where the user can select their currency (in the preferences)"
   },
-  "currency_change_sheet_title": "Change currency?",
+  "currency_change_sheet_title": "Alterar moeda?",
   "@currency_change_sheet_title": {
     "description": "Title of the sheet proposing to change the currency after the user changed the country"
   },
-  "currency_change_sheet_country": "Your country is now set to **{country}**.",
+  "currency_change_sheet_country": "Seu país agora está definido como **{country}**.",
   "@currency_change_sheet_country": {
     "description": "Message of the currency change sheet, stating the new country (shown in bold with the ** markers)",
     "placeholders": {
@@ -1296,11 +1312,11 @@
       }
     }
   },
-  "currency_change_sheet_question": "Would you like to change the default currency in the app:",
+  "currency_change_sheet_question": "Gostaria de alterar a moeda padrão no aplicativo:",
   "@currency_change_sheet_question": {
     "description": "Question of the currency change sheet, shown above the current and the new currencies"
   },
-  "currency_change_sheet_action_approve": "Use {newCurrency}",
+  "currency_change_sheet_action_approve": "Usar {newCurrency}",
   "@currency_change_sheet_action_approve": {
     "description": "Action of the currency change sheet to switch to the currency of the new country",
     "placeholders": {
@@ -1310,7 +1326,7 @@
       }
     }
   },
-  "currency_change_sheet_action_keep": "Continue with {currency}",
+  "currency_change_sheet_action_keep": "Continue com {currency}",
   "@currency_change_sheet_action_keep": {
     "description": "Action of the currency change sheet to keep the current currency",
     "placeholders": {
@@ -1320,7 +1336,7 @@
       }
     }
   },
-  "currency_change_sheet_summary_semantics": "From {currency} to {newCurrency}",
+  "currency_change_sheet_summary_semantics": "De {currency} a {newCurrency}",
   "@currency_change_sheet_summary_semantics": {
     "description": "Screen reader label of the row showing the current and the new currencies in the currency change sheet",
     "placeholders": {
@@ -1462,6 +1478,19 @@
   "compare_products_appbar_subtitle": "Selecione pelo menos dois produtos",
   "@compare_products_appbar_subtitle": {
     "description": "AppBar subtitle when in comparison mode"
+  },
+  "compare_products_count_title": "{count,plural, one {Comparar {count} produtos} other{Comparar {count} produtos}}",
+  "@compare_products_count_title": {
+    "description": "AppBar title of the side by side comparison page (always at least 2 products)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "compare_products_compatibility_score": "Pontuação de compatibilidade pessoal",
+  "@compare_products_compatibility_score": {
+    "description": "Title of the row with the compatibility score of each product (with the user's food preferences), on the side by side comparison page"
   },
   "retry_button_label": "Repetir",
   "connect_with_us": "Ligue-se a nós",
@@ -2879,35 +2908,35 @@
   "prices_discount_type_pick_it_yourself": "Escolha você mesmo",
   "prices_discount_type_second_hand": "Usado",
   "prices_discount_type_other": "Outros",
-  "prices_discount_type_quantity_subtitle": "Tiered pricing, bundles, 2nd at -50%",
+  "prices_discount_type_quantity_subtitle": "Preços diferenciados, pacotes, 2 a -50%",
   "@prices_discount_type_quantity_subtitle": {
     "description": "Short description of a discount type, under its name in the discount type menu"
   },
-  "prices_discount_type_sale_subtitle": "Special offers",
+  "prices_discount_type_sale_subtitle": "Ofertas especiais",
   "@prices_discount_type_sale_subtitle": {
     "description": "Short description of a discount type, under its name in the discount type menu"
   },
-  "prices_discount_type_seasonal_subtitle": "End of line, sales, one-off arrivals",
+  "prices_discount_type_seasonal_subtitle": "Fim da linha, vendas, chegada única",
   "@prices_discount_type_seasonal_subtitle": {
     "description": "Short description of a discount type, under its name in the discount type menu"
   },
-  "prices_discount_type_loyalty_program_subtitle": "Card benefit, cashback, loyalty price",
+  "prices_discount_type_loyalty_program_subtitle": "Benefícios do cartão, cashback, preço de fidelidade",
   "@prices_discount_type_loyalty_program_subtitle": {
     "description": "Short description of a discount type, under its name in the discount type menu"
   },
-  "prices_discount_type_expires_soon_subtitle": "Short date, anti-waste, clearance",
+  "prices_discount_type_expires_soon_subtitle": "Data curta, anti-resíduos, limpeza",
   "@prices_discount_type_expires_soon_subtitle": {
     "description": "Short description of a discount type, under its name in the discount type menu"
   },
-  "prices_discount_type_pick_it_yourself_subtitle": "On-site harvest, direct from the producer, 5% off for pick-up (click & collect)",
+  "prices_discount_type_pick_it_yourself_subtitle": "Colheita no local, direto do produtor, 5% de desconto para retirada (clique e retire)",
   "@prices_discount_type_pick_it_yourself_subtitle": {
     "description": "Short description of a discount type, under its name in the discount type menu"
   },
-  "prices_discount_type_second_hand_subtitle": "Second hand, refurbished, already used",
+  "prices_discount_type_second_hand_subtitle": "Em segunda mão, recondicionado, já usado",
   "@prices_discount_type_second_hand_subtitle": {
     "description": "Short description of a discount type, under its name in the discount type menu"
   },
-  "prices_discount_type_other_subtitle": "Other reason for a price reduction",
+  "prices_discount_type_other_subtitle": "Outro motivo para a redução de preço",
   "@prices_discount_type_other_subtitle": {
     "description": "Short description of a discount type, under its name in the discount type menu"
   },
@@ -3020,8 +3049,8 @@
       }
     }
   },
-  "proof_action_open_external": "Open the image in an external browser",
-  "proof_action_experimental_assistant": "Experimental - open proof assistant",
+  "proof_action_open_external": "Abra a imagem em um navegador externo.",
+  "proof_action_experimental_assistant": "Assistente de prova aberta experimental",
   "user_any_search_prices_title": "Preços para colaboradores: {user}",
   "@user_any_search_prices_title": {
     "description": "User prices (everybody except me): list tile title",
@@ -3125,6 +3154,10 @@
   "edit_photo_unselect_button_label": "Desmarcar fotografia",
   "@edit_photo_unselect_button_label": {
     "description": "Edit 'unselect photo' button label"
+  },
+  "confirm_keep_photo": "Manter a foto",
+  "@confirm_keep_photo": {
+    "description": "Button of the bottom sheet asking to confirm that a photo should be unselected: close it without unselecting"
   },
   "edit_photo_select_existing_button_label": "Selecionar uma imagem existente",
   "@edit_photo_select_existing_button_label": {
@@ -3344,6 +3377,10 @@
   "@confirm_clear": {
     "description": "Asking about whether to clear the history list or not"
   },
+  "confirm_keep_products": "Manter os produtos",
+  "@confirm_keep_products": {
+    "description": "Button of the bottom sheet asking to confirm the removal of products from a list: close it without removing anything"
+  },
   "alert_clear_selected_user_list": "Está prestes a limpar os itens selecionados do seu histórico",
   "confirm_clear_selected_user_list": "Tem a certeza que quer continuar?",
   "alert_select_items_to_clear": "Selecione um ou mais itens para eliminar",
@@ -3369,9 +3406,13 @@
       }
     }
   },
-  "confirm_delete_user_list_button": "Sim, confirmo",
-  "@confirm_delete_user_list_button": {
-    "description": "Button to delete a list"
+  "confirm_delete_user_list_keep": "Manter a lista",
+  "@confirm_delete_user_list_keep": {
+    "description": "Button of the bottom sheet asking to confirm the deletion of a list: close it without deleting"
+  },
+  "confirm_delete_user_list_delete": "Excluir a lista",
+  "@confirm_delete_user_list_delete": {
+    "description": "Button of the bottom sheet asking to confirm the deletion of a list: delete it"
   },
   "importance_label": "Importância de {name}: {id}",
   "@importance_label": {
@@ -3848,6 +3889,18 @@
   "background_task_run_not_started": "ainda não iniciado",
   "background_task_run_to_be_deleted": "a ser eliminado",
   "background_task_question_stop": "Quer interromper esta tarefa o mais rápido possível?",
+  "background_task_keep_button": "Manter a tarefa",
+  "@background_task_keep_button": {
+    "description": "Button in the bottom sheet of a pending contribution: close the sheet without changing anything."
+  },
+  "background_task_retry_button": "Tentar novamente a tarefa",
+  "@background_task_retry_button": {
+    "description": "Button in the bottom sheet of a pending contribution that failed too many times: reset its failures so that it is tried again."
+  },
+  "background_task_stop_button": "Parar a tarefa",
+  "@background_task_stop_button": {
+    "description": "Button in the bottom sheet of a pending contribution: stop and remove the task as soon as possible."
+  },
   "feed_back": "Opinião",
   "undo": "Desfazer",
   "copy_email_to_clip_board": "Copiar e-mail para a área de transferência",
@@ -3855,7 +3908,7 @@
     "description": "Button: Copy the email adress to the clipboard. Shown when an automatic opening of an email application is not possible"
   },
   "please_send_us_an_email_to": "Por favor envie-nos um email para",
-  "email_copied_to_clip_board": "E-mail copied to clipboard!",
+  "email_copied_to_clip_board": "E-mail copiado para a área de transferência!",
   "select_accent_color": "Selecionar cor de destaque",
   "@select_accent_color": {
     "description": "Accent Color for the application in AMOLED mode."
@@ -4062,175 +4115,175 @@
   "@currency_selector_title": {
     "description": "Label written as the title of the dialog to select the user currency"
   },
-  "currency_name_aed": "UAE dirham",
+  "currency_name_aed": "Dirham dos Emirados Árabes Unidos",
   "@currency_name_aed": {
     "description": "Name of the AED currency, shown in the currency selector"
   },
-  "currency_name_afn": "Afghan afghani",
+  "currency_name_afn": "afegão afegão",
   "@currency_name_afn": {
     "description": "Name of the AFN currency, shown in the currency selector"
   },
-  "currency_name_all": "Albanian lek",
+  "currency_name_all": "Lek albanês",
   "@currency_name_all": {
     "description": "Name of the ALL currency, shown in the currency selector"
   },
-  "currency_name_amd": "Armenian dram",
+  "currency_name_amd": "Drama armênio",
   "@currency_name_amd": {
     "description": "Name of the AMD currency, shown in the currency selector"
   },
-  "currency_name_ang": "Netherlands Antillean guilder",
+  "currency_name_ang": "Florim das Antilhas Holandesas",
   "@currency_name_ang": {
     "description": "Name of the ANG currency, shown in the currency selector"
   },
-  "currency_name_aoa": "Angolan kwanza",
+  "currency_name_aoa": "Kwanza angolano",
   "@currency_name_aoa": {
     "description": "Name of the AOA currency, shown in the currency selector"
   },
-  "currency_name_ars": "Argentine peso",
+  "currency_name_ars": "peso argentino",
   "@currency_name_ars": {
     "description": "Name of the ARS currency, shown in the currency selector"
   },
-  "currency_name_aud": "Australian dollar",
+  "currency_name_aud": "Dólar australiano",
   "@currency_name_aud": {
     "description": "Name of the AUD currency, shown in the currency selector"
   },
-  "currency_name_awg": "Aruban florin",
+  "currency_name_awg": "Florim arubano",
   "@currency_name_awg": {
     "description": "Name of the AWG currency, shown in the currency selector"
   },
-  "currency_name_azn": "Azerbaijani manat",
+  "currency_name_azn": "manat azerbaijano",
   "@currency_name_azn": {
     "description": "Name of the AZN currency, shown in the currency selector"
   },
-  "currency_name_bam": "Bosnia-Herzegovina convertible mark",
+  "currency_name_bam": "marca conversível da Bósnia-Herzegovina",
   "@currency_name_bam": {
     "description": "Name of the BAM currency, shown in the currency selector"
   },
-  "currency_name_bbd": "Barbadian dollar",
+  "currency_name_bbd": "dólar barbadiano",
   "@currency_name_bbd": {
     "description": "Name of the BBD currency, shown in the currency selector"
   },
-  "currency_name_bdt": "Bangladeshi taka",
+  "currency_name_bdt": "taka de Bangladesh",
   "@currency_name_bdt": {
     "description": "Name of the BDT currency, shown in the currency selector"
   },
-  "currency_name_bgn": "Bulgarian lev",
+  "currency_name_bgn": "Lev búlgaro",
   "@currency_name_bgn": {
     "description": "Name of the BGN currency, shown in the currency selector"
   },
-  "currency_name_bhd": "Bahraini dinar",
+  "currency_name_bhd": "Dinar do Bahrein",
   "@currency_name_bhd": {
     "description": "Name of the BHD currency, shown in the currency selector"
   },
-  "currency_name_bif": "Burundian franc",
+  "currency_name_bif": "Franco burundês",
   "@currency_name_bif": {
     "description": "Name of the BIF currency, shown in the currency selector"
   },
-  "currency_name_bmd": "Bermudian dollar",
+  "currency_name_bmd": "Dólar bermudiano",
   "@currency_name_bmd": {
     "description": "Name of the BMD currency, shown in the currency selector"
   },
-  "currency_name_bnd": "Brunei dollar",
+  "currency_name_bnd": "Dólar de Brunei",
   "@currency_name_bnd": {
     "description": "Name of the BND currency, shown in the currency selector"
   },
-  "currency_name_bob": "Bolivian boliviano",
+  "currency_name_bob": "boliviano boliviano",
   "@currency_name_bob": {
     "description": "Name of the BOB currency, shown in the currency selector"
   },
-  "currency_name_brl": "Brazilian real",
+  "currency_name_brl": "Real brasileiro",
   "@currency_name_brl": {
     "description": "Name of the BRL currency, shown in the currency selector"
   },
-  "currency_name_bsd": "Bahamian dollar",
+  "currency_name_bsd": "Dólar bahamense",
   "@currency_name_bsd": {
     "description": "Name of the BSD currency, shown in the currency selector"
   },
-  "currency_name_btn": "Bhutanese ngultrum",
+  "currency_name_btn": "Ngultrum butanês",
   "@currency_name_btn": {
     "description": "Name of the BTN currency, shown in the currency selector"
   },
-  "currency_name_bwp": "Botswanan pula",
+  "currency_name_bwp": "Pula botsuana",
   "@currency_name_bwp": {
     "description": "Name of the BWP currency, shown in the currency selector"
   },
-  "currency_name_byn": "Belarusian ruble",
+  "currency_name_byn": "rublo bielorrusso",
   "@currency_name_byn": {
     "description": "Name of the BYN currency, shown in the currency selector"
   },
-  "currency_name_bzd": "Belize dollar",
+  "currency_name_bzd": "dólar de Belize",
   "@currency_name_bzd": {
     "description": "Name of the BZD currency, shown in the currency selector"
   },
-  "currency_name_cad": "Canadian dollar",
+  "currency_name_cad": "dólar canadense",
   "@currency_name_cad": {
     "description": "Name of the CAD currency, shown in the currency selector"
   },
-  "currency_name_cdf": "Congolese franc",
+  "currency_name_cdf": "franco congolês",
   "@currency_name_cdf": {
     "description": "Name of the CDF currency, shown in the currency selector"
   },
-  "currency_name_chf": "Swiss franc",
+  "currency_name_chf": "Franco suíço",
   "@currency_name_chf": {
     "description": "Name of the CHF currency, shown in the currency selector"
   },
-  "currency_name_clp": "Chilean peso",
+  "currency_name_clp": "Peso chileno",
   "@currency_name_clp": {
     "description": "Name of the CLP currency, shown in the currency selector"
   },
-  "currency_name_cny": "Chinese yuan",
+  "currency_name_cny": "Yuan chinês",
   "@currency_name_cny": {
     "description": "Name of the CNY currency, shown in the currency selector"
   },
-  "currency_name_cop": "Colombian peso",
+  "currency_name_cop": "Peso Colombiano",
   "@currency_name_cop": {
     "description": "Name of the COP currency, shown in the currency selector"
   },
-  "currency_name_crc": "Costa Rican colon",
+  "currency_name_crc": "Cólon Costarriquenho",
   "@currency_name_crc": {
     "description": "Name of the CRC currency, shown in the currency selector"
   },
-  "currency_name_cuc": "Cuban convertible peso",
+  "currency_name_cuc": "Peso conversível cubano",
   "@currency_name_cuc": {
     "description": "Name of the CUC currency, shown in the currency selector"
   },
-  "currency_name_cup": "Cuban peso",
+  "currency_name_cup": "peso cubano",
   "@currency_name_cup": {
     "description": "Name of the CUP currency, shown in the currency selector"
   },
-  "currency_name_cve": "Cape Verdean escudo",
+  "currency_name_cve": "escudo cabo-verdiano",
   "@currency_name_cve": {
     "description": "Name of the CVE currency, shown in the currency selector"
   },
-  "currency_name_czk": "Czech koruna",
+  "currency_name_czk": "Coroa checa",
   "@currency_name_czk": {
     "description": "Name of the CZK currency, shown in the currency selector"
   },
-  "currency_name_djf": "Djiboutian franc",
+  "currency_name_djf": "Franco do Djibuti",
   "@currency_name_djf": {
     "description": "Name of the DJF currency, shown in the currency selector"
   },
-  "currency_name_dkk": "Danish krone",
+  "currency_name_dkk": "coroa dinamarquesa",
   "@currency_name_dkk": {
     "description": "Name of the DKK currency, shown in the currency selector"
   },
-  "currency_name_dop": "Dominican peso",
+  "currency_name_dop": "peso dominicano",
   "@currency_name_dop": {
     "description": "Name of the DOP currency, shown in the currency selector"
   },
-  "currency_name_dzd": "Algerian dinar",
+  "currency_name_dzd": "Dinar argelino",
   "@currency_name_dzd": {
     "description": "Name of the DZD currency, shown in the currency selector"
   },
-  "currency_name_egp": "Egyptian pound",
+  "currency_name_egp": "libra egípcia",
   "@currency_name_egp": {
     "description": "Name of the EGP currency, shown in the currency selector"
   },
-  "currency_name_ern": "Eritrean nakfa",
+  "currency_name_ern": "Nakfa eritreu",
   "@currency_name_ern": {
     "description": "Name of the ERN currency, shown in the currency selector"
   },
-  "currency_name_etb": "Ethiopian birr",
+  "currency_name_etb": "Birr etíope",
   "@currency_name_etb": {
     "description": "Name of the ETB currency, shown in the currency selector"
   },
@@ -4238,347 +4291,347 @@
   "@currency_name_eur": {
     "description": "Name of the EUR currency, shown in the currency selector"
   },
-  "currency_name_fjd": "Fijian dollar",
+  "currency_name_fjd": "dólar fijiano",
   "@currency_name_fjd": {
     "description": "Name of the FJD currency, shown in the currency selector"
   },
-  "currency_name_fkp": "Falkland Islands pound",
+  "currency_name_fkp": "Libra das Ilhas Malvinas",
   "@currency_name_fkp": {
     "description": "Name of the FKP currency, shown in the currency selector"
   },
-  "currency_name_gbp": "British pound",
+  "currency_name_gbp": "Libra britânica",
   "@currency_name_gbp": {
     "description": "Name of the GBP currency, shown in the currency selector"
   },
-  "currency_name_gel": "Georgian lari",
+  "currency_name_gel": "Lari georgiano",
   "@currency_name_gel": {
     "description": "Name of the GEL currency, shown in the currency selector"
   },
-  "currency_name_ghs": "Ghanaian cedi",
+  "currency_name_ghs": "Cedi ganês",
   "@currency_name_ghs": {
     "description": "Name of the GHS currency, shown in the currency selector"
   },
-  "currency_name_gip": "Gibraltar pound",
+  "currency_name_gip": "Libra de Gibraltar",
   "@currency_name_gip": {
     "description": "Name of the GIP currency, shown in the currency selector"
   },
-  "currency_name_gmd": "Gambian dalasi",
+  "currency_name_gmd": "Dalasi gambiano",
   "@currency_name_gmd": {
     "description": "Name of the GMD currency, shown in the currency selector"
   },
-  "currency_name_gnf": "Guinean franc",
+  "currency_name_gnf": "Franco guineano",
   "@currency_name_gnf": {
     "description": "Name of the GNF currency, shown in the currency selector"
   },
-  "currency_name_gtq": "Guatemalan quetzal",
+  "currency_name_gtq": "Quetzal guatemalteco",
   "@currency_name_gtq": {
     "description": "Name of the GTQ currency, shown in the currency selector"
   },
-  "currency_name_gyd": "Guyanaese dollar",
+  "currency_name_gyd": "Dólar guianense",
   "@currency_name_gyd": {
     "description": "Name of the GYD currency, shown in the currency selector"
   },
-  "currency_name_hkd": "Hong Kong dollar",
+  "currency_name_hkd": "Dólar de Hong Kong",
   "@currency_name_hkd": {
     "description": "Name of the HKD currency, shown in the currency selector"
   },
-  "currency_name_hnl": "Honduran lempira",
+  "currency_name_hnl": "lempira hondurenha",
   "@currency_name_hnl": {
     "description": "Name of the HNL currency, shown in the currency selector"
   },
-  "currency_name_hrk": "Croatian kuna",
+  "currency_name_hrk": "Kuna croata",
   "@currency_name_hrk": {
     "description": "Name of the HRK currency, shown in the currency selector"
   },
-  "currency_name_htg": "Haitian gourde",
+  "currency_name_htg": "gourde haitiano",
   "@currency_name_htg": {
     "description": "Name of the HTG currency, shown in the currency selector"
   },
-  "currency_name_huf": "Hungarian forint",
+  "currency_name_huf": "Florim húngaro",
   "@currency_name_huf": {
     "description": "Name of the HUF currency, shown in the currency selector"
   },
-  "currency_name_idr": "Indonesian rupiah",
+  "currency_name_idr": "Rupia indonésia",
   "@currency_name_idr": {
     "description": "Name of the IDR currency, shown in the currency selector"
   },
-  "currency_name_ils": "Israeli new shekel",
+  "currency_name_ils": "novo shekel israelense",
   "@currency_name_ils": {
     "description": "Name of the ILS currency, shown in the currency selector"
   },
-  "currency_name_inr": "Indian rupee",
+  "currency_name_inr": "rupia indiana",
   "@currency_name_inr": {
     "description": "Name of the INR currency, shown in the currency selector"
   },
-  "currency_name_iqd": "Iraqi dinar",
+  "currency_name_iqd": "Dinar iraquiano",
   "@currency_name_iqd": {
     "description": "Name of the IQD currency, shown in the currency selector"
   },
-  "currency_name_irr": "Iranian rial",
+  "currency_name_irr": "Rial iraniano",
   "@currency_name_irr": {
     "description": "Name of the IRR currency, shown in the currency selector"
   },
-  "currency_name_isk": "Icelandic krona",
+  "currency_name_isk": "Coroa islandesa",
   "@currency_name_isk": {
     "description": "Name of the ISK currency, shown in the currency selector"
   },
-  "currency_name_jmd": "Jamaican dollar",
+  "currency_name_jmd": "dólar jamaicano",
   "@currency_name_jmd": {
     "description": "Name of the JMD currency, shown in the currency selector"
   },
-  "currency_name_jod": "Jordanian dinar",
+  "currency_name_jod": "Dinar jordaniano",
   "@currency_name_jod": {
     "description": "Name of the JOD currency, shown in the currency selector"
   },
-  "currency_name_jpy": "Japanese yen",
+  "currency_name_jpy": "iene japonês",
   "@currency_name_jpy": {
     "description": "Name of the JPY currency, shown in the currency selector"
   },
-  "currency_name_kes": "Kenyan shilling",
+  "currency_name_kes": "Xelim queniano",
   "@currency_name_kes": {
     "description": "Name of the KES currency, shown in the currency selector"
   },
-  "currency_name_kgs": "Kyrgystani som",
+  "currency_name_kgs": "Som quirguiz",
   "@currency_name_kgs": {
     "description": "Name of the KGS currency, shown in the currency selector"
   },
-  "currency_name_khr": "Cambodian riel",
+  "currency_name_khr": "Riel cambojano",
   "@currency_name_khr": {
     "description": "Name of the KHR currency, shown in the currency selector"
   },
-  "currency_name_kmf": "Comorian franc",
+  "currency_name_kmf": "Franco comoriano",
   "@currency_name_kmf": {
     "description": "Name of the KMF currency, shown in the currency selector"
   },
-  "currency_name_kpw": "North Korean won",
+  "currency_name_kpw": "Won norte-coreano",
   "@currency_name_kpw": {
     "description": "Name of the KPW currency, shown in the currency selector"
   },
-  "currency_name_krw": "South Korean won",
+  "currency_name_krw": "Won sul-coreano",
   "@currency_name_krw": {
     "description": "Name of the KRW currency, shown in the currency selector"
   },
-  "currency_name_kwd": "Kuwaiti dinar",
+  "currency_name_kwd": "Dinar kuwaitiano",
   "@currency_name_kwd": {
     "description": "Name of the KWD currency, shown in the currency selector"
   },
-  "currency_name_kyd": "Cayman Islands dollar",
+  "currency_name_kyd": "Dólar das Ilhas Cayman",
   "@currency_name_kyd": {
     "description": "Name of the KYD currency, shown in the currency selector"
   },
-  "currency_name_kzt": "Kazakhstani tenge",
+  "currency_name_kzt": "Tenge cazaque",
   "@currency_name_kzt": {
     "description": "Name of the KZT currency, shown in the currency selector"
   },
-  "currency_name_lak": "Laotian kip",
+  "currency_name_lak": "Kip laosiano",
   "@currency_name_lak": {
     "description": "Name of the LAK currency, shown in the currency selector"
   },
-  "currency_name_lbp": "Lebanese pound",
+  "currency_name_lbp": "libra libanesa",
   "@currency_name_lbp": {
     "description": "Name of the LBP currency, shown in the currency selector"
   },
-  "currency_name_lkr": "Sri Lankan rupee",
+  "currency_name_lkr": "Rupia do Sri Lanka",
   "@currency_name_lkr": {
     "description": "Name of the LKR currency, shown in the currency selector"
   },
-  "currency_name_lrd": "Liberian dollar",
+  "currency_name_lrd": "dólar liberiano",
   "@currency_name_lrd": {
     "description": "Name of the LRD currency, shown in the currency selector"
   },
-  "currency_name_lsl": "Lesotho loti",
+  "currency_name_lsl": "Loti do Lesoto",
   "@currency_name_lsl": {
     "description": "Name of the LSL currency, shown in the currency selector"
   },
-  "currency_name_lyd": "Libyan dinar",
+  "currency_name_lyd": "Dinar líbio",
   "@currency_name_lyd": {
     "description": "Name of the LYD currency, shown in the currency selector"
   },
-  "currency_name_mad": "Moroccan dirham",
+  "currency_name_mad": "Dirham marroquino",
   "@currency_name_mad": {
     "description": "Name of the MAD currency, shown in the currency selector"
   },
-  "currency_name_mdl": "Moldovan leu",
+  "currency_name_mdl": "Leu moldavo",
   "@currency_name_mdl": {
     "description": "Name of the MDL currency, shown in the currency selector"
   },
-  "currency_name_mga": "Malagasy ariary",
+  "currency_name_mga": "Ariary malgaxe",
   "@currency_name_mga": {
     "description": "Name of the MGA currency, shown in the currency selector"
   },
-  "currency_name_mkd": "Macedonian denar",
+  "currency_name_mkd": "denar macedônio",
   "@currency_name_mkd": {
     "description": "Name of the MKD currency, shown in the currency selector"
   },
-  "currency_name_mmk": "Myanmar kyat",
+  "currency_name_mmk": "Kyat de Myanmar",
   "@currency_name_mmk": {
     "description": "Name of the MMK currency, shown in the currency selector"
   },
-  "currency_name_mnt": "Mongolian tugrik",
+  "currency_name_mnt": "tugrik mongol",
   "@currency_name_mnt": {
     "description": "Name of the MNT currency, shown in the currency selector"
   },
-  "currency_name_mop": "Macanese pataca",
+  "currency_name_mop": "pataca macaense",
   "@currency_name_mop": {
     "description": "Name of the MOP currency, shown in the currency selector"
   },
-  "currency_name_mru": "Mauritanian ouguiya",
+  "currency_name_mru": "ouguiya mauritana",
   "@currency_name_mru": {
     "description": "Name of the MRU currency, shown in the currency selector"
   },
-  "currency_name_mur": "Mauritian rupee",
+  "currency_name_mur": "rupia mauriciana",
   "@currency_name_mur": {
     "description": "Name of the MUR currency, shown in the currency selector"
   },
-  "currency_name_mvr": "Maldivian rufiyaa",
+  "currency_name_mvr": "Rufiyaa das Maldivas",
   "@currency_name_mvr": {
     "description": "Name of the MVR currency, shown in the currency selector"
   },
-  "currency_name_mwk": "Malawian kwacha",
+  "currency_name_mwk": "Kwacha do Malawi",
   "@currency_name_mwk": {
     "description": "Name of the MWK currency, shown in the currency selector"
   },
-  "currency_name_mxn": "Mexican peso",
+  "currency_name_mxn": "peso mexicano",
   "@currency_name_mxn": {
     "description": "Name of the MXN currency, shown in the currency selector"
   },
-  "currency_name_myr": "Malaysian ringgit",
+  "currency_name_myr": "ringgit malaio",
   "@currency_name_myr": {
     "description": "Name of the MYR currency, shown in the currency selector"
   },
-  "currency_name_mzn": "Mozambican metical",
+  "currency_name_mzn": "metical moçambicano",
   "@currency_name_mzn": {
     "description": "Name of the MZN currency, shown in the currency selector"
   },
-  "currency_name_nad": "Namibian dollar",
+  "currency_name_nad": "dólar namibiano",
   "@currency_name_nad": {
     "description": "Name of the NAD currency, shown in the currency selector"
   },
-  "currency_name_ngn": "Nigerian naira",
+  "currency_name_ngn": "naira nigeriana",
   "@currency_name_ngn": {
     "description": "Name of the NGN currency, shown in the currency selector"
   },
-  "currency_name_nio": "Nicaraguan cordoba",
+  "currency_name_nio": "Córdoba nicaraguense",
   "@currency_name_nio": {
     "description": "Name of the NIO currency, shown in the currency selector"
   },
-  "currency_name_nok": "Norwegian krone",
+  "currency_name_nok": "Coroa norueguesa",
   "@currency_name_nok": {
     "description": "Name of the NOK currency, shown in the currency selector"
   },
-  "currency_name_npr": "Nepalese rupee",
+  "currency_name_npr": "rupia nepalesa",
   "@currency_name_npr": {
     "description": "Name of the NPR currency, shown in the currency selector"
   },
-  "currency_name_nzd": "New Zealand dollar",
+  "currency_name_nzd": "dólar neozelandês",
   "@currency_name_nzd": {
     "description": "Name of the NZD currency, shown in the currency selector"
   },
-  "currency_name_omr": "Omani rial",
+  "currency_name_omr": "rial omanita",
   "@currency_name_omr": {
     "description": "Name of the OMR currency, shown in the currency selector"
   },
-  "currency_name_pab": "Panamanian balboa",
+  "currency_name_pab": "balboa panamenho",
   "@currency_name_pab": {
     "description": "Name of the PAB currency, shown in the currency selector"
   },
-  "currency_name_pen": "Peruvian sol",
+  "currency_name_pen": "Sol peruano",
   "@currency_name_pen": {
     "description": "Name of the PEN currency, shown in the currency selector"
   },
-  "currency_name_pgk": "Papua New Guinean kina",
+  "currency_name_pgk": "Kina da Papua Nova Guiné",
   "@currency_name_pgk": {
     "description": "Name of the PGK currency, shown in the currency selector"
   },
-  "currency_name_php": "Philippine peso",
+  "currency_name_php": "peso filipino",
   "@currency_name_php": {
     "description": "Name of the PHP currency, shown in the currency selector"
   },
-  "currency_name_pkr": "Pakistani rupee",
+  "currency_name_pkr": "rupia paquistanesa",
   "@currency_name_pkr": {
     "description": "Name of the PKR currency, shown in the currency selector"
   },
-  "currency_name_pln": "Polish zloty",
+  "currency_name_pln": "Zloty polonês",
   "@currency_name_pln": {
     "description": "Name of the PLN currency, shown in the currency selector"
   },
-  "currency_name_pyg": "Paraguayan guarani",
+  "currency_name_pyg": "Guarani paraguaio",
   "@currency_name_pyg": {
     "description": "Name of the PYG currency, shown in the currency selector"
   },
-  "currency_name_qar": "Qatari riyal",
+  "currency_name_qar": "rial catariano",
   "@currency_name_qar": {
     "description": "Name of the QAR currency, shown in the currency selector"
   },
-  "currency_name_ron": "Romanian leu",
+  "currency_name_ron": "Leu romeno",
   "@currency_name_ron": {
     "description": "Name of the RON currency, shown in the currency selector"
   },
-  "currency_name_rsd": "Serbian dinar",
+  "currency_name_rsd": "Dinar sérvio",
   "@currency_name_rsd": {
     "description": "Name of the RSD currency, shown in the currency selector"
   },
-  "currency_name_rub": "Russian ruble",
+  "currency_name_rub": "rublo russo",
   "@currency_name_rub": {
     "description": "Name of the RUB currency, shown in the currency selector"
   },
-  "currency_name_rwf": "Rwandan franc",
+  "currency_name_rwf": "Franco ruandês",
   "@currency_name_rwf": {
     "description": "Name of the RWF currency, shown in the currency selector"
   },
-  "currency_name_sar": "Saudi riyal",
+  "currency_name_sar": "rial saudita",
   "@currency_name_sar": {
     "description": "Name of the SAR currency, shown in the currency selector"
   },
-  "currency_name_sbd": "Solomon Islands dollar",
+  "currency_name_sbd": "Dólar das Ilhas Salomão",
   "@currency_name_sbd": {
     "description": "Name of the SBD currency, shown in the currency selector"
   },
-  "currency_name_scr": "Seychellois rupee",
+  "currency_name_scr": "rupia das Seychelles",
   "@currency_name_scr": {
     "description": "Name of the SCR currency, shown in the currency selector"
   },
-  "currency_name_sdg": "Sudanese pound",
+  "currency_name_sdg": "libra sudanesa",
   "@currency_name_sdg": {
     "description": "Name of the SDG currency, shown in the currency selector"
   },
-  "currency_name_sek": "Swedish krona",
+  "currency_name_sek": "Coroa sueca",
   "@currency_name_sek": {
     "description": "Name of the SEK currency, shown in the currency selector"
   },
-  "currency_name_sgd": "Singapore dollar",
+  "currency_name_sgd": "dólar de Singapura",
   "@currency_name_sgd": {
     "description": "Name of the SGD currency, shown in the currency selector"
   },
-  "currency_name_shp": "Saint Helena pound",
+  "currency_name_shp": "Libra de Santa Helena",
   "@currency_name_shp": {
     "description": "Name of the SHP currency, shown in the currency selector"
   },
-  "currency_name_sle": "Sierra Leonean leone",
+  "currency_name_sle": "leão de Serra Leoa",
   "@currency_name_sle": {
     "description": "Name of the SLE currency, shown in the currency selector"
   },
-  "currency_name_sos": "Somali shilling",
+  "currency_name_sos": "Xelim somali",
   "@currency_name_sos": {
     "description": "Name of the SOS currency, shown in the currency selector"
   },
-  "currency_name_srd": "Surinamese dollar",
+  "currency_name_srd": "dólar surinamês",
   "@currency_name_srd": {
     "description": "Name of the SRD currency, shown in the currency selector"
   },
-  "currency_name_ssp": "South Sudanese pound",
+  "currency_name_ssp": "Libra sul-sudanesa",
   "@currency_name_ssp": {
     "description": "Name of the SSP currency, shown in the currency selector"
   },
-  "currency_name_stn": "Sao Tome and Principe dobra",
+  "currency_name_stn": "São Tomé e Príncipe dobra",
   "@currency_name_stn": {
     "description": "Name of the STN currency, shown in the currency selector"
   },
-  "currency_name_svc": "Salvadoran colon",
+  "currency_name_svc": "colón salvadorenho",
   "@currency_name_svc": {
     "description": "Name of the SVC currency, shown in the currency selector"
   },
-  "currency_name_syp": "Syrian pound",
+  "currency_name_syp": "libra síria",
   "@currency_name_syp": {
     "description": "Name of the SYP currency, shown in the currency selector"
   },
@@ -4586,67 +4639,67 @@
   "@currency_name_szl": {
     "description": "Name of the SZL currency, shown in the currency selector"
   },
-  "currency_name_thb": "Thai baht",
+  "currency_name_thb": "Baht tailandês",
   "@currency_name_thb": {
     "description": "Name of the THB currency, shown in the currency selector"
   },
-  "currency_name_tjs": "Tajikistani somoni",
+  "currency_name_tjs": "Somoni tajique",
   "@currency_name_tjs": {
     "description": "Name of the TJS currency, shown in the currency selector"
   },
-  "currency_name_tmt": "Turkmenistani manat",
+  "currency_name_tmt": "manat turcomano",
   "@currency_name_tmt": {
     "description": "Name of the TMT currency, shown in the currency selector"
   },
-  "currency_name_tnd": "Tunisian dinar",
+  "currency_name_tnd": "Dinar tunisiano",
   "@currency_name_tnd": {
     "description": "Name of the TND currency, shown in the currency selector"
   },
-  "currency_name_top": "Tongan paanga",
+  "currency_name_top": "Paanga tonganesa",
   "@currency_name_top": {
     "description": "Name of the TOP currency, shown in the currency selector"
   },
-  "currency_name_try": "Turkish lira",
+  "currency_name_try": "lira turca",
   "@currency_name_try": {
     "description": "Name of the TRY currency, shown in the currency selector"
   },
-  "currency_name_ttd": "Trinidad and Tobago dollar",
+  "currency_name_ttd": "Dólar de Trinidad e Tobago",
   "@currency_name_ttd": {
     "description": "Name of the TTD currency, shown in the currency selector"
   },
-  "currency_name_twd": "New Taiwan dollar",
+  "currency_name_twd": "Novo dólar taiwanês",
   "@currency_name_twd": {
     "description": "Name of the TWD currency, shown in the currency selector"
   },
-  "currency_name_tzs": "Tanzanian shilling",
+  "currency_name_tzs": "Xelim tanzaniano",
   "@currency_name_tzs": {
     "description": "Name of the TZS currency, shown in the currency selector"
   },
-  "currency_name_uah": "Ukrainian hryvnia",
+  "currency_name_uah": "Hryvnia ucraniana",
   "@currency_name_uah": {
     "description": "Name of the UAH currency, shown in the currency selector"
   },
-  "currency_name_ugx": "Ugandan shilling",
+  "currency_name_ugx": "Xelim ugandês",
   "@currency_name_ugx": {
     "description": "Name of the UGX currency, shown in the currency selector"
   },
-  "currency_name_usd": "US dollar",
+  "currency_name_usd": "dólar americano",
   "@currency_name_usd": {
     "description": "Name of the USD currency, shown in the currency selector"
   },
-  "currency_name_uyu": "Uruguayan peso",
+  "currency_name_uyu": "peso uruguaio",
   "@currency_name_uyu": {
     "description": "Name of the UYU currency, shown in the currency selector"
   },
-  "currency_name_uzs": "Uzbekistani som",
+  "currency_name_uzs": "Som uzbeque",
   "@currency_name_uzs": {
     "description": "Name of the UZS currency, shown in the currency selector"
   },
-  "currency_name_ves": "Venezuelan bolivar",
+  "currency_name_ves": "bolívar venezuelano",
   "@currency_name_ves": {
     "description": "Name of the VES currency, shown in the currency selector"
   },
-  "currency_name_vnd": "Vietnamese dong",
+  "currency_name_vnd": "dong vietnamita",
   "@currency_name_vnd": {
     "description": "Name of the VND currency, shown in the currency selector"
   },
@@ -4654,35 +4707,35 @@
   "@currency_name_vuv": {
     "description": "Name of the VUV currency, shown in the currency selector"
   },
-  "currency_name_wst": "Samoan tala",
+  "currency_name_wst": "Tala samoana",
   "@currency_name_wst": {
     "description": "Name of the WST currency, shown in the currency selector"
   },
-  "currency_name_xaf": "Central African CFA franc",
+  "currency_name_xaf": "Franco CFA da África Central",
   "@currency_name_xaf": {
     "description": "Name of the XAF currency, shown in the currency selector"
   },
-  "currency_name_xcd": "East Caribbean dollar",
+  "currency_name_xcd": "dólar do Caribe Oriental",
   "@currency_name_xcd": {
     "description": "Name of the XCD currency, shown in the currency selector"
   },
-  "currency_name_xof": "West African CFA franc",
+  "currency_name_xof": "Franco CFA da África Ocidental",
   "@currency_name_xof": {
     "description": "Name of the XOF currency, shown in the currency selector"
   },
-  "currency_name_xpf": "CFP franc",
+  "currency_name_xpf": "Franco CFP",
   "@currency_name_xpf": {
     "description": "Name of the XPF currency, shown in the currency selector"
   },
-  "currency_name_yer": "Yemeni rial",
+  "currency_name_yer": "rial iemenita",
   "@currency_name_yer": {
     "description": "Name of the YER currency, shown in the currency selector"
   },
-  "currency_name_zar": "South African rand",
+  "currency_name_zar": "Rand sul-africano",
   "@currency_name_zar": {
     "description": "Name of the ZAR currency, shown in the currency selector"
   },
-  "currency_name_zmw": "Zambian kwacha",
+  "currency_name_zmw": "Kwacha zambiano",
   "@currency_name_zmw": {
     "description": "Name of the ZMW currency, shown in the currency selector"
   },
@@ -4983,7 +5036,7 @@
   },
   "guide_open_pet_food_facts_features_title": "Recursos do Open Pet Food Facts",
   "guide_open_pet_food_facts_features_arg1_title": "Receba alerta sobre ingredientes que você deseja evitar",
-  "guide_open_pet_food_facts_features_arg1_paragraph1": "Is your pet allergic to any ingredients? You can set a list of pet food ingredients to avoid, right in the app!",
+  "guide_open_pet_food_facts_features_arg1_paragraph1": "Seu animal de estimação tem alergia a algum ingrediente? Você pode criar uma lista de ingredientes a serem evitados na ração, diretamente no aplicativo!",
   "guide_open_pet_food_facts_tips_title": "Dicas para tirar boas fotos\n",
   "guide_open_pet_food_facts_tips_arg1_title": "O que não fazer",
   "guide_open_pet_food_facts_tips_arg1_text1": "Evite sombras e reflexos.",
@@ -5013,7 +5066,7 @@
   },
   "guide_open_beauty_facts_features_title": "Recursos do Open Beauty Facts",
   "guide_open_beauty_facts_features_arg1_title": "Receba alerta sobre ingredientes que você deseja evitar",
-  "guide_open_beauty_facts_features_arg1_paragraph1": "Are you allergic to any ingredients? Want to avoid comedogenic substances? Want to steer away from controversial components? You can set a list of cosmetic ingredients to avoid, right in the app!",
+  "guide_open_beauty_facts_features_arg1_paragraph1": "Você tem alergia a algum ingrediente? Quer evitar substâncias comedogênicas? Quer se manter longe de componentes controversos? Você pode criar uma lista de ingredientes cosméticos que deseja evitar, diretamente no aplicativo!",
   "guide_open_beauty_facts_tips_title": "Dicas para tirar boas fotos\n",
   "guide_open_beauty_facts_tips_arg1_title": "O que não fazer",
   "guide_open_beauty_facts_tips_arg1_text1": "Evite sombras e reflexos.",
@@ -5515,6 +5568,10 @@
   "folksonomy_action_external_link_title": "Abrir link externo",
   "@folksonomy_action_external_link_title": {
     "description": "Label of the 'open external link' action on a folksonomy entry"
+  },
+  "folksonomy_action_report": "Reportar um problema",
+  "@folksonomy_action_report": {
+    "description": "Label of the action on a folksonomy entry that opens Nutri-Patrol (the moderation tool) to report a problem with it"
   },
   "folksonomy_action_external_link_warning": "Links externos podem não ser seguros. Você realmente quer acessá-lo?",
   "@folksonomy_action_external_link_warning": {
@@ -6035,7 +6092,7 @@
   "@preferences_dev_mode_product_list_import_title": {
     "description": "Title for product list import feature"
   },
-  "preferences_dev_mode_new_home_page_title": "Enable new Home Page",
+  "preferences_dev_mode_new_home_page_title": "Ativar nova página inicial",
   "@preferences_dev_mode_new_home_page_title": {
     "description": "Title for enabling the new home page feature"
   },
@@ -6051,7 +6108,7 @@
   "@preferences_faq_nutriscore_v2_subtitle": {
     "description": "Subtitle for Nutri-Score V2 in FAQ"
   },
-  "preferences_faq_traffic_lights_subtitle": "Discover the UK FSA methodology",
+  "preferences_faq_traffic_lights_subtitle": "Descubra a metodologia da FSA do Reino Unido",
   "@preferences_faq_traffic_lights_subtitle": {
     "description": "Subtitle for Traffic Lights in FAQ"
   },
@@ -6628,31 +6685,31 @@
       }
     }
   },
-  "donation_page_headline": "Open Food Facts is funded by the people who use it",
+  "donation_page_headline": "O Open Food Facts é financiado pelas pessoas que o utilizam.",
   "@donation_page_headline": {
     "description": "Headline at the top of the donation page"
   },
-  "donation_where_it_goes_title": "Where it goes",
+  "donation_where_it_goes_title": "Para onde vai?",
   "@donation_where_it_goes_title": {
     "description": "Title of the block listing what a donation pays for"
   },
-  "donation_where_it_goes_servers": "Servers and storage",
+  "donation_where_it_goes_servers": "Servidores e armazenamento",
   "@donation_where_it_goes_servers": {
     "description": "First thing a donation pays for"
   },
-  "donation_where_it_goes_engineer": "One full-time engineer",
+  "donation_where_it_goes_engineer": "Um engenheiro em tempo integral",
   "@donation_where_it_goes_engineer": {
     "description": "Second thing a donation pays for"
   },
-  "donation_where_it_goes_services": "Services and tooling",
+  "donation_where_it_goes_services": "Serviços e ferramentas",
   "@donation_where_it_goes_services": {
     "description": "Third thing a donation pays for"
   },
-  "donation_tiers_title": "Monthly, cancel any time",
+  "donation_tiers_title": "Mensal, cancele quando quiser.",
   "@donation_tiers_title": {
     "description": "Title of the block listing the monthly donation amounts"
   },
-  "donation_tier_amount_monthly": "{amount} a month",
+  "donation_tier_amount_monthly": "{amount} por mês",
   "@donation_tier_amount_monthly": {
     "description": "A monthly donation amount, already formatted with its currency - or, on the custom-amount field, just the currency symbol on its own",
     "placeholders": {
@@ -6661,7 +6718,7 @@
       }
     }
   },
-  "donation_tier_scans": "pays for {scans} scans",
+  "donation_tier_scans": "paga por {scans} digitalizações",
   "@donation_tier_scans": {
     "description": "How many product scans a monthly donation covers, as an approximation",
     "placeholders": {
@@ -6670,19 +6727,19 @@
       }
     }
   },
-  "donation_custom_amount_hint": "Custom amount",
+  "donation_custom_amount_hint": "Valor personalizado",
   "@donation_custom_amount_hint": {
     "description": "Hint of the field where a donor types an amount of their own instead of picking one of the offered ones"
   },
-  "donation_custom_amount_error": "Enter an amount",
+  "donation_custom_amount_error": "Insira um valor",
   "@donation_custom_amount_error": {
     "description": "Error shown under the donation amount field when what the donor typed cannot be read as an amount"
   },
-  "donation_cta_monthly": "Support monthly",
+  "donation_cta_monthly": "Apoio mensal",
   "@donation_cta_monthly": {
     "description": "Main button of the donation page, opens the donation form with the selected monthly amount"
   },
-  "donation_cta_one_off": "Give once instead",
+  "donation_cta_one_off": "Dar apenas uma vez",
   "@donation_cta_one_off": {
     "description": "Secondary link of the donation page, opens the donation form for a single gift"
   },
@@ -6690,11 +6747,11 @@
   "@donation_already_donated": {
     "description": "Quiet link under the donation buttons; tapping it stops the app asking for a donation for a year"
   },
-  "donation_already_donated_thanks": "Thank you! We won't ask again for a year.",
+  "donation_already_donated_thanks": "Obrigado! Não perguntaremos novamente por um ano.",
   "@donation_already_donated_thanks": {
     "description": "Confirmation shown after tapping 'I already donated'"
   },
-  "donation_reminder_title": "{count, plural, one{Join the {count} person keeping Open Food Facts free.} other{Join the {count} people keeping Open Food Facts free.}}",
+  "donation_reminder_title": "{count, plural, one{Junte-se à {count} pessoa que mantém o Open Food Facts gratuito.} other{Junte-se às {count} pessoas que mantêm o Open Food Facts gratuito.}}",
   "@donation_reminder_title": {
     "description": "Headline of the donation reminder sheet, with the number of donors from the feed",
     "placeholders": {
@@ -6708,7 +6765,7 @@
   "@donation_reminder_title_generic": {
     "description": "Headline of the donation reminder sheet when the feed carries no usable donor count"
   },
-  "donation_reminder_body": "A non-profit, built by volunteers, with no ads and no investors. A small monthly gift keeps it free for everyone.",
+  "donation_reminder_body": "Uma organização sem fins lucrativos, construída por voluntários, sem anúncios e sem investidores. Uma pequena doação mensal a mantém gratuita para todos.",
   "@donation_reminder_body": {
     "description": "Body line of the donation reminder sheet"
   },
@@ -6716,7 +6773,7 @@
   "@donation_reminder_not_now": {
     "description": "Quiet button on the donation reminder sheet that closes it without changing anything"
   },
-  "donation_reminder_cta": "Give {amount} a month",
+  "donation_reminder_cta": "Doe {amount} por mês",
   "@donation_reminder_cta": {
     "description": "Primary button on the donation reminder sheet; amount is the selected tier, already formatted with its currency",
     "placeholders": {
@@ -6726,7 +6783,7 @@
       }
     }
   },
-  "donation_tier_scans_short": "{scans} scans",
+  "donation_tier_scans_short": "{scans} digitalizações",
   "@donation_tier_scans_short": {
     "description": "Second line of a tier chip on the donation reminder sheet: how many scans a month the amount above it covers",
     "placeholders": {
@@ -6736,7 +6793,7 @@
       }
     }
   },
-  "donation_tier_chip_amount": "**{amount}** /month",
+  "donation_tier_chip_amount": "**{amount}** /mês",
   "@donation_tier_chip_amount": {
     "description": "Tier chip on the donation reminder sheet: a monthly amount, already formatted with its currency. The part between ** is shown large; keep the ** around the amount.",
     "placeholders": {
@@ -6746,7 +6803,7 @@
       }
     }
   },
-  "donation_reminder_funding": "**{raised}** of {goal}",
+  "donation_reminder_funding": "**{raised}** de {goal}",
   "@donation_reminder_funding": {
     "description": "Campaign meter on the donation reminder sheet: how much has been raised out of the goal. Both values arrive already formatted with their currency. The part between ** is shown in bold; keep the ** around the raised amount.",
     "placeholders": {
