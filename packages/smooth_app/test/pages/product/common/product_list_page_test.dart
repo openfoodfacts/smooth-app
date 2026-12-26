@@ -5,7 +5,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:smooth_app/data_models/continuous_scan_model.dart';
 import 'package:smooth_app/data_models/preferences/user_preferences.dart';
 import 'package:smooth_app/data_models/product_list.dart';
 import 'package:smooth_app/data_models/product_preferences.dart';
@@ -169,7 +171,11 @@ void main() {
       .map((ProductListItemSimple item) => item.barcode)
       .toList();
 
-  Future<void> pumpPage(WidgetTester tester, ProductList productList) async {
+  Future<void> pumpPage(
+    WidgetTester tester,
+    ProductList productList, {
+    ContinuousScanModel? scanModel,
+  }) async {
     tester.view.physicalSize = const Size(411, 915);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -200,7 +206,10 @@ void main() {
           ThemeProvider(userPreferences),
           TextContrastProvider(userPreferences),
           ColorProvider(userPreferences),
-          ProductListPage(productList),
+          ChangeNotifierProvider<ContinuousScanModel>.value(
+            value: scanModel ?? ContinuousScanModel(),
+            child: ProductListPage(productList),
+          ),
           localDatabase: localDatabase,
         ),
       ),
@@ -298,6 +307,46 @@ void main() {
       '3',
       '4',
       '5',
+    ]);
+  });
+
+  testPage('Undo displays the product again on the Scan screen', (
+    WidgetTester tester,
+  ) async {
+    await store(tester, ProductList.scanSession(), <String>['1', '2', '3']);
+    final ContinuousScanModel scanModel = ContinuousScanModel();
+    await run(tester, () => scanModel.load(localDatabase));
+    // Like a product that was not found: on the Scan screen, not in the list.
+    await run(
+      tester,
+      () => dao.set(ProductList.scanSession(), '3', false),
+    );
+    await pumpPage(tester, ProductList.scanSession(), scanModel: scanModel);
+
+    await swipeAway(tester, '2');
+    expect(scanModel.getBarcodes(), <String>['1', '3']);
+    await undo(tester);
+
+    expect(scanModel.getBarcodes(), <String>['1', '2', '3']);
+    expect(scanModel.getBarcodeState('2'), ScannedProductState.CACHED);
+    expect(await stored(tester, ProductList.scanSession()), <String>['1', '2']);
+  });
+
+  testPage('the page can be closed while a product is being removed', (
+    WidgetTester tester,
+  ) async {
+    await store(tester, ProductList.user('Fruits'), <String>['1', '2', '3']);
+    await pumpPage(tester, ProductList.user('Fruits'));
+
+    // The database only works in real time: it is still busy after that.
+    await tester.drag(find.byKey(const Key('2')), const Offset(-1000, 0));
+    await tester.pumpAndSettle();
+    await tester.pumpWidget(const SizedBox());
+    await settle(tester);
+
+    expect(await stored(tester, ProductList.user('Fruits')), <String>[
+      '1',
+      '3',
     ]);
   });
 
@@ -456,6 +505,31 @@ void main() {
 
       expect(dao.exist(ProductList.user('Fruits')), isFalse);
       expect(find.text('Other message'), findsOneWidget);
+    });
+
+    testPage('"Fruits" is deleted: no "Undo" that was waiting either', (
+      WidgetTester tester,
+    ) async {
+      await removeFromFruits(tester);
+      ScaffoldMessenger.of(
+        tester.element(find.byType(ProductListPage)),
+      ).showSnackBar(const SnackBar(content: Text('Other message')));
+      await swipeAway(tester, '1');
+      expect(find.text('Undo'), findsOneWidget);
+
+      await chooseInSheet(
+        tester,
+        current: 'Fruits',
+        list: 'Fruits',
+        action: 'Delete',
+      );
+      await tester.tap(find.text('Delete the list'));
+      await settle(tester);
+      await tester.pump(const Duration(minutes: 1));
+      await settle(tester);
+
+      expect(dao.exist(ProductList.user('Fruits')), isFalse);
+      expect(find.text('Undo'), findsNothing);
     });
 
     testPage('another list is renamed: "Undo" still works', (

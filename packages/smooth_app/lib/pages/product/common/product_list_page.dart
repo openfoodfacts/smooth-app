@@ -397,22 +397,24 @@ class _ProductListPageState extends State<ProductListPage>
           final ProductList initialList = productList;
           final int initialIndex = initialList.barcodes.indexOf(barcode);
           final bool removed = initialList.remove(barcode);
+          final ContinuousScanModel? scanModel =
+              initialList.listType == ProductListType.SCAN_SESSION
+              ? context.read<ContinuousScanModel>()
+              : null;
           bool removedFromSelectedBarcodes = false;
           if (removed) {
-            await DaoProductList(localDatabase).put(productList);
-            removedFromSelectedBarcodes = _selectedBarcodes.remove(barcode);
-
-            if (productList.listType == ProductListType.SCAN_SESSION &&
-                mounted) {
-              context.read<ContinuousScanModel>().removeBarcode(barcode);
+            await DaoProductList(localDatabase).put(initialList);
+            scanModel?.removeBarcode(barcode);
+            if (!mounted) {
+              return;
             }
-
+            removedFromSelectedBarcodes = _selectedBarcodes.remove(barcode);
             setState(() => barcodes.removeAt(index));
           }
-          if (!mounted) {
-            return;
-          }
-          ScaffoldMessenger.of(context).hideCurrentSnackBar();
+          // Only the first message of the queue can be closed later on.
+          ScaffoldMessenger.of(context)
+            ..clearSnackBars()
+            ..removeCurrentSnackBar();
           final ScaffoldFeatureController<SnackBar, SnackBarClosedReason>
           message = ScaffoldMessenger.of(context).showSnackBar(
             SmoothFloatingSnackbar(
@@ -429,6 +431,9 @@ class _ProductListPageState extends State<ProductListPage>
                         final bool restored = await DaoProductList(
                           localDatabase,
                         ).restore(initialList, barcode, initialIndex);
+                        if (restored) {
+                          await scanModel?.restoreBarcode(barcode);
+                        }
                         // The snackbar may outlive this page.
                         if (!mounted) {
                           return;
