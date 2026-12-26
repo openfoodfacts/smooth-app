@@ -13,6 +13,7 @@ import 'package:smooth_app/data_models/up_to_date_product_list_provider.dart';
 import 'package:smooth_app/data_models/up_to_date_product_provider.dart';
 import 'package:smooth_app/data_models/user_management_provider.dart';
 import 'package:smooth_app/database/dao_product_list.dart';
+import 'package:smooth_app/generic_lib/widgets/smooth_back_button.dart';
 import 'package:smooth_app/pages/product/common/product_list_item_simple.dart';
 import 'package:smooth_app/pages/product/common/product_list_page.dart';
 import 'package:smooth_app/query/product_query.dart';
@@ -186,6 +187,22 @@ void main() {
     expect(displayed(tester), isNot(contains(barcode)));
   }
 
+  /// Opens another list with the title of the page.
+  Future<void> openList(
+    WidgetTester tester, {
+    required String from,
+    required String to,
+  }) async {
+    await tester.tap(
+      find.byWidgetPredicate(
+        (Widget widget) => widget is AutoSizeText && widget.text == from,
+      ),
+    );
+    await settle(tester);
+    await tester.tap(find.text(to).last);
+    await settle(tester);
+  }
+
   Future<void> undo(WidgetTester tester) async {
     await tester.tap(find.text('Undo'));
     await settle(tester);
@@ -216,14 +233,8 @@ void main() {
     await pumpPage(tester, ProductList.user('Fruits'));
 
     await swipeAway(tester, '2');
-    await tester.tap(
-      find.byWidgetPredicate(
-        (Widget widget) => widget is AutoSizeText && widget.text == 'Fruits',
-      ),
-    );
-    await settle(tester);
-    await tester.tap(find.text('Drinks'));
-    await settle(tester);
+    await openList(tester, from: 'Fruits', to: 'Drinks');
+
     expect(displayed(tester), <String>['4', '5', '6']);
     await undo(tester);
 
@@ -261,5 +272,33 @@ void main() {
       '4',
       '5',
     ]);
+  });
+
+  testPage('Undo selects the product again, even if its list was reopened', (
+    WidgetTester tester,
+  ) async {
+    await store(tester, ProductList.user('Fruits'), <String>['1', '2', '3']);
+    await pumpPage(tester, ProductList.user('Fruits'));
+
+    await tester.tap(find.text('Multi-select'));
+    await settle(tester);
+    await tester.tap(find.byKey(const Key('2')));
+    await settle(tester);
+    await swipeAway(tester, '2');
+    await tester.tap(find.byType(SmoothBackButton));
+    await settle(tester);
+    await openList(tester, from: 'Fruits', to: 'Fruits');
+    await undo(tester);
+    await tester.tap(find.text('Multi-select'));
+    await settle(tester);
+
+    expect(displayed(tester), <String>['1', '2', '3']);
+    expect(
+      find.descendant(
+        of: find.byKey(const Key('2')),
+        matching: find.byIcon(Icons.check_box),
+      ),
+      findsOneWidget,
+    );
   });
 }

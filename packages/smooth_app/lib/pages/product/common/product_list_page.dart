@@ -415,7 +415,8 @@ class _ProductListPageState extends State<ProductListPage>
                       label: appLocalizations.undo,
                       onPressed: () async {
                         if (removedFromSelectedBarcodes &&
-                            productList == initialList) {
+                            DaoProductList.getKey(productList) ==
+                                DaoProductList.getKey(initialList)) {
                           _selectedBarcodes.add(barcode);
                         }
                         await DaoProductList(
