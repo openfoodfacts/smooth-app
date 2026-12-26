@@ -21,6 +21,7 @@ import 'package:smooth_app/themes/color_provider.dart';
 import 'package:smooth_app/themes/contrast_provider.dart';
 import 'package:smooth_app/themes/theme_provider.dart';
 import 'package:smooth_app/widgets/autosize_text.dart';
+import 'package:smooth_app/widgets/smooth_menu_button.dart';
 import 'package:smooth_app/widgets/smooth_view_padding.dart';
 import 'package:sqflite/sqflite.dart';
 
@@ -300,5 +301,50 @@ void main() {
       ),
       findsOneWidget,
     );
+  });
+
+  /// Chooses an [action] in the menu of the page.
+  Future<void> chooseInMenu(WidgetTester tester, String action) async {
+    await tester.tap(
+      find.byWidgetPredicate(
+        (Widget widget) => widget is SmoothPopupMenuButton,
+      ),
+    );
+    await settle(tester);
+    await tester.tap(find.text(action).last);
+    await settle(tester);
+  }
+
+  testPage('Undo is not proposed anymore once the list is cleared', (
+    WidgetTester tester,
+  ) async {
+    await store(tester, ProductList.user('Fruits'), <String>['1', '2', '3']);
+    await pumpPage(tester, ProductList.user('Fruits'));
+
+    await swipeAway(tester, '2');
+    expect(find.text('Undo'), findsOneWidget);
+    await chooseInMenu(tester, 'Empty the list');
+    await tester.tap(find.text('Empty the list').last);
+    await settle(tester);
+
+    expect(displayed(tester), isEmpty);
+    expect(find.text('Undo'), findsNothing);
+  });
+
+  testPage('Undo is not proposed anymore once the list is renamed', (
+    WidgetTester tester,
+  ) async {
+    await store(tester, ProductList.user('Fruits'), <String>['1', '2', '3']);
+    await pumpPage(tester, ProductList.user('Fruits'));
+
+    await swipeAway(tester, '2');
+    await chooseInMenu(tester, 'Rename');
+    await tester.enterText(find.byType(TextFormField), 'Vegetables');
+    await tester.testTextInput.receiveAction(TextInputAction.send);
+    await settle(tester);
+
+    expect(dao.getUserLists(), <String>['Vegetables']);
+    expect(displayed(tester), <String>['1', '3']);
+    expect(find.text('Undo'), findsNothing);
   });
 }

@@ -156,7 +156,9 @@ class _ProductListPageState extends State<ProductListPage>
                     localDatabase: localDatabase,
                     context: context,
                   );
-              if (differentProductList != null && mounted) {
+              if (differentProductList != null && context.mounted) {
+                // Too late for "Undo": the list was renamed or cleared.
+                ScaffoldMessenger.of(context).hideCurrentSnackBar();
                 setState(() => productList = differentProductList);
               }
             },
