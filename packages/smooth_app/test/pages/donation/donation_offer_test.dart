@@ -507,6 +507,38 @@ void main() {
     });
   });
 
+  group('DonationOffer.monthlyUrl', () {
+    final DonationOffer offer = DonationOffer.fromNews(null);
+
+    test('has the cents after a point, if any', () {
+      for (final (num amount, String sent) in <(num, String)>[
+        (5.5, '5.50'),
+        (19.99, '19.99'),
+        (5.0, '5'),
+        (5, '5'),
+      ]) {
+        expect(
+          offer.monthlyUrl(amount),
+          '$_campaign?amount=$sent&default_interval=m&currency=eur'
+          '$_utm&utm_content=donation-screen',
+        );
+      }
+    });
+
+    test('is the URL of the tier for a whole amount', () {
+      expect(
+        offer.monthlyUrl(
+          5,
+          source: DonationSource.strip,
+          arm: DonationTestArm.reminder,
+        ),
+        offer
+            .tier(5)
+            .url(source: DonationSource.strip, arm: DonationTestArm.reminder),
+      );
+    });
+  });
+
   group('DonationOffer.amountFormat / numberFormat / percentFormat', () {
     test('falls back to en for a locale intl ships no symbols for', () {
       final DonationOffer offer = DonationOffer.fromNews(null);

@@ -45,7 +45,7 @@ class _DonationPageState extends State<DonationPage> {
   late final DonationTestArm _arm;
 
   int? _selectedAmount;
-  int? _customAmount;
+  num? _customAmount;
 
   @override
   void initState() {
@@ -82,7 +82,7 @@ class _DonationPageState extends State<DonationPage> {
     final SmoothColorsThemeExtension extension = context
         .extension<SmoothColorsThemeExtension>();
     final int ladderAmount = _selectedAmount ?? _offer.defaultAmount;
-    final int amount = _customAmount ?? ladderAmount;
+    final num amount = _customAmount ?? ladderAmount;
 
     return SmoothScaffold2(
       backgroundColor: context.lightTheme() ? extension.primaryLight : null,
@@ -135,7 +135,7 @@ class _DonationPageState extends State<DonationPage> {
     });
   }
 
-  void _setCustomAmount(int? amount) {
+  void _setCustomAmount(num? amount) {
     setState(() => _customAmount = amount);
   }
 }
@@ -244,11 +244,11 @@ class _TierList extends StatelessWidget {
   /// Always one of [DonationOffer.amounts], where [selectedAmount] can also be
   /// whatever was typed into the custom field.
   final int ladderAmount;
-  final int selectedAmount;
+  final num selectedAmount;
   final bool customAmountActive;
   final TextEditingController customAmountController;
   final ValueChanged<int> onSelected;
-  final ValueChanged<int?> onCustomAmount;
+  final ValueChanged<num?> onCustomAmount;
 
   @override
   Widget build(BuildContext context) {
@@ -326,7 +326,7 @@ class _CustomAmountField extends StatelessWidget {
   final TextEditingController controller;
   final String currencySymbol;
   final NumberFormat numberFormat;
-  final ValueChanged<int?> onCustomAmount;
+  final ValueChanged<num?> onCustomAmount;
 
   @override
   Widget build(BuildContext context) {
@@ -358,7 +358,9 @@ class _CustomAmountField extends StatelessWidget {
                 type: TextFieldTypes.PLAIN_TEXT,
                 controller: controller,
                 hintText: appLocalizations.donation_custom_amount_hint,
-                textInputType: TextInputType.number,
+                textInputType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
                 maxLines: 1,
                 borderRadius: ROUNDED_BORDER_RADIUS,
                 validator: (String? value) =>
@@ -386,14 +388,34 @@ class _CustomAmountField extends StatelessWidget {
     );
   }
 
-  /// The locale's own format first, because [int.tryParse] reads nothing at all
+  /// Point, comma, and the decimal separator of Arabic scripts.
+  static final RegExp _separator = RegExp(r'[.,\u066B]');
+
+  /// Digits of any script, and cents after any separator. Not three decimals:
+  /// `1,000` is a thousand for some donors and one for others.
+  static final RegExp _supportedAmount = RegExp(
+    r'^\p{Nd}+([.,\u066B]\p{Nd}{0,2})?$',
+    unicode: true,
+  );
+
+  /// The typed separator is replaced by the expected one, because a
+  /// [NumberFormat] ignores its group separators, and would read `5,50` as 550
+  /// in English.
+  ///
+  /// The locale's own format first, because [num.tryParse] reads nothing at all
   /// from a keyboard emitting Persian or Bengali digits - and plain digits
   /// after it, because those same locales' formats reject an ASCII `7`.
-  static int? _amountOf(NumberFormat format, String value) {
-    final num? amount = format.tryParse(value) ?? int.tryParse(value);
-    return amount != null && amount.isFinite && amount > 0
-        ? amount.toInt()
-        : null;
+  static num? _amountOf(NumberFormat format, String value) {
+    final String text = value.trim();
+    if (!_supportedAmount.hasMatch(text)) {
+      return null;
+    }
+    final num? amount =
+        format.tryParse(
+          text.replaceFirst(_separator, format.symbols.DECIMAL_SEP),
+        ) ??
+        num.tryParse(text.replaceFirst(_separator, '.'));
+    return amount != null && amount.isFinite && amount >= 1 ? amount : null;
   }
 }
 
@@ -406,7 +428,7 @@ class _Ctas extends StatelessWidget {
   });
 
   final DonationOffer offer;
-  final int amount;
+  final num amount;
   final DonationSource? source;
   final DonationTestArm arm;
 
@@ -419,8 +441,10 @@ class _Ctas extends StatelessWidget {
         SmoothLargeButtonWithIcon(
           text: appLocalizations.donation_cta_monthly,
           leadingIcon: const icons.Donate(),
-          onPressed: () =>
-              _open(offer.tier(amount).url(source: source, arm: arm), amount),
+          onPressed: () => _open(
+            offer.monthlyUrl(amount, source: source, arm: arm),
+            amount.toInt(),
+          ),
         ),
         TextButton(
           onPressed: () => _open(offer.oneOffUrl(source: source, arm: arm), 0),

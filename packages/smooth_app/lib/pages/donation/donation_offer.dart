@@ -39,6 +39,19 @@ String _utm(DonationSource? source, DonationTestArm? arm) =>
     '&utm_content=donation-screen${source == null ? '' : '-${source.name}'}'
     '${arm == null ? '' : ':${arm.tag}'}';
 
+/// Donation form with the amount, the monthly interval and the currency
+/// preselected. Donorbox reads the cents after a point, whatever the locale.
+String _monthlyUrl(
+  num amount,
+  String currency,
+  DonationSource? source,
+  DonationTestArm? arm,
+) =>
+    '$_campaignUrl'
+    '?amount=${amount % 1 == 0 ? amount.toInt() : amount.toStringAsFixed(2)}'
+    '&default_interval=m'
+    '&currency=${currency.toLowerCase()}&${_utm(source, arm)}';
+
 /// What the donation page offers, as the news feed declares it.
 ///
 /// Donorbox charges in the campaign's own currency, so a non-Euro campaign is
@@ -226,6 +239,13 @@ class DonationOffer {
 
   int get defaultAmount => amounts[amounts.length ~/ 2];
 
+  /// For any amount, where a [DonationTier] is always a whole one.
+  String monthlyUrl(
+    num amount, {
+    DonationSource? source,
+    DonationTestArm? arm,
+  }) => _monthlyUrl(amount, currency, source, arm);
+
   /// Donation form with no amount and no interval, so it opens on its own
   /// one-time default.
   String oneOffUrl({DonationSource? source, DonationTestArm? arm}) =>
@@ -267,6 +287,5 @@ class DonationTier {
   int get scans => amount * scansPerUnit ~/ 100 * 100;
 
   String url({DonationSource? source, DonationTestArm? arm}) =>
-      '$_campaignUrl?amount=$amount&default_interval=m'
-      '&currency=${currency.toLowerCase()}&${_utm(source, arm)}';
+      _monthlyUrl(amount, currency, source, arm);
 }
