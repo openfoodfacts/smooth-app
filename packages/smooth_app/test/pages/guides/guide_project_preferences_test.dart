@@ -65,8 +65,9 @@ Future<void> _pumpGuide(WidgetTester tester, Widget guide) async {
 /// payload. Anything else still gets a 404, as it did before.
 /// The call is made through package:http, which goes via openUrl, so it has
 /// to be mocked here rather than in MockHttpOverrides, which overrides getUrl.
-http.Client _attributeGroupsClient() =>
+http.Client _attributeGroupsClient(List<Uri> requests) =>
     MockClient((http.Request request) async {
+      requests.add(request.url);
       if (request.url.path.endsWith('/attribute_groups')) {
         return http.Response(_attributeGroupsJson, 200);
       }
@@ -160,6 +161,7 @@ void main() {
         findsOneWidget,
       );
 
+      final List<Uri> requests = <Uri>[];
       await http.runWithClient(() async {
         await tester.tap(
           find.descendant(
@@ -176,7 +178,12 @@ void main() {
           tester.widget<FoodPreferencesPage>(destinationFinder).project,
           PreferencesPageProjects.beauty,
         );
-      }, _attributeGroupsClient);
+      }, () => _attributeGroupsClient(requests));
+      expect(requests, isNotEmpty);
+      expect(
+        requests.where((Uri uri) => uri.path.endsWith('/attribute_groups')),
+        isNotEmpty,
+      );
     },
   );
 
@@ -219,6 +226,7 @@ void main() {
         findsOneWidget,
       );
 
+      final List<Uri> requests = <Uri>[];
       await http.runWithClient(() async {
         await tester.tap(
           find.descendant(
@@ -235,7 +243,12 @@ void main() {
           tester.widget<FoodPreferencesPage>(destinationFinder).project,
           PreferencesPageProjects.pets,
         );
-      }, _attributeGroupsClient);
+      }, () => _attributeGroupsClient(requests));
+      expect(requests, isNotEmpty);
+      expect(
+        requests.where((Uri uri) => uri.path.endsWith('/attribute_groups')),
+        isNotEmpty,
+      );
     },
   );
 }
