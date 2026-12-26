@@ -14,6 +14,7 @@ import 'package:smooth_app/data_models/up_to_date_product_provider.dart';
 import 'package:smooth_app/data_models/user_management_provider.dart';
 import 'package:smooth_app/database/dao_product_list.dart';
 import 'package:smooth_app/generic_lib/widgets/smooth_back_button.dart';
+import 'package:smooth_app/pages/all_product_list_modal.dart';
 import 'package:smooth_app/pages/product/common/product_list_item_simple.dart';
 import 'package:smooth_app/pages/product/common/product_list_page.dart';
 import 'package:smooth_app/query/product_query.dart';
@@ -59,7 +60,20 @@ class _UpToDateProductProvider extends UpToDateProductProvider {
   Product getLocalUpToDate(Product initialProduct) => initialProduct;
 }
 
+/// Local database that really notifies its listeners.
 class _LocalDatabase extends MockLocalDatabase {
+  final ValueNotifier<int> _changes = ValueNotifier<int>(0);
+
+  @override
+  void addListener(VoidCallback listener) => _changes.addListener(listener);
+
+  @override
+  void removeListener(VoidCallback listener) =>
+      _changes.removeListener(listener);
+
+  @override
+  void notifyListeners() => _changes.value++;
+
   @override
   final Database database = _EmptyDatabase();
 
@@ -90,24 +104,35 @@ void main() {
     await directory.delete(recursive: true);
   });
 
-  /// Lets the database (real time) and the animations (fake time) progress.
-  Future<void> settle(WidgetTester tester) async {
-    for (int i = 0; i < 20; i++) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 5)),
-      );
-      await tester.pump(const Duration(milliseconds: 50));
-    }
-  }
-
   /// Runs a database [action] in the zone of the test, like the page does.
+  ///
+  /// The database works in real time, the animations in fake time.
   Future<void> run(
     WidgetTester tester,
     Future<void> Function() action,
   ) async {
-    final Future<void> future = action();
-    await settle(tester);
+    bool done = false;
+    final Future<void> future = action().whenComplete(() => done = true);
+    do {
+      await tester.runAsync(
+        () => Future<void>.delayed(const Duration(milliseconds: 1)),
+      );
+      await tester.pump(const Duration(milliseconds: 50));
+    } while (!done);
     await future;
+  }
+
+  /// Waits for the animations and the database operations of the page.
+  ///
+  /// The database runs its operations one after the other: when the ones below
+  /// are done, the ones of the page are done too, even on a slow computer.
+  Future<void> settle(WidgetTester tester) async {
+    for (int i = 0; i < 20; i++) {
+      await run(tester, () async {
+        await dao.put(ProductList.scanHistory());
+        await dao.get(ProductList.scanHistory());
+      });
+    }
   }
 
   /// Test that closes the database itself: [tearDown] runs in another zone, and
@@ -117,10 +142,10 @@ void main() {
         try {
           await callback(tester);
         } finally {
+          await settle(tester);
           await run(tester, Hive.close);
         }
       });
-
   Future<void> store(
     WidgetTester tester,
     ProductList productList,
@@ -315,36 +340,123 @@ void main() {
     await settle(tester);
   }
 
-  testPage('Undo is not proposed anymore once the list is cleared', (
-    WidgetTester tester,
-  ) async {
-    await store(tester, ProductList.user('Fruits'), <String>['1', '2', '3']);
-    await pumpPage(tester, ProductList.user('Fruits'));
-
-    await swipeAway(tester, '2');
-    expect(find.text('Undo'), findsOneWidget);
-    await chooseInMenu(tester, 'Empty the list');
-    await tester.tap(find.text('Empty the list').last);
+  /// Opens the sheet with all the lists, and chooses an [action] for a [list].
+  Future<void> chooseInSheet(
+    WidgetTester tester, {
+    required String current,
+    required String list,
+    required String action,
+  }) async {
+    await tester.tap(
+      find.byWidgetPredicate(
+        (Widget widget) => widget is AutoSizeText && widget.text == current,
+      ),
+    );
     await settle(tester);
+    await tester.tap(
+      find.descendant(
+        of: find.ancestor(
+          of: find.descendant(
+            of: find.byType(AllProductsListModal),
+            matching: find.text(list),
+          ),
+          matching: find.byType(Row),
+        ),
+        matching: find.byIcon(Icons.more_vert),
+      ),
+    );
+    await settle(tester);
+    await tester.tap(find.text(action));
+    await settle(tester);
+  }
 
-    expect(displayed(tester), isEmpty);
-    expect(find.text('Undo'), findsNothing);
-  });
-
-  testPage('Undo is not proposed anymore once the list is renamed', (
-    WidgetTester tester,
-  ) async {
-    await store(tester, ProductList.user('Fruits'), <String>['1', '2', '3']);
-    await pumpPage(tester, ProductList.user('Fruits'));
-
-    await swipeAway(tester, '2');
-    await chooseInMenu(tester, 'Rename');
-    await tester.enterText(find.byType(TextFormField), 'Vegetables');
+  Future<void> enterName(WidgetTester tester, String name) async {
+    await tester.enterText(find.byType(TextFormField), name);
     await tester.testTextInput.receiveAction(TextInputAction.send);
     await settle(tester);
+  }
 
-    expect(dao.getUserLists(), <String>['Vegetables']);
-    expect(displayed(tester), <String>['1', '3']);
-    expect(find.text('Undo'), findsNothing);
+  group('Once a product is removed from "Fruits", then', () {
+    Future<void> removeFromFruits(WidgetTester tester) async {
+      await store(tester, ProductList.user('Fruits'), <String>['1', '2', '3']);
+      await store(tester, ProductList.user('Drinks'), <String>['4', '5', '6']);
+      await pumpPage(tester, ProductList.user('Fruits'));
+      await swipeAway(tester, '2');
+      expect(find.text('Undo'), findsOneWidget);
+    }
+
+    testPage('"Fruits" is renamed: no "Undo" anymore', (
+      WidgetTester tester,
+    ) async {
+      await removeFromFruits(tester);
+      await chooseInMenu(tester, 'Rename');
+      await enterName(tester, 'Vegetables');
+
+      expect(displayed(tester), <String>['1', '3']);
+      expect(find.text('Undo'), findsNothing);
+    });
+
+    testPage('"Fruits" is renamed in the sheet: no "Undo" anymore', (
+      WidgetTester tester,
+    ) async {
+      await removeFromFruits(tester);
+      await chooseInSheet(
+        tester,
+        current: 'Fruits',
+        list: 'Fruits',
+        action: 'Rename',
+      );
+      await enterName(tester, 'Vegetables');
+
+      expect(dao.exist(ProductList.user('Vegetables')), isTrue);
+      expect(find.text('Undo'), findsNothing);
+    });
+
+    testPage('"Fruits" is deleted: no "Undo" anymore', (
+      WidgetTester tester,
+    ) async {
+      await removeFromFruits(tester);
+      await chooseInSheet(
+        tester,
+        current: 'Fruits',
+        list: 'Fruits',
+        action: 'Delete',
+      );
+      await tester.tap(find.text('Delete the list'));
+      await settle(tester);
+
+      expect(dao.exist(ProductList.user('Fruits')), isFalse);
+      expect(find.text('Undo'), findsNothing);
+    });
+
+    testPage('another list is renamed: "Undo" still works', (
+      WidgetTester tester,
+    ) async {
+      await removeFromFruits(tester);
+      await openList(tester, from: 'Fruits', to: 'Drinks');
+      await chooseInMenu(tester, 'Rename');
+      await enterName(tester, 'Juices');
+      await undo(tester);
+
+      expect(displayed(tester), <String>['4', '5', '6']);
+      expect(await stored(tester, ProductList.user('Fruits')), <String>[
+        '1',
+        '2',
+        '3',
+      ]);
+    });
+
+    testPage('"Fruits" is emptied: "Undo" adds only this product', (
+      WidgetTester tester,
+    ) async {
+      await removeFromFruits(tester);
+      await chooseInMenu(tester, 'Empty the list');
+      await tester.tap(find.text('Empty the list').last);
+      await settle(tester);
+      expect(displayed(tester), isEmpty);
+      await undo(tester);
+
+      expect(displayed(tester), <String>['2']);
+    });
   });
 }

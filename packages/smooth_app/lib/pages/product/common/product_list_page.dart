@@ -61,6 +61,9 @@ class _ProductListPageState extends State<ProductListPage>
   final ScrollController _scrollController = ScrollController();
   bool _selectionMode = false;
 
+  /// List that the displayed "Undo" is about.
+  ProductList? _undoList;
+
   @override
   String get actionName => 'Opened list_page';
 
@@ -111,6 +114,16 @@ class _ProductListPageState extends State<ProductListPage>
     final UserPreferences userPreferences = context.watch<UserPreferences>();
     refreshUpToDate();
 
+    // Too late for "Undo" if its list was renamed or deleted.
+    if (_undoList != null && !daoProductList.exist(_undoList!)) {
+      _undoList = null;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).hideCurrentSnackBar();
+        }
+      });
+    }
+
     /// If we were on a user list, but it has been deleted, we switch to history
     if (!daoProductList.exist(productList) &&
         productList.listType == ProductListType.USER) {
@@ -156,9 +169,7 @@ class _ProductListPageState extends State<ProductListPage>
                     localDatabase: localDatabase,
                     context: context,
                   );
-              if (differentProductList != null && context.mounted) {
-                // Too late for "Undo": the list was renamed or cleared.
-                ScaffoldMessenger.of(context).hideCurrentSnackBar();
+              if (differentProductList != null && mounted) {
                 setState(() => productList = differentProductList);
               }
             },
@@ -403,6 +414,7 @@ class _ProductListPageState extends State<ProductListPage>
           if (!mounted) {
             return;
           }
+          _undoList = removed ? initialList : null;
           ScaffoldMessenger.of(context).hideCurrentSnackBar();
           ScaffoldMessenger.of(context).showSnackBar(
             SmoothFloatingSnackbar(
@@ -416,6 +428,7 @@ class _ProductListPageState extends State<ProductListPage>
                   : SnackBarAction(
                       label: appLocalizations.undo,
                       onPressed: () async {
+                        _undoList = null;
                         if (removedFromSelectedBarcodes &&
                             DaoProductList.getKey(productList) ==
                                 DaoProductList.getKey(initialList)) {
