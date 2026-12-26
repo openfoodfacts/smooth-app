@@ -287,6 +287,33 @@ void main() {
     ]);
   });
 
+  testPage('a product added since then is kept', (WidgetTester tester) async {
+    await store(tester, ProductList.user('Fruits'), <String>['1', '2', '3']);
+    await pumpPage(tester, ProductList.user('Fruits'));
+    // Like "Add to list" on the product page: this page isn't refreshed.
+    await run(tester, () => dao.set(ProductList.user('Fruits'), '4', true));
+    await settle(tester);
+    expect(displayed(tester), <String>['1', '2', '3']);
+
+    await swipeAway(tester, '2');
+
+    expect(displayed(tester), <String>['1', '3', '4']);
+    expect(await stored(tester, ProductList.user('Fruits')), <String>[
+      '1',
+      '3',
+      '4',
+    ]);
+    await undo(tester);
+
+    expect(displayed(tester), <String>['1', '2', '3', '4']);
+    expect(await stored(tester, ProductList.user('Fruits')), <String>[
+      '1',
+      '2',
+      '3',
+      '4',
+    ]);
+  });
+
   testPage('Undo keeps the order of the history and its new products', (
     WidgetTester tester,
   ) async {

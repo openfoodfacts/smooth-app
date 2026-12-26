@@ -403,7 +403,10 @@ class _ProductListPageState extends State<ProductListPage>
               : null;
           bool removedFromSelectedBarcodes = false;
           if (removed) {
-            await DaoProductList(localDatabase).put(initialList);
+            // The saved list may have new products that are not displayed yet.
+            await DaoProductList(
+              localDatabase,
+            ).set(initialList, barcode, false);
             scanModel?.removeBarcode(barcode);
             if (!mounted) {
               return;
