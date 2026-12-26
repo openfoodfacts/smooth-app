@@ -61,6 +61,10 @@ class _ProductListPageState extends State<ProductListPage>
   final ScrollController _scrollController = ScrollController();
   bool _selectionMode = false;
 
+  /// Displayed "Undo" message, and the list it is about.
+  ScaffoldFeatureController<SnackBar, SnackBarClosedReason>? _undoMessage;
+  ProductList? _undoList;
+
   @override
   String get actionName => 'Opened list_page';
 
@@ -110,6 +114,13 @@ class _ProductListPageState extends State<ProductListPage>
     final AppLocalizations appLocalizations = AppLocalizations.of(context);
     final UserPreferences userPreferences = context.watch<UserPreferences>();
     refreshUpToDate();
+
+    // Too late for "Undo" if its list was renamed or deleted.
+    if (_undoMessage != null && !daoProductList.exist(_undoList!)) {
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => _undoMessage?.close(),
+      );
+    }
 
     /// If we were on a user list, but it has been deleted, we switch to history
     if (!daoProductList.exist(productList) &&
@@ -382,24 +393,33 @@ class _ProductListPageState extends State<ProductListPage>
         ),
         key: Key(barcode),
         onDismissed: (DismissDirection direction) async {
-          final bool removed = productList.remove(barcode);
+          // Another list may be displayed when the user taps on "Undo".
+          final ProductList initialList = productList;
+          final int initialIndex = initialList.barcodes.indexOf(barcode);
+          final bool removed = initialList.remove(barcode);
+          final ContinuousScanModel? scanModel =
+              initialList.listType == ProductListType.SCAN_SESSION
+              ? context.read<ContinuousScanModel>()
+              : null;
           bool removedFromSelectedBarcodes = false;
           if (removed) {
-            await DaoProductList(localDatabase).put(productList);
-            removedFromSelectedBarcodes = _selectedBarcodes.remove(barcode);
-
-            if (productList.listType == ProductListType.SCAN_SESSION &&
-                mounted) {
-              context.read<ContinuousScanModel>().removeBarcode(barcode);
+            // The saved list may have new products that are not displayed yet.
+            await DaoProductList(
+              localDatabase,
+            ).set(initialList, barcode, false);
+            scanModel?.removeBarcode(barcode);
+            if (!mounted) {
+              return;
             }
-
+            removedFromSelectedBarcodes = _selectedBarcodes.remove(barcode);
             setState(() => barcodes.removeAt(index));
           }
-          if (!mounted) {
-            return;
-          }
-          ScaffoldMessenger.of(context).hideCurrentSnackBar();
-          ScaffoldMessenger.of(context).showSnackBar(
+          // Only the first message of the queue can be closed later on.
+          ScaffoldMessenger.of(context)
+            ..clearSnackBars()
+            ..removeCurrentSnackBar();
+          final ScaffoldFeatureController<SnackBar, SnackBarClosedReason>
+          message = ScaffoldMessenger.of(context).showSnackBar(
             SmoothFloatingSnackbar(
               content: Text(
                 removed
@@ -411,20 +431,37 @@ class _ProductListPageState extends State<ProductListPage>
                   : SnackBarAction(
                       label: appLocalizations.undo,
                       onPressed: () async {
-                        barcodes.insert(index, barcode);
-                        productList.set(barcodes);
-                        if (removedFromSelectedBarcodes) {
+                        final bool restored = await DaoProductList(
+                          localDatabase,
+                        ).restore(initialList, barcode, initialIndex);
+                        if (restored) {
+                          await scanModel?.restoreBarcode(barcode);
+                        }
+                        // The snackbar may outlive this page.
+                        if (!mounted) {
+                          return;
+                        }
+                        if (restored &&
+                            removedFromSelectedBarcodes &&
+                            DaoProductList.getKey(productList) ==
+                                DaoProductList.getKey(initialList)) {
                           _selectedBarcodes.add(barcode);
                         }
-                        await DaoProductList(localDatabase).put(productList);
-                        // The snackbar may outlive this page.
-                        if (mounted) {
-                          setState(() {});
-                        }
+                        setState(() {});
                       },
                     ),
             ),
           );
+          if (!removed) {
+            return;
+          }
+          _undoMessage = message;
+          _undoList = initialList;
+          await message.closed;
+          if (_undoMessage == message) {
+            _undoMessage = null;
+            _undoList = null;
+          }
         },
         child: child,
       );

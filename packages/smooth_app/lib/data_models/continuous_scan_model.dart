@@ -308,6 +308,23 @@ class ContinuousScanModel with ChangeNotifier {
     notifyListeners();
   }
 
+  /// Displays a removed barcode again, once it is back in the database.
+  ///
+  /// The other barcodes keep their state, even the ones that were not found and
+  /// are not in the database.
+  Future<void> restoreBarcode(String barcode) async {
+    await refreshProductList();
+    final List<String> stored = _productList.barcodes;
+    final int index = stored.indexOf(barcode);
+    if (index < 0 || _barcodes.contains(barcode)) {
+      return;
+    }
+    final int previous = index == 0 ? -1 : _barcodes.indexOf(stored[index - 1]);
+    _barcodes.insert(previous + 1, barcode);
+    _states[barcode] = ScannedProductState.CACHED;
+    notifyListeners();
+  }
+
   Future<void> refresh() async {
     await _refresh();
     notifyListeners();
