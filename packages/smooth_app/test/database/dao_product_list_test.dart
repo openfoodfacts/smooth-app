@@ -102,7 +102,7 @@ void main() {
     test('puts the barcode back at its index', () async {
       final ProductList fruits = await createList(<String>['1', '3']);
 
-      await dao.restore(fruits, '2', 1);
+      expect(await dao.restore(fruits, '2', 1), isTrue);
 
       expect(await stored(fruits), <String>['1', '2', '3']);
     });
@@ -127,7 +127,7 @@ void main() {
     test('does not add the barcode twice', () async {
       final ProductList fruits = await createList(<String>['1', '3', '2']);
 
-      await dao.restore(fruits, '2', 1);
+      expect(await dao.restore(fruits, '2', 1), isTrue);
 
       expect(await stored(fruits), <String>['1', '3', '2']);
     });
@@ -136,7 +136,7 @@ void main() {
       final ProductList fruits = await createList(<String>['1', '3']);
       await dao.delete(fruits);
 
-      await dao.restore(fruits, '2', 1);
+      expect(await dao.restore(fruits, '2', 1), isFalse);
 
       expect(dao.exist(fruits), isFalse);
     });

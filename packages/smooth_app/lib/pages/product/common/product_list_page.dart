@@ -61,7 +61,8 @@ class _ProductListPageState extends State<ProductListPage>
   final ScrollController _scrollController = ScrollController();
   bool _selectionMode = false;
 
-  /// List that the displayed "Undo" is about.
+  /// Displayed "Undo" message, and the list it is about.
+  ScaffoldFeatureController<SnackBar, SnackBarClosedReason>? _undoMessage;
   ProductList? _undoList;
 
   @override
@@ -115,13 +116,10 @@ class _ProductListPageState extends State<ProductListPage>
     refreshUpToDate();
 
     // Too late for "Undo" if its list was renamed or deleted.
-    if (_undoList != null && !daoProductList.exist(_undoList!)) {
-      _undoList = null;
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (context.mounted) {
-          ScaffoldMessenger.of(context).hideCurrentSnackBar();
-        }
-      });
+    if (_undoMessage != null && !daoProductList.exist(_undoList!)) {
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => _undoMessage?.close(),
+      );
     }
 
     /// If we were on a user list, but it has been deleted, we switch to history
@@ -414,9 +412,9 @@ class _ProductListPageState extends State<ProductListPage>
           if (!mounted) {
             return;
           }
-          _undoList = removed ? initialList : null;
           ScaffoldMessenger.of(context).hideCurrentSnackBar();
-          ScaffoldMessenger.of(context).showSnackBar(
+          final ScaffoldFeatureController<SnackBar, SnackBarClosedReason>
+          message = ScaffoldMessenger.of(context).showSnackBar(
             SmoothFloatingSnackbar(
               content: Text(
                 removed
@@ -428,23 +426,34 @@ class _ProductListPageState extends State<ProductListPage>
                   : SnackBarAction(
                       label: appLocalizations.undo,
                       onPressed: () async {
-                        _undoList = null;
-                        if (removedFromSelectedBarcodes &&
+                        final bool restored = await DaoProductList(
+                          localDatabase,
+                        ).restore(initialList, barcode, initialIndex);
+                        // The snackbar may outlive this page.
+                        if (!mounted) {
+                          return;
+                        }
+                        if (restored &&
+                            removedFromSelectedBarcodes &&
                             DaoProductList.getKey(productList) ==
                                 DaoProductList.getKey(initialList)) {
                           _selectedBarcodes.add(barcode);
                         }
-                        await DaoProductList(
-                          localDatabase,
-                        ).restore(initialList, barcode, initialIndex);
-                        // The snackbar may outlive this page.
-                        if (mounted) {
-                          setState(() {});
-                        }
+                        setState(() {});
                       },
                     ),
             ),
           );
+          if (!removed) {
+            return;
+          }
+          _undoMessage = message;
+          _undoList = initialList;
+          await message.closed;
+          if (_undoMessage == message) {
+            _undoMessage = null;
+            _undoList = null;
+          }
         },
         child: child,
       );

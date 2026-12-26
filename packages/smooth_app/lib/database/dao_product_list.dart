@@ -233,19 +233,25 @@ class DaoProductList extends AbstractDao {
   ///
   /// Only this barcode changes: the list may have been updated since then.
   /// Nothing happens if the list was deleted or if the barcode is there again.
-  Future<void> restore(
+  ///
+  /// Returns true if the barcode is in the list afterwards.
+  Future<bool> restore(
     ProductList productList,
     String barcode,
     int index,
   ) async {
     final _BarcodeList? list = await _get(productList);
-    if (list == null || list.barcodes.contains(barcode)) {
-      return;
+    if (list == null) {
+      return false;
+    }
+    if (list.barcodes.contains(barcode)) {
+      return true;
     }
     final List<String> barcodes = _getSafeBarcodeListCopy(list.barcodes);
     barcodes.insert(min(index, barcodes.length), barcode);
     final _BarcodeList newList = _BarcodeList.now(barcodes);
     await _put(getKey(productList), newList);
+    return true;
   }
 
   /// Adds or removes list of barcodes to/from a [productList] in one go (depending on [include])

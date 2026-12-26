@@ -106,7 +106,7 @@ void main() {
 
   /// Runs a database [action] in the zone of the test, like the page does.
   ///
-  /// The database works in real time, the animations in fake time.
+  /// The database works in real time: the fake time of the animations stops.
   Future<void> run(
     WidgetTester tester,
     Future<void> Function() action,
@@ -117,7 +117,7 @@ void main() {
       await tester.runAsync(
         () => Future<void>.delayed(const Duration(milliseconds: 1)),
       );
-      await tester.pump(const Duration(milliseconds: 50));
+      await tester.pump();
     } while (!done);
     await future;
   }
@@ -132,6 +132,7 @@ void main() {
         await dao.put(ProductList.scanHistory());
         await dao.get(ProductList.scanHistory());
       });
+      await tester.pump(const Duration(milliseconds: 50));
     }
   }
 
@@ -427,6 +428,34 @@ void main() {
 
       expect(dao.exist(ProductList.user('Fruits')), isFalse);
       expect(find.text('Undo'), findsNothing);
+    });
+
+    testPage('"Fruits" is deleted later: other messages stay', (
+      WidgetTester tester,
+    ) async {
+      await removeFromFruits(tester);
+      final ScaffoldMessengerState messenger = ScaffoldMessenger.of(
+        tester.element(find.byType(ProductListPage)),
+      );
+      messenger.removeCurrentSnackBar();
+      messenger.showSnackBar(
+        const SnackBar(
+          content: Text('Other message'),
+          duration: Duration(minutes: 1),
+        ),
+      );
+      await settle(tester);
+      await chooseInSheet(
+        tester,
+        current: 'Fruits',
+        list: 'Fruits',
+        action: 'Delete',
+      );
+      await tester.tap(find.text('Delete the list'));
+      await settle(tester);
+
+      expect(dao.exist(ProductList.user('Fruits')), isFalse);
+      expect(find.text('Other message'), findsOneWidget);
     });
 
     testPage('another list is renamed: "Undo" still works', (
