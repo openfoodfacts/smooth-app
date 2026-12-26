@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -59,16 +61,64 @@ Future<void> _pumpGuide(WidgetTester tester, Widget guide) async {
   await tester.pump();
 }
 
+/// Answers the attribute_groups request with a real Open Beauty Facts
+/// payload. Anything else still gets a 404, as it did before.
+/// The call is made through package:http, which goes via openUrl, so it has
+/// to be mocked here rather than in MockHttpOverrides, which overrides getUrl.
+http.Client _attributeGroupsClient() =>
+    MockClient((http.Request request) async {
+      if (request.url.path.endsWith('/attribute_groups')) {
+        return http.Response(_attributeGroupsJson, 200);
+      }
+      return http.Response('{}', 404);
+    });
+
+/// Trimmed live payload from
+/// https://world.openbeautyfacts.org/api/v3/attribute_groups?lc=en
+const String _attributeGroupsJson = r'''
+{
+  "attribute_groups": [
+    {
+      "attributes": [
+        {
+          "icon_url": "https://static.openbeautyfacts.org/images/attributes/dist/vegan.svg",
+          "id": "vegan",
+          "name": "Vegan",
+          "setting_name": "Vegan",
+          "values": null
+        },
+        {
+          "icon_url": "https://static.openbeautyfacts.org/images/attributes/dist/palm-oil-free.svg",
+          "id": "palm_oil_free",
+          "name": "Palm oil free",
+          "setting_name": "Palm oil free",
+          "values": null
+        }
+      ],
+      "id": "ingredients_analysis",
+      "name": "Ingredients"
+    }
+  ],
+  "errors": [],
+  "status": "success",
+  "warnings": []
+}
+''';
+
 void main() {
   late HttpOverrides? priorOverrides;
+  late UserAgent? priorUserAgent;
 
   setUp(() {
     priorOverrides = HttpOverrides.current;
     HttpOverrides.global = MockHttpOverrides();
+    priorUserAgent = OpenFoodAPIConfiguration.userAgent;
+    OpenFoodAPIConfiguration.userAgent = UserAgent(name: 'guides-test');
   });
 
   tearDown(() {
     HttpOverrides.global = priorOverrides;
+    OpenFoodAPIConfiguration.userAgent = priorUserAgent;
   });
 
   testWidgets(
@@ -110,18 +160,23 @@ void main() {
         findsOneWidget,
       );
 
-      await tester.tap(
-        find.descendant(of: tileFinder, matching: find.byType(PreferenceTile)),
-      );
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
+      await http.runWithClient(() async {
+        await tester.tap(
+          find.descendant(
+            of: tileFinder,
+            matching: find.byType(PreferenceTile),
+          ),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
 
-      final Finder destinationFinder = find.byType(FoodPreferencesPage);
-      expect(destinationFinder, findsOneWidget);
-      expect(
-        tester.widget<FoodPreferencesPage>(destinationFinder).project,
-        PreferencesPageProjects.beauty,
-      );
+        final Finder destinationFinder = find.byType(FoodPreferencesPage);
+        expect(destinationFinder, findsOneWidget);
+        expect(
+          tester.widget<FoodPreferencesPage>(destinationFinder).project,
+          PreferencesPageProjects.beauty,
+        );
+      }, _attributeGroupsClient);
     },
   );
 
@@ -164,18 +219,23 @@ void main() {
         findsOneWidget,
       );
 
-      await tester.tap(
-        find.descendant(of: tileFinder, matching: find.byType(PreferenceTile)),
-      );
-      await tester.pump();
-      await tester.pump(const Duration(milliseconds: 300));
+      await http.runWithClient(() async {
+        await tester.tap(
+          find.descendant(
+            of: tileFinder,
+            matching: find.byType(PreferenceTile),
+          ),
+        );
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
 
-      final Finder destinationFinder = find.byType(FoodPreferencesPage);
-      expect(destinationFinder, findsOneWidget);
-      expect(
-        tester.widget<FoodPreferencesPage>(destinationFinder).project,
-        PreferencesPageProjects.pets,
-      );
+        final Finder destinationFinder = find.byType(FoodPreferencesPage);
+        expect(destinationFinder, findsOneWidget);
+        expect(
+          tester.widget<FoodPreferencesPage>(destinationFinder).project,
+          PreferencesPageProjects.pets,
+        );
+      }, _attributeGroupsClient);
     },
   );
 }
