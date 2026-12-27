@@ -12364,41 +12364,59 @@ abstract class AppLocalizations {
   /// **'Search a taxonomy'**
   String get explore_search_taxonomy_hint;
 
+  /// Label of the Categories taxonomy row and app bar title of the category list screen
+  ///
+  /// In en, this message translates to:
+  /// **'Categories'**
+  String get explore_categories_title;
+
+  /// Label of the Labels taxonomy row and app bar title of the label list screen
+  ///
+  /// In en, this message translates to:
+  /// **'Labels'**
+  String get explore_labels_title;
+
+  /// Label of the Ingredients taxonomy row and app bar title of the ingredient list screen
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients'**
+  String get explore_ingredients_title;
+
   /// Label of the Additives taxonomy row and app bar title of the additive list screen
   ///
   /// In en, this message translates to:
   /// **'Additives'**
   String get explore_additives_title;
 
-  /// Hint text of the search field on the additive list screen
+  /// Hint text of the search field on a taxonomy list screen
   ///
   /// In en, this message translates to:
-  /// **'Search by name or E-number'**
-  String get explore_additives_search_hint;
+  /// **'Search {taxonomy}'**
+  String explore_taxonomy_search_hint(String taxonomy);
 
-  /// Title shown when loading the additives taxonomy fails
+  /// Title shown when loading a taxonomy list fails
   ///
   /// In en, this message translates to:
-  /// **'Could not load additives'**
-  String get explore_additives_error_title;
+  /// **'Could not load {taxonomy}'**
+  String explore_taxonomy_error_title(String taxonomy);
 
-  /// Explanation shown when loading the additives taxonomy fails
+  /// Explanation shown when loading a taxonomy list fails
   ///
   /// In en, this message translates to:
   /// **'Check your connection and try again.'**
-  String get explore_additives_error_explanation;
+  String get explore_taxonomy_error_explanation;
 
-  /// Title shown when the additive search query matches no additives
+  /// Title shown when the taxonomy search query matches no entries
   ///
   /// In en, this message translates to:
-  /// **'No matching additives'**
-  String get explore_additives_empty_title;
+  /// **'No matching results'**
+  String get explore_taxonomy_empty_title;
 
-  /// Explanation shown when the additive search query matches no additives
+  /// Explanation shown when the taxonomy search query matches no entries
   ///
   /// In en, this message translates to:
-  /// **'Try a different name or E-number.'**
-  String get explore_additives_empty_explanation;
+  /// **'Try a different search term.'**
+  String get explore_taxonomy_empty_explanation;
 }
 
 class _AppLocalizationsDelegate

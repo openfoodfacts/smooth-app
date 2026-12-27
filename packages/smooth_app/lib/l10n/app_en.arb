@@ -6825,28 +6825,52 @@
   "@explore_search_taxonomy_hint": {
     "description": "Hint text of the search field on the Explore by screen"
   },
+  "explore_categories_title": "Categories",
+  "@explore_categories_title": {
+    "description": "Label of the Categories taxonomy row and app bar title of the category list screen"
+  },
+  "explore_labels_title": "Labels",
+  "@explore_labels_title": {
+    "description": "Label of the Labels taxonomy row and app bar title of the label list screen"
+  },
+  "explore_ingredients_title": "Ingredients",
+  "@explore_ingredients_title": {
+    "description": "Label of the Ingredients taxonomy row and app bar title of the ingredient list screen"
+  },
   "explore_additives_title": "Additives",
   "@explore_additives_title": {
     "description": "Label of the Additives taxonomy row and app bar title of the additive list screen"
   },
-  "explore_additives_search_hint": "Search by name or E-number",
-  "@explore_additives_search_hint": {
-    "description": "Hint text of the search field on the additive list screen"
+  "explore_taxonomy_search_hint": "Search {taxonomy}",
+  "@explore_taxonomy_search_hint": {
+    "description": "Hint text of the search field on a taxonomy list screen",
+    "placeholders": {
+      "taxonomy": {
+        "type": "String",
+        "example": "additives"
+      }
+    }
   },
-  "explore_additives_error_title": "Could not load additives",
-  "@explore_additives_error_title": {
-    "description": "Title shown when loading the additives taxonomy fails"
+  "explore_taxonomy_error_title": "Could not load {taxonomy}",
+  "@explore_taxonomy_error_title": {
+    "description": "Title shown when loading a taxonomy list fails",
+    "placeholders": {
+      "taxonomy": {
+        "type": "String",
+        "example": "additives"
+      }
+    }
   },
-  "explore_additives_error_explanation": "Check your connection and try again.",
-  "@explore_additives_error_explanation": {
-    "description": "Explanation shown when loading the additives taxonomy fails"
+  "explore_taxonomy_error_explanation": "Check your connection and try again.",
+  "@explore_taxonomy_error_explanation": {
+    "description": "Explanation shown when loading a taxonomy list fails"
   },
-  "explore_additives_empty_title": "No matching additives",
-  "@explore_additives_empty_title": {
-    "description": "Title shown when the additive search query matches no additives"
+  "explore_taxonomy_empty_title": "No matching results",
+  "@explore_taxonomy_empty_title": {
+    "description": "Title shown when the taxonomy search query matches no entries"
   },
-  "explore_additives_empty_explanation": "Try a different name or E-number.",
-  "@explore_additives_empty_explanation": {
-    "description": "Explanation shown when the additive search query matches no additives"
+  "explore_taxonomy_empty_explanation": "Try a different search term.",
+  "@explore_taxonomy_empty_explanation": {
+    "description": "Explanation shown when the taxonomy search query matches no entries"
   }
 }
