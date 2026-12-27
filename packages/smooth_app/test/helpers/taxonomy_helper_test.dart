@@ -45,5 +45,13 @@ void main() {
     test('returns empty map when nothing matches', () {
       expect(filterTaxonomy(labels, 'not-a-match'), isEmpty);
     });
+
+    test('matches tag without language prefix when label has no code', () {
+      expect(
+        filterTaxonomy(labels, 'e100'),
+        equals(<String, String>{'en:e100': 'Curcumin'}),
+      );
+      expect(filterTaxonomy(labels, 'e999'), isEmpty);
+    });
   });
 }

@@ -20,17 +20,21 @@ Future<Map<String, TaxonomyAdditive>> fetchRootAdditives() async {
   return result ?? <String, TaxonomyAdditive>{};
 }
 
-/// Filters [labels] to entries whose display label contains [query], ignoring
-/// case.
+/// Filters [labels] to entries whose display label or language-prefix-stripped
+/// tag contains [query], ignoring case.
 Map<String, String> filterTaxonomy(Map<String, String> labels, String query) {
   final String normalizedQuery = query.trim().toLowerCase();
   if (normalizedQuery.isEmpty) {
     return Map<String, String>.from(labels);
   }
   return Map<String, String>.fromEntries(
-    labels.entries.where(
-      (MapEntry<String, String> entry) =>
-          entry.value.toLowerCase().contains(normalizedQuery),
-    ),
+    labels.entries.where((MapEntry<String, String> entry) {
+      final int colonIndex = entry.key.indexOf(':');
+      final String bareTag = colonIndex == -1
+          ? entry.key
+          : entry.key.substring(colonIndex + 1);
+      return entry.value.toLowerCase().contains(normalizedQuery) ||
+          bareTag.toLowerCase().contains(normalizedQuery);
+    }),
   );
 }
