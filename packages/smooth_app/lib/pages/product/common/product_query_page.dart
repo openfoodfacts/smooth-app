@@ -119,7 +119,7 @@ class _ProductQueryPageState extends State<ProductQueryPage>
         switch (_model.loadingStatus) {
           // TODO(m123): Don't block the whole screen, just the not loaded part
           case LoadingStatus.ERROR:
-            if (!_nextPageFailed) {
+            if (!_nextPageFailed && _model.isEmpty()) {
               return _getErrorWidget(
                 screenSize,
                 themeData,
@@ -595,6 +595,9 @@ class _ProductQueryPageState extends State<ProductQueryPage>
     bool successfullyLoaded = false;
     try {
       successfullyLoaded = await _model.loadFromTop();
+      if (!successfullyLoaded && mounted) {
+        await LoadingDialog.error(context: context, title: _model.loadingError);
+      }
     } catch (e) {
       if (mounted) {
         await LoadingDialog.error(context: context, title: _model.loadingError);
