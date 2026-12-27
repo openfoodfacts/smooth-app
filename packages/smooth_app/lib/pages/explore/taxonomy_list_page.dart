@@ -44,6 +44,7 @@ class _TaxonomyListPageState extends State<TaxonomyListPage> {
   final TextEditingController _searchController = TextEditingController();
   late Future<Map<String, String>> _itemsFuture;
   String _query = '';
+  bool _openingFacet = false;
 
   @override
   void initState() {
@@ -175,22 +176,30 @@ class _TaxonomyListPageState extends State<TaxonomyListPage> {
   }
 
   Future<void> _openFacet(String tag, String label) async {
-    final UserPreferences userPreferences =
-        await UserPreferences.getUserPreferences();
-    if (!mounted) {
+    if (_openingFacet) {
       return;
     }
-    await ProductQueryPageHelper.openBestChoice(
-      productQuery: FacetProductQuery(
-        widget.facet.tagFilterType,
-        tag,
-        productType: userPreferences.latestProductType,
-        unwantedIngredients: userPreferences.getUnwantedIngredientTags(),
-      ),
-      localDatabase: context.read<LocalDatabase>(),
-      name: label,
-      context: context,
-      editableTitle: false,
-    );
+    _openingFacet = true;
+    try {
+      final UserPreferences userPreferences =
+          await UserPreferences.getUserPreferences();
+      if (!mounted) {
+        return;
+      }
+      await ProductQueryPageHelper.openBestChoice(
+        productQuery: FacetProductQuery(
+          widget.facet.tagFilterType,
+          tag,
+          productType: userPreferences.latestProductType,
+          unwantedIngredients: userPreferences.getUnwantedIngredientTags(),
+        ),
+        localDatabase: context.read<LocalDatabase>(),
+        name: label,
+        context: context,
+        editableTitle: false,
+      );
+    } finally {
+      _openingFacet = false;
+    }
   }
 }

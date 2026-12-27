@@ -433,6 +433,7 @@ class _ProductQueryPageState extends State<ProductQueryPage>
                                 name: widget.name,
                                 context: context,
                                 editableAppBarTitle: widget.includeAppBar,
+                                editableTitle: widget.editableTitle,
                               ),
                           child: Padding(
                             padding: const EdgeInsetsDirectional.symmetric(
@@ -536,6 +537,7 @@ class _ProductQueryPageState extends State<ProductQueryPage>
       name: widget.name,
       context: context,
       editableAppBarTitle: editableAppBarTitle,
+      editableTitle: widget.editableTitle,
     ),
   );
 
