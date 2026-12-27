@@ -7,6 +7,9 @@ enum ProductListType {
   /// API search for [CategoryProductQuery] category
   HTTP_SEARCH_CATEGORY('http/search/category'),
 
+  /// API search for [FacetProductQuery] tag
+  HTTP_SEARCH_TAG('http/search/tag'),
+
   /// Current scan session; can be easily cleared by the end-user
   SCAN_SESSION('scan_session'),
 
@@ -77,6 +80,23 @@ class ProductList {
   }) : this._(
          listType: ProductListType.HTTP_SEARCH_CATEGORY,
          parameters: category,
+         pageSize: pageSize,
+         pageNumber: pageNumber,
+         language: language,
+         country: country,
+         productType: productType,
+       );
+
+  ProductList.tagSearch(
+    String tagName, {
+    required int pageSize,
+    required int pageNumber,
+    required OpenFoodFactsLanguage language,
+    required OpenFoodFactsCountry? country,
+    required ProductType productType,
+  }) : this._(
+         listType: ProductListType.HTTP_SEARCH_TAG,
+         parameters: tagName,
          pageSize: pageSize,
          pageNumber: pageNumber,
          language: language,
@@ -235,6 +255,7 @@ class ProductList {
     switch (listType) {
       case ProductListType.HTTP_SEARCH_KEYWORDS:
       case ProductListType.HTTP_SEARCH_CATEGORY:
+      case ProductListType.HTTP_SEARCH_TAG:
       case ProductListType.HTTP_USER_CONTRIBUTOR:
       case ProductListType.HTTP_USER_INFORMER:
       case ProductListType.HTTP_USER_PHOTOGRAPHER:
@@ -258,6 +279,7 @@ class ProductList {
         return parameters;
       case ProductListType.HTTP_SEARCH_KEYWORDS:
       case ProductListType.HTTP_SEARCH_CATEGORY:
+      case ProductListType.HTTP_SEARCH_TAG:
       case ProductListType.HTTP_USER_CONTRIBUTOR:
       case ProductListType.HTTP_USER_INFORMER:
       case ProductListType.HTTP_USER_PHOTOGRAPHER:
