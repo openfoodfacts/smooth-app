@@ -96,7 +96,13 @@ class NutritionContainerHelper extends ChangeNotifier {
       _robotoffNutrientExtraction;
 
   // Fetch the robotoff extraction for the product, return true if the extraction was successful
-  Future<bool> fetchRobotoffExtraction(Product product) async {
+  //
+  // [hasTypedValues] tells if the page has numbers typed by the end-user, as
+  // they are stored here only when saving.
+  Future<bool> fetchRobotoffExtraction(
+    Product product, {
+    bool Function()? hasTypedValues,
+  }) async {
     if (product.barcode == null) {
       return false;
     }
@@ -114,16 +120,27 @@ class NutritionContainerHelper extends ChangeNotifier {
     final bool extractionSuccessful = extractionResult.status == 'found';
 
     if (extractionSuccessful) {
-      // When using Robotoff extraction we enforce the perSize to 100g
-      perSize = PerSize.oneHundredGrams;
-
       Set<String> extractedNutrients =
           extractionResult.latestInsight?.data?.nutrients?.keys.toSet() ??
           <String>{};
 
+      bool isExtracted(PerSize perSize) => extractedNutrients.any(
+        (String nutrient) => nutrient.endsWith('_${perSize.offTag}'),
+      );
+
+      // The numbers are not converted, so we change the perSize only if there
+      // are none, and if the picture only has values per serving.
+      if (_values.isEmpty &&
+          !(hasTypedValues?.call() ?? false) &&
+          !isExtracted(PerSize.oneHundredGrams) &&
+          isExtracted(PerSize.serving)) {
+        perSize = PerSize.serving;
+      }
+
+      final String suffix = '_${perSize.offTag}';
       extractedNutrients = extractedNutrients
-          .where((String nutrient) => !nutrient.contains('_serving'))
-          .map((String key) => key.replaceAll('_100g', ''))
+          .where((String nutrient) => nutrient.endsWith(suffix))
+          .map((String key) => key.replaceAll(suffix, ''))
           .toSet();
 
       for (final String nutrientOffTag in extractedNutrients) {
