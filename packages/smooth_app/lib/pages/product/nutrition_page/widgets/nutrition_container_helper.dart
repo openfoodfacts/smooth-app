@@ -83,6 +83,7 @@ class NutritionContainerHelper extends ChangeNotifier {
 
   set perSize(PerSize value) {
     _perSize = value;
+    _addExtractedNutrients();
     notifyListeners();
   }
 
@@ -120,7 +121,7 @@ class NutritionContainerHelper extends ChangeNotifier {
     final bool extractionSuccessful = extractionResult.status == 'found';
 
     if (extractionSuccessful) {
-      Set<String> extractedNutrients =
+      final Set<String> extractedNutrients =
           extractionResult.latestInsight?.data?.nutrients?.keys.toSet() ??
           <String>{};
 
@@ -134,26 +135,12 @@ class NutritionContainerHelper extends ChangeNotifier {
           !(hasTypedValues?.call() ?? false) &&
           !isExtracted(PerSize.oneHundredGrams) &&
           isExtracted(PerSize.serving)) {
-        perSize = PerSize.serving;
+        // Not an edit by the end-user.
+        _perSize = _initialPerSize = PerSize.serving;
       }
 
-      final String suffix = '_${perSize.offTag}';
-      extractedNutrients = extractedNutrients
-          .where((String nutrient) => nutrient.endsWith(suffix))
-          .map((String key) => key.replaceAll(suffix, ''))
-          .toSet();
-
-      for (final String nutrientOffTag in extractedNutrients) {
-        // If the nutrient is not in the list of nutrients, we add it
-        final OrderedNutrient? missingNutrient = getLeftoverNutrients()
-            .firstWhereOrNull((OrderedNutrient orderedNutrient) {
-              return orderedNutrient.nutrient?.offTag == nutrientOffTag;
-            });
-
-        if (missingNutrient != null) {
-          add(missingNutrient);
-        }
-      }
+      _robotoffNutrientExtraction = extractionResult;
+      _addExtractedNutrients();
 
       for (final OrderedNutrient orderedNutrient in _nutrients) {
         final Nutrient nutrient = getNutrient(orderedNutrient)!;
@@ -167,14 +154,35 @@ class NutritionContainerHelper extends ChangeNotifier {
           );
         }
       }
-
-      _robotoffNutrientExtraction = extractionResult;
     }
 
     _loadingRobotoffExtraction = false;
     notifyListeners();
 
     return extractionSuccessful;
+  }
+
+  /// Displays the nutrients that were extracted for the current [perSize].
+  void _addExtractedNutrients() {
+    final String suffix = '_${perSize.offTag}';
+    final Set<String> extractedNutrients =
+        _robotoffNutrientExtraction?.latestInsight?.data?.nutrients?.keys
+            .where((String nutrient) => nutrient.endsWith(suffix))
+            .map((String key) => key.replaceAll(suffix, ''))
+            .toSet() ??
+        <String>{};
+
+    for (final String nutrientOffTag in extractedNutrients) {
+      // If the nutrient is not in the list of nutrients, we add it
+      final OrderedNutrient? missingNutrient = getLeftoverNutrients()
+          .firstWhereOrNull((OrderedNutrient orderedNutrient) {
+            return orderedNutrient.nutrient?.offTag == nutrientOffTag;
+          });
+
+      if (missingNutrient != null) {
+        add(missingNutrient);
+      }
+    }
   }
 
   /// Returns the not interesting nutrients, for a "Please add me!" list.

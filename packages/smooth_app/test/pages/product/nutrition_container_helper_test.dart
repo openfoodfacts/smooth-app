@@ -475,7 +475,27 @@ void main() {
         );
         await _extract(helper, nutrients);
         expect(helper.perSize, expected, reason: '$nutrients');
+        expect(helper.isEdited(), isFalse, reason: '$nutrients');
       }
+    });
+
+    test('saves the values typed after the switch per serving', () async {
+      final NutritionContainerHelper helper = _helper(<Map<String, dynamic>>[]);
+      await _extract(helper, <String>['fat_serving']);
+      _type(helper, Nutrient.fat, '6');
+      expect(
+        _body(helper),
+        _expected(<Map<String, dynamic>>[
+          <String, dynamic>{
+            'per': 'serving',
+            'preparation': 'as_sold',
+            'source': 'packaging',
+            'nutrients': <String, dynamic>{
+              'fat': <String, dynamic>{'unit': 'g', 'value_string': '6'},
+            },
+          },
+        ]),
+      );
     });
 
     test('does not change the per size of typed values', () async {
@@ -504,6 +524,17 @@ void main() {
           <Nutrient>[added],
         );
       }
+    });
+
+    test('adds the extracted nutrients of the new per size', () async {
+      final NutritionContainerHelper helper = _helper(servingSets);
+      await _extract(helper, <String>['magnesium_100g']);
+      Iterable<Nutrient?> displayed() => helper.getDisplayableNutrients().map(
+        (OrderedNutrient item) => item.nutrient,
+      );
+      expect(displayed(), isNot(contains(Nutrient.magnesium)));
+      helper.perSize = PerSize.oneHundredGrams;
+      expect(displayed(), contains(Nutrient.magnesium));
     });
   });
 }
