@@ -8,17 +8,17 @@ set -e
 # So that users can run this script from anywhere and it will work as expected.
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null && pwd)"
 REPO_DIR="$(dirname "$SCRIPT_DIR")"
-cd "$REPO_DIR/packages/smooth_app"
+cd "$REPO_DIR"
 
-# pubspec.yaml and pubspec.lock are always restored.
-BACKUP_DIR="$(mktemp -d)"
-cp pubspec.yaml pubspec.lock "$BACKUP_DIR"
-trap 'cp "$BACKUP_DIR/pubspec.yaml" "$BACKUP_DIR/pubspec.lock" .; rm -r "$BACKUP_DIR"' EXIT
+# Works on a copy, so that only pubspec-fdroid.lock changes.
+TEMP_DIR="$(mktemp -d)"
+trap 'rm -r "$TEMP_DIR"' EXIT
+git ls-files '*pubspec.yaml' packages/smooth_app/pubspec.lock | tar -cf - -T - | tar -xf - -C "$TEMP_DIR"
 
 # Same filter as in the F-Droid recipe:
 # https://gitlab.com/fdroid/fdroiddata/-/blob/master/metadata/openfoodfacts.github.scrachx.openfood.yml
-grep -v -E 'ml_kit|apple_|google_play' "$BACKUP_DIR/pubspec.yaml" > pubspec.yaml
+grep -v -E 'ml_kit|apple_|google_play' packages/smooth_app/pubspec.yaml > "$TEMP_DIR/packages/smooth_app/pubspec.yaml"
 
 # Starts from pubspec.lock, so that the versions remain the same.
-flutter pub get
-cp pubspec.lock pubspec-fdroid.lock
+(cd "$TEMP_DIR/packages/smooth_app"; flutter pub get)
+cp "$TEMP_DIR/packages/smooth_app/pubspec.lock" packages/smooth_app/pubspec-fdroid.lock

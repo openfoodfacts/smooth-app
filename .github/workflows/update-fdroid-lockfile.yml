@@ -26,6 +26,9 @@ jobs:
 
     - name: Checkout
       uses: actions/checkout@v7
+      with:
+        # Even if started from another branch, as the PR is for develop
+        ref: develop
 
     # Get the Flutter version from ./flutter-version.txt
     - run: echo "FLUTTER_VERSION=$(cat flutter-version.txt)" >> $GITHUB_OUTPUT
