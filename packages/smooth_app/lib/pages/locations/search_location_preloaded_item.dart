@@ -273,8 +273,11 @@ class _SearchLocationMenu extends StatelessWidget {
         await Navigator.push<OsmLocation>(
           context,
           MaterialPageRoute<OsmLocation>(
-            builder: (BuildContext context) =>
-                LocationMapPage(osmLocation, popFirst: popFirst),
+            builder: (BuildContext context) => LocationMapPage(
+              osmLocation,
+              popFirst: popFirst,
+              returnLocation: true,
+            ),
           ),
         );
       case _SearchLocationAction.delete:

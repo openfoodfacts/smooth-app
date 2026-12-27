@@ -12,10 +12,17 @@ import 'package:smooth_app/widgets/smooth_scaffold.dart';
 
 /// Page that displays a map centered on a location.
 class LocationMapPage extends StatelessWidget {
-  const LocationMapPage(this.osmLocation, {required this.popFirst});
+  const LocationMapPage(
+    this.osmLocation, {
+    required this.popFirst,
+    required this.returnLocation,
+  });
 
   final OsmLocation osmLocation;
   final bool popFirst;
+
+  /// Whether confirming also closes the calling page(s) with [osmLocation].
+  final bool returnLocation;
 
   @override
   Widget build(BuildContext context) {
@@ -39,6 +46,9 @@ class LocationMapPage extends StatelessWidget {
             onPressed: () {
               // pops that map page
               Navigator.of(context).pop();
+              if (!returnLocation) {
+                return;
+              }
               if (popFirst) {
                 // pops the result page
                 Navigator.of(context).pop();
