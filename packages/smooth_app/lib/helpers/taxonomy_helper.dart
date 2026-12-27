@@ -10,6 +10,7 @@ Future<Map<String, TaxonomyAdditive>> fetchRootAdditives() async {
       >(
         TaxonomyAdditiveQueryConfiguration.roots(
           languages: <OpenFoodFactsLanguage>[ProductQuery.getLanguage()],
+          country: ProductQuery.getCountry(),
           fields: <TaxonomyAdditiveField>[
             TaxonomyAdditiveField.NAME,
             TaxonomyAdditiveField.E_NUMBER,
