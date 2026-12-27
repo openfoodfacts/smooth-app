@@ -6816,5 +6816,37 @@
         "example": "€170,000"
       }
     }
+  },
+  "explore_by_title": "Explore by",
+  "@explore_by_title": {
+    "description": "App bar title of the Explore by screen where users pick a taxonomy to browse"
+  },
+  "explore_search_taxonomy_hint": "Search a taxonomy",
+  "@explore_search_taxonomy_hint": {
+    "description": "Hint text of the search field on the Explore by screen"
+  },
+  "explore_additives_title": "Additives",
+  "@explore_additives_title": {
+    "description": "Label of the Additives taxonomy row and app bar title of the additive list screen"
+  },
+  "explore_additives_search_hint": "Search by name or E-number",
+  "@explore_additives_search_hint": {
+    "description": "Hint text of the search field on the additive list screen"
+  },
+  "explore_additives_error_title": "Could not load additives",
+  "@explore_additives_error_title": {
+    "description": "Title shown when loading the additives taxonomy fails"
+  },
+  "explore_additives_error_explanation": "Check your connection and try again.",
+  "@explore_additives_error_explanation": {
+    "description": "Explanation shown when loading the additives taxonomy fails"
+  },
+  "explore_additives_empty_title": "No matching additives",
+  "@explore_additives_empty_title": {
+    "description": "Title shown when the additive search query matches no additives"
+  },
+  "explore_additives_empty_explanation": "Try a different name or E-number.",
+  "@explore_additives_empty_explanation": {
+    "description": "Explanation shown when the additive search query matches no additives"
   }
 }

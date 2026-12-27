@@ -12351,6 +12351,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'**{raised}** of {goal}'**
   String donation_reminder_funding(String raised, String goal);
+
+  /// App bar title of the Explore by screen where users pick a taxonomy to browse
+  ///
+  /// In en, this message translates to:
+  /// **'Explore by'**
+  String get explore_by_title;
+
+  /// Hint text of the search field on the Explore by screen
+  ///
+  /// In en, this message translates to:
+  /// **'Search a taxonomy'**
+  String get explore_search_taxonomy_hint;
+
+  /// Label of the Additives taxonomy row and app bar title of the additive list screen
+  ///
+  /// In en, this message translates to:
+  /// **'Additives'**
+  String get explore_additives_title;
+
+  /// Hint text of the search field on the additive list screen
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name or E-number'**
+  String get explore_additives_search_hint;
+
+  /// Title shown when loading the additives taxonomy fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load additives'**
+  String get explore_additives_error_title;
+
+  /// Explanation shown when loading the additives taxonomy fails
+  ///
+  /// In en, this message translates to:
+  /// **'Check your connection and try again.'**
+  String get explore_additives_error_explanation;
+
+  /// Title shown when the additive search query matches no additives
+  ///
+  /// In en, this message translates to:
+  /// **'No matching additives'**
+  String get explore_additives_empty_title;
+
+  /// Explanation shown when the additive search query matches no additives
+  ///
+  /// In en, this message translates to:
+  /// **'Try a different name or E-number.'**
+  String get explore_additives_empty_explanation;
 }
 
 class _AppLocalizationsDelegate
