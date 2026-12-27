@@ -20,33 +20,17 @@ Future<Map<String, TaxonomyAdditive>> fetchRootAdditives() async {
   return result ?? <String, TaxonomyAdditive>{};
 }
 
-/// Filters [additives] to entries whose name or E-number matches [query],
-/// ignoring case.
-Map<String, TaxonomyAdditive> filterAdditives(
-  Map<String, TaxonomyAdditive> additives,
-  String query,
-) {
+/// Filters [labels] to entries whose display label contains [query], ignoring
+/// case.
+Map<String, String> filterTaxonomy(Map<String, String> labels, String query) {
   final String normalizedQuery = query.trim().toLowerCase();
   if (normalizedQuery.isEmpty) {
-    return Map<String, TaxonomyAdditive>.from(additives);
+    return Map<String, String>.from(labels);
   }
-  return Map<String, TaxonomyAdditive>.fromEntries(
-    additives.entries.where((MapEntry<String, TaxonomyAdditive> entry) {
-      final TaxonomyAdditive additive = entry.value;
-      return _matchesLocalizedValues(additive.name, normalizedQuery) ||
-          _matchesLocalizedValues(additive.eNumber, normalizedQuery);
-    }),
-  );
-}
-
-bool _matchesLocalizedValues(
-  Map<OpenFoodFactsLanguage, String>? values,
-  String normalizedQuery,
-) {
-  if (values == null || values.isEmpty) {
-    return false;
-  }
-  return values.values.any(
-    (String value) => value.toLowerCase().contains(normalizedQuery),
+  return Map<String, String>.fromEntries(
+    labels.entries.where(
+      (MapEntry<String, String> entry) =>
+          entry.value.toLowerCase().contains(normalizedQuery),
+    ),
   );
 }
