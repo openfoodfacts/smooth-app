@@ -70,6 +70,13 @@ class _SearchPageState extends State<SearchPage> {
   final GlobalKey<NavigatorState> _navigatorKey = GlobalKey<NavigatorState>();
 
   @override
+  void dispose() {
+    _searchTextController.dispose();
+    _searchFocusNode.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return WillPopScope2(
       onWillPop: () async {
@@ -154,7 +161,9 @@ class _SearchPageState extends State<SearchPage> {
     if (value != null && _searchTextController.text != value.search) {
       /// Update the search field when an history item is selected
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        _searchTextController.text = value.search;
+        if (mounted) {
+          _searchTextController.text = value.search;
+        }
       });
     } else if (oldValue != null) {
       /// If we were on the world results, ensure to go back to

@@ -7,10 +7,10 @@
 
 name: Automatically add relevant labels to Pull Requests
 on:
-- pull_request_target
+  workflow_dispatch:
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -22,6 +22,19 @@ jobs:
       contents: read
       pull-requests: write
     steps:
-    - uses: actions/labeler@v7
-      with:
-        repo-token: "${{ secrets.GITHUB_TOKEN }}"
+      - name: Get open PR numbers
+        id: prs
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo "numbers<<EOF"
+            gh pr list --repo "${{ github.repository }}" --state open --limit 100 --json number --jq '.[].number'
+            echo "EOF"
+          } >> "$GITHUB_OUTPUT"
+
+      - uses: actions/labeler@v7
+        if: steps.prs.outputs.numbers != ''
+        with:
+          repo-token: "${{ secrets.GITHUB_TOKEN }}"
+          pr-number: "${{ steps.prs.outputs.numbers }}"
