@@ -9,7 +9,6 @@ import 'package:smooth_app/generic_lib/duration_constants.dart';
 import 'package:smooth_app/generic_lib/widgets/smooth_card.dart';
 import 'package:smooth_app/generic_lib/widgets/smooth_snackbar.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
-import 'package:smooth_app/pages/explore/explore_entry_tile.dart';
 import 'package:smooth_app/pages/product/common/search_helper.dart';
 import 'package:smooth_app/pages/product/common/search_preloaded_item.dart';
 import 'package:smooth_app/pages/search/search_hint.dart';
@@ -78,12 +77,13 @@ class _SearchHistoryViewState extends State<SearchHistoryView> {
 
   @override
   Widget build(BuildContext context) {
+    final Widget? topWidget = widget.searchHelper.getTopWidget(context);
     final int count = _queries.length + _items.length;
     if (count == 0) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
-          const ExploreEntryTile(),
+          ?topWidget,
           Padding(
             padding: EdgeInsetsDirectional.only(
               top: 2.0,
@@ -129,7 +129,7 @@ class _SearchHistoryViewState extends State<SearchHistoryView> {
           Expanded(
             child: CustomScrollView(
               slivers: <Widget>[
-                const SliverToBoxAdapter(child: ExploreEntryTile()),
+                if (topWidget != null) SliverToBoxAdapter(child: topWidget),
                 if (_showItems && itemsTitle != null)
                   SliverToBoxAdapter(
                     child: _SearchHistoryTitle(

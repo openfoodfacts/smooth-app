@@ -81,13 +81,31 @@ class _TaxonomyListPageState extends State<TaxonomyListPage> {
                 return const Center(child: CircularProgressIndicator());
               }
               if (snapshot.hasError) {
-                return EmptyScreenLayout(
-                  icon: const icons.Milk.unhappy(),
-                  title: appLocalizations.explore_taxonomy_error_title(
-                    facetTitle.toLowerCase(),
+                return Center(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        EmptyScreenLayout(
+                          icon: const icons.Milk.unhappy(),
+                          title: appLocalizations.explore_taxonomy_error_title(
+                            facetTitle.toLowerCase(),
+                          ),
+                          explanation: appLocalizations
+                              .explore_taxonomy_error_explanation,
+                        ),
+                        const SizedBox(height: LARGE_SPACE),
+                        ElevatedButton(
+                          onPressed: () {
+                            setState(() {
+                              _itemsFuture = widget.facet.load();
+                            });
+                          },
+                          child: Text(appLocalizations.retry_button_label),
+                        ),
+                      ],
+                    ),
                   ),
-                  explanation:
-                      appLocalizations.explore_taxonomy_error_explanation,
                 );
               }
               final Map<String, String> allItems =
@@ -114,12 +132,16 @@ class _TaxonomyListPageState extends State<TaxonomyListPage> {
                   ),
                   Expanded(
                     child: entries.isEmpty
-                        ? EmptyScreenLayout(
-                            icon: const icons.Search(),
-                            title:
-                                appLocalizations.explore_taxonomy_empty_title,
-                            explanation: appLocalizations
-                                .explore_taxonomy_empty_explanation,
+                        ? Center(
+                            child: SingleChildScrollView(
+                              child: EmptyScreenLayout(
+                                icon: const icons.Search(),
+                                title: appLocalizations
+                                    .explore_taxonomy_empty_title,
+                                explanation: appLocalizations
+                                    .explore_taxonomy_empty_explanation,
+                              ),
+                            ),
                           )
                         : ListView.builder(
                             itemCount: entries.length,
@@ -162,12 +184,13 @@ class _TaxonomyListPageState extends State<TaxonomyListPage> {
       productQuery: FacetProductQuery(
         widget.facet.tagFilterType,
         tag,
-        productType: UserPreferences.getUserPreferencesSync().latestProductType,
+        productType: userPreferences.latestProductType,
         unwantedIngredients: userPreferences.getUnwantedIngredientTags(),
       ),
       localDatabase: context.read<LocalDatabase>(),
       name: label,
       context: context,
+      editableTitle: false,
     );
   }
 }

@@ -9,6 +9,7 @@ import 'package:smooth_app/helpers/barcode_utils.dart';
 import 'package:smooth_app/helpers/provider_helper.dart';
 import 'package:smooth_app/helpers/string_extension.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
+import 'package:smooth_app/pages/explore/explore_entry_tile.dart';
 import 'package:smooth_app/pages/navigator/app_navigator.dart';
 import 'package:smooth_app/pages/product/common/product_dialog_helper.dart';
 import 'package:smooth_app/pages/product/common/product_query_page_helper.dart';
@@ -33,6 +34,9 @@ class SearchProductHelper extends SearchHelper {
 
   @override
   Widget? getLeadingWidget(_) => const ProductTypeSearchSelector();
+
+  @override
+  Widget? getTopWidget(BuildContext context) => const ExploreEntryTile();
 
   @override
   void search(

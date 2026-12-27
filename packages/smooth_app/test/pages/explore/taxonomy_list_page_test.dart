@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:smooth_app/data_models/preferences/user_preferences.dart';
 import 'package:smooth_app/generic_lib/empty_screen_layout.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
+import 'package:smooth_app/pages/explore/explore_page.dart';
 import 'package:smooth_app/pages/explore/taxonomy_facets.dart';
 import 'package:smooth_app/pages/explore/taxonomy_list_page.dart';
 import 'package:smooth_app/themes/smooth_theme_colors.dart';
@@ -238,6 +239,61 @@ void main() {
 
       expect(find.byType(EmptyScreenLayout), findsOneWidget);
       expect(find.text('Could not load additives'), findsOneWidget);
+    });
+
+    testWidgets('retries loading when Retry is tapped after an error', (
+      WidgetTester tester,
+    ) async {
+      int attempts = 0;
+      Future<Map<String, String>> loader() async {
+        attempts++;
+        if (attempts == 1) {
+          throw Exception('network error');
+        }
+        return fakeItems;
+      }
+
+      await tester.pumpWidget(
+        buildTestApp(TaxonomyListPage(fakeFacet(loader))),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Could not load additives'), findsOneWidget);
+      expect(find.text('Retry'), findsOneWidget);
+
+      await tester.tap(find.text('Retry'));
+      await tester.pumpAndSettle();
+
+      expect(attempts, equals(2));
+      expect(find.text('E300 - Ascorbic acid'), findsOneWidget);
+      expect(find.text('E330 - Citric acid'), findsOneWidget);
+    });
+  });
+
+  group('ExplorePage', () {
+    testWidgets('renders four rows, filters, and shows empty state', (
+      WidgetTester tester,
+    ) async {
+      await tester.pumpWidget(buildTestApp(const ExplorePage()));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Categories'), findsOneWidget);
+      expect(find.text('Labels'), findsOneWidget);
+      expect(find.text('Ingredients'), findsOneWidget);
+      expect(find.text('Additives'), findsOneWidget);
+      expect(find.byType(ListTile), findsNWidgets(4));
+
+      await tester.enterText(find.byType(TextFormField), 'addit');
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ListTile), findsOneWidget);
+      expect(find.text('Additives'), findsOneWidget);
+
+      await tester.enterText(find.byType(TextFormField), 'zzzz');
+      await tester.pumpAndSettle();
+
+      expect(find.byType(EmptyScreenLayout), findsOneWidget);
+      expect(find.text('No matching results'), findsOneWidget);
     });
   });
 }
