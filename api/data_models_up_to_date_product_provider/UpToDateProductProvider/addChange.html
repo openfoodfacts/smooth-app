@@ -74,6 +74,7 @@
   Product minimalistProduct,
 ) async {
   final String barcode = minimalistProduct.barcode!;
+  _lastChangeIds[barcode] = ++_changeCounter;
   await _changes.add(key, minimalistProduct);
   _timestamps[barcode] = LocalDatabase.nowInMillis();
   localDatabase.notifyListeners();

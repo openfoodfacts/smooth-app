@@ -65,7 +65,7 @@
       <li><a href="https://api.flutter.dev/flutter/dart-core/Object-class.html">Object</a></li>
         <li><a href="https://api.flutter.dev/flutter/foundation/DiagnosticableTree-class.html">DiagnosticableTree</a></li>
         <li><a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></li>
-        <li><a href="https://api.flutter.dev/flutter/widgets/StatelessWidget-class.html">StatelessWidget</a></li>
+        <li><a href="https://api.flutter.dev/flutter/widgets/StatefulWidget-class.html">StatefulWidget</a></li>
       <li>ScanProductCardLoader</li>
     </ul>
   </dd>
@@ -75,10 +75,6 @@
 
 
         
-  <dt>Available extensions</dt>
-  <dd><ul class="comma-separated clazz-relationships">
-      <li><a href="../helpers_ui_helpers/StatelessWidgetExtension.html">StatelessWidgetExtension</a></li>
-  </ul></dd>
         
 
 
@@ -90,7 +86,7 @@
     <h2>Constructors</h2>
     <dl class="constructor-summary-list">
         <dt id="ScanProductCardLoader.new" class="callable">
-          <span class="name"><a href="../pages_scan_scan_product_card_loader/ScanProductCardLoader/ScanProductCardLoader.html">ScanProductCardLoader</a></span><span class="signature">({<span class="parameter" id="param-barcode"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">barcode</span>, </span><span class="parameter" id="param-onRemoveProduct"><span>required</span> <span class="type-annotation"><a href="../cards_product_cards_smooth_product_base_card/OnRemoveCallback.html">OnRemoveCallback</a></span> <span class="parameter-name">onRemoveProduct</span></span>})</span>
+          <span class="name"><a href="../pages_scan_scan_product_card_loader/ScanProductCardLoader/ScanProductCardLoader.html">ScanProductCardLoader</a></span><span class="signature">({<span class="parameter" id="param-barcode"><span>required</span> <span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span> <span class="parameter-name">barcode</span>, </span><span class="parameter" id="param-onRemoveProduct"><span>required</span> <span class="type-annotation"><a href="../cards_product_cards_smooth_product_base_card/OnRemoveCallback.html">OnRemoveCallback</a></span> <span class="parameter-name">onRemoveProduct</span>, </span><span class="parameter" id="param-onProductUnavailable"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span> <span class="parameter-name">onProductUnavailable</span>, </span><span class="parameter" id="param-key"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/foundation/Key-class.html">Key</a>?</span> <span class="parameter-name">key</span></span>})</span>
         </dt>
         <dd>
           
@@ -140,6 +136,19 @@
 
 </dd>
 
+        <dt id="onProductUnavailable" class="property">
+  <span class="name"><a href="../pages_scan_scan_product_card_loader/ScanProductCardLoader/onProductUnavailable.html">onProductUnavailable</a></span>
+  <span class="signature">&#8594; <a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a>?</span>
+  
+
+</dt>
+<dd>
+  Called (once) when the product is neither in the local database nor in
+the local pending changes, e.g. to fetch it again from the server.
+  <div class="features"><span class="feature">final</span></div>
+
+</dd>
+
         <dt id="onRemoveProduct" class="property">
   <span class="name"><a href="../pages_scan_scan_product_card_loader/ScanProductCardLoader/onRemoveProduct.html">onRemoveProduct</a></span>
   <span class="signature">&#8594; <a href="../cards_product_cards_smooth_product_base_card/OnRemoveCallback.html">OnRemoveCallback</a></span>
@@ -173,29 +182,29 @@
       id="instance-methods">
     <h2>Methods</h2>
     <dl class="callables">
-        <dt id="build" class="callable">
-  <span class="name"><a href="../pages_scan_scan_product_card_loader/ScanProductCardLoader/build.html">build</a></span><span class="signature">(<wbr><span class="parameter" id="build-param-context"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/widgets/BuildContext-class.html">BuildContext</a></span> <span class="parameter-name">context</span></span>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/widgets/Widget-class.html">Widget</a></span>
-  </span>
-  
-
-</dt>
-<dd>
-  Describes the part of the user interface represented by this widget.
-  <div class="features"><span class="feature">override</span></div>
-
-</dd>
-
         <dt id="createElement" class="callable inherited">
-  <span class="name"><a href="https://api.flutter.dev/flutter/widgets/StatelessWidget/createElement.html">createElement</a></span><span class="signature">(<wbr>)
-    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/widgets/StatelessElement-class.html">StatelessElement</a></span>
+  <span class="name"><a href="https://api.flutter.dev/flutter/widgets/StatefulWidget/createElement.html">createElement</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/widgets/StatefulElement-class.html">StatefulElement</a></span>
   </span>
   
 
 </dt>
 <dd class="inherited">
-  Creates a <a href="https://api.flutter.dev/flutter/widgets/StatelessElement-class.html">StatelessElement</a> to manage this widget's location in the tree.
+  Creates a <a href="https://api.flutter.dev/flutter/widgets/StatefulElement-class.html">StatefulElement</a> to manage this widget's location in the tree.
   <div class="features"><span class="feature">inherited</span></div>
+
+</dd>
+
+        <dt id="createState" class="callable">
+  <span class="name"><a href="../pages_scan_scan_product_card_loader/ScanProductCardLoader/createState.html">createState</a></span><span class="signature">(<wbr>)
+    <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/widgets/State-class.html">State</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="../pages_scan_scan_product_card_loader/ScanProductCardLoader-class.html">ScanProductCardLoader</a></span>&gt;</span></span>
+  </span>
+  
+
+</dt>
+<dd>
+  Creates the mutable state for this widget at a given location in the tree.
+  <div class="features"><span class="feature">override</span></div>
 
 </dd>
 
@@ -236,23 +245,6 @@ children.
 <dd class="inherited">
   Invoked when a nonexistent method or property is accessed.
   <div class="features"><span class="feature">inherited</span></div>
-
-</dd>
-
-        <dt id="onNextFrame" class="callable">
-  <span class="name"><a href="../helpers_ui_helpers/StatelessWidgetExtension/onNextFrame.html">onNextFrame</a></span><span class="signature">(<wbr><span class="parameter" id="onNextFrame-param-callback"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-ui/VoidCallback.html">VoidCallback</a></span> <span class="parameter-name">callback</span></span>)
-    <span class="returntype parameter">&#8594; void</span>
-  </span>
-  
-
-</dt>
-<dd>
-      <p class="from-extension">
-        <span>Available on <a href="https://api.flutter.dev/flutter/widgets/StatelessWidget-class.html">StatelessWidget</a>,
-        provided by the <a href="../helpers_ui_helpers/StatelessWidgetExtension.html">StatelessWidgetExtension</a> extension</span>
-      </p>
-  
-  
 
 </dd>
 
