@@ -119,6 +119,37 @@ void main() {
       );
       expect(additiveLabel(null, null, 'en:e999'), equals('en:e999'));
     });
+
+    test('additiveLabel adds E prefix when missing', () {
+      expect(
+        additiveLabel(
+          <OpenFoodFactsLanguage, String>{OpenFoodFactsLanguage.ENGLISH: '330'},
+          <OpenFoodFactsLanguage, String>{
+            OpenFoodFactsLanguage.ENGLISH: 'Citric acid',
+          },
+          'en:e330',
+        ),
+        equals('E330 - Citric acid'),
+      );
+    });
+
+    test(
+      'additiveLabel skips prefix when name already starts with E-number',
+      () {
+        expect(
+          additiveLabel(
+            <OpenFoodFactsLanguage, String>{
+              OpenFoodFactsLanguage.ENGLISH: '100',
+            },
+            <OpenFoodFactsLanguage, String>{
+              OpenFoodFactsLanguage.ENGLISH: 'E100 - Curcumin',
+            },
+            'en:e100',
+          ),
+          equals('E100 - Curcumin'),
+        );
+      },
+    );
   });
 
   group('TaxonomyListPage', () {

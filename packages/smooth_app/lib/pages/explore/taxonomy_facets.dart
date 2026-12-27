@@ -32,7 +32,17 @@ String additiveLabel(
   if (code == null) {
     return displayName;
   }
-  return '$code - $displayName';
+  final String normalizedCode = code.toUpperCase().startsWith('E')
+      ? code
+      : 'E$code';
+  final String lowerName = displayName.toLowerCase();
+  final String lowerCode = normalizedCode.toLowerCase();
+  if (lowerName == lowerCode ||
+      lowerName.startsWith('$lowerCode ') ||
+      lowerName.startsWith('$lowerCode-')) {
+    return displayName;
+  }
+  return '$normalizedCode - $displayName';
 }
 
 String? _localizedValue(Map<OpenFoodFactsLanguage, String>? values) {
@@ -59,6 +69,7 @@ Future<Map<String, String>> _loadCategories() async {
       >(
         TaxonomyCategoryQueryConfiguration.roots(
           languages: <OpenFoodFactsLanguage>[ProductQuery.getLanguage()],
+          country: ProductQuery.getCountry(),
           fields: <TaxonomyCategoryField>[TaxonomyCategoryField.NAME],
         ),
       );
@@ -76,6 +87,7 @@ Future<Map<String, String>> _loadLabels() async {
       await OpenFoodAPIClient.getTaxonomy<TaxonomyLabel, TaxonomyLabelField>(
         TaxonomyLabelQueryConfiguration.roots(
           languages: <OpenFoodFactsLanguage>[ProductQuery.getLanguage()],
+          country: ProductQuery.getCountry(),
           fields: <TaxonomyLabelField>[TaxonomyLabelField.NAME],
         ),
       );
@@ -96,6 +108,7 @@ Future<Map<String, String>> _loadIngredients() async {
       >(
         TaxonomyIngredientQueryConfiguration.roots(
           languages: <OpenFoodFactsLanguage>[ProductQuery.getLanguage()],
+          country: ProductQuery.getCountry(),
           fields: <TaxonomyIngredientField>[TaxonomyIngredientField.NAME],
         ),
       );
