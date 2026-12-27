@@ -31,6 +31,7 @@ class FacetProductQuery extends PagedSearchProductQuery {
   @override
   ProductList getProductList() => ProductList.tagSearch(
     tagName,
+    tagFilterType: tagFilterType,
     pageSize: pageSize,
     pageNumber: pageNumber,
     language: language,
@@ -58,6 +59,7 @@ class FacetProductQuery extends PagedSearchProductQuery {
           tagName,
           productType: productType,
           world: true,
+          unwantedIngredients: unwantedIngredients,
         );
 
   @override

@@ -46,6 +46,7 @@ class ProductList {
   ProductList._({
     required this.listType,
     this.parameters = '',
+    this.filterKey = '',
     this.pageSize = 0,
     this.pageNumber = 0,
     this.language,
@@ -89,6 +90,7 @@ class ProductList {
 
   ProductList.tagSearch(
     String tagName, {
+    required TagFilterType tagFilterType,
     required int pageSize,
     required int pageNumber,
     required OpenFoodFactsLanguage language,
@@ -97,6 +99,7 @@ class ProductList {
   }) : this._(
          listType: ProductListType.HTTP_SEARCH_TAG,
          parameters: tagName,
+         filterKey: tagFilterType.offTag,
          pageSize: pageSize,
          pageNumber: pageNumber,
          language: language,
@@ -191,6 +194,9 @@ class ProductList {
   final ProductListType listType;
   final String parameters;
 
+  /// Extra cache-key component scoping the list (e.g. a tag filter type).
+  final String filterKey;
+
   /// Page size at query time.
   final int? pageSize;
 
@@ -277,9 +283,16 @@ class ProductList {
       case ProductListType.HISTORY:
       case ProductListType.USER:
         return parameters;
+      case ProductListType.HTTP_SEARCH_TAG:
+        return '$parameters'
+            ',$filterKey'
+            ',$pageSize'
+            ',$pageNumber'
+            ',${language?.code ?? ''}'
+            ',${country?.offTag ?? ''}'
+            '${productType == null || productType == ProductType.food ? '' : ',${productType!.offTag}'}';
       case ProductListType.HTTP_SEARCH_KEYWORDS:
       case ProductListType.HTTP_SEARCH_CATEGORY:
-      case ProductListType.HTTP_SEARCH_TAG:
       case ProductListType.HTTP_USER_CONTRIBUTOR:
       case ProductListType.HTTP_USER_INFORMER:
       case ProductListType.HTTP_USER_PHOTOGRAPHER:
