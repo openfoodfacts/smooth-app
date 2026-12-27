@@ -1,4 +1,5 @@
 import 'package:openfoodfacts/openfoodfacts.dart';
+import 'package:smooth_app/helpers/taxonomy_helper.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/query/product_query.dart';
 
@@ -15,16 +16,9 @@ class TaxonomyFacet {
   final Future<Map<String, String>> Function() load;
 }
 
-/// Builds a display label for a category from its localized [name] or [tag].
-String categoryLabel(Map<OpenFoodFactsLanguage, String>? name, String tag) =>
-    _localizedValue(name) ?? tag;
-
-/// Builds a display label for a label facet from its localized [name] or [tag].
-String labelLabel(Map<OpenFoodFactsLanguage, String>? name, String tag) =>
-    _localizedValue(name) ?? tag;
-
-/// Builds a display label for an ingredient from its localized [name] or [tag].
-String ingredientLabel(Map<OpenFoodFactsLanguage, String>? name, String tag) =>
+/// Builds a display label for a taxonomy entry from its localized [name] or
+/// [tag].
+String taxonomyLabel(Map<OpenFoodFactsLanguage, String>? name, String tag) =>
     _localizedValue(name) ?? tag;
 
 /// Builds a display label such as `"E330 - Citric acid"` for an additive.
@@ -73,7 +67,7 @@ Future<Map<String, String>> _loadCategories() async {
   }
   return result.map<String, String>(
     (String tag, TaxonomyCategory category) =>
-        MapEntry<String, String>(tag, categoryLabel(category.name, tag)),
+        MapEntry<String, String>(tag, taxonomyLabel(category.name, tag)),
   );
 }
 
@@ -90,7 +84,7 @@ Future<Map<String, String>> _loadLabels() async {
   }
   return result.map<String, String>(
     (String tag, TaxonomyLabel label) =>
-        MapEntry<String, String>(tag, labelLabel(label.name, tag)),
+        MapEntry<String, String>(tag, taxonomyLabel(label.name, tag)),
   );
 }
 
@@ -110,27 +104,12 @@ Future<Map<String, String>> _loadIngredients() async {
   }
   return result.map<String, String>(
     (String tag, TaxonomyIngredient ingredient) =>
-        MapEntry<String, String>(tag, ingredientLabel(ingredient.name, tag)),
+        MapEntry<String, String>(tag, taxonomyLabel(ingredient.name, tag)),
   );
 }
 
 Future<Map<String, String>> _loadAdditives() async {
-  final Map<String, TaxonomyAdditive>? result =
-      await OpenFoodAPIClient.getTaxonomy<
-        TaxonomyAdditive,
-        TaxonomyAdditiveField
-      >(
-        TaxonomyAdditiveQueryConfiguration.roots(
-          languages: <OpenFoodFactsLanguage>[ProductQuery.getLanguage()],
-          fields: <TaxonomyAdditiveField>[
-            TaxonomyAdditiveField.NAME,
-            TaxonomyAdditiveField.E_NUMBER,
-          ],
-        ),
-      );
-  if (result == null) {
-    return <String, String>{};
-  }
+  final Map<String, TaxonomyAdditive> result = await fetchRootAdditives();
   return result.map<String, String>(
     (String tag, TaxonomyAdditive additive) => MapEntry<String, String>(
       tag,

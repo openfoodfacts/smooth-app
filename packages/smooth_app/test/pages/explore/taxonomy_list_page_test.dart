@@ -48,9 +48,9 @@ void main() {
   }
 
   group('label builders', () {
-    test('categoryLabel prefers current language, then any name, then tag', () {
+    test('taxonomyLabel prefers current language, then any name, then tag', () {
       expect(
-        categoryLabel(
+        taxonomyLabel(
           <OpenFoodFactsLanguage, String>{
             OpenFoodFactsLanguage.ENGLISH: 'Beverages',
             OpenFoodFactsLanguage.FRENCH: 'Boissons',
@@ -60,7 +60,7 @@ void main() {
         equals('Beverages'),
       );
       expect(
-        categoryLabel(
+        taxonomyLabel(
           <OpenFoodFactsLanguage, String>{
             OpenFoodFactsLanguage.FRENCH: 'Boissons',
           },
@@ -68,55 +68,8 @@ void main() {
         ),
         equals('Boissons'),
       );
-      expect(categoryLabel(null, 'en:beverages'), equals('en:beverages'));
+      expect(taxonomyLabel(null, 'en:beverages'), equals('en:beverages'));
     });
-
-    test('labelLabel prefers current language, then any name, then tag', () {
-      expect(
-        labelLabel(
-          <OpenFoodFactsLanguage, String>{
-            OpenFoodFactsLanguage.ENGLISH: 'Organic',
-            OpenFoodFactsLanguage.FRENCH: 'Bio',
-          },
-          'en:organic',
-        ),
-        equals('Organic'),
-      );
-      expect(
-        labelLabel(
-          <OpenFoodFactsLanguage, String>{OpenFoodFactsLanguage.FRENCH: 'Bio'},
-          'en:organic',
-        ),
-        equals('Bio'),
-      );
-      expect(labelLabel(null, 'en:organic'), equals('en:organic'));
-    });
-
-    test(
-      'ingredientLabel prefers current language, then any name, then tag',
-      () {
-        expect(
-          ingredientLabel(
-            <OpenFoodFactsLanguage, String>{
-              OpenFoodFactsLanguage.ENGLISH: 'Sugar',
-              OpenFoodFactsLanguage.FRENCH: 'Sucre',
-            },
-            'en:sugar',
-          ),
-          equals('Sugar'),
-        );
-        expect(
-          ingredientLabel(
-            <OpenFoodFactsLanguage, String>{
-              OpenFoodFactsLanguage.FRENCH: 'Sucre',
-            },
-            'en:sugar',
-          ),
-          equals('Sucre'),
-        );
-        expect(ingredientLabel(null, 'en:sugar'), equals('en:sugar'));
-      },
-    );
 
     test('additiveLabel formats E-number prefix and falls back cleanly', () {
       expect(
