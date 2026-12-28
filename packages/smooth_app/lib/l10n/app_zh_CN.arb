@@ -250,7 +250,7 @@
   "incorrect_credentials": "用户名或密码错误。",
   "password_lost_incorrect_credentials": "此电子邮件或用户名不存在。请检查您的登录信息。",
   "password_lost_server_unavailable": "我们的服务器目前速度缓慢，对此我们深表歉意。请稍后重试。",
-  "login": "用户名",
+  "login": "登录",
   "@login": {
     "description": "Text field hint: unified name for either username or e-mail address"
   },
