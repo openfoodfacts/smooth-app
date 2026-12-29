@@ -2,7 +2,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:provider/provider.dart';
 import 'package:smooth_app/background/background_task_details.dart';
-import 'package:smooth_app/background/background_task_hunger_games.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/helpers/analytics_helper.dart';
 import 'package:smooth_app/helpers/collections_helper.dart';
@@ -232,31 +231,13 @@ class _SimpleInputPageState extends State<SimpleInputPage> {
     }
 
     for (final AbstractSimpleInputPageHelper helper in widget.helpers) {
-      await _saveRobotoffAnswers(helper);
-    }
-
-    return true;
-  }
-
-  Future<void> _saveRobotoffAnswers(
-    AbstractSimpleInputPageHelper helper,
-  ) async {
-    for (final MapEntry<RobotoffQuestion, InsightAnnotation?> entry
-        in helper.robotoffQuestionsNotifier.value.entries) {
-      final RobotoffQuestion question = entry.key;
-      final InsightAnnotation? annotation = entry.value;
-
-      if (question.barcode != null &&
-          question.insightId != null &&
-          annotation != null) {
-        await BackgroundTaskHungerGames.addTask(
-          barcode: question.barcode!,
-          insightId: question.insightId!,
-          insightAnnotation: annotation,
-          context: context,
-        );
+      if (!mounted) {
+        break;
       }
+      await helper.saveRobotoffAnswers(context);
     }
+
+    return mounted;
   }
 
   @override

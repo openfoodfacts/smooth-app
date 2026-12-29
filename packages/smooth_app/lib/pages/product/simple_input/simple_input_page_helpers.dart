@@ -4,6 +4,7 @@ import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:smooth_app/background/background_task_details.dart';
+import 'package:smooth_app/background/background_task_hunger_games.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/helpers/analytics_helper.dart';
 import 'package:smooth_app/helpers/product_cards_helper.dart';
@@ -122,6 +123,30 @@ abstract class AbstractSimpleInputPageHelper extends ChangeNotifier {
       }
     }
     return null;
+  }
+
+  /// Queues the user's answers to the Robotoff questions.
+  Future<void> saveRobotoffAnswers(BuildContext context) async {
+    for (final MapEntry<RobotoffQuestion, InsightAnnotation?> entry
+        in robotoffQuestionsNotifier.value.entries) {
+      final RobotoffQuestion question = entry.key;
+      final String? barcode = question.barcode;
+      final String? insightId = question.insightId;
+      final InsightAnnotation? annotation = entry.value;
+
+      if (barcode == null || insightId == null || annotation == null) {
+        continue;
+      }
+      if (!context.mounted) {
+        return;
+      }
+      await BackgroundTaskHungerGames.addTask(
+        barcode: barcode,
+        insightId: insightId,
+        insightAnnotation: annotation,
+        context: context,
+      );
+    }
   }
 
   /// Returns true if the term was in the list and then was removed.
