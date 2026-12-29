@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:smooth_app/data_models/preferences/user_preferences.dart';
+import 'package:smooth_app/generic_lib/bottom_sheets/smooth_bottom_sheet.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/preferences_v2/tiles/preference_tile.dart';
@@ -63,18 +64,23 @@ class CityZipcodeTile extends PreferenceTile {
     String? errorMessage;
     bool isSaving = false;
 
-    await showModalBottomSheet<void>(
+    await showSmoothModalSheetForTextField<void>(
       context: context,
-      isScrollControlled: true,
-      builder: (BuildContext sheetContext) {
+      header: SmoothModalSheetHeader(
+        title: title,
+        prefix: const SmoothModalSheetHeaderPrefixIndicator(),
+        suffix: const SmoothModalSheetHeaderCloseButton(),
+      ),
+      bodyBuilder: (BuildContext sheetContext) {
         return StatefulBuilder(
           builder: (BuildContext context, StateSetter setState) {
             return SafeArea(
+              top: false,
               child: Padding(
                 padding: EdgeInsets.only(
                   left: LARGE_SPACE,
                   right: LARGE_SPACE,
-                  top: LARGE_SPACE,
+                  top: MEDIUM_SPACE,
                   bottom:
                       MediaQuery.viewInsetsOf(sheetContext).bottom +
                       LARGE_SPACE,
@@ -84,11 +90,6 @@ class CityZipcodeTile extends PreferenceTile {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      Text(
-                        title,
-                        style: Theme.of(sheetContext).textTheme.titleLarge,
-                      ),
-                      const SizedBox(height: SMALL_SPACE),
                       Text(
                         appLocalizations
                             .preferences_app_settings_city_zipcode_on_device_notice,
