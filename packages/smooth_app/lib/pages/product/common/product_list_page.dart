@@ -204,8 +204,7 @@ class _ProductListPageState extends State<ProductListPage>
                   true)
                 _sideBySideItems.getMenuItem(
                   appLocalizations,
-                  _selectedBarcodes.length >= 2 &&
-                      _selectedBarcodes.length <= 3,
+                  _selectedBarcodes.length >= 2,
                 ),
               _rankItems.getMenuItem(
                 appLocalizations,
