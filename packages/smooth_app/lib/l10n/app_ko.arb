@@ -4949,7 +4949,7 @@
   "guide_greenscore_better_product_arg3_text": "지속 가능한 식품을 선택하는 것은 복잡하게 느껴질 수 있습니다. 라벨은 헷갈리고 정보는 종종 누락됩니다. Green-Score는 이러한 과정을 간소화하기 위해 만들어졌으며, 식품에 대한 **명확하고**, **과학에 기반하며**, **투명한** 환경 등급을 쇼핑하는 순간에 바로 확인할 수 있도록 설계되었습니다.",
   "guide_greenscore_better_product_arg4_title": "투명도",
   "guide_greenscore_better_product_arg4_text": "독점 라벨과 달리 Green-Score 계산은 **완전히 공개**되어 **누구나 검증**할 수 있습니다.",
-  "guide_nova_title": "가공 식품",
+  "guide_nova_title": "초가공식품",
   "@guide_nova_title": {
     "description": "The title of the guide (please don't forget the use of non-breaking spaces)"
   },
@@ -4971,8 +4971,8 @@
   "guide_nova_groups_arg2_text": "processed culinary ingredients, such as **oils, butter, sugar, and salt**, are substances derived from group 1 foods or from nature through processes that include pressing, refining, grinding, milling, and drying.",
   "guide_nova_groups_arg3_title": "가공 식품",
   "guide_nova_groups_arg3_text": "processed foods, such as bottled vegetables, canned fish, fruits in syrup, cheeses, and freshly made breads, are **primarily made by adding salt, oil, sugar, or other substances from group 2 to group 1** foods. processes include various preservation or cooking methods, and in the case of breads and cheese, non-alcoholic fermentation. most processed foods have two or three ingredients and are recognizable as modified versions of group 1 foods. they can be eaten on their own or, more commonly, in combination with other foods.",
-  "guide_nova_groups_arg4_title": "가공 식품",
-  "guide_nova_groups_arg4_text": "ultra-processed foods, such as soft drinks, sweet or savory packaged snacks, reconstituted meat products, and pre-prepared frozen dishes, **are not merely modified foods but formulations made mostly or entirely from substances derived from foods and additives**, with little to no intact group 1 food. ingredients in these formulations usually include those also found in processed foods, such as sugars, oils, fats, or salt. however, ultra-processed products also contain other sources of energy and nutrients not typically used in culinary preparations. some of these are directly extracted from foods, such as casein, lactose, whey, and gluten.",
+  "guide_nova_groups_arg4_title": "초가공식품",
+  "guide_nova_groups_arg4_text": "초가공식품, 이를테면 청량음료, 단맛 또는 짠맛이 나는 포장된 간식, 가공육 제품, 즉석 냉동식품은 **단순히 변형된 식품이 아니라, 식품에서 추출한 물질과 첨가물로 대부분 또는 전부 만들어진** 제품으로, 온전한 1군 식품이 거의 또는 전혀 포함되어 있지 않습니다. 이러한 제품에는 일반적으로 가공식품에서 발견되는 설탕, 기름, 지방, 소금과 같은 성분이 포함됩니다. 그러나 초가공식품에는 요리에 일반적으로 사용되지 않는 다른 에너지원과 영양소도 포함되어 있습니다. 이러한 성분 중 일부는 카제인, 유당, 유청, 글루텐처럼 식품에서 직접 추출한 것입니다.",
   "guide_nova_explanations_title": "초고속 처리의 문제점",
   "guide_nova_explanations_arg1_title": "식품 재료의 극한 가공",
   "guide_nova_explanations_arg1_text": "많은 식품 성분을 추가 가공하여 얻은 것으로, 수소화 또는 인터에스테르화 오일, 가수분해 단백질, 대두 단백질 분리물, 말토덱스트린, 전화당, 고과당 옥수수 시럽 등이 있습니다.",
