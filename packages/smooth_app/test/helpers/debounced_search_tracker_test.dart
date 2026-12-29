@@ -1,5 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:matomo_tracker/matomo_tracker.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:smooth_app/data_models/preferences/user_preferences.dart';
+import 'package:smooth_app/helpers/analytics_helper.dart';
 import 'package:smooth_app/helpers/debounced_search_tracker.dart';
+
+import '../tests_utils/mocks.dart';
 
 // cf. https://github.com/openfoodfacts/smooth-app/issues/6972
 void main() {
@@ -115,6 +121,35 @@ void main() {
       tracker.cancel();
       await tester.pump(delay * 2);
       expect(tracked, isEmpty);
+    });
+
+    testWidgets('only sends the query with the user consent', (
+      WidgetTester tester,
+    ) async {
+      SharedPreferences.setMockInitialValues(mockSharedPreferences());
+      await mockMatomo();
+      final UserPreferences userPreferences =
+          await UserPreferences.getUserPreferences();
+      await AnalyticsHelper.linkPreferences(userPreferences);
+      final DebouncedSearchTracker analyticsTracker = DebouncedSearchTracker(
+        searchCategory: 'settings',
+        delay: delay,
+      );
+      List<String> sent() => MatomoTracker.instance.queue
+          .map((Map<String, String> event) => event['search'])
+          .nonNulls
+          .toList();
+
+      MatomoTracker.instance.dropActions();
+      await userPreferences.setUserTracking(false);
+      analyticsTracker.onSearch('without consent', 0);
+      await tester.pump(delay);
+      expect(sent(), isEmpty);
+
+      await userPreferences.setUserTracking(true);
+      analyticsTracker.onSearch('with consent', 0);
+      await tester.pump(delay);
+      expect(sent(), <String>['with consent']);
     });
   });
 }

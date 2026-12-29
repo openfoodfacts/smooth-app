@@ -6,6 +6,7 @@ import 'package:smooth_app/helpers/analytics_helper.dart';
 ///
 /// Useful for searches that are performed at each keystroke: we don't want to
 /// track "s", "sa", "sal" and "salt", only "salt".
+/// Only with the user consent for analytics.
 class DebouncedSearchTracker {
   DebouncedSearchTracker({
     required this.searchCategory,
@@ -31,11 +32,17 @@ class DebouncedSearchTracker {
     String search,
     String searchCategory,
     int searchCount,
-  ) => AnalyticsHelper.trackSearch(
-    search: search,
-    searchCategory: searchCategory,
-    searchCount: searchCount,
-  );
+  ) {
+    // Free text: without the user consent, not even sent anonymously.
+    if (!AnalyticsHelper.isEnabled) {
+      return;
+    }
+    AnalyticsHelper.trackSearch(
+      search: search,
+      searchCategory: searchCategory,
+      searchCount: searchCount,
+    );
+  }
 
   /// Tracks [query] and its number of results after [delay], unless another
   /// query comes in the meantime. Empty queries are not tracked.
