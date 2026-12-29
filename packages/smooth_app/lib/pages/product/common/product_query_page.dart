@@ -592,23 +592,26 @@ class _ProductQueryPageState extends State<ProductQueryPage>
       ProductQueryModel(supplier);
 
   Future<void> _refreshList() async {
+    final ProductQueryModel model = _model;
     bool successfullyLoaded = false;
     try {
-      successfullyLoaded = await _model.loadFromTop();
-      if (!successfullyLoaded && mounted) {
-        await LoadingDialog.error(context: context, title: _model.loadingError);
+      successfullyLoaded = await model.loadFromTop();
+      if (!successfullyLoaded && mounted && identical(model, _model)) {
+        await LoadingDialog.error(context: context, title: model.loadingError);
       }
     } catch (e) {
-      if (mounted) {
-        await LoadingDialog.error(context: context, title: _model.loadingError);
+      if (mounted && identical(model, _model)) {
+        await LoadingDialog.error(context: context, title: model.loadingError);
       }
     } finally {
-      if (successfullyLoaded) {
-        _nextPageFailed = false;
-        _scrollToTop(instant: true);
-      }
-      if (mounted) {
-        setState(() {});
+      if (identical(model, _model)) {
+        if (successfullyLoaded) {
+          _nextPageFailed = false;
+          _scrollToTop(instant: true);
+        }
+        if (mounted) {
+          setState(() {});
+        }
       }
     }
   }
