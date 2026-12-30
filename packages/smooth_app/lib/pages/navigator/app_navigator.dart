@@ -21,6 +21,7 @@ import 'package:smooth_app/pages/guides/guide/guide_open_food_facts.dart';
 import 'package:smooth_app/pages/guides/guide/guide_open_pet_food_facts.dart';
 import 'package:smooth_app/pages/guides/guide/guide_open_prices.dart';
 import 'package:smooth_app/pages/guides/guide/guide_open_products_facts.dart';
+import 'package:smooth_app/pages/hunger_games/question_page.dart';
 import 'package:smooth_app/pages/navigator/error_page.dart';
 import 'package:smooth_app/pages/navigator/external_page.dart';
 import 'package:smooth_app/pages/navigator/external_page_webview.dart';
@@ -113,6 +114,7 @@ class AppNavigator extends InheritedWidget {
 /// -   _preferences          User preferences
 /// -   _search               Search for a product
 /// -   _guides/              List of guides
+/// -   _hunger_games         Hunger Games questions
 /// -   _donate               Donation screen
 /// -   _external             Open an external link on the OFF website
 ///
@@ -316,6 +318,10 @@ class _SmoothGoRouter {
               builder: (_, _) => const SignUpPage(),
             ),
             GoRoute(
+              path: _InternalAppRoutes.HUNGER_GAMES_PAGE,
+              builder: (_, _) => const QuestionsPage(),
+            ),
+            GoRoute(
               path: _InternalAppRoutes.DONATE_PAGE,
               builder: (_, GoRouterState state) => DonationPage(
                 source: DonationSource.values.firstWhereOrNull(
@@ -401,6 +407,8 @@ class _SmoothGoRouter {
             return AppRoutes.GUIDE_NUTRISCORE_V2;
           } else if (path == _ExternalRoutes.SIGNUP) {
             return AppRoutes.SIGNUP;
+          } else if (path == _ExternalRoutes.HUNGER_GAMES) {
+            return AppRoutes.HUNGER_GAMES;
           } else if (path != _InternalAppRoutes.HOME_PAGE) {
             externalLink = true;
           }
@@ -510,6 +518,7 @@ class _InternalAppRoutes {
   static const String EXTERNAL_PAGE = '_external';
   static const String EXTERNAL_WEBVIEW_PAGE = '_external_webview';
   static const String SIGNUP_PAGE = '_signup';
+  static const String HUNGER_GAMES_PAGE = '_hunger_games';
   static const String DONATE_PAGE = '_donate';
 
   static const String _GUIDES = '_guides';
@@ -530,6 +539,7 @@ class _ExternalRoutes {
   static const String GUIDE_NOVA_SCORE = '/nova';
   static const String GUIDE_NUTRISCORE_V2 = '/nutriscore-v2';
   static const String SIGNUP = '/signup';
+  static const String HUNGER_GAMES = '/hunger-games';
 }
 
 /// A list of internal routes to use with [AppNavigator]
@@ -611,6 +621,9 @@ class AppRoutes {
       '/${_InternalAppRoutes._GUIDES}/${_InternalAppRoutes.GUIDE_OPEN_PRICES_PAGE}';
 
   static String get SIGNUP => '/${_InternalAppRoutes.SIGNUP_PAGE}';
+
+  // Hunger Games questions page
+  static String get HUNGER_GAMES => '/${_InternalAppRoutes.HUNGER_GAMES_PAGE}';
 
   // Donation screen, keeping the entry point attributable
   static String DONATE(DonationSource source) =>
