@@ -7,13 +7,13 @@
   },
   "yes": "예",
   "@yes": {},
-  "add": "추가하기",
+  "add": "추가",
   "@add": {},
   "edit": "수정",
   "@edit": {
     "description": "Generic edit button label"
   },
-  "account_delete_message": "계정을 삭제하시겠습니까?\n특별한 이유가 있다면 아래에 공유해주세요.",
+  "account_delete_message": "계정을 삭제하시겠습니까?\n특별한 이유가 있다면 아래에 적어주세요.",
   "@account_delete_message": {},
   "reason": "사유",
   "@reason": {},
@@ -63,7 +63,7 @@
   "@stop": {},
   "finish": "마치다",
   "@finish": {},
-  "calculate": "계산하기",
+  "calculate": "계산",
   "@calculate": {
     "description": "'Calculate' button. Typical use case: the user inputs data then clicks on the 'calculate' button."
   },
@@ -71,27 +71,27 @@
   "@reset_food_prefs": {
     "description": "Button label, clicking on the button will reset user's food preferences."
   },
-  "food_preferences_page_title_introduction": "Personalize the app",
+  "food_preferences_page_title_introduction": "앱 맞춤 설정",
   "@food_preferences_page_title_introduction": {
     "description": "Title for the introduction page of the food preferences wizard"
   },
-  "food_preferences_page_title_diets": "Diets",
+  "food_preferences_page_title_diets": "다이어트",
   "@food_preferences_page_title_diets": {
     "description": "Title for the diets page of the food preferences wizard"
   },
-  "food_preferences_page_title_allergies": "Allergies",
+  "food_preferences_page_title_allergies": "알레르기",
   "@food_preferences_page_title_allergies": {
     "description": "Title for the allergies page of the food preferences wizard"
   },
-  "food_preferences_page_title_unwanted_foods": "What I don't eat",
+  "food_preferences_page_title_unwanted_foods": "먹지 않는 음식",
   "@food_preferences_page_title_unwanted_foods": {
     "description": "Title for the unwanted foods page of the food preferences wizard"
   },
-  "food_preferences_page_title_foods_to_avoid": "What I prefer to avoid",
+  "food_preferences_page_title_foods_to_avoid": "피하고 싶은 음식",
   "@food_preferences_page_title_foods_to_avoid": {
     "description": "Title for the foods to avoid page of the food preferences wizard"
   },
-  "food_preferences_page_title_environment": "Environmental preferences",
+  "food_preferences_page_title_environment": "환경적 선호도",
   "@food_preferences_page_title_environment": {
     "description": "Title for the environment preferences page of the food preferences wizard"
   },
@@ -125,11 +125,11 @@
   "@food_preferences_summary_description": {
     "description": "Description text shown at the top of the preferences summary page"
   },
-  "food_preferences_introduction_description": "In the following steps, you can **personalize the app** by indicating your preferences:",
+  "food_preferences_introduction_description": "다음 단계에서는 원하는 설정을 지정해 앱을 **개인화**할 수 있습니다.",
   "@food_preferences_introduction_description": {
     "description": "Description shown on the introduction page of the food preferences wizard."
   },
-  "food_preferences_page_description_diets": "Select the diets you follow to personalize your recommendations.",
+  "food_preferences_page_description_diets": "나에게 맞는 맞춤형 추천을 받으려면, 따르는 식단을 선택하세요.",
   "@food_preferences_page_description_diets": {
     "description": "Description for the diets page of the food preferences wizard"
   },
@@ -161,7 +161,7 @@
   "@error": {},
   "error_occurred": "오류가 발생했습니다",
   "@error_occurred": {},
-  "featureInProgress": "지금도 작업 중인 기능입니다. 지켜봐주세요.",
+  "featureInProgress": "해당 기능은 아직 개발 중이오니 기대해 주세요.",
   "@featureInProgress": {},
   "label_web": "웹에서 보기",
   "@label_web": {},
@@ -171,19 +171,19 @@
   "@unknown": {
     "description": "Short label for product list view: the compatibility of that product with your preferences is unknown"
   },
-  "match_very_good": "아주 좋은 일치",
+  "match_very_good": "일치도가 아주 높음",
   "@match_very_good": {
     "description": "Label for product page regarding product compatibility with the user preferences: very good match"
   },
-  "match_good": "적합",
+  "match_good": "일치도가 높음",
   "@match_good": {
     "description": "Label for product page regarding product compatibility with the user preferences: good match"
   },
-  "match_poor": "호환성 낮음",
+  "match_poor": "일치도 낮음",
   "@match_poor": {
     "description": "Label for product page regarding product compatibility with the user preferences: poor match"
   },
-  "match_may_not": "부적합함",
+  "match_may_not": "일치하지 않을 수 있음",
   "@match_may_not": {
     "description": "Label for product page regarding product compatibility with the user preferences: may not match"
   },
@@ -191,23 +191,23 @@
   "@match_does_not": {
     "description": "Label for product page regarding product compatibility with the user preferences: does not match"
   },
-  "match_unknown": "호환성 알 수 없음",
+  "match_unknown": "일치도를 알 수 없음",
   "@match_unknown": {
     "description": "Label for product page regarding product compatibility with the user preferences: unknown match"
   },
-  "match_short_very_good": "아주 좋은 일치",
+  "match_short_very_good": "일치도가 아주 높음",
   "@match_short_very_good": {
     "description": "Short label for product list view regarding product compatibility with the user preferences: very good match"
   },
-  "match_short_good": "적합",
+  "match_short_good": "일치도가 높음",
   "@match_short_good": {
     "description": "Short label for product list view regarding product compatibility with the user preferences: good match"
   },
-  "match_short_poor": "호환성 낮음",
+  "match_short_poor": "일치도 낮음",
   "@match_short_poor": {
     "description": "Short label for product list view regarding product compatibility with the user preferences: poor match"
   },
-  "match_short_may_not": "부적합함",
+  "match_short_may_not": "일치하지 않을 수 있음",
   "@match_short_may_not": {
     "description": "Short label for product list view regarding product compatibility with the user preferences: may not match"
   },
@@ -215,7 +215,7 @@
   "@match_short_does_not": {
     "description": "Short label for product list view regarding product compatibility with the user preferences: does not match"
   },
-  "match_short_unknown": "호환성 알 수 없음",
+  "match_short_unknown": "일치도를 알 수 없음",
   "@match_short_unknown": {
     "description": "Short label for product list view regarding product compatibility with the user preferences: unknown match"
   },
@@ -228,7 +228,7 @@
   "@Introduction screen": {},
   "welcomeToOpenFoodFacts": "Open Food Facts 사용을 환영합니다",
   "@welcomeToOpenFoodFacts": {},
-  "whatIsOff": "오픈 푸드 팩츠는 지역 사회의 지원을 받는 글로벌 비영리 단체입니다.",
+  "whatIsOff": "Open Food Facts는 지역 사회의 지원을 받는 글로벌 비영리 단체입니다.",
   "@whatIsOff": {
     "description": "Description of Open Food Facts organization."
   },
@@ -236,11 +236,11 @@
   "@productDataUtility": {
     "description": "Description of what a user can use the product data for."
   },
-  "healthCardUtility": "당신에게 좋은 음식을 선택하십시오.",
+  "healthCardUtility": "내 몸에 좋은 음식을 선택해 보세요.",
   "@healthCardUtility": {
     "description": "Description of what a user can use the health data in a product for."
   },
-  "ecoCardUtility": "지구에 좋은 음식을 선택하십시오.",
+  "ecoCardUtility": "우리 지구에 좋은 음식을 선택해 보세요.",
   "@ecoCardUtility": {
     "description": "Description of what a user can use the Eco data in a product for."
   },
@@ -262,17 +262,17 @@
   "@login_result_type_server_issue": {
     "description": "Error message when trying to log in and the server does not answer correctly"
   },
-  "login_page_username_or_email": "사용자 이름 또는 이메일을 입력하십시오",
-  "login_page_password_error_empty": "비밀번호를 입력하십시오",
+  "login_page_username_or_email": "사용자 이름 또는 이메일을 입력해 주세요",
+  "login_page_password_error_empty": "비밀번호를 입력해 주세요",
   "create_account": "계정 생성",
   "@create_account": {
     "description": "Button label: Opens a page where a new user can register"
   },
-  "sign_in": "가입하기",
+  "sign_in": "로그인",
   "@sign_in": {
     "description": "Button label: For sign in"
   },
-  "sign_in_mandatory": "해당 기능을 사용하려면 로그인해야 합니다.",
+  "sign_in_mandatory": "해당 기능을 사용하려면 먼저 로그인해야 합니다.",
   "@sign_in_mandatory": {
     "description": "Error message: for some features like product edits you need to be signed in"
   },
@@ -288,8 +288,8 @@
   "@sign_out_confirmation": {
     "description": "Pop up title: Reassuring if the user really want to sign out"
   },
-  "password": "암호",
-  "forgot_password": "비밀번호 찾기",
+  "password": "비밀번호",
+  "forgot_password": "비밀번호를 잊으셨나요?",
   "@forgot_password": {
     "description": "Button label: Opens a page where a password reset e-mail can be requested"
   },
@@ -302,17 +302,17 @@
   "@reset_password": {
     "description": "Forgot password page title"
   },
-  "reset_password_explanation_text": "비밀번호를 잊어버린 경우 사용자 이름 또는 이메일 주소를 입력하면 비밀번호 재설정 안내를 받을 수 있습니다. 또한 스팸 폴더를 확인하는 것을 잊지 마십시오.",
+  "reset_password_explanation_text": "비밀번호를 잊어버린 경우 사용자 이름 또는 이메일 주소를 입력하면 비밀번호 재설정 안내를 받을 수 있습니다. 스팸함도 확인해 주세요.",
   "username_or_email": "사용자 이름 또는 이메일",
   "@username_or_email": {
     "description": "Text field hint for password reset"
   },
-  "reset_password_done": "계정과 연결된 이메일로 비밀번호를 초기화하는 링크가 전송되었습니다. 스팸함도 확인하시기 바랍니다",
+  "reset_password_done": "계정과 연결된 이메일로 비밀번호를 초기화하는 링크를 전송했습니다. 스팸함도 확인해 주세요.",
   "send_reset_password_mail": "비밀번호 변경",
   "@send_reset_password_mail": {
     "description": "Button label: Submit the password reset e-mail request"
   },
-  "enter_some_text": "내용을 입력해주세요",
+  "enter_some_text": "내용을 입력해 주세요",
   "@enter_some_text": {
     "description": "Error when a required text field is empty"
   },
@@ -330,13 +330,13 @@
   },
   "sign_up_page_action_ok": "축하합니다! 귀하의 계정이 방금 생성되었습니다.",
   "sign_up_page_display_name_hint": "이름",
-  "sign_up_page_display_name_error_empty": "사용하고자 하는 이름을 입력하십시오",
+  "sign_up_page_display_name_error_empty": "사용하고자 하는 표시되는 이름을 입력해 주세요.",
   "sign_up_page_email_hint": "E-mail",
   "sign_up_page_email_error_empty": "E-mail is required",
-  "sign_up_page_email_error_invalid": "이메일이 올바르지 않습니다",
+  "sign_up_page_email_error_invalid": "이메일 주소가 올바르지 않습니다",
   "sign_up_page_username_hint": "사용자 이름: 모두가 볼 수 있어요",
-  "sign_up_page_username_error_empty": "사용자 이름을 입력하십시오",
-  "sign_up_page_username_error_invalid": "유효한 사용자 이름을 입력하십시오",
+  "sign_up_page_username_error_empty": "사용자 이름을 입력해 주세요",
+  "sign_up_page_username_error_invalid": "유효한 사용자 이름을 입력해 주세요",
   "sign_up_page_username_description": "사용자 이름에는 공백, 대문자 또는 특수문자가 포함될 수 없습니다.",
   "sign_up_page_username_length_invalid": "사용자 이름은 {value}자를 초과할 수 없습니다",
   "@sign_up_page_username_length_invalid": {
@@ -346,17 +346,17 @@
       }
     }
   },
-  "sign_up_page_password_hint": "암호",
-  "sign_up_page_password_error_empty": "비밀번호를 입력하십시오",
-  "sign_up_page_password_error_invalid": "유효한 비밀번호를 입력하십시오 (최소 6자 이상)",
+  "sign_up_page_password_hint": "비밀번호",
+  "sign_up_page_password_error_empty": "비밀번호를 입력해 주세요",
+  "sign_up_page_password_error_invalid": "유효한 비밀번호를 입력해 주세요(최소 6자 이상)",
   "sign_up_page_confirm_password_hint": "비밀번호 확인",
-  "sign_up_page_confirm_password_error_empty": "비밀번호를 확인하십시오",
+  "sign_up_page_confirm_password_error_empty": "비밀번호를 확인해 주세요",
   "sign_up_page_confirm_password_error_invalid": "비밀번호가 일치하지 않습니다",
-  "sign_up_page_agree_text": "저는 Open Food Facts에 동의합니다.",
+  "sign_up_page_agree_text": "저는 Open Food Facts의",
   "@sign_up_page_agree_text": {
     "description": "I agree to the Open Food Facts is followed by sign_up_page_terms_text"
   },
-  "sign_up_page_terms_text": "이용 및 기여 약관",
+  "sign_up_page_terms_text": "이용 및 기여 약관에 동의합니다",
   "@sign_up_page_terms_text": {
     "description": "terms of use and contribution is preceded by sign_up_page_agree_text"
   },
@@ -364,31 +364,31 @@
   "@donate_url": {
     "description": "Please insert the right url from the website here."
   },
-  "sign_up_page_agree_error_invalid": "계정을 만들 때 사용 약관에 동의하는 것은 필수이지만 앱을 통해 익명으로 기여할 수 있습니다.",
+  "sign_up_page_agree_error_invalid": "계정을 만들 시 이용 약관에 필수로 동의해야 하지만, 앱을 통해 여전히 익명으로 기여할 수 있습니다.",
   "@sign_up_page_agree_error_invalid": {
     "description": "Error message: You have to agree to the terms-of-use (A checkbox to do so is above this error message)"
   },
   "sign_up_page_producer_checkbox": "저는 식품 생산자입니다",
   "sign_up_page_producer_hint": "생산자/브랜드",
-  "sign_up_page_producer_error_empty": "생산자 또는 브랜드 이름을 입력해주십시오",
+  "sign_up_page_producer_error_empty": "생산자 또는 브랜드 이름을 입력해 주세요",
   "sign_up_page_subscribe_checkbox": "Open Food Facts 뉴스레터를 구독하고 싶습니다. (언제든지 구독을 취소할 수 있습니다.)",
   "sign_up_page_user_name_already_used": "사용자 이름이 이미 존재합니다. 다른 사용자 이름을 선택하세요.",
   "sign_up_page_email_already_exists": "이미 존재합니다. 계정에 로그인하거나 다른 이메일로 시도해 보세요.",
   "sign_up_page_provide_valid_email": "유효한 이메일 주소를 입력해 주세요.",
-  "sign_up_page_server_busy": "대단히 죄송합니다. 귀하의 계정을 만드는 데 기술적인 문제가 있습니다. 나중에 다시 시도 해주십시오.",
+  "sign_up_page_server_busy": "대단히 죄송합니다. 당신의 계정을 만드는 데 기술적인 문제가 발생했습니다. 나중에 다시 시도해 주세요.",
   "settingsTitle": "설정",
   "@settingsTitle": {
     "description": "The title of the Settings page"
   },
-  "darkmode": "주제",
+  "darkmode": "테마",
   "@darkmode": {
     "description": "The name of the darkmode on off switch"
   },
-  "darkmode_dark": "어둡게",
+  "darkmode_dark": "다크 테마",
   "@darkmode_dark": {
     "description": "Indicator inside the darkmode switch (dark)"
   },
-  "darkmode_light": "밝게",
+  "darkmode_light": "라이트 테마",
   "@darkmode_light": {
     "description": "Indicator inside the darkmode switch (light)"
   },
@@ -450,7 +450,7 @@
   },
   "contribute_develop_text": "모든 Open Food Facts 제품의 코드는 GitHub에서 확인할 수 있습니다. 코드를 재사용하여(오픈 소스이므로) 지구상의 모든 사람을 위해 코드를 개선하는 데 도움을 주세요.",
   "@contribute_develop_text": {},
-  "contribute_develop_text_2": "질문을 하는 가장 좋은 방법은 Open Food Facts Slack 채팅방에 참여하는 것입니다.",
+  "contribute_develop_text_2": "질문이 있으시면 Open Food Facts의 Slack 채팅방에 참여하시는 것이 가장 좋습니다.",
   "@contribute_develop_text_2": {},
   "contribute_develop_dev_mode_title": "개발자 모드를 활성화할까요?",
   "contribute_develop_dev_mode_subtitle": "개발자 모드 활성화",
@@ -572,7 +572,7 @@
   "ranking_tab_all": "모두",
   "ranking_subtitle_match_yes": "당신을 위한 좋은 매치",
   "ranking_subtitle_match_no": "호환성 매우 낮음",
-  "ranking_subtitle_match_maybe": "호환성 알 수 없음",
+  "ranking_subtitle_match_maybe": "일치도를 알 수 없음",
   "refresh_with_new_preferences": "새로운 기본 설정으로 목록을 새로 고칩니다.",
   "@refresh_with_new_preferences": {
     "description": "Action button label: Refresh the list with your new preferences"
@@ -810,7 +810,7 @@
   "@crop_page_action_local_message": {
     "description": "The save of the picture locally failed - error dialog message"
   },
-  "crop_page_action_retake": "사진을 다시 찍다",
+  "crop_page_action_retake": "사진 재촬영",
   "@crop_page_action_retake": {
     "description": "Button which allows users to retake a photo."
   },
@@ -885,8 +885,8 @@
     "description": "Button at the end of new product page, that takes you to completed product"
   },
   "hey_incomplete_product_message": "지금 당장 3개의 질문에 답하고 Nutri-Score, Green Score 및 Ultra-processing(NOVA)을 계산해보세요!",
-  "hey_incomplete_product_message_beauty": "지금 탭하여 2개의 질문에 답하고 이 화장품을 분석해보세요!",
-  "hey_incomplete_product_message_pet_food": "지금 탭하여 이 반려동물 사료 제품을 분석하는 데 도움이 되는 3가지 질문에 답하세요!",
+  "hey_incomplete_product_message_beauty": "지금 탭해 두 가지 질문에 답하고 이 화장품을 분석하는 데 도움을 주세요!",
+  "hey_incomplete_product_message_pet_food": "지금 탭해 세 가지 질문에 답하고 이 반려동물 사료 제품을 분석하는 데 도움을 주세요!",
   "hey_incomplete_product_message_product": "지금 탭하여 이 제품을 완성하는 데 도움을 주세요!",
   "nutritional_facts_photo_uploaded": "영양 성분 사진을 올렸습니다",
   "@nutritional_facts_photo_uploaded": {},
@@ -1047,7 +1047,7 @@
   "no_product_found_try_world_results": "이 검색을 **당사의 글로벌 데이터베이스**에서 실행하시겠습니까?",
   "no_location_found": "위치를 찾을 수 없습니다",
   "not_found": "찾을 수 없음:",
-  "refreshing_product": "상품 새로고치는 중...",
+  "refreshing_product": "상품을 새로 고치는 중...",
   "@refreshing_product": {
     "description": "Confirmation, that the product data of a cached product is queried again"
   },
@@ -1064,7 +1064,7 @@
       }
     }
   },
-  "product_image_outdated_accessibility_label": "{date}에 촬영된 이미지입니다. 이 이미지는 오래되었을 수 있습니다.",
+  "product_image_outdated_accessibility_label": "{date}에 촬영된 이미지입니다. 오래되었을 수 있습니다.",
   "@product_image_outdated_accessibility_label": {
     "placeholders": {
       "date": {
@@ -1073,8 +1073,8 @@
       }
     }
   },
-  "product_image_outdated": "이 이미지는 오래되었을 수 있습니다.",
-  "product_image_outdated_explanations_title": "이 이미지는 오래되었을 수 있습니다.",
+  "product_image_outdated": "이 사진은 오래되었을 수 있습니다.",
+  "product_image_outdated_explanations_title": "이 사진은 오래되었을 수 있습니다.",
   "product_image_outdated_explanations_content": "This image was taken more than a year ago.\n**Please check that it's still up-to-date**.\n\nThis is **just a warning**. If the content is still the same, you can ignore this message.",
   "@product_image_outdated_explanations_content": {
     "description": "Please keep the ** syntax to make the text bold"
@@ -1162,10 +1162,10 @@
     }
   },
   "tagline_app_review": "이 앱이 마음에 드시나요?",
-  "tagline_app_review_button_positive": "최고에요! 😍",
+  "tagline_app_review_button_positive": "최고예요! 😍",
   "tagline_app_review_button_negative": "별로...",
   "tagline_app_review_button_later": "나중에 물어봐 주세요",
-  "tagline_feed_news_button": "더 알아보세요",
+  "tagline_feed_news_button": "자세히 알아보기",
   "tagline_feed_funding_goal": "of {goal}",
   "@tagline_feed_funding_goal": {
     "description": "Second line of the home news card when a funding campaign publishes its figures: the campaign goal. The value arrives already formatted by the app, so do not add currency symbols, digits or separators.",
@@ -1196,11 +1196,11 @@
       }
     }
   },
-  "app_review_negative_modal_title": "저희 앱이 맘에 안드세요?",
-  "app_review_negative_modal_text": "잠시 시간을 내어 이유를 말씀해 주실래요?",
-  "app_review_negative_modal_positive_button": "예, 물론입니다!",
+  "app_review_negative_modal_title": "저희 앱이 마음에 들지 않으신가요?",
+  "app_review_negative_modal_text": "잠시 시간을 내어 이유를 말씀해 주시겠어요?",
+  "app_review_negative_modal_positive_button": "네, 물론이죠!",
   "app_review_negative_modal_negative_button": "아니요",
-  "could_not_refresh": "상품을 새로고침할 수 없음",
+  "could_not_refresh": "제품을 새로 고칠 수 없어요",
   "@could_not_refresh": {
     "description": "The product data couldn't be refreshed"
   },
@@ -1223,8 +1223,8 @@
     "description": "Message to show if there are no product properties found"
   },
   "product_tags_empty": "속성 없음",
-  "product_tags_explanation": "제품에 속성(키/값)을 추가하면 제품을 더욱 풍부하게 만드는 데 도움이 됩니다.",
-  "add_tag": "Add property",
+  "product_tags_explanation": "제품에 속성(키/값)을 추가하면 제품 설명을 더욱 풍부하게 만드는 데 도움이 됩니다.",
+  "add_tag": "속성 추가",
   "add_tags": "속성 추가",
   "add_edit_tags": "속성 추가 또는 편집",
   "edit_tag": "속성 편집",
@@ -1278,23 +1278,23 @@
   "@product_improvement_add_nutrition_facts_and_category": {
     "description": "Message for ProductImprovement.ADD_NUTRITION_FACTS_AND_CATEGORY"
   },
-  "product_improvement_categories_but_no_nutriscore": "이 제품의 Nutri-Score를 계산할 수 없습니다. 예를 들어 비표준 카테고리 때문일 수 있습니다. 이것이 오류로 간주되면 당사에 문의하십시오.",
+  "product_improvement_categories_but_no_nutriscore": "이 제품의 Nutri-Score를 계산할 수 없어요. 이는 제품 분류 기준이 표준이 아니기 때문일 수 있어요. 만약 이것이 오류로 판단된다면 저희에게 문의해 주세요.",
   "@product_improvement_categories_but_no_nutriscore": {
     "description": "Message for ProductImprovement.CATEGORIES_BUT_NO_NUTRISCORE"
   },
-  "product_improvement_obsolete_nutrition_image": "영양 이미지가 더 이상 사용되지 않습니다. 새로고침하세요.",
+  "product_improvement_obsolete_nutrition_image": "영양 정보 이미지가 오래되었습니다. 최신 버전으로 업데이트해 주세요.",
   "@product_improvement_obsolete_nutrition_image": {
     "description": "Message for ProductImprovement.OBSOLETE_NUTRITION_IMAGE"
   },
-  "product_improvement_origins_to_be_completed": "그린 스코어는 재료의 원산지를 고려합니다. 재료 목록 및/또는 지리적 표시를 사진으로 촬영하시거나 제품 정보를 수정하여 반영해 주시기 바랍니다.",
+  "product_improvement_origins_to_be_completed": "Green-Score는 원재료의 원산지를 고려합니다. 재료 목록이나 지리적 표시를 사진으로 촬영하거나 제품 정보를 수정해 저희가 반영할 수 있도록 도와주세요.",
   "@product_improvement_origins_to_be_completed": {
     "description": "Message for ProductImprovement.ORIGINS_TO_BE_COMPLETED"
   },
-  "country_chooser_label": "국가를 선택하십시오",
+  "country_chooser_label": "국가를 선택해 주세요",
   "@country_chooser_label": {
     "description": "Label shown above a selector where the user can select their country (in the preferences)"
   },
-  "currency_chooser_label": "통화를 선택해주세요",
+  "currency_chooser_label": "통화를 선택해 주세요",
   "@currency_chooser_label": {
     "description": "Label shown above a selector where the user can select their currency (in the preferences)"
   },
@@ -1354,11 +1354,11 @@
   "@onboarding_country_chooser_label": {
     "description": "The label shown above a selector where the user can select their country (in the onboarding)"
   },
-  "country_chooser_label_from_settings": "당신의 나라",
+  "country_chooser_label_from_settings": "국가",
   "@country_chooser_label_from_settings": {
     "description": "Label to use in the settings to change the user country"
   },
-  "country_selection_explanation": "일부 환경 기능은 위치에 따라 다릅니다.",
+  "country_selection_explanation": "일부 환경 기능은 위치에 따라 다를 수 있어요.",
   "@country_label": {
     "description": "Explanation as to why users should select their country."
   },
@@ -1382,13 +1382,13 @@
   "@product_removed_list": {
     "description": "Product got removed from list"
   },
-  "product_could_not_remove": "상품을 제거할 수 없음",
+  "product_could_not_remove": "제품을 제거할 수 없어요",
   "@product_could_not_remove": {
     "description": "Could not remove product from a list"
   },
   "@Lists": {},
-  "no_product_in_section": "이 섹션에는 상품이 없습니다",
-  "recently_seen_products": "본 모든 상품",
+  "no_product_in_section": "이 섹션에는 상품이 없어요",
+  "recently_seen_products": "보았던 모든 제품",
   "clear": "지우기",
   "@clear": {
     "description": "Clears a product list (short label)"
@@ -1744,11 +1744,11 @@
   "@app_haptic_feedback_title": {
     "description": "Title for the Haptic feedback toggle"
   },
-  "app_haptic_feedback_subtitle": "일부 작업 실행 후 진동(바코드 디코딩됨, 제품 제거됨…).",
+  "app_haptic_feedback_subtitle": "일부 작업을 실행한 후 발생하는 진동 (바코드 디코딩, 제품 제거 등).",
   "@app_haptic_feedback_subtitle": {
     "description": "SubTitle for the Haptic feedback toggle"
   },
-  "crash_reporting_toggle_title": "Crash reporting",
+  "crash_reporting_toggle_title": "버그 및 충돌 신고",
   "@crash_reporting_toggle_title": {
     "description": "Title for the Crash reporting toggle"
   },
@@ -1756,11 +1756,11 @@
   "@crash_reporting_toggle_subtitle": {
     "description": "SubTitle for the Crash reporting toggle"
   },
-  "send_anonymous_data_toggle_title": "Send anonymous data",
+  "send_anonymous_data_toggle_title": "기능 사용 현황 알리기",
   "@send_anonymous_toggle_title": {
     "description": "Title for the Send anonymous data toggle"
   },
-  "send_anonymous_data_toggle_subtitle": "When enabled, some anonymous information regarding app usage will be sent to the Open Food Facts servers, so that we can understand how and how much features are used in order to improve them.",
+  "send_anonymous_data_toggle_subtitle": "이 기능을 활성화하면 기능 사용에 관한 익명 정보가 Open Food Facts 서버로 전송되어, 기능 사용 방식을 파악하고 개선하는 데 활용됩니다. 활성화하지 않으면 0이라는 ID가 전송됩니다.",
   "@send_anonymous_toggle_subtitle": {
     "description": "SubTitle for the Send anonymous data toggle"
   },
@@ -1772,8 +1772,8 @@
   "@permission_photo_error": {
     "description": "When the camera/photo permission failed to be acquired (!= denied)"
   },
-  "permission_photo_denied_title": "카메라를 사용하여 바코드를 스캔하도록 허용",
-  "permission_photo_denied_message": "향상된 경험을 위해 {appName} 카메라에 액세스하도록 허용하십시오. 바코드를 직접 스캔할 수 있습니다.",
+  "permission_photo_denied_title": "카메라를 사용하여 바코드를 스캔하도록 허용해 주세요",
+  "permission_photo_denied_message": "보다 나은 경험을 위해 {appName}이(가) 카메라에 액세스하도록 허용해 주세요. 그러면 바코드를 직접 스캔할 수 있습니다.",
   "@permission_photo_denied_message": {
     "description": "When the camera/photo permission is denied by user",
     "placeholders": {
@@ -2139,7 +2139,7 @@
   "@edit_product_form_item_ingredients_pinch_to_zoom_message": {
     "description": "Product edition - Ingredients - Pinch to zoom explanation message"
   },
-  "edit_product_form_item_add_valid_item_tooltip": "추가하기",
+  "edit_product_form_item_add_valid_item_tooltip": "추가",
   "edit_product_form_item_add_invalid_item_tooltip": "먼저 내용을 입력해주세요",
   "edit_product_form_item_remove_item_tooltip": "제거",
   "edit_product_form_item_save_edit_item_tooltip": "편집 내용을 저장하세요",
@@ -3117,7 +3117,7 @@
   "@signup_page_terms_of_use_line1": {
     "description": "User consent for terms of use (line 1)"
   },
-  "signup_page_terms_of_use_line2": "이용 및 기여 약관",
+  "signup_page_terms_of_use_line2": "이용 및 기여 약관에 동의합니다",
   "@signup_page_terms_of_use_line2": {
     "description": "User consent for terms of use (line 2)"
   },
@@ -3622,7 +3622,7 @@
   "@language_picker_label": {
     "description": "Choose Application Language"
   },
-  "country_picker_label": "당신의 나라",
+  "country_picker_label": "국가",
   "@country_picker_label": {
     "description": "Choose Application Country"
   },
@@ -3908,7 +3908,7 @@
     "description": "Button: Copy the email adress to the clipboard. Shown when an automatic opening of an email application is not possible"
   },
   "please_send_us_an_email_to": "수동으로 이메일을 보내주세요.",
-  "email_copied_to_clip_board": "E-mail copied to clipboard!",
+  "email_copied_to_clip_board": "이메일을 클립보드에 복사했습니다!",
   "select_accent_color": "강조색 선택",
   "@select_accent_color": {
     "description": "Accent Color for the application in AMOLED mode."
@@ -4098,7 +4098,7 @@
   "@offline_product_data_title": {
     "description": "Offline Product Data"
   },
-  "available_for_download": "{num} products available for immediate scanning",
+  "available_for_download": "{num}개의 제품을 즉시 스캔할 수 있습니다",
   "@available_for_download": {
     "description": "text to show details of products available for download",
     "placeholders": {
@@ -4115,555 +4115,555 @@
   "@currency_selector_title": {
     "description": "Label written as the title of the dialog to select the user currency"
   },
-  "currency_name_aed": "UAE dirham",
+  "currency_name_aed": "아랍에미리트 디르함",
   "@currency_name_aed": {
     "description": "Name of the AED currency, shown in the currency selector"
   },
-  "currency_name_afn": "Afghan afghani",
+  "currency_name_afn": "아프가니스탄 아프가니",
   "@currency_name_afn": {
     "description": "Name of the AFN currency, shown in the currency selector"
   },
-  "currency_name_all": "Albanian lek",
+  "currency_name_all": "알바니아 레크",
   "@currency_name_all": {
     "description": "Name of the ALL currency, shown in the currency selector"
   },
-  "currency_name_amd": "Armenian dram",
+  "currency_name_amd": "아르메니아 드람",
   "@currency_name_amd": {
     "description": "Name of the AMD currency, shown in the currency selector"
   },
-  "currency_name_ang": "Netherlands Antillean guilder",
+  "currency_name_ang": "네덜란드령 안틸레스 길더",
   "@currency_name_ang": {
     "description": "Name of the ANG currency, shown in the currency selector"
   },
-  "currency_name_aoa": "Angolan kwanza",
+  "currency_name_aoa": "앙골라 콴자",
   "@currency_name_aoa": {
     "description": "Name of the AOA currency, shown in the currency selector"
   },
-  "currency_name_ars": "Argentine peso",
+  "currency_name_ars": "아르헨티나 페소",
   "@currency_name_ars": {
     "description": "Name of the ARS currency, shown in the currency selector"
   },
-  "currency_name_aud": "Australian dollar",
+  "currency_name_aud": "호주 달러",
   "@currency_name_aud": {
     "description": "Name of the AUD currency, shown in the currency selector"
   },
-  "currency_name_awg": "Aruban florin",
+  "currency_name_awg": "아루바 플로린",
   "@currency_name_awg": {
     "description": "Name of the AWG currency, shown in the currency selector"
   },
-  "currency_name_azn": "Azerbaijani manat",
+  "currency_name_azn": "아제르바이잔 마나트",
   "@currency_name_azn": {
     "description": "Name of the AZN currency, shown in the currency selector"
   },
-  "currency_name_bam": "Bosnia-Herzegovina convertible mark",
+  "currency_name_bam": "보스니아 헤르체고비나 태환 마르크",
   "@currency_name_bam": {
     "description": "Name of the BAM currency, shown in the currency selector"
   },
-  "currency_name_bbd": "Barbadian dollar",
+  "currency_name_bbd": "바베이도스 달러",
   "@currency_name_bbd": {
     "description": "Name of the BBD currency, shown in the currency selector"
   },
-  "currency_name_bdt": "Bangladeshi taka",
+  "currency_name_bdt": "방글라데시 타카",
   "@currency_name_bdt": {
     "description": "Name of the BDT currency, shown in the currency selector"
   },
-  "currency_name_bgn": "Bulgarian lev",
+  "currency_name_bgn": "불가리아 레프",
   "@currency_name_bgn": {
     "description": "Name of the BGN currency, shown in the currency selector"
   },
-  "currency_name_bhd": "Bahraini dinar",
+  "currency_name_bhd": "바레인 디나르",
   "@currency_name_bhd": {
     "description": "Name of the BHD currency, shown in the currency selector"
   },
-  "currency_name_bif": "Burundian franc",
+  "currency_name_bif": "부룬디 프랑",
   "@currency_name_bif": {
     "description": "Name of the BIF currency, shown in the currency selector"
   },
-  "currency_name_bmd": "Bermudian dollar",
+  "currency_name_bmd": "버뮤다 달러",
   "@currency_name_bmd": {
     "description": "Name of the BMD currency, shown in the currency selector"
   },
-  "currency_name_bnd": "Brunei dollar",
+  "currency_name_bnd": "브루나이 달러",
   "@currency_name_bnd": {
     "description": "Name of the BND currency, shown in the currency selector"
   },
-  "currency_name_bob": "Bolivian boliviano",
+  "currency_name_bob": "볼리비아 볼리비아노",
   "@currency_name_bob": {
     "description": "Name of the BOB currency, shown in the currency selector"
   },
-  "currency_name_brl": "Brazilian real",
+  "currency_name_brl": "브라질 헤알",
   "@currency_name_brl": {
     "description": "Name of the BRL currency, shown in the currency selector"
   },
-  "currency_name_bsd": "Bahamian dollar",
+  "currency_name_bsd": "바하마 달러",
   "@currency_name_bsd": {
     "description": "Name of the BSD currency, shown in the currency selector"
   },
-  "currency_name_btn": "Bhutanese ngultrum",
+  "currency_name_btn": "부탄 눌트럼",
   "@currency_name_btn": {
     "description": "Name of the BTN currency, shown in the currency selector"
   },
-  "currency_name_bwp": "Botswanan pula",
+  "currency_name_bwp": "보츠와나 풀라",
   "@currency_name_bwp": {
     "description": "Name of the BWP currency, shown in the currency selector"
   },
-  "currency_name_byn": "Belarusian ruble",
+  "currency_name_byn": "벨라루스 루블",
   "@currency_name_byn": {
     "description": "Name of the BYN currency, shown in the currency selector"
   },
-  "currency_name_bzd": "Belize dollar",
+  "currency_name_bzd": "벨리즈 달러",
   "@currency_name_bzd": {
     "description": "Name of the BZD currency, shown in the currency selector"
   },
-  "currency_name_cad": "Canadian dollar",
+  "currency_name_cad": "캐나다 달러",
   "@currency_name_cad": {
     "description": "Name of the CAD currency, shown in the currency selector"
   },
-  "currency_name_cdf": "Congolese franc",
+  "currency_name_cdf": "콩고 프랑",
   "@currency_name_cdf": {
     "description": "Name of the CDF currency, shown in the currency selector"
   },
-  "currency_name_chf": "Swiss franc",
+  "currency_name_chf": "스위스 프랑",
   "@currency_name_chf": {
     "description": "Name of the CHF currency, shown in the currency selector"
   },
-  "currency_name_clp": "Chilean peso",
+  "currency_name_clp": "칠레 페소",
   "@currency_name_clp": {
     "description": "Name of the CLP currency, shown in the currency selector"
   },
-  "currency_name_cny": "Chinese yuan",
+  "currency_name_cny": "중국 위안",
   "@currency_name_cny": {
     "description": "Name of the CNY currency, shown in the currency selector"
   },
-  "currency_name_cop": "Colombian peso",
+  "currency_name_cop": "콜롬비아 페소",
   "@currency_name_cop": {
     "description": "Name of the COP currency, shown in the currency selector"
   },
-  "currency_name_crc": "Costa Rican colon",
+  "currency_name_crc": "코스타리카 콜론",
   "@currency_name_crc": {
     "description": "Name of the CRC currency, shown in the currency selector"
   },
-  "currency_name_cuc": "Cuban convertible peso",
+  "currency_name_cuc": "쿠바 태환 페소",
   "@currency_name_cuc": {
     "description": "Name of the CUC currency, shown in the currency selector"
   },
-  "currency_name_cup": "Cuban peso",
+  "currency_name_cup": "쿠바 페소",
   "@currency_name_cup": {
     "description": "Name of the CUP currency, shown in the currency selector"
   },
-  "currency_name_cve": "Cape Verdean escudo",
+  "currency_name_cve": "카보베르데 에스쿠두",
   "@currency_name_cve": {
     "description": "Name of the CVE currency, shown in the currency selector"
   },
-  "currency_name_czk": "Czech koruna",
+  "currency_name_czk": "체코 코루나",
   "@currency_name_czk": {
     "description": "Name of the CZK currency, shown in the currency selector"
   },
-  "currency_name_djf": "Djiboutian franc",
+  "currency_name_djf": "지부티 프랑",
   "@currency_name_djf": {
     "description": "Name of the DJF currency, shown in the currency selector"
   },
-  "currency_name_dkk": "Danish krone",
+  "currency_name_dkk": "덴마크 크로네",
   "@currency_name_dkk": {
     "description": "Name of the DKK currency, shown in the currency selector"
   },
-  "currency_name_dop": "Dominican peso",
+  "currency_name_dop": "도미니카 페소",
   "@currency_name_dop": {
     "description": "Name of the DOP currency, shown in the currency selector"
   },
-  "currency_name_dzd": "Algerian dinar",
+  "currency_name_dzd": "알제리 디나르",
   "@currency_name_dzd": {
     "description": "Name of the DZD currency, shown in the currency selector"
   },
-  "currency_name_egp": "Egyptian pound",
+  "currency_name_egp": "이집트 파운드",
   "@currency_name_egp": {
     "description": "Name of the EGP currency, shown in the currency selector"
   },
-  "currency_name_ern": "Eritrean nakfa",
+  "currency_name_ern": "에리트레아 낙파",
   "@currency_name_ern": {
     "description": "Name of the ERN currency, shown in the currency selector"
   },
-  "currency_name_etb": "Ethiopian birr",
+  "currency_name_etb": "에티오피아 비르",
   "@currency_name_etb": {
     "description": "Name of the ETB currency, shown in the currency selector"
   },
-  "currency_name_eur": "Euro",
+  "currency_name_eur": "유로",
   "@currency_name_eur": {
     "description": "Name of the EUR currency, shown in the currency selector"
   },
-  "currency_name_fjd": "Fijian dollar",
+  "currency_name_fjd": "피지 달러",
   "@currency_name_fjd": {
     "description": "Name of the FJD currency, shown in the currency selector"
   },
-  "currency_name_fkp": "Falkland Islands pound",
+  "currency_name_fkp": "포클랜드 제도 파운드",
   "@currency_name_fkp": {
     "description": "Name of the FKP currency, shown in the currency selector"
   },
-  "currency_name_gbp": "British pound",
+  "currency_name_gbp": "영국 파운드",
   "@currency_name_gbp": {
     "description": "Name of the GBP currency, shown in the currency selector"
   },
-  "currency_name_gel": "Georgian lari",
+  "currency_name_gel": "조지아 라리",
   "@currency_name_gel": {
     "description": "Name of the GEL currency, shown in the currency selector"
   },
-  "currency_name_ghs": "Ghanaian cedi",
+  "currency_name_ghs": "가나 세디",
   "@currency_name_ghs": {
     "description": "Name of the GHS currency, shown in the currency selector"
   },
-  "currency_name_gip": "Gibraltar pound",
+  "currency_name_gip": "지브롤터 파운드",
   "@currency_name_gip": {
     "description": "Name of the GIP currency, shown in the currency selector"
   },
-  "currency_name_gmd": "Gambian dalasi",
+  "currency_name_gmd": "감비아 달라시",
   "@currency_name_gmd": {
     "description": "Name of the GMD currency, shown in the currency selector"
   },
-  "currency_name_gnf": "Guinean franc",
+  "currency_name_gnf": "기니 프랑",
   "@currency_name_gnf": {
     "description": "Name of the GNF currency, shown in the currency selector"
   },
-  "currency_name_gtq": "Guatemalan quetzal",
+  "currency_name_gtq": "과테말라 케찰",
   "@currency_name_gtq": {
     "description": "Name of the GTQ currency, shown in the currency selector"
   },
-  "currency_name_gyd": "Guyanaese dollar",
+  "currency_name_gyd": "가이아나 달러",
   "@currency_name_gyd": {
     "description": "Name of the GYD currency, shown in the currency selector"
   },
-  "currency_name_hkd": "Hong Kong dollar",
+  "currency_name_hkd": "홍콩 달러",
   "@currency_name_hkd": {
     "description": "Name of the HKD currency, shown in the currency selector"
   },
-  "currency_name_hnl": "Honduran lempira",
+  "currency_name_hnl": "온두라스 렘피라",
   "@currency_name_hnl": {
     "description": "Name of the HNL currency, shown in the currency selector"
   },
-  "currency_name_hrk": "Croatian kuna",
+  "currency_name_hrk": "크로아티아 쿠나",
   "@currency_name_hrk": {
     "description": "Name of the HRK currency, shown in the currency selector"
   },
-  "currency_name_htg": "Haitian gourde",
+  "currency_name_htg": "아이티 구르드",
   "@currency_name_htg": {
     "description": "Name of the HTG currency, shown in the currency selector"
   },
-  "currency_name_huf": "Hungarian forint",
+  "currency_name_huf": "헝가리 포린트",
   "@currency_name_huf": {
     "description": "Name of the HUF currency, shown in the currency selector"
   },
-  "currency_name_idr": "Indonesian rupiah",
+  "currency_name_idr": "인도네시아 루피아",
   "@currency_name_idr": {
     "description": "Name of the IDR currency, shown in the currency selector"
   },
-  "currency_name_ils": "Israeli new shekel",
+  "currency_name_ils": "이스라엘 신 셰켈",
   "@currency_name_ils": {
     "description": "Name of the ILS currency, shown in the currency selector"
   },
-  "currency_name_inr": "Indian rupee",
+  "currency_name_inr": "인도 루피",
   "@currency_name_inr": {
     "description": "Name of the INR currency, shown in the currency selector"
   },
-  "currency_name_iqd": "Iraqi dinar",
+  "currency_name_iqd": "이라크 디나르",
   "@currency_name_iqd": {
     "description": "Name of the IQD currency, shown in the currency selector"
   },
-  "currency_name_irr": "Iranian rial",
+  "currency_name_irr": "이란 리알",
   "@currency_name_irr": {
     "description": "Name of the IRR currency, shown in the currency selector"
   },
-  "currency_name_isk": "Icelandic krona",
+  "currency_name_isk": "아이슬란드 크로나",
   "@currency_name_isk": {
     "description": "Name of the ISK currency, shown in the currency selector"
   },
-  "currency_name_jmd": "Jamaican dollar",
+  "currency_name_jmd": "자메이카 달러",
   "@currency_name_jmd": {
     "description": "Name of the JMD currency, shown in the currency selector"
   },
-  "currency_name_jod": "Jordanian dinar",
+  "currency_name_jod": "요르단 디나르",
   "@currency_name_jod": {
     "description": "Name of the JOD currency, shown in the currency selector"
   },
-  "currency_name_jpy": "Japanese yen",
+  "currency_name_jpy": "일본 엔",
   "@currency_name_jpy": {
     "description": "Name of the JPY currency, shown in the currency selector"
   },
-  "currency_name_kes": "Kenyan shilling",
+  "currency_name_kes": "케냐 실링",
   "@currency_name_kes": {
     "description": "Name of the KES currency, shown in the currency selector"
   },
-  "currency_name_kgs": "Kyrgystani som",
+  "currency_name_kgs": "키르기스스탄 솜",
   "@currency_name_kgs": {
     "description": "Name of the KGS currency, shown in the currency selector"
   },
-  "currency_name_khr": "Cambodian riel",
+  "currency_name_khr": "캄보디아 리엘",
   "@currency_name_khr": {
     "description": "Name of the KHR currency, shown in the currency selector"
   },
-  "currency_name_kmf": "Comorian franc",
+  "currency_name_kmf": "코모로 프랑",
   "@currency_name_kmf": {
     "description": "Name of the KMF currency, shown in the currency selector"
   },
-  "currency_name_kpw": "North Korean won",
+  "currency_name_kpw": "북한 원",
   "@currency_name_kpw": {
     "description": "Name of the KPW currency, shown in the currency selector"
   },
-  "currency_name_krw": "South Korean won",
+  "currency_name_krw": "대한민국 원",
   "@currency_name_krw": {
     "description": "Name of the KRW currency, shown in the currency selector"
   },
-  "currency_name_kwd": "Kuwaiti dinar",
+  "currency_name_kwd": "쿠웨이트 디나르",
   "@currency_name_kwd": {
     "description": "Name of the KWD currency, shown in the currency selector"
   },
-  "currency_name_kyd": "Cayman Islands dollar",
+  "currency_name_kyd": "케이맨 제도 달러",
   "@currency_name_kyd": {
     "description": "Name of the KYD currency, shown in the currency selector"
   },
-  "currency_name_kzt": "Kazakhstani tenge",
+  "currency_name_kzt": "카자흐스탄 텡게",
   "@currency_name_kzt": {
     "description": "Name of the KZT currency, shown in the currency selector"
   },
-  "currency_name_lak": "Laotian kip",
+  "currency_name_lak": "라오스 킵",
   "@currency_name_lak": {
     "description": "Name of the LAK currency, shown in the currency selector"
   },
-  "currency_name_lbp": "Lebanese pound",
+  "currency_name_lbp": "레바논 파운드",
   "@currency_name_lbp": {
     "description": "Name of the LBP currency, shown in the currency selector"
   },
-  "currency_name_lkr": "Sri Lankan rupee",
+  "currency_name_lkr": "스리랑카 루피",
   "@currency_name_lkr": {
     "description": "Name of the LKR currency, shown in the currency selector"
   },
-  "currency_name_lrd": "Liberian dollar",
+  "currency_name_lrd": "라이베리아 달러",
   "@currency_name_lrd": {
     "description": "Name of the LRD currency, shown in the currency selector"
   },
-  "currency_name_lsl": "Lesotho loti",
+  "currency_name_lsl": "레소토 로티",
   "@currency_name_lsl": {
     "description": "Name of the LSL currency, shown in the currency selector"
   },
-  "currency_name_lyd": "Libyan dinar",
+  "currency_name_lyd": "리비아 디나르",
   "@currency_name_lyd": {
     "description": "Name of the LYD currency, shown in the currency selector"
   },
-  "currency_name_mad": "Moroccan dirham",
+  "currency_name_mad": "모로코 디르함",
   "@currency_name_mad": {
     "description": "Name of the MAD currency, shown in the currency selector"
   },
-  "currency_name_mdl": "Moldovan leu",
+  "currency_name_mdl": "몰도바 레우",
   "@currency_name_mdl": {
     "description": "Name of the MDL currency, shown in the currency selector"
   },
-  "currency_name_mga": "Malagasy ariary",
+  "currency_name_mga": "마다가스카르 아리아리",
   "@currency_name_mga": {
     "description": "Name of the MGA currency, shown in the currency selector"
   },
-  "currency_name_mkd": "Macedonian denar",
+  "currency_name_mkd": "마케도니아 데나르",
   "@currency_name_mkd": {
     "description": "Name of the MKD currency, shown in the currency selector"
   },
-  "currency_name_mmk": "Myanmar kyat",
+  "currency_name_mmk": "미얀마 짯",
   "@currency_name_mmk": {
     "description": "Name of the MMK currency, shown in the currency selector"
   },
-  "currency_name_mnt": "Mongolian tugrik",
+  "currency_name_mnt": "몽골 투그릭",
   "@currency_name_mnt": {
     "description": "Name of the MNT currency, shown in the currency selector"
   },
-  "currency_name_mop": "Macanese pataca",
+  "currency_name_mop": "마카오 파타카",
   "@currency_name_mop": {
     "description": "Name of the MOP currency, shown in the currency selector"
   },
-  "currency_name_mru": "Mauritanian ouguiya",
+  "currency_name_mru": "모리타니 우기야",
   "@currency_name_mru": {
     "description": "Name of the MRU currency, shown in the currency selector"
   },
-  "currency_name_mur": "Mauritian rupee",
+  "currency_name_mur": "모리셔스 루피",
   "@currency_name_mur": {
     "description": "Name of the MUR currency, shown in the currency selector"
   },
-  "currency_name_mvr": "Maldivian rufiyaa",
+  "currency_name_mvr": "몰디브 루피야",
   "@currency_name_mvr": {
     "description": "Name of the MVR currency, shown in the currency selector"
   },
-  "currency_name_mwk": "Malawian kwacha",
+  "currency_name_mwk": "말라위 콰차",
   "@currency_name_mwk": {
     "description": "Name of the MWK currency, shown in the currency selector"
   },
-  "currency_name_mxn": "Mexican peso",
+  "currency_name_mxn": "멕시코 페소",
   "@currency_name_mxn": {
     "description": "Name of the MXN currency, shown in the currency selector"
   },
-  "currency_name_myr": "Malaysian ringgit",
+  "currency_name_myr": "말레이시아 링깃",
   "@currency_name_myr": {
     "description": "Name of the MYR currency, shown in the currency selector"
   },
-  "currency_name_mzn": "Mozambican metical",
+  "currency_name_mzn": "모잠비크 메티카알",
   "@currency_name_mzn": {
     "description": "Name of the MZN currency, shown in the currency selector"
   },
-  "currency_name_nad": "Namibian dollar",
+  "currency_name_nad": "나미비아 달러",
   "@currency_name_nad": {
     "description": "Name of the NAD currency, shown in the currency selector"
   },
-  "currency_name_ngn": "Nigerian naira",
+  "currency_name_ngn": "나이지리아 나이라",
   "@currency_name_ngn": {
     "description": "Name of the NGN currency, shown in the currency selector"
   },
-  "currency_name_nio": "Nicaraguan cordoba",
+  "currency_name_nio": "니카라과 코르도바",
   "@currency_name_nio": {
     "description": "Name of the NIO currency, shown in the currency selector"
   },
-  "currency_name_nok": "Norwegian krone",
+  "currency_name_nok": "노르웨이 크로네",
   "@currency_name_nok": {
     "description": "Name of the NOK currency, shown in the currency selector"
   },
-  "currency_name_npr": "Nepalese rupee",
+  "currency_name_npr": "네팔 루피",
   "@currency_name_npr": {
     "description": "Name of the NPR currency, shown in the currency selector"
   },
-  "currency_name_nzd": "New Zealand dollar",
+  "currency_name_nzd": "뉴질랜드 달러",
   "@currency_name_nzd": {
     "description": "Name of the NZD currency, shown in the currency selector"
   },
-  "currency_name_omr": "Omani rial",
+  "currency_name_omr": "오만 리알",
   "@currency_name_omr": {
     "description": "Name of the OMR currency, shown in the currency selector"
   },
-  "currency_name_pab": "Panamanian balboa",
+  "currency_name_pab": "파나마 발보아",
   "@currency_name_pab": {
     "description": "Name of the PAB currency, shown in the currency selector"
   },
-  "currency_name_pen": "Peruvian sol",
+  "currency_name_pen": "페루 솔",
   "@currency_name_pen": {
     "description": "Name of the PEN currency, shown in the currency selector"
   },
-  "currency_name_pgk": "Papua New Guinean kina",
+  "currency_name_pgk": "파푸아뉴기니 키나",
   "@currency_name_pgk": {
     "description": "Name of the PGK currency, shown in the currency selector"
   },
-  "currency_name_php": "Philippine peso",
+  "currency_name_php": "필리핀 페소",
   "@currency_name_php": {
     "description": "Name of the PHP currency, shown in the currency selector"
   },
-  "currency_name_pkr": "Pakistani rupee",
+  "currency_name_pkr": "파키스탄 루피",
   "@currency_name_pkr": {
     "description": "Name of the PKR currency, shown in the currency selector"
   },
-  "currency_name_pln": "Polish zloty",
+  "currency_name_pln": "폴란드 즈워티",
   "@currency_name_pln": {
     "description": "Name of the PLN currency, shown in the currency selector"
   },
-  "currency_name_pyg": "Paraguayan guarani",
+  "currency_name_pyg": "파라과이 과라니",
   "@currency_name_pyg": {
     "description": "Name of the PYG currency, shown in the currency selector"
   },
-  "currency_name_qar": "Qatari riyal",
+  "currency_name_qar": "카타르 리얄",
   "@currency_name_qar": {
     "description": "Name of the QAR currency, shown in the currency selector"
   },
-  "currency_name_ron": "Romanian leu",
+  "currency_name_ron": "루마니아 레우",
   "@currency_name_ron": {
     "description": "Name of the RON currency, shown in the currency selector"
   },
-  "currency_name_rsd": "Serbian dinar",
+  "currency_name_rsd": "세르비아 디나르",
   "@currency_name_rsd": {
     "description": "Name of the RSD currency, shown in the currency selector"
   },
-  "currency_name_rub": "Russian ruble",
+  "currency_name_rub": "러시아 루블",
   "@currency_name_rub": {
     "description": "Name of the RUB currency, shown in the currency selector"
   },
-  "currency_name_rwf": "Rwandan franc",
+  "currency_name_rwf": "르완다 프랑",
   "@currency_name_rwf": {
     "description": "Name of the RWF currency, shown in the currency selector"
   },
-  "currency_name_sar": "Saudi riyal",
+  "currency_name_sar": "사우디 리얄",
   "@currency_name_sar": {
     "description": "Name of the SAR currency, shown in the currency selector"
   },
-  "currency_name_sbd": "Solomon Islands dollar",
+  "currency_name_sbd": "솔로몬 제도 달러",
   "@currency_name_sbd": {
     "description": "Name of the SBD currency, shown in the currency selector"
   },
-  "currency_name_scr": "Seychellois rupee",
+  "currency_name_scr": "세이셸 루피",
   "@currency_name_scr": {
     "description": "Name of the SCR currency, shown in the currency selector"
   },
-  "currency_name_sdg": "Sudanese pound",
+  "currency_name_sdg": "수단 파운드",
   "@currency_name_sdg": {
     "description": "Name of the SDG currency, shown in the currency selector"
   },
-  "currency_name_sek": "Swedish krona",
+  "currency_name_sek": "스웨덴 크로나",
   "@currency_name_sek": {
     "description": "Name of the SEK currency, shown in the currency selector"
   },
-  "currency_name_sgd": "Singapore dollar",
+  "currency_name_sgd": "싱가포르 달러",
   "@currency_name_sgd": {
     "description": "Name of the SGD currency, shown in the currency selector"
   },
-  "currency_name_shp": "Saint Helena pound",
+  "currency_name_shp": "세인트헬레나 파운드",
   "@currency_name_shp": {
     "description": "Name of the SHP currency, shown in the currency selector"
   },
-  "currency_name_sle": "Sierra Leonean leone",
+  "currency_name_sle": "시에라리온 레온",
   "@currency_name_sle": {
     "description": "Name of the SLE currency, shown in the currency selector"
   },
-  "currency_name_sos": "Somali shilling",
+  "currency_name_sos": "소말리아 실링",
   "@currency_name_sos": {
     "description": "Name of the SOS currency, shown in the currency selector"
   },
-  "currency_name_srd": "Surinamese dollar",
+  "currency_name_srd": "수리남 달러",
   "@currency_name_srd": {
     "description": "Name of the SRD currency, shown in the currency selector"
   },
-  "currency_name_ssp": "South Sudanese pound",
+  "currency_name_ssp": "남수단 파운드",
   "@currency_name_ssp": {
     "description": "Name of the SSP currency, shown in the currency selector"
   },
-  "currency_name_stn": "Sao Tome and Principe dobra",
+  "currency_name_stn": "상투메 프린시페 도브라",
   "@currency_name_stn": {
     "description": "Name of the STN currency, shown in the currency selector"
   },
-  "currency_name_svc": "Salvadoran colon",
+  "currency_name_svc": "엘살바도르 콜론",
   "@currency_name_svc": {
     "description": "Name of the SVC currency, shown in the currency selector"
   },
-  "currency_name_syp": "Syrian pound",
+  "currency_name_syp": "시리아 파운드",
   "@currency_name_syp": {
     "description": "Name of the SYP currency, shown in the currency selector"
   },
-  "currency_name_szl": "Swazi lilangeni",
+  "currency_name_szl": "에스와티니 릴랑게니",
   "@currency_name_szl": {
     "description": "Name of the SZL currency, shown in the currency selector"
   },
-  "currency_name_thb": "Thai baht",
+  "currency_name_thb": "태국 바트",
   "@currency_name_thb": {
     "description": "Name of the THB currency, shown in the currency selector"
   },
-  "currency_name_tjs": "Tajikistani somoni",
+  "currency_name_tjs": "타지키스탄 소모니",
   "@currency_name_tjs": {
     "description": "Name of the TJS currency, shown in the currency selector"
   },
-  "currency_name_tmt": "Turkmenistani manat",
+  "currency_name_tmt": "투르크메니스탄 마나트",
   "@currency_name_tmt": {
     "description": "Name of the TMT currency, shown in the currency selector"
   },
-  "currency_name_tnd": "Tunisian dinar",
+  "currency_name_tnd": "튀니지 디나르",
   "@currency_name_tnd": {
     "description": "Name of the TND currency, shown in the currency selector"
   },
-  "currency_name_top": "Tongan paanga",
+  "currency_name_top": "통가 파앙가",
   "@currency_name_top": {
     "description": "Name of the TOP currency, shown in the currency selector"
   },
-  "currency_name_try": "Turkish lira",
+  "currency_name_try": "튀르키예 리라",
   "@currency_name_try": {
     "description": "Name of the TRY currency, shown in the currency selector"
   },
-  "currency_name_ttd": "Trinidad and Tobago dollar",
+  "currency_name_ttd": "트리니다드 토바고 달러",
   "@currency_name_ttd": {
     "description": "Name of the TTD currency, shown in the currency selector"
   },
