@@ -208,9 +208,17 @@ class _AddNewProductPageState extends State<AddNewProductPage>
     setState(() {});
   }
 
-  Future<bool> _onWillPop() async {
+  Future<bool> _onWillPop(Product upToDateProduct) async {
     final AppLocalizations appLocalizations = AppLocalizations.of(context);
     if (_isPopulated) {
+      if (_isBeautyMissingIngredients(upToDateProduct)) {
+        final bool? shouldLeave = await _showBeautyIngredientsRequiredDialog(
+          context,
+          appLocalizations,
+          upToDateProduct,
+        );
+        return shouldLeave == true;
+      }
       return true;
     }
     final SmoothColorsThemeExtension extension = context
@@ -242,7 +250,11 @@ class _AddNewProductPageState extends State<AddNewProductPage>
   bool _isBeautyMissingIngredients(Product upToDateProduct) =>
       (_inputProductType ?? upToDateProduct.productType) ==
           ProductType.beauty &&
-      !_ingredientsEditor.isPopulated(upToDateProduct);
+      !_ingredientsEditor.isPopulated(upToDateProduct) &&
+      getProductImageLanguages(
+        upToDateProduct,
+        ImageField.INGREDIENTS,
+      ).isEmpty;
 
   Future<bool?> _showBeautyIngredientsRequiredDialog(
     BuildContext context,
@@ -293,7 +305,7 @@ class _AddNewProductPageState extends State<AddNewProductPage>
     );
     return WillPopScope2(
       onWillPop: () async {
-        final bool shouldClose = await _onWillPop();
+        final bool shouldClose = await _onWillPop(upToDateProduct);
         return (shouldClose, shouldClose ? _hasSavedChanges : null);
       },
       child: SmoothScaffold(
