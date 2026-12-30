@@ -671,7 +671,7 @@
   },
   "tap_for_more": "자세한 내용을 보려면 탭하세요…",
   "@Product": {},
-  "product": "생성물",
+  "product": "제품",
   "@product": {},
   "unknownBrand": "알 수 없는 상표",
   "@unknownBrand": {
@@ -1787,14 +1787,14 @@
     "description": "When the camera/photo permission is denied by user"
   },
   "permission_photo_denied_dialog_settings_title": "권한 거부됨",
-  "permission_photo_denied_dialog_settings_message": "이전에 카메라 권한을 거부했으므로 설정에서 수동으로 허용해야 합니다.",
+  "permission_photo_denied_dialog_settings_message": "이전에 카메라 권한을 거부했으므로 설정에서 직접 허용해야 합니다.",
   "permission_photo_denied_dialog_settings_button_open": "설정 열기",
   "permission_photo_denied_dialog_settings_button_cancel": "취소",
-  "permission_photo_none_found": "카메라가 감지되지 않았습니다",
+  "permission_photo_none_found": "카메라를 감지하지 못했어요",
   "@permission_photo_none_found": {
     "description": "Message for the user when no camera was detected, replacing the barcode scanner"
   },
-  "permission_photo_denied": "카메라 접근 권한 없음",
+  "permission_photo_denied": "카메라에 접근할 권한이 없어요",
   "@permission_photo_denied": {
     "description": "When the camera/photo permission is denied by user"
   },
@@ -1822,7 +1822,7 @@
   "@edit_product_label_short": {
     "description": "Edit product button short label (only the verb)"
   },
-  "edit_product_form_item_help": "\"{value}\"을 입력하는 방법은?",
+  "edit_product_form_item_help": "'{value}'을(를) 입력하는 방법이 무엇인가요?",
   "@edit_product_form_item_help": {
     "description": "Help text for the input field. Eg 'How to enter stores?'",
     "placeholders": {
@@ -1851,11 +1851,11 @@
   "@edit_product_form_item_add_action_store": {
     "description": "Tooltip to show when the user long presses the (+) button on a store"
   },
-  "edit_product_form_item_add_action_origin": "새로운 원점 추가",
+  "edit_product_form_item_add_action_origin": "새로운 원산지 추가",
   "@edit_product_form_item_add_action_origin": {
     "description": "Tooltip to show when the user long presses the (+) button on an origin"
   },
-  "edit_product_form_item_add_action_emb_code": "새로운 추적 코드 추가",
+  "edit_product_form_item_add_action_emb_code": "새로운 생산 경로 코드 추가",
   "@edit_product_form_item_add_action_emb_code": {
     "description": "Tooltip to show when the user long presses the (+) button on a traceability code"
   },
@@ -1863,7 +1863,7 @@
   "@edit_product_form_item_add_action_country": {
     "description": "Tooltip to show when the user long presses the (+) button on a country"
   },
-  "edit_product_form_item_add_action_category": "새로운 카테고리를 추가하세요",
+  "edit_product_form_item_add_action_category": "새 카테고리 추가",
   "@edit_product_form_item_add_action_category": {
     "description": "Tooltip to show when the user long presses the (+) button on a category"
   },
@@ -1923,7 +1923,7 @@
   "@edit_product_form_item_labels_explanation_title": {
     "description": "Product edition - Labels - explanation"
   },
-  "edit_product_form_item_labels_explanation_info1": "**사실에 기반한** 제품의 모든 특성이며 다른 분야와 다릅니다.",
+  "edit_product_form_item_labels_explanation_info1": "제품의 특성 중 **사실에 부합하는** 부분이며, 다른 항목들과 구별되는 특징입니다.",
   "@edit_product_form_item_labels_explanation_info1": {
     "description": "Product edition - Labels - explanation"
   },
@@ -1931,7 +1931,7 @@
   "@edit_product_form_item_labels_explanation_good_examples_1": {
     "description": "Product edition - Labels - explanation"
   },
-  "edit_product_form_item_labels_explanation_good_examples_2": "벨기에에서 제작, 브르타뉴에서 생산…",
+  "edit_product_form_item_labels_explanation_good_examples_2": "벨기에에서 제조, 브르타뉴에서 생산함…",
   "@edit_product_form_item_labels_explanation_good_examples_2": {
     "description": "Product edition - Labels - explanation"
   },
@@ -1939,7 +1939,7 @@
   "@edit_product_form_item_labels_explanation_good_examples_3": {
     "description": "Product edition - Labels - explanation"
   },
-  "edit_product_form_item_labels_explanation_good_examples_4": "섬유질이 풍부하고 철분이 풍부합니다…",
+  "edit_product_form_item_labels_explanation_good_examples_4": "섬유질이 풍부하고 철분의 공급원입니다…",
   "@edit_product_form_item_labels_explanation_good_examples_4": {
     "description": "Product edition - Labels - explanation"
   },
@@ -1947,15 +1947,15 @@
   "@edit_product_form_item_labels_explanation_good_examples_5": {
     "description": "Product edition - Labels - explanation"
   },
-  "edit_product_form_item_stores_title": "상점",
+  "edit_product_form_item_stores_title": "매장",
   "@edit_product_form_item_stores_title": {
     "description": "Product edition - Stores - Title"
   },
-  "edit_product_form_item_stores_hint": "매장을 입력하세요",
+  "edit_product_form_item_stores_hint": "매장을 입력해 주세요",
   "@edit_product_form_item_stores_hint": {
     "description": "Product edition - Stores - input textfield hint"
   },
-  "edit_product_form_item_stores_type": "상점",
+  "edit_product_form_item_stores_type": "매장",
   "@edit_product_form_item_stores_type": {
     "description": "Product edition - Stores - input textfield type"
   },
@@ -1963,15 +1963,15 @@
   "@edit_product_form_item_stores_explanation_title": {
     "description": "Product edition - Stores - Explanation"
   },
-  "edit_product_form_item_stores_explanation_info1": "해당 제품을 구매한 매장을 입력하세요.",
+  "edit_product_form_item_stores_explanation_info1": "해당 제품을 구매한 매장을 입력해 주세요.",
   "@edit_product_form_item_stores_explanation_info1": {
     "description": "Product edition - Stores - Explanation"
   },
-  "edit_product_form_item_stores_explanation_good_examples_1": "월마트",
+  "edit_product_form_item_stores_explanation_good_examples_1": "이마트",
   "@edit_product_form_item_stores_explanation_good_examples_1": {
     "description": "An example of store (you can change it with a more accurate one)"
   },
-  "edit_product_form_item_stores_explanation_good_examples_2": "까르푸",
+  "edit_product_form_item_stores_explanation_good_examples_2": "홈플러스",
   "@edit_product_form_item_stores_explanation_good_examples_2": {
     "description": "An example of store (you can change it with a more accurate one)"
   },
@@ -1979,11 +1979,11 @@
   "@edit_product_form_item_stores_explanation_good_examples_3": {
     "description": "An example of store (you can change it with a more accurate one)"
   },
-  "edit_product_form_item_origins_title": "근원",
+  "edit_product_form_item_origins_title": "원산지",
   "@edit_product_form_item_origins_title": {
     "description": "Product edition - Origins - Title"
   },
-  "edit_product_form_item_origins_hint": "원산지를 입력하세요(예: 독일)",
+  "edit_product_form_item_origins_hint": "원산지를 입력해 주세요(예: 독일)",
   "@edit_product_form_item_origins_hint": {
     "description": "Product edition - Origins - input textfield hint"
   },
@@ -1991,19 +1991,19 @@
   "@edit_product_form_item_origins_type": {
     "description": "Product edition - Origins - input textfield type"
   },
-  "edit_product_form_item_origins_explanation_title": "모범 사례: 출처",
+  "edit_product_form_item_origins_explanation_title": "모범 사례: 원산지",
   "@edit_product_form_item_origins_explanation_title": {
     "description": "Product edition - Origins - input explainer, part 1"
   },
-  "edit_product_form_item_origins_explanation_info1": "**포장에 표시된 원산지 표시**를 추가하세요.\n성분 목록에 직접 표시된 원산지에 대해서는 걱정할 필요가 없습니다.",
+  "edit_product_form_item_origins_explanation_info1": "**포장에 표시된 원산지 표시를 추가**해 주세요.\n성분 목록에 직접 표시된 원산지에 대해서는 걱정하지 않아도 됩니다.",
   "@edit_product_form_item_origins_explanation_info1": {
     "description": "Product edition - Origins - input explainer, part 1"
   },
-  "edit_product_form_item_origins_explanation_good_examples_1": "아르헨티나산 소고기",
+  "edit_product_form_item_origins_explanation_good_examples_1": "아르헨티나산 쇠고기",
   "@edit_product_form_item_origins_explanation_good_examples_1": {
     "description": "Product edition - Origins - input explainer, part 2"
   },
-  "edit_product_form_item_origins_explanation_good_examples_2": "콩은 유럽연합에서 생산되지 않습니다.",
+  "edit_product_form_item_origins_explanation_good_examples_2": "이 콩은 유럽 연합에서 온 것이 아닙니다.",
   "@edit_product_form_item_origins_explanation_good_examples_2": {
     "description": "Product edition - Origins - input explainer, part 2"
   },
@@ -2011,7 +2011,7 @@
   "@edit_product_form_item_countries_title": {
     "description": "Product edition - Countries - Title"
   },
-  "edit_product_form_item_countries_hint": "국가를 입력하세요(예: 독일)",
+  "edit_product_form_item_countries_hint": "국가를 입력해 주세요(예: 독일)",
   "@edit_product_form_item_countries_hint": {
     "description": "Product edition - Countries - input textfield hint"
   },
@@ -2035,11 +2035,11 @@
   "@edit_product_form_item_emb_codes_hint": {
     "description": "Product edition - Traceability Codes - input textfield hint"
   },
-  "edit_product_form_item_emb_codes_type": "생산경로 코드",
+  "edit_product_form_item_emb_codes_type": "생산 경로 코드",
   "@edit_product_form_item_emb_codes_type": {
     "description": "Product edition - Traceability Codes - input textfield type"
   },
-  "edit_product_form_item_emb_help_title": "모범 사례: 추적 코드",
+  "edit_product_form_item_emb_help_title": "모범 사례: 생산경로 코드",
   "@edit_product_form_item_emb_help_title": {
     "description": "Title for the help section about traceability codes"
   },
@@ -2047,11 +2047,11 @@
   "@edit_product_form_item_emb_help_info1": {
     "description": "Text explaining how to write a traceability code"
   },
-  "edit_product_form_item_emb_help_info2_title": "추적 코드의 예",
+  "edit_product_form_item_emb_help_info2_title": "생산 경로 코드의 예",
   "@edit_product_form_item_emb_help_info2_title": {
     "description": "Explanation about EMB/EC… codes"
   },
-  "edit_product_form_item_emb_help_info2_item1_text": "**EC 코드**는 유럽 공동체에서 식품 생산자 또는 포장업체를 식별하는 데 사용됩니다.",
+  "edit_product_form_item_emb_help_info2_item1_text": "**EC 코드**는 유럽 연합 회원국에서 식품의 생산자 또는 포장 업체를 식별하는 데 사용됩니다.",
   "@edit_product_form_item_emb_help_info2_item1_text": {
     "description": "Explanation about EC codes"
   },
@@ -2059,11 +2059,11 @@
   "@edit_product_form_item_emb_help_info2_item1_example": {
     "description": "Example of an EC code (you can change with a valid code in another european country)"
   },
-  "edit_product_form_item_emb_help_info2_item1_explanation": "**FR**: **프랑스** 국가 코드\n**72.264.002**: 지리 데이터\n**CE**: 유럽 공동체",
+  "edit_product_form_item_emb_help_info2_item1_explanation": "**FR**: **프랑스**의 국가 코드\n**72.264.002**: 지리 데이터\n**CE**: 유럽 공동체",
   "@edit_product_form_item_emb_help_info2_item1_explanation": {
     "description": "Example of an EC code (shouldn't be translated)"
   },
-  "edit_product_form_item_emb_help_info2_item2_text": "프랑스에서 사용되는 **EMB 코드**:",
+  "edit_product_form_item_emb_help_info2_item2_text": "프랑스에서 통용되는 **EMB 코드**:",
   "@edit_product_form_item_emb_help_info2_item2_text": {
     "description": "Explanation about EMB codes"
   },
@@ -2079,7 +2079,7 @@
   "@edit_product_form_item_traces_hint": {
     "description": "Product edition - Traces - input textfield hint"
   },
-  "edit_product_form_item_traces_type": "추적 내용을 입력하세요(예: 콩)",
+  "edit_product_form_item_traces_type": "추적 내용을 입력해 주세요(예: 대두)",
   "@edit_product_form_item_traces_type": {
     "description": "Product edition - Traces - input textfield type"
   },
@@ -2091,7 +2091,7 @@
   "@edit_product_form_item_categories_hint": {
     "description": "Product edition - Categories - input textfield hint"
   },
-  "edit_product_form_item_categories_type": "카테고리를 입력하세요(예: 오렌지 주스)",
+  "edit_product_form_item_categories_type": "카테고리를 입력해 주세요(예: 오렌지 주스)",
   "@edit_product_form_item_categories_type": {
     "description": "Product edition - Categories - input textfield type"
   },
@@ -2111,7 +2111,7 @@
   "@edit_product_form_item_categories_explanation_info2_content": {
     "description": "Product edition - Categories - input explainer, part 2"
   },
-  "edit_product_form_item_categories_explanation_good_examples_1": "올리브 오일에 담긴 정어리",
+  "edit_product_form_item_categories_explanation_good_examples_1": "올리브유에 담긴 정어리",
   "@edit_product_form_item_categories_explanation_good_examples_1": {
     "description": "Product edition - Categories - input explainer, part 3"
   },
@@ -2127,7 +2127,7 @@
   "@edit_product_form_item_ingredients_title": {
     "description": "Product edition - Ingredients - Title (note: this section was previously called Ingredients & Origins)"
   },
-  "edit_product_form_item_ingredients_pinch_to_zoom_tooltip": "화면을 핀치하여 확대/축소",
+  "edit_product_form_item_ingredients_pinch_to_zoom_tooltip": "화면을 손가락으로 확대/축소",
   "@edit_product_form_item_ingredients_pinch_to_zoom_tooltip": {
     "description": "Product edition - Ingredients - Pinch to zoom icon explanation"
   },
@@ -2162,11 +2162,11 @@
   "@edit_product_form_item_nutrition_facts_subtitle": {
     "description": "Product edition - Nutrition facts - SubTitle"
   },
-  "edit_product_form_item_nutrition_facts_explanation_title": "좋은 관행: 영양 정보",
+  "edit_product_form_item_nutrition_facts_explanation_title": "모범 사례: 영양 성분",
   "@edit_product_form_item_nutrition_facts_explanation_title": {
     "description": "Title for the help section about Nutritional facts"
   },
-  "edit_product_form_item_nutrition_facts_explanation_info1_title": "영양가",
+  "edit_product_form_item_nutrition_facts_explanation_info1_title": "영양 정보",
   "@edit_product_form_item_nutrition_facts_explanation_info1_title": {
     "description": "Text explaining the selector of nutritional values."
   },
@@ -2237,23 +2237,23 @@
   "@edit_ingredients_extracting_ingredients_btn_text": {
     "description": "Ingredients edition - Extracting ingredients"
   },
-  "edit_ingredients_loading_photo_btn_text": "사진 로딩 중…",
+  "edit_ingredients_loading_photo_btn_text": "사진을 불러오는 중…",
   "@edit_ingredients_loading_photo_btn_text": {
     "description": "Ingredients edition - Loading photo from the server"
   },
-  "edit_ingredients_loading_photo_help_dialog_title": "왜 이 메시지가 표시되나요?",
+  "edit_ingredients_loading_photo_help_dialog_title": "이 메시지가 표시되는 이유는 무엇인가요?",
   "@edit_ingredients_loading_photo_help_dialog_title": {
     "description": "Ingredients edition - Dialog explaining why the photo is loading - Title"
   },
-  "edit_ingredients_loading_photo_help_dialog_body": "\"재료 추출\" 기능을 사용하려면 먼저 사진을 업로드해야 합니다.\n\n몇 초간 기다리시거나 직접 입력해 주세요.",
+  "edit_ingredients_loading_photo_help_dialog_body": "'재료 추출' 기능을 사용하려면 먼저 사진을 업로드해야 합니다.\n\n잠시 기다리시거나 직접 입력해 주세요.",
   "@edit_ingredients_loading_photo_help_dialog_body": {
     "description": "Ingredients edition - Dialog explaining why the photo is loading - Content"
   },
-  "edit_ingredients_refresh_photo_btn_text": "사진 새로고침",
+  "edit_ingredients_refresh_photo_btn_text": "사진 새로 고침",
   "@edit_ingredients_refresh_photo_btn_text": {
     "description": "Ingredients edition - Refresh photo"
   },
-  "edit_packaging_extract_btn_text": "사진에서 패키지\n추출",
+  "edit_packaging_extract_btn_text": "사진에서 포장재\n추출",
   "@edit_packaging_extract_btn_text": {
     "description": "Packaging edition - OCR-Extract packaging"
   },
@@ -2265,11 +2265,11 @@
   "@edit_packaging_extracting_btn_text": {
     "description": "Packaging edition - OCR-Extracting packaging"
   },
-  "edit_packaging_loading_photo_btn_text": "사진 로딩 중…",
+  "edit_packaging_loading_photo_btn_text": "사진을 불러오는 중…",
   "@edit_packaging_loading_photo_btn_text": {
     "description": "Packaging edition - Loading photo from the server"
   },
-  "edit_packaging_loading_photo_help_dialog_title": "왜 이 메시지가 표시되나요?",
+  "edit_packaging_loading_photo_help_dialog_title": "이 메시지가 표시되는 이유는 무엇인가요?",
   "@edit_packaging_loading_photo_help_dialog_title": {
     "description": "Packaging edition - Dialog explaining why the photo is loading - Title"
   },
@@ -2277,7 +2277,7 @@
   "@edit_packaging_loading_photo_help_dialog_body": {
     "description": "Packaging edition - Dialog explaining why the photo is loading - Content"
   },
-  "edit_packaging_refresh_photo_btn_text": "사진 새로고침",
+  "edit_packaging_refresh_photo_btn_text": "사진 새로 고침",
   "@edit_packaging_refresh_photo_btn_text": {
     "description": "Packaging edition - Refresh photo"
   },
@@ -2317,7 +2317,7 @@
   "@user_list_button_new": {
     "description": "Short label of a 'create a new list' button"
   },
-  "user_list_empty_label": "No list available yet, please start by creating one",
+  "user_list_empty_label": "아직 목록이 없습니다!\n먼저 목록을 만들어 주세요.",
   "@user_list_empty_label": {
     "description": "Content displayed when there is no list"
   },
@@ -2646,7 +2646,7 @@
   "prices_category_title": "카테고리",
   "prices_category_mandatory": "필수",
   "prices_category_optional": "선택 과목",
-  "prices_origins_title": "근원",
+  "prices_origins_title": "원산지",
   "prices_category_error_mandatory": "카테고리는 필수입니다",
   "prices_barcode_reader_action": "바코드 리더기",
   "prices_view_prices": "가격 보기",
