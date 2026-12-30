@@ -17,44 +17,28 @@ class NutritionContainerHelper extends ChangeNotifier {
       PerSize.oneHundredGrams,
       PerSize.serving,
     ];
-    bool hasValues(
-      PerSize perSize,
+    PerSize? firstPerSize(
       List<String> sources, {
       bool withOldValues = false,
-    }) => product
-        .getNutritionValues(
-          perSize,
-          sources: sources,
-          withOldValues: withOldValues,
-        )
-        .isNotEmpty;
-    bool hasSetValues(String source) => perSizes.any(
-      (PerSize perSize) => hasValues(perSize, <String>[source]),
+    }) => perSizes.firstWhereOrNull(
+      (PerSize perSize) => product
+          .getNutritionValues(
+            perSize,
+            sources: sources,
+            withOldValues: withOldValues,
+          )
+          .isNotEmpty,
     );
-    final bool hasPackagingValues = hasSetValues(
-      NutritionSetKey.sourcePackaging,
-    );
-    // The end-user's own per size wins over the manufacturer's.
-    final List<String> perSizeSources = hasPackagingValues
-        ? <String>[NutritionSetKey.sourcePackaging]
-        : ProductNutritionExtension.editorSources;
-    final bool withOldValues = !perSizes.any(
-      (PerSize perSize) =>
-          hasValues(perSize, ProductNutritionExtension.editorSources),
-    );
+    // The end-user's own per size wins over the manufacturer's, then the old
+    // one.
     _initialPerSize = _perSize =
-        !hasValues(
-              PerSize.oneHundredGrams,
-              perSizeSources,
-              withOldValues: withOldValues,
-            ) &&
-            hasValues(
-              PerSize.serving,
-              perSizeSources,
-              withOldValues: withOldValues,
-            )
-        ? PerSize.serving
-        : PerSize.oneHundredGrams;
+        firstPerSize(<String>[NutritionSetKey.sourcePackaging]) ??
+        firstPerSize(<String>[NutritionSetKey.sourceManufacturer]) ??
+        firstPerSize(
+          ProductNutritionExtension.editorSources,
+          withOldValues: true,
+        ) ??
+        PerSize.oneHundredGrams;
     _loadNutrients(orderedNutrients.nutrients);
     _loadValues(product);
     setServingText(product.servingSize);
