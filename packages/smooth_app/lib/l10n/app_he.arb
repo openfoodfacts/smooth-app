@@ -557,11 +557,11 @@
   "@confirmResetPreferences": {
     "description": "Pop up title: Reassuring if the food preferences should really be reset"
   },
-  "confirmResetPreferences_message": "All your choices will go back to their default importance.",
+  "confirmResetPreferences_message": "כל הבחירות שלך יוחזרו לחשיבותן כברירת מחדל.",
   "@confirmResetPreferences_message": {
     "description": "Message of the bottom sheet asking if the food preferences should really be reset"
   },
-  "confirmResetPreferences_keep": "Keep my preferences",
+  "confirmResetPreferences_keep": "שמירה על ההעדפות שלי",
   "@confirmResetPreferences_keep": {
     "description": "Button of the bottom sheet asking if the food preferences should really be reset: close it without resetting"
   },
@@ -632,15 +632,15 @@
     "description": "Title of the OxF selector."
   },
   "search_history": "היסטוריית חיפוש",
-  "search_history_locations": "Location history",
+  "search_history_locations": "היסטוריית מקומות",
   "@search_history_locations": {
     "description": "Title of the list of the locations previously selected, displayed above the search history"
   },
-  "search_location_select": "Select this shop",
+  "search_location_select": "בחירת החנות הזאת",
   "@search_location_select": {
     "description": "Menu entry of a location in the search history: selects it as the search result"
   },
-  "search_location_menu_title": "Shop: {name}",
+  "search_location_menu_title": "חנות: {name}",
   "@search_location_menu_title": {
     "description": "Title of the menu of a location in the search history",
     "placeholders": {
@@ -649,7 +649,7 @@
       }
     }
   },
-  "search_location_remove": "Remove from history",
+  "search_location_remove": "הסרה מההיסטוריה",
   "@search_location_remove": {
     "description": "Menu entry of a location in the search history: removes it from the history"
   },
@@ -766,11 +766,11 @@
   "@new_product_leave_message": {
     "description": "Alert dialog message when a user landed on the 'add new product' page, didn't input anything and tried to leave the page."
   },
-  "new_product_leave_confirm_button": "Leave this page",
+  "new_product_leave_confirm_button": "לעזוב את העמוד הזה",
   "@new_product_leave_confirm_button": {
     "description": "Button in the 'Leave this page?' bottom sheet of the 'add new product' page, to leave the page."
   },
-  "new_product_leave_keep_editing_button": "Keep editing",
+  "new_product_leave_keep_editing_button": "להמשיך בעריכה",
   "@new_product_leave_keep_editing_button": {
     "description": "Button in the 'Leave this page?' bottom sheet of the 'add new product' page, to stay on the page."
   },
@@ -953,7 +953,7 @@
   "nutrition_page_nutritional_info_value_positive": "כן",
   "nutrition_page_nutritional_info_value_negative": "לא",
   "nutrition_page_nutritional_info_open_photo": "פתיחת תמונה",
-  "nutrition_page_nutritional_info_explanation_title": "Good practices: Nutritional information",
+  "nutrition_page_nutritional_info_explanation_title": "שיטות עבודה מומלצות: פירוט תזונתי",
   "@nutrition_page_nutritional_info_explanation_title": {
     "description": "Title for the help section about Nutritional information"
   },
