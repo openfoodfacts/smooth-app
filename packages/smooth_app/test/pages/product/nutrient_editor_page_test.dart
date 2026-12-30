@@ -265,6 +265,15 @@ Finder _button(String label) => find.ancestor(
   matching: find.byType(TextButton),
 );
 
+bool? _isSelected(WidgetTester tester, String label) => tester
+    .widget<Semantics>(
+      find
+          .ancestor(of: find.text(label), matching: find.byType(Semantics))
+          .first,
+    )
+    .properties
+    .selected;
+
 TextField _field(WidgetTester tester) =>
     tester.widget<TextField>(find.byType(TextField));
 
@@ -299,6 +308,7 @@ void main() {
     await tester.tap(_button('Fat'));
     await tester.pump();
     expect(_field(tester).controller!.text, '0.5');
+    expect(_isSelected(tester, '<'), isTrue);
     double x(Type type) => tester
         .getCenter(
           find.descendant(of: _button('Energy'), matching: find.byType(type)),
@@ -314,10 +324,28 @@ void main() {
 
     await tester.tap(_button(_longName));
     await tester.pump();
+    expect(_isSelected(tester, '='), isTrue);
+    await tester.tap(_button('Fat'));
+    await tester.pump();
+    expect(_isSelected(tester, '~'), isTrue);
+    expect(_isSelected(tester, 'mcg/µg'), isTrue);
+
+    await tester.tap(_button(_longName));
+    await tester.pump();
     await tester.tap(_button('Iron'));
     await tester.pump();
     final TextButton next = tester.widget<TextButton>(_button('Next'));
     expect(next.onPressed, isNull);
+  });
+
+  testWidgets('Two taps in the same frame move by one nutrient', (
+    WidgetTester tester,
+  ) async {
+    await _pumpEditor(tester, index: 2);
+    await tester.tap(_button('Iron'));
+    await tester.tap(_button('Iron'));
+    await tester.pump();
+    expect(_field(tester).decoration!.labelText, 'Iron');
   });
 
   testWidgets('Not on the packaging disables the field and restores it', (

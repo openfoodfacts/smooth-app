@@ -34,17 +34,8 @@ extension ProductNutritionExtension on Product {
     // Also the nutrients without a number: a value cleared and not refreshed
     // yet is not in [result], but must still hide the old value.
     final Set<Nutrient> inputNutrients = <Nutrient>{};
-    final List<NutritionSet> inputSets =
-        NutritionHelper().getInputSets(this) ?? <NutritionSet>[];
     for (final String source in sources) {
-      final NutritionSet? nutritionSet = NutritionHelper().getNutritionSet(
-        inputSets,
-        NutritionSetKey(
-          source: source,
-          preparation: NutritionSetKey.preparationAsSold,
-          perSize: perSize,
-        ),
-      );
+      final NutritionSet? nutritionSet = _getAsSoldSet(source, perSize);
       inputNutrients.addAll(
         nutritionSet?.unspecifiedNutrients ?? const <Nutrient>[],
       );
@@ -74,18 +65,21 @@ extension ProductNutritionExtension on Product {
 
   /// Returns the nutrients marked as not on the packaging for [perSize].
   Set<Nutrient> getUnspecifiedNutrients(PerSize perSize) =>
-      NutritionHelper()
-          .getNutritionSet(
-            NutritionHelper().getInputSets(this) ?? <NutritionSet>[],
-            NutritionSetKey(
-              source: NutritionSetKey.sourcePackaging,
-              preparation: NutritionSetKey.preparationAsSold,
-              perSize: perSize,
-            ),
-          )
-          ?.unspecifiedNutrients
-          ?.toSet() ??
+      _getAsSoldSet(
+        NutritionSetKey.sourcePackaging,
+        perSize,
+      )?.unspecifiedNutrients?.toSet() ??
       <Nutrient>{};
+
+  NutritionSet? _getAsSoldSet(String source, PerSize perSize) =>
+      NutritionHelper().getNutritionSet(
+        NutritionHelper().getInputSets(this) ?? <NutritionSet>[],
+        NutritionSetKey(
+          source: source,
+          preparation: NutritionSetKey.preparationAsSold,
+          perSize: perSize,
+        ),
+      );
 
   bool get hasNutritionData =>
       getNutritionValues(PerSize.oneHundredGrams).isNotEmpty ||

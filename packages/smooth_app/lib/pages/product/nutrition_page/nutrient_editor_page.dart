@@ -11,7 +11,6 @@ import 'package:smooth_app/helpers/image_field_extension.dart';
 import 'package:smooth_app/helpers/text_input_formatters_helper.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/product/edit_product_image_viewer.dart';
-import 'package:smooth_app/pages/product/nutrition_page/nutrient_editor_provider.dart';
 import 'package:smooth_app/pages/product/nutrition_page/nutrition_page.dart';
 import 'package:smooth_app/pages/product/nutrition_page/widgets/nutrition_container_helper.dart';
 import 'package:smooth_app/pages/product/nutrition_page/widgets/nutrition_facts_editor.dart';
@@ -75,7 +74,7 @@ class NutrientEditorPage extends StatefulWidget {
 }
 
 class _NutrientEditorPageState extends State<NutrientEditorPage> {
-  late final NutrientEditorNotifier _notifier;
+  late int _index = widget.index;
   final FocusNode _focusNode = FocusNode();
   bool _imageVisible = false;
 
@@ -89,237 +88,223 @@ class _NutrientEditorPageState extends State<NutrientEditorPage> {
   ];
 
   @override
-  void initState() {
-    super.initState();
-    _notifier = NutrientEditorNotifier(
-      context.read<NutritionContainerHelper>(),
-      widget.nutrients,
-      widget.index,
-    );
-  }
-
-  @override
   void dispose() {
-    _notifier.dispose();
     _focusNode.dispose();
     super.dispose();
   }
+
+  void _goTo(int index) => setState(() => _index = index);
 
   @override
   Widget build(BuildContext context) {
     final AppLocalizations appLocalizations = AppLocalizations.of(context);
     final NutritionContainerHelper helper = context
-        .read<NutritionContainerHelper>();
+        .watch<NutritionContainerHelper>();
     final Map<Nutrient, TextEditingControllerWithHistory> controllers = context
         .read<Map<Nutrient, TextEditingControllerWithHistory>>();
     final intl.NumberFormat numberFormat = context.read<intl.NumberFormat>();
+    // The taps before the next frame must not add up.
+    final int index = _index;
+    final OrderedNutrient orderedNutrient = widget.nutrients[index];
+    final OrderedNutrient? previous = index == 0
+        ? null
+        : widget.nutrients[index - 1];
+    final OrderedNutrient? next = widget.nutrients.elementAtOrNull(index + 1);
+    final Nutrient nutrient = NutritionContainerHelper.getNutrient(
+      orderedNutrient,
+    )!;
+    final TextEditingControllerWithHistory controller = controllers[nutrient]!;
+    final NutrientModifier? modifier = helper.getModifier(nutrient);
+    final bool hasValue = modifier != NutrientModifier.remove;
 
-    return ValueListenableBuilder<NutrientEditorState>(
-      valueListenable: _notifier,
-      builder: (BuildContext context, NutrientEditorState state, _) {
-        final TextEditingControllerWithHistory controller =
-            controllers[state.nutrient]!;
-        final NutrientModifier? modifier = switch (state) {
-          NutrientEditorValue(modifier: final NutrientModifier? modifier) =>
-            modifier,
-          NutrientEditorNotSpecified() => NutrientModifier.remove,
-        };
-        final OrderedNutrient? previous = state.previous;
-        final OrderedNutrient? next = state.next;
+    void setModifier(NutrientModifier? newModifier) {
+      if (newModifier == modifier) {
+        return;
+      }
+      if (newModifier == NutrientModifier.remove) {
+        controller.text = '';
+      } else if (modifier == NutrientModifier.remove) {
+        controller.text = controller.previousValue ?? '';
+      }
+      helper.setModifier(nutrient, newModifier);
+    }
 
-        void setModifier(NutrientModifier? newModifier) {
-          if (newModifier == modifier) {
-            return;
-          }
-          if (newModifier == NutrientModifier.remove) {
-            controller.text = '';
-          } else if (modifier == NutrientModifier.remove) {
-            controller.text = controller.previousValue ?? '';
-          }
-          _notifier.setModifier(newModifier);
-        }
-
-        return SmoothScaffold(
-          fixKeyboard: true,
-          appBar: SmoothAppBar(
-            centerTitle: false,
-            title: Text(
-              state.orderedNutrient.name!,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-            subTitle: Text(
-              helper.perSize == PerSize.serving
-                  ? appLocalizations.nutrition_page_per_serving
-                  : appLocalizations.nutrition_page_per_100g_100ml,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-            actions: <Widget>[
-              if (!_imageVisible)
-                IconButton(
-                  icon: const icons.Picture.open(),
-                  tooltip: ImageField.NUTRITION.getProductImageButtonText(
-                    appLocalizations,
-                  ),
-                  onPressed: () => openNutritionImage(
-                    context,
-                    context.read<Product>(),
-                    isLoggedInMandatory: widget.isLoggedInMandatory,
-                    onToggle: () => setState(() => _imageVisible = true),
-                  ),
-                ),
-            ],
-          ),
-          body: Column(
-            children: <Widget>[
-              EditProductImageViewer(
-                imageField: ImageField.NUTRITION,
-                language: ProductQuery.getLanguage(),
-                visible: _imageVisible,
-                onClose: () => setState(() => _imageVisible = false),
+    return SmoothScaffold(
+      fixKeyboard: true,
+      appBar: SmoothAppBar(
+        centerTitle: false,
+        title: Text(
+          orderedNutrient.name!,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+        subTitle: Text(
+          helper.perSize == PerSize.serving
+              ? appLocalizations.nutrition_page_per_serving
+              : appLocalizations.nutrition_page_per_100g_100ml,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+        actions: <Widget>[
+          if (!_imageVisible)
+            IconButton(
+              icon: const icons.Picture.open(),
+              tooltip: ImageField.NUTRITION.getProductImageButtonText(
+                appLocalizations,
               ),
-              if (state is NutrientEditorValue)
-                Padding(
-                  padding: const EdgeInsetsDirectional.symmetric(
-                    horizontal: MEDIUM_SPACE,
-                  ),
-                  child: ListenableBuilder(
-                    listenable: controller,
-                    builder: (BuildContext context, _) =>
-                        NutritionExtractedValueChip(
-                          nutrient: state.nutrient,
-                          controller: controller,
-                          useLabel: appLocalizations
-                              .nutrition_page_use_extracted_value,
-                          margin: const EdgeInsetsDirectional.only(
-                            top: MEDIUM_SPACE,
+              onPressed: () => openNutritionImage(
+                context,
+                context.read<Product>(),
+                isLoggedInMandatory: widget.isLoggedInMandatory,
+                onToggle: () => setState(() => _imageVisible = true),
+              ),
+            ),
+        ],
+      ),
+      body: Column(
+        children: <Widget>[
+          EditProductImageViewer(
+            imageField: ImageField.NUTRITION,
+            language: ProductQuery.getLanguage(),
+            visible: _imageVisible,
+            onClose: () => setState(() => _imageVisible = false),
+          ),
+          if (hasValue)
+            Padding(
+              padding: const EdgeInsetsDirectional.symmetric(
+                horizontal: MEDIUM_SPACE,
+              ),
+              child: ListenableBuilder(
+                listenable: controller,
+                builder: (BuildContext context, _) =>
+                    NutritionExtractedValueChip(
+                      nutrient: nutrient,
+                      controller: controller,
+                      useLabel:
+                          appLocalizations.nutrition_page_use_extracted_value,
+                      margin: const EdgeInsetsDirectional.only(
+                        top: MEDIUM_SPACE,
+                      ),
+                    ),
+              ),
+            ),
+          Expanded(
+            child: LayoutBuilder(
+              builder: (BuildContext context, BoxConstraints constraints) =>
+                  SingleChildScrollView(
+                    padding: const EdgeInsetsDirectional.all(MEDIUM_SPACE),
+                    child: Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: <Widget>[
+                        // A second column when the keyboard leaves no room.
+                        ConstrainedBox(
+                          constraints: BoxConstraints(
+                            maxHeight: math.max(
+                              constraints.maxHeight - 2 * MEDIUM_SPACE,
+                              4 * _EditorChoice.extent,
+                            ),
+                          ),
+                          child: Wrap(
+                            direction: Axis.vertical,
+                            runSpacing: VERY_SMALL_SPACE,
+                            children: <Widget>[
+                              for (final NutrientModifier? item in _modifiers)
+                                _EditorChoice(
+                                  selected: item == modifier,
+                                  onPressed: () => setModifier(item),
+                                  child: Text(item?.offTag ?? '='),
+                                ),
+                              _EditorChoice(
+                                selected: modifier == NutrientModifier.remove,
+                                semanticsLabel: appLocalizations
+                                    .nutrition_page_not_on_packaging,
+                                onPressed: () =>
+                                    setModifier(NutrientModifier.remove),
+                                child: const icons.Eye.invisible(),
+                              ),
+                            ],
                           ),
                         ),
-                  ),
-                ),
-              Expanded(
-                child: LayoutBuilder(
-                  builder: (BuildContext context, BoxConstraints constraints) =>
-                      SingleChildScrollView(
-                        padding: const EdgeInsetsDirectional.all(MEDIUM_SPACE),
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: <Widget>[
-                            // A second column when the keyboard leaves no room.
-                            ConstrainedBox(
-                              constraints: BoxConstraints(
-                                maxHeight: math.max(
-                                  constraints.maxHeight - 2 * MEDIUM_SPACE,
-                                  4 * _EditorChoice.extent,
-                                ),
-                              ),
-                              child: Wrap(
-                                direction: Axis.vertical,
-                                runSpacing: VERY_SMALL_SPACE,
-                                children: <Widget>[
-                                  for (final NutrientModifier? item
-                                      in _modifiers)
-                                    _EditorChoice(
-                                      selected: item == modifier,
-                                      onPressed: () => setModifier(item),
-                                      child: Text(item?.offTag ?? '='),
-                                    ),
-                                  _EditorChoice(
-                                    selected:
-                                        modifier == NutrientModifier.remove,
-                                    semanticsLabel: appLocalizations
-                                        .nutrition_page_not_on_packaging,
-                                    onPressed: () =>
-                                        setModifier(NutrientModifier.remove),
-                                    child: const icons.Eye.invisible(),
+                        const SizedBox(width: MEDIUM_SPACE),
+                        Expanded(
+                          child: ListenableBuilder(
+                            listenable: controller,
+                            builder: (BuildContext context, _) => TextField(
+                              controller: controller,
+                              focusNode: _focusNode,
+                              autofocus: true,
+                              enabled: hasValue,
+                              keyboardType:
+                                  const TextInputType.numberWithOptions(
+                                    decimal: true,
                                   ),
-                                ],
-                              ),
-                            ),
-                            const SizedBox(width: MEDIUM_SPACE),
-                            Expanded(
-                              child: ListenableBuilder(
-                                listenable: controller,
-                                builder: (BuildContext context, _) => TextField(
-                                  controller: controller,
-                                  focusNode: _focusNode,
-                                  autofocus: true,
-                                  enabled: state is NutrientEditorValue,
-                                  keyboardType:
-                                      const TextInputType.numberWithOptions(
-                                        decimal: true,
-                                      ),
-                                  textInputAction: next == null
-                                      ? TextInputAction.done
-                                      : TextInputAction.next,
-                                  inputFormatters: <TextInputFormatter>[
-                                    FilteringTextInputFormatter.allow(
-                                      SimpleInputNumberField.getNumberRegExp(
-                                        decimal: true,
-                                      ),
-                                    ),
-                                    DecimalSeparatorRewriter(numberFormat),
-                                  ],
-                                  onSubmitted: (_) {
-                                    if (next != null) {
-                                      _notifier.goTo(state.index + 1);
-                                      _focusNode.requestFocus();
-                                    }
-                                  },
-                                  decoration: InputDecoration(
-                                    labelText: state.orderedNutrient.name,
-                                    errorText:
-                                        NutritionContainerHelper.isValidValueText(
-                                          controller.text,
-                                          numberFormat,
-                                        )
-                                        ? null
-                                        : appLocalizations
-                                              .nutrition_page_invalid_number,
+                              textInputAction: next == null
+                                  ? TextInputAction.done
+                                  : TextInputAction.next,
+                              inputFormatters: <TextInputFormatter>[
+                                FilteringTextInputFormatter.allow(
+                                  SimpleInputNumberField.getNumberRegExp(
+                                    decimal: true,
                                   ),
                                 ),
-                              ),
-                            ),
-                            const SizedBox(width: MEDIUM_SPACE),
-                            Column(
-                              children: <Widget>[
-                                for (final Unit unit in state.units)
-                                  _EditorChoice(
-                                    selected: unit == state.unit,
-                                    onPressed: () => _notifier.setUnit(unit),
-                                    child: Text(getNutrientUnitLabel(unit)),
-                                  ),
+                                DecimalSeparatorRewriter(numberFormat),
                               ],
+                              onSubmitted: (_) {
+                                if (next != null) {
+                                  _goTo(index + 1);
+                                  _focusNode.requestFocus();
+                                }
+                              },
+                              decoration: InputDecoration(
+                                labelText: orderedNutrient.name,
+                                errorText:
+                                    NutritionContainerHelper.isValidValueText(
+                                      controller.text,
+                                      numberFormat,
+                                    )
+                                    ? null
+                                    : appLocalizations
+                                          .nutrition_page_invalid_number,
+                              ),
                             ),
+                          ),
+                        ),
+                        const SizedBox(width: MEDIUM_SPACE),
+                        Column(
+                          children: <Widget>[
+                            for (final Unit unit in helper.getUnits(nutrient))
+                              _EditorChoice(
+                                selected: unit == helper.getUnit(nutrient),
+                                onPressed: () =>
+                                    helper.setNutrientUnit(nutrient, unit),
+                                child: Text(getNutrientUnitLabel(unit)),
+                              ),
                           ],
                         ),
-                      ),
-                ),
-              ),
-            ],
-          ),
-          bottomNavigationBar: SmoothButtonsBar2(
-            negativeButton: previous == null
-                ? null
-                : SmoothActionButton2(
-                    text: previous.name!,
-                    icon: Directionality.of(context) == TextDirection.rtl
-                        ? const icons.Chevron.right()
-                        : const icons.Chevron.left(),
-                    iconFirst: true,
-                    onPressed: () => _notifier.goTo(state.index - 1),
+                      ],
+                    ),
                   ),
-            positiveButton: SmoothActionButton2(
-              text: next?.name ?? appLocalizations.next_label,
-              icon: icons.Chevron.horizontalDirectional(context),
-              onPressed: next == null
-                  ? null
-                  : () => _notifier.goTo(state.index + 1),
             ),
           ),
-        );
-      },
+        ],
+      ),
+      bottomNavigationBar: SmoothButtonsBar2(
+        negativeButton: previous == null
+            ? null
+            : SmoothActionButton2(
+                text: previous.name!,
+                icon: Directionality.of(context) == TextDirection.rtl
+                    ? const icons.Chevron.right()
+                    : const icons.Chevron.left(),
+                iconFirst: true,
+                onPressed: () => _goTo(index - 1),
+              ),
+        positiveButton: SmoothActionButton2(
+          text: next?.name ?? appLocalizations.next_label,
+          icon: icons.Chevron.horizontalDirectional(context),
+          onPressed: next == null ? null : () => _goTo(index + 1),
+        ),
+      ),
     );
   }
 }

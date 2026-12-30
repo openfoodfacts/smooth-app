@@ -307,17 +307,8 @@ class NutritionUseAllExtractedValuesButton extends StatelessWidget {
   }
 }
 
-const Map<Unit, String> _unitLabels = <Unit, String>{
-  Unit.G: 'g',
-  Unit.MILLI_G: 'mg',
-  Unit.MICRO_G: 'mcg/µg',
-  Unit.KJ: 'kJ',
-  Unit.KCAL: 'kcal',
-  Unit.PERCENT: '%',
-};
-
 String getNutrientUnitLabel(Unit unit) =>
-    _unitLabels[unit] ?? UnitHelper.unitToString(unit)!;
+    unit == Unit.MICRO_G ? 'mcg/µg' : unit.offTag;
 
 class NutritionFactsEditorExplanation extends StatelessWidget {
   const NutritionFactsEditorExplanation({super.key});
