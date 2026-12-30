@@ -476,7 +476,6 @@ class NutritionContainerHelper extends ChangeNotifier {
         );
       }
     }
-    final Set<Nutrient> unspecified = product.getUnspecifiedNutrients(_perSize);
     final NutritionValue? setKJ =
         packagingValues[Nutrient.energyKJ] ??
         manufacturerValues[Nutrient.energyKJ];
@@ -489,7 +488,7 @@ class NutritionContainerHelper extends ChangeNotifier {
       final Unit unit = nutritionValue?.unit ?? nutrient.typicalUnit;
       _units[nutrient] = unit;
       _initialUnits[nutrient] = unit;
-      if (unspecified.contains(nutrient)) {
+      if (_loadedUnspecified[_perSize]!.contains(nutrient)) {
         _modifiers[nutrient] = NutrientModifier.remove;
       } else if (nutritionValue != null) {
         _values[nutrient] = nutritionValue;
@@ -552,6 +551,10 @@ class NutritionContainerHelper extends ChangeNotifier {
         <Nutrient, NutritionValue>{};
     final Map<Nutrient, NutritionValue> removedValues =
         <Nutrient, NutritionValue>{};
+    // Both also have the nutrients that are not listed for the country.
+    final Set<Nutrient> unspecified = _loadedUnspecified[_perSize]!.toSet();
+    final Set<Nutrient> initialUnspecified =
+        _loadedUnspecified[_initialPerSize]!.toSet();
     for (final OrderedNutrient orderedNutrient in _nutrients) {
       final Nutrient nutrient = getNutrient(orderedNutrient)!;
       final NutritionValue? loaded = _values[nutrient];
@@ -559,6 +562,14 @@ class NutritionContainerHelper extends ChangeNotifier {
       final String? edited = _edited[nutrient];
       final Unit unit = _units[nutrient]!;
       final NutrientModifier? modifier = _modifiers[nutrient];
+      if (modifier == NutrientModifier.remove) {
+        unspecified.add(nutrient);
+      } else if (_initialModifiers[nutrient] == NutrientModifier.remove) {
+        unspecified.remove(nutrient);
+      }
+      if (perSizeChanged) {
+        initialUnspecified.remove(nutrient);
+      }
       if (perSizeChanged && loaded != null && !fromManufacturer) {
         removedValues[nutrient] = NutritionValue(
           unit: _initialUnits[nutrient],
@@ -593,57 +604,37 @@ class NutritionContainerHelper extends ChangeNotifier {
         valueString: valueString,
         modifier: modifier,
       );
+      unspecified.remove(nutrient);
     }
-    Set<Nutrient> getUnspecified(Map<Nutrient, NutrientModifier> modifiers) =>
-        <Nutrient>{
-          for (final MapEntry<Nutrient, NutrientModifier> entry
-              in modifiers.entries)
-            if (entry.value == NutrientModifier.remove) entry.key,
-        };
-    final Set<Nutrient> initialUnspecified = getUnspecified(_initialModifiers);
-    // Also has the nutrients that are not listed for the country.
-    final Set<Nutrient> loadedUnspecified = _loadedUnspecified[_perSize]!;
-    final Set<Nutrient> unspecified = <Nutrient>{
-      ...loadedUnspecified.difference(<Nutrient>{
-        ...nutritionValues.keys,
-        ...initialUnspecified,
-      }),
-      ...getUnspecified(_modifiers),
-    };
-    // The server only replaces the list when it is sent.
-    final bool sendUnspecified = !setEquals(loadedUnspecified, unspecified);
-    final bool clearInitialUnspecified =
-        perSizeChanged && initialUnspecified.isNotEmpty;
-    NutritionSet getPackagingSet(
+    NutritionSet? getPackagingSet(
       PerSize perSize,
       Map<Nutrient, NutritionValue> packagingValues,
-      List<Nutrient>? unspecifiedNutrients,
-    ) => NutritionSet(
-      key: NutritionSetKey(
-        source: NutritionSetKey.sourcePackaging,
-        preparation: NutritionSetKey.preparationAsSold,
-        perSize: perSize,
-      ),
-      nutritionValues: packagingValues,
-      unspecifiedNutrients: unspecifiedNutrients,
-    );
+      Set<Nutrient> unspecifiedNutrients,
+    ) {
+      // The server only replaces the list when it is sent.
+      final bool sendUnspecified = !setEquals(
+        _loadedUnspecified[perSize],
+        unspecifiedNutrients,
+      );
+      if (packagingValues.isEmpty && !sendUnspecified) {
+        return null;
+      }
+      return NutritionSet(
+        key: NutritionSetKey(
+          source: NutritionSetKey.sourcePackaging,
+          preparation: NutritionSetKey.preparationAsSold,
+          perSize: perSize,
+        ),
+        nutritionValues: packagingValues,
+        unspecifiedNutrients: sendUnspecified
+            ? unspecifiedNutrients.toList()
+            : null,
+      );
+    }
+
     return <NutritionSet>[
-      if (removedValues.isNotEmpty || clearInitialUnspecified)
-        getPackagingSet(
-          _initialPerSize,
-          removedValues,
-          clearInitialUnspecified
-              ? _loadedUnspecified[_initialPerSize]!
-                    .difference(initialUnspecified)
-                    .toList()
-              : null,
-        ),
-      if (nutritionValues.isNotEmpty || sendUnspecified)
-        getPackagingSet(
-          _perSize,
-          nutritionValues,
-          sendUnspecified ? unspecified.toList() : null,
-        ),
+      ?getPackagingSet(_initialPerSize, removedValues, initialUnspecified),
+      ?getPackagingSet(_perSize, nutritionValues, unspecified),
     ];
   }
 
