@@ -6816,5 +6816,17 @@
         "example": "€170,000"
       }
     }
+  },
+  "beauty_product_ingredients_required_title": "Ingredients required",
+  "@beauty_product_ingredients_required_title": {
+    "description": "Dialog title shown when a user tries to finish adding a beauty product without an ingredient list."
+  },
+  "beauty_product_ingredients_required_message": "An ingredient list is essential for Open Beauty Facts products. Please add an ingredient photo or extract the ingredients before finishing.",
+  "@beauty_product_ingredients_required_message": {
+    "description": "Dialog message shown when a user tries to finish adding a beauty product without an ingredient list."
+  },
+  "beauty_product_ingredients_required_action": "Add ingredients",
+  "@beauty_product_ingredients_required_action": {
+    "description": "Button label to go add ingredients for a beauty product."
   }
 }

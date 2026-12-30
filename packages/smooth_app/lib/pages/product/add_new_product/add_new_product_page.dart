@@ -239,6 +239,38 @@ class _AddNewProductPageState extends State<AddNewProductPage>
     return leaveThePage ?? false;
   }
 
+  bool _isBeautyMissingIngredients(Product upToDateProduct) =>
+      (_inputProductType ?? upToDateProduct.productType) ==
+          ProductType.beauty &&
+      !_ingredientsEditor.isPopulated(upToDateProduct);
+
+  Future<bool?> _showBeautyIngredientsRequiredDialog(
+    BuildContext context,
+    AppLocalizations appLocalizations,
+    Product upToDateProduct,
+  ) => showDialog<bool>(
+    context: context,
+    builder: (BuildContext dialogContext) => SmoothAlertDialog(
+      title: appLocalizations.beauty_product_ingredients_required_title,
+      body: Text(appLocalizations.beauty_product_ingredients_required_message),
+      positiveAction: SmoothActionButton(
+        text: appLocalizations.beauty_product_ingredients_required_action,
+        onPressed: () {
+          Navigator.of(dialogContext).pop(false);
+          _ingredientsEditor.edit(
+            context: context,
+            product: upToDateProduct,
+            isLoggedInMandatory: false,
+          );
+        },
+      ),
+      negativeAction: SmoothActionButton(
+        text: appLocalizations.ignore,
+        onPressed: () => Navigator.of(dialogContext).pop(true),
+      ),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     _colorScheme = Theme.of(context).colorScheme;
@@ -422,6 +454,17 @@ class _AddNewProductPageState extends State<AddNewProductPage>
             return;
           }
           if (widget.displayProductType && _pageNumber == 1) {
+            if (_isBeautyMissingIngredients(upToDateProduct)) {
+              final bool? shouldLeave =
+                  await _showBeautyIngredientsRequiredDialog(
+                    context,
+                    appLocalizations,
+                    upToDateProduct,
+                  );
+              if (shouldLeave != true || !mounted) {
+                return;
+              }
+            }
             Navigator.of(context).pop(_hasSavedChanges);
           } else {
             _pageController.previousPage(
@@ -437,6 +480,17 @@ class _AddNewProductPageState extends State<AddNewProductPage>
             : appLocalizations.next_label,
         onPressed: () async {
           if (_isLastPage) {
+            if (_isBeautyMissingIngredients(upToDateProduct)) {
+              final bool? shouldLeave =
+                  await _showBeautyIngredientsRequiredDialog(
+                    context,
+                    appLocalizations,
+                    upToDateProduct,
+                  );
+              if (shouldLeave != true || !mounted) {
+                return;
+              }
+            }
             Navigator.of(context).pop(_hasSavedChanges);
             return;
           }
