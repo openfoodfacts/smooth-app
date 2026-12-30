@@ -392,9 +392,10 @@ class _CustomAmountField extends StatelessWidget {
   static final RegExp _separator = RegExp(r'[.,\u066B]');
 
   /// Digits of any script, and cents after any separator. Not three decimals:
-  /// `1,000` is a thousand for some donors and one for others.
+  /// `1,000` is a thousand for some donors and one for others. And not too many
+  /// digits, because a [double] would round the cents of a huge amount.
   static final RegExp _supportedAmount = RegExp(
-    r'^\p{Nd}+([.,\u066B]\p{Nd}{0,2})?$',
+    r'^\p{Nd}{1,9}([.,\u066B]\p{Nd}{0,2})?$',
     unicode: true,
   );
 
@@ -415,7 +416,7 @@ class _CustomAmountField extends StatelessWidget {
           text.replaceFirst(_separator, format.symbols.DECIMAL_SEP),
         ) ??
         num.tryParse(text.replaceFirst(_separator, '.'));
-    return amount != null && amount.isFinite && amount >= 1 ? amount : null;
+    return amount != null && amount >= 1 ? amount : null;
   }
 }
 

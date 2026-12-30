@@ -434,6 +434,7 @@ void main() {
             '5.50': '5.50',
             '5,5': '5.50',
             '19.99': '19.99',
+            '999999999.99': '999999999.99',
             // Still typing.
             '7,': '7',
             '7,00': '7',
@@ -484,6 +485,8 @@ void main() {
         ',50',
         '0,50',
         '-5',
+        '1000000000',
+        '100000000000000.01',
       ]) {
         await tester.enterText(find.byType(TextFormField), amount);
         await tester.pump();
