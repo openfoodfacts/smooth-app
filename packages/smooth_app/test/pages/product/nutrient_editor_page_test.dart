@@ -194,6 +194,7 @@ Future<NutritionContainerHelper> _pumpRows(WidgetTester tester) => _pumpApp(
       return Scaffold(
         body: Column(
           children: <Widget>[
+            const NutritionUseAllExtractedValuesButton(),
             for (int i = 0; i < nutrients.length; i++)
               ChangeNotifierProvider<TextEditingControllerWithHistory>.value(
                 value: controllers[getNutrient(nutrients[i])]!,
@@ -217,7 +218,15 @@ Future<void> _extractFat(
   NutritionContainerHelper helper, {
   String value = '12',
   String unit = 'mg',
-}) async {
+}) => _extract(tester, helper, <String, dynamic>{
+  'fat_100g': <String, String>{'value': value, 'unit': unit},
+});
+
+Future<void> _extract(
+  WidgetTester tester,
+  NutritionContainerHelper helper,
+  Map<String, dynamic> nutrients,
+) async {
   await http.runWithClient(
     () => helper.fetchRobotoffExtraction(_product),
     () => MockClient(
@@ -227,11 +236,7 @@ Future<void> _extractFat(
           'count': 1,
           'insights': <Map<String, dynamic>>[
             <String, dynamic>{
-              'data': <String, dynamic>{
-                'nutrients': <String, dynamic>{
-                  'fat_100g': <String, String>{'value': value, 'unit': unit},
-                },
-              },
+              'data': <String, dynamic>{'nutrients': nutrients},
             },
           ],
         }),
@@ -456,6 +461,50 @@ void main() {
     await tester.pump();
     expect(_rowValue(tester, 'Fat'), '12 mg');
     expect(find.byTooltip('Add suggestion'), findsNothing);
+  });
+
+  testWidgets('"Use all" fills in every new extracted value', (
+    WidgetTester tester,
+  ) async {
+    const String label = 'Use all predicted values';
+    final NutritionContainerHelper helper = await _pumpRows(tester);
+    expect(find.text(label), findsNothing);
+
+    await _extract(tester, helper, <String, dynamic>{
+      'energy-kj_100g': <String, String>{'value': '418', 'unit': 'kj'},
+      'fat_100g': <String, String>{'value': '< 0.5', 'unit': 'g'},
+      'iron_100g': <String, String>{'value': '~ 12', 'unit': 'g'},
+    });
+    expect(find.byTooltip('Add suggestion'), findsNWidgets(2));
+
+    await tester.tap(find.text(label));
+    await tester.pump();
+    expect(_rowValue(tester, 'Energy'), '418 kJ');
+    expect(_rowValue(tester, 'Fat'), '< 0.5 g');
+    expect(_rowValue(tester, 'Iron'), '~ 12 g');
+    expect(_rowValue(tester, _longName), '');
+    expect(find.byTooltip('Add suggestion'), findsNothing);
+    expect(find.text(label), findsNothing);
+  });
+
+  testWidgets('"Use all" follows the values and the per size', (
+    WidgetTester tester,
+  ) async {
+    final Finder button = find.text('Use all predicted values');
+    final NutritionContainerHelper helper = await _pumpRows(tester);
+    await _extractFat(tester, helper, value: '< 0.5', unit: 'g');
+    expect(button, findsNothing);
+
+    final TextEditingControllerWithHistory fat = tester
+        .element(find.widgetWithText(NutrientRow, 'Fat'))
+        .read<TextEditingControllerWithHistory>();
+    fat.text = '3';
+    await tester.pump();
+    expect(button, findsOneWidget);
+
+    helper.perSize = PerSize.serving;
+    await tester.pump();
+    expect(button, findsNothing);
   });
 
   testWidgets('Shows an invalid number inline', (WidgetTester tester) async {

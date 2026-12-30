@@ -2585,6 +2585,12 @@ abstract class AppLocalizations {
   /// **'Use'**
   String get nutrition_page_use_extracted_value;
 
+  /// Button label: puts all the values extracted from the photo into the nutrient fields
+  ///
+  /// In en, this message translates to:
+  /// **'Use all predicted values'**
+  String get nutrition_page_use_all_extracted_values;
+
   /// Accessibility label of the button that marks a nutrient as not written on the packaging
   ///
   /// In en, this message translates to:

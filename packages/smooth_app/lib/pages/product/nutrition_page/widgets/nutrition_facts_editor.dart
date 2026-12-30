@@ -4,7 +4,6 @@ import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:provider/provider.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/generic_lib/duration_constants.dart';
-import 'package:smooth_app/helpers/analytics_helper.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/product/nutrition_page/nutrition_page.dart';
 import 'package:smooth_app/pages/product/nutrition_page/widgets/nutrition_container_helper.dart';
@@ -186,15 +185,7 @@ class NutritionExtractedValueChip extends StatelessWidget {
 
     void use() {
       controller.text = value;
-      helper.setModifier(nutrient, modifier);
-      if (unit != null) {
-        helper.setNutrientUnit(nutrient, unit);
-        AnalyticsHelper.trackRobotoffExtraction(
-          AnalyticsRobotoffEvents.robotoffNutritionInsightAccepted,
-          nutrient,
-          context.read<Product>(),
-        );
-      }
+      helper.acceptExtraction(nutrient, context.read<Product>());
     }
 
     return Container(
@@ -241,6 +232,77 @@ class NutritionExtractedValueChip extends StatelessWidget {
             ),
         ],
       ),
+    );
+  }
+}
+
+class NutritionUseAllExtractedValuesButton extends StatelessWidget {
+  const NutritionUseAllExtractedValuesButton();
+
+  @override
+  Widget build(BuildContext context) {
+    final NutritionContainerHelper helper = context
+        .watch<NutritionContainerHelper>();
+    final NumberFormat numberFormat = context.watch<NumberFormat>();
+    final Map<Nutrient, TextEditingControllerWithHistory> controllers = context
+        .watch<Map<Nutrient, TextEditingControllerWithHistory>>();
+    final SmoothColorsThemeExtension extension = context
+        .extension<SmoothColorsThemeExtension>();
+
+    return ListenableBuilder(
+      listenable: Listenable.merge(controllers.values),
+      builder: (BuildContext context, _) {
+        final List<Nutrient> nutrients = controllers.keys
+            .where(
+              (Nutrient nutrient) => helper.isExtractedValueNew(
+                nutrient,
+                controllers[nutrient]!.text,
+                numberFormat,
+              ),
+            )
+            .toList();
+        if (nutrients.isEmpty) {
+          return EMPTY_WIDGET;
+        }
+        return Container(
+          width: double.infinity,
+          padding: const EdgeInsetsDirectional.only(
+            start: MEDIUM_SPACE,
+            end: VERY_SMALL_SPACE,
+            top: SMALL_SPACE,
+            bottom: SMALL_SPACE,
+          ),
+          child: TextButton.icon(
+            onPressed: () {
+              for (final Nutrient nutrient in nutrients) {
+                controllers[nutrient]!.text = helper.getExtractedValue(
+                  nutrient,
+                  numberFormat,
+                )!;
+                helper.acceptExtraction(nutrient, context.read<Product>());
+              }
+            },
+            style: TextButton.styleFrom(
+              foregroundColor: extension.success,
+              backgroundColor: extension.successBackground,
+              padding: const EdgeInsetsDirectional.symmetric(
+                horizontal: MEDIUM_SPACE,
+                vertical: SMALL_SPACE,
+              ),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(8.0),
+              ),
+            ),
+            icon: icons.Sparkles(color: extension.success, size: 18.0),
+            label: Text(
+              AppLocalizations.of(
+                context,
+              ).nutrition_page_use_all_extracted_values,
+              style: const TextStyle(fontWeight: FontWeight.bold),
+            ),
+          ),
+        );
+      },
     );
   }
 }

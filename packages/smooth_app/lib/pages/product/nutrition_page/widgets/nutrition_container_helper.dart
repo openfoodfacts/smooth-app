@@ -351,6 +351,20 @@ class NutritionContainerHelper extends ChangeNotifier {
     return (extractedG - currentG).abs() > extractedG.abs() * 1E-9;
   }
 
+  /// Stores and tracks the extracted modifier and unit of [nutrient], not its value.
+  void acceptExtraction(Nutrient nutrient, Product product) {
+    setModifier(nutrient, getExtractedModifier(nutrient));
+    final Unit? unit = getExtractedUnit(nutrient);
+    if (unit != null) {
+      setNutrientUnit(nutrient, unit);
+      AnalyticsHelper.trackRobotoffExtraction(
+        AnalyticsRobotoffEvents.robotoffNutritionInsightAccepted,
+        nutrient,
+        product,
+      );
+    }
+  }
+
   static bool isValidValueText(String text, NumberFormat numberFormat) {
     final String trimmed = text.trim();
     return trimmed.isEmpty ||

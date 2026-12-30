@@ -345,7 +345,10 @@ class _NutritionPageBodyState extends State<_NutritionPageBody> {
     final SmoothColorsThemeExtension extension = context
         .extension<SmoothColorsThemeExtension>();
 
-    final List<Widget> widgets = <Widget>[const NutritionServingSwitch()];
+    final List<Widget> widgets = <Widget>[
+      const NutritionServingSwitch(),
+      const NutritionUseAllExtractedValuesButton(),
+    ];
 
     final Iterable<OrderedNutrient> displayableNutrients = nutritionContainer
         .getDisplayableNutrients();
