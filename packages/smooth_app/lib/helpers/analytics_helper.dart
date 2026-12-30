@@ -296,6 +296,8 @@ class AnalyticsHelper {
   AnalyticsHelper._();
 
   static bool _crashReports = false;
+  static bool _preferencesLinked = false;
+  static bool _screenshotMode = false;
   static _AnalyticsTrackingMode _analyticsReporting =
       _AnalyticsTrackingMode.disabled;
 
@@ -305,6 +307,7 @@ class AnalyticsHelper {
 
   static Future<void> linkPreferences(UserPreferences userPreferences) async {
     _uniqueRandom = await userPreferences.getUniqueRandom();
+    _preferencesLinked = true;
 
     // Init the value
     _setAnalyticsReports(userPreferences.onAnalyticsChanged.value);
@@ -320,7 +323,7 @@ class AnalyticsHelper {
     });
   }
 
-  static Future<void> initSentry({required Function()? appRunner}) async {
+  static Future<void> initSentry({Function()? appRunner}) async {
     await SentryFlutter.init((SentryFlutterOptions options) {
       options
         ..dsn = 'https://22ec5d0489534b91ba455462d3736680@o241488.ingest.sentry.io/5376745'
@@ -336,8 +339,19 @@ class AnalyticsHelper {
 
   /// Don't call this method directly, it is automatically updated via the
   /// [UserPreferences]
-  static void _setCrashReports(bool crashReports) =>
-      _crashReports = crashReports;
+  static void _setCrashReports(bool crashReports) {
+    _crashReports = crashReports;
+    if (!_preferencesLinked) {
+      return;
+    }
+    if (crashReports) {
+      if (kReleaseMode && !Sentry.isEnabled) {
+        unawaited(initSentry());
+      }
+    } else if (Sentry.isEnabled) {
+      unawaited(Sentry.close());
+    }
+  }
 
   /// Don't call this method directly, it is automatically updated via the
   /// [UserPreferences]
@@ -345,11 +359,16 @@ class AnalyticsHelper {
     if (allow) {
       _analyticsReporting = _AnalyticsTrackingMode.enabled;
     } else {
-      _analyticsReporting = _AnalyticsTrackingMode.anonymous;
+      _analyticsReporting = _AnalyticsTrackingMode.disabled;
     }
 
     if (MatomoTracker.instance.initialized) {
-      MatomoTracker.instance.setVisitorUserId(_visitorId);
+      unawaited(MatomoTracker.instance.setOptOut(optOut: !allow));
+      if (allow) {
+        MatomoTracker.instance.setVisitorUserId(_visitorId);
+      }
+    } else if (allow && _preferencesLinked && !_screenshotMode) {
+      unawaited(initMatomo(_screenshotMode));
     }
   }
 
@@ -378,10 +397,14 @@ class AnalyticsHelper {
     bool screenshotMode, {
     DispatchSettings dispatchSettings = const DispatchSettings.persistent(),
   }) async {
+    _screenshotMode = screenshotMode;
     _packageInfo = await PackageInfo.fromPlatform();
     if (screenshotMode) {
       _setCrashReports(false);
       _setAnalyticsReports(false);
+      return;
+    }
+    if (_preferencesLinked && !isEnabled) {
       return;
     }
     try {
@@ -458,7 +481,8 @@ class AnalyticsHelper {
     String? action,
     ProductType? productType,
   }) {
-    if (!MatomoTracker.instance.initialized) {
+    if (!MatomoTracker.instance.initialized ||
+        (_preferencesLinked && !isEnabled)) {
       return;
     }
     final Map<String, String> dimensions = <String, String>{
@@ -523,7 +547,8 @@ class AnalyticsHelper {
     String? searchCategory,
     int? searchCount,
   }) {
-    if (!MatomoTracker.instance.initialized) {
+    if (!MatomoTracker.instance.initialized ||
+        (_preferencesLinked && !isEnabled)) {
       return;
     }
     final String searchString = '$search,$searchCategory,$searchCount';
@@ -539,7 +564,8 @@ class AnalyticsHelper {
   }
 
   static void trackOutlink({required String url}) {
-    if (!MatomoTracker.instance.initialized) {
+    if (!MatomoTracker.instance.initialized ||
+        (_preferencesLinked && !isEnabled)) {
       return;
     }
     MatomoTracker.instance.trackOutlink(link: url);
@@ -559,6 +585,9 @@ class AnalyticsHelper {
   }
 
   static void sendException(dynamic throwable, {dynamic stackTrace}) {
+    if (!_crashReports || !Sentry.isEnabled) {
+      return;
+    }
     unawaited(Sentry.captureException(throwable, stackTrace: stackTrace));
   }
 }
