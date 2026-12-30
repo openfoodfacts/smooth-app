@@ -3,11 +3,12 @@ import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:provider/provider.dart';
 import 'package:smooth_app/background/background_task_unselect.dart';
 import 'package:smooth_app/database/local_database.dart';
-import 'package:smooth_app/generic_lib/dialogs/smooth_alert_dialog.dart';
+import 'package:smooth_app/generic_lib/bottom_sheets/smooth_bottom_sheet.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/product/common/product_refresher.dart';
 import 'package:smooth_app/pages/product/product_image_button.dart';
 import 'package:smooth_app/resources/app_icons.dart' as icons;
+import 'package:smooth_app/themes/smooth_theme_colors.dart';
 
 /// Product Image Button unselecting the current image.
 class ProductImageUnselectButton extends ProductImageButton {
@@ -43,23 +44,26 @@ class ProductImageUnselectButton extends ProductImageButton {
     if (!context.mounted) {
       return;
     }
-    final bool? confirmed = await showDialog<bool>(
+    final SmoothColorsThemeExtension extension = context
+        .extension<SmoothColorsThemeExtension>();
+    final bool? confirmed = await showSmoothAlertModalSheet<bool>(
       context: context,
-      builder: (BuildContext context) {
-        return SmoothAlertDialog(
-          title: appLocalizations.confirm_button_label,
-          body: Text(appLocalizations.are_you_sure),
-          close: true,
-          positiveAction: SmoothActionButton(
-            text: appLocalizations.yes,
-            onPressed: () => Navigator.of(context).pop(true),
-          ),
-          negativeAction: SmoothActionButton(
-            text: appLocalizations.no,
-            onPressed: () => Navigator.of(context).pop(false),
-          ),
-        );
-      },
+      title: appLocalizations.edit_photo_unselect_button_label,
+      // Full width, even when the message is short.
+      message: SizedBox(
+        width: double.infinity,
+        child: Text(appLocalizations.are_you_sure),
+      ),
+      type: SmoothModalSheetType.error,
+      actionLabels: <String>[
+        appLocalizations.confirm_keep_photo,
+        appLocalizations.edit_photo_unselect_button_label,
+      ],
+      actionIcons: <Widget>[
+        Icon(Icons.check_circle_rounded, color: extension.success),
+        Icon(Icons.cancel_rounded, color: extension.error),
+      ],
+      actionValues: <bool>[false, true],
     );
     if (confirmed != true) {
       return;

@@ -194,6 +194,9 @@ class _QuestionsPageState extends State<QuestionsPage>
             },
           );
           await _saveAnswer(question, answer);
+          if (!mounted) {
+            return;
+          }
           setState(() {
             _lastAnswer = answer;
             _currentQuestionIndex++;

@@ -17,44 +17,34 @@ class NutritionContainerHelper extends ChangeNotifier {
       PerSize.oneHundredGrams,
       PerSize.serving,
     ];
-    bool hasValues(
-      PerSize perSize,
-      List<String> sources, {
-      bool withOldValues = false,
-    }) => product
-        .getNutritionValues(
-          perSize,
-          sources: sources,
-          withOldValues: withOldValues,
-        )
-        .isNotEmpty;
     for (final PerSize perSize in perSizes) {
       _loadedUnspecified[perSize] = product.getUnspecifiedNutrients(perSize);
     }
-    bool hasPackagingValues(PerSize perSize) =>
-        hasValues(perSize, <String>[NutritionSetKey.sourcePackaging]);
-    final bool anyPackagingValues = perSizes.any(hasPackagingValues);
-    // Values win over nutrients not on the packaging.
-    bool hasPackagingData(PerSize perSize) => anyPackagingValues
-        ? hasPackagingValues(perSize)
-        : _loadedUnspecified[perSize]!.isNotEmpty;
-    final bool hasPackaging = perSizes.any(hasPackagingData);
-    final bool withOldValues = !perSizes.any(
-      (PerSize perSize) =>
-          hasValues(perSize, ProductNutritionExtension.editorSources),
-    );
-    // The end-user's own per size wins over the manufacturer's.
-    bool hasData(PerSize perSize) => hasPackaging
-        ? hasPackagingData(perSize)
-        : hasValues(
+    PerSize? firstPerSize(
+      List<String> sources, {
+      bool withOldValues = false,
+    }) => perSizes.firstWhereOrNull(
+      (PerSize perSize) => product
+          .getNutritionValues(
             perSize,
-            ProductNutritionExtension.editorSources,
+            sources: sources,
             withOldValues: withOldValues,
-          );
+          )
+          .isNotEmpty,
+    );
+    // The end-user's own per size wins over the manufacturer's, then the old
+    // one.
     _initialPerSize = _perSize =
-        !hasData(PerSize.oneHundredGrams) && hasData(PerSize.serving)
-        ? PerSize.serving
-        : PerSize.oneHundredGrams;
+        firstPerSize(<String>[NutritionSetKey.sourcePackaging]) ??
+        perSizes.firstWhereOrNull(
+          (PerSize perSize) => _loadedUnspecified[perSize]!.isNotEmpty,
+        ) ??
+        firstPerSize(<String>[NutritionSetKey.sourceManufacturer]) ??
+        firstPerSize(
+          ProductNutritionExtension.editorSources,
+          withOldValues: true,
+        ) ??
+        PerSize.oneHundredGrams;
     _loadNutrients(orderedNutrients.nutrients);
     _loadValues(product);
     setServingText(product.servingSize);

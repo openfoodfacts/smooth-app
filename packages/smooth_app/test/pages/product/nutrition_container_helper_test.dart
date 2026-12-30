@@ -162,6 +162,7 @@ void main() {
           'fat': _value('g', '2'),
         }),
       ]);
+      expect(helper.perSize, PerSize.oneHundredGrams);
       expect(helper.getValue(Nutrient.fat), isNull);
     });
 

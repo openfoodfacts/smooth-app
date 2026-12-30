@@ -179,6 +179,7 @@ class FolksonomyProvider extends ValueNotifier<FolksonomyState> {
           }
           break;
         case FolksonomyAction.visitUrl:
+        case FolksonomyAction.report:
           break;
       }
     }
@@ -229,4 +230,4 @@ class FolksonomyStateError extends FolksonomyState {
   final FolksonomyAction? action;
 }
 
-enum FolksonomyAction { add, edit, remove, visitUrl }
+enum FolksonomyAction { add, edit, remove, visitUrl, report }

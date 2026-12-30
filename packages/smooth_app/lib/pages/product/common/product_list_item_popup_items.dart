@@ -4,14 +4,14 @@ import 'package:smooth_app/data_models/product_list.dart';
 import 'package:smooth_app/database/dao_product.dart';
 import 'package:smooth_app/database/dao_product_list.dart';
 import 'package:smooth_app/database/local_database.dart';
-import 'package:smooth_app/generic_lib/design_constants.dart';
-import 'package:smooth_app/generic_lib/dialogs/smooth_alert_dialog.dart';
+import 'package:smooth_app/generic_lib/bottom_sheets/smooth_bottom_sheet.dart';
 import 'package:smooth_app/generic_lib/widgets/smooth_snackbar.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/personalized_ranking_page.dart';
 import 'package:smooth_app/pages/product/compare_products3_page.dart';
 import 'package:smooth_app/pages/product/ordered_nutrients_cache.dart';
 import 'package:smooth_app/resources/app_icons.dart' as icons;
+import 'package:smooth_app/themes/smooth_theme_colors.dart';
 import 'package:smooth_app/widgets/smooth_menu_button.dart';
 
 /// Popup menu item entries for the product list page, for selected items.
@@ -153,29 +153,22 @@ class ProductListItemPopupDelete extends ProductListItemPopupItem {
   }) async {
     final AppLocalizations appLocalizations = AppLocalizations.of(context);
     final DaoProductList daoProductList = DaoProductList(localDatabase);
-    final bool? letsDoIt = await showDialog<bool>(
+    final SmoothColorsThemeExtension extension = context
+        .extension<SmoothColorsThemeExtension>();
+    final bool? letsDoIt = await showSmoothAlertModalSheet<bool>(
       context: context,
-      builder: (BuildContext context) => SmoothAlertDialog(
-        body: Container(
-          padding: const EdgeInsetsDirectional.only(start: SMALL_SPACE),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              Text(appLocalizations.alert_clear_selected_user_list),
-              const SizedBox(height: SMALL_SPACE),
-              Text(appLocalizations.confirm_clear_selected_user_list),
-            ],
-          ),
-        ),
-        positiveAction: SmoothActionButton(
-          onPressed: () async => Navigator.of(context).pop(true),
-          text: appLocalizations.yes,
-        ),
-        negativeAction: SmoothActionButton(
-          onPressed: () => Navigator.of(context).pop(false),
-          text: appLocalizations.no,
-        ),
-      ),
+      title: appLocalizations.confirm_clear_selected_user_list,
+      message: Text(appLocalizations.alert_clear_selected_user_list),
+      type: SmoothModalSheetType.error,
+      actionLabels: <String>[
+        appLocalizations.confirm_keep_products,
+        getTitle(appLocalizations),
+      ],
+      actionIcons: <Widget>[
+        Icon(Icons.check_circle_rounded, color: extension.success),
+        Icon(Icons.cancel_rounded, color: extension.error),
+      ],
+      actionValues: <bool>[false, true],
     );
     if (letsDoIt != true) {
       return false;

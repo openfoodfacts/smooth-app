@@ -3,14 +3,15 @@ import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:provider/provider.dart';
 import 'package:smooth_app/data_models/preferences/user_preferences.dart';
 import 'package:smooth_app/data_models/product_preferences.dart';
+import 'package:smooth_app/generic_lib/bottom_sheets/smooth_bottom_sheet.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
-import 'package:smooth_app/generic_lib/dialogs/smooth_alert_dialog.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/preferences/user_preferences_attribute_group.dart';
 import 'package:smooth_app/pages/preferences/user_preferences_food_search_helper.dart';
 import 'package:smooth_app/pages/preferences/user_preferences_item.dart';
 import 'package:smooth_app/pages/preferences_v2/tiles/preference_tile.dart';
 import 'package:smooth_app/resources/app_icons.dart';
+import 'package:smooth_app/themes/smooth_theme_colors.dart';
 import 'package:smooth_app/widgets/text/text_style_extensions.dart';
 
 /// Collapsed/expanded display of attribute groups for the preferences page.
@@ -40,16 +41,11 @@ class UserPreferencesFood {
 
   String getTitleString() => appLocalizations.myPreferences_food_title;
 
-  String? getHeaderAsset() => 'assets/onboarding/preferences.svg';
+  String? getHeaderAsset() => themeData.brightness == Brightness.dark
+      ? 'assets/onboarding/preferences_dark.svg'
+      : 'assets/onboarding/preferences.svg';
 
   Color? getHeaderColor() => const Color(0xFFEBF1FF);
-
-  List<Widget>? getActions() => <Widget>[
-    IconButton(
-      icon: const Icon(Icons.rotate_left),
-      onPressed: () async => _confirmReset(),
-    ),
-  ];
 
   List<UserPreferencesItem> getChildren() => <UserPreferencesItem>[
     // we don't want this on the onboarding
@@ -82,25 +78,26 @@ class UserPreferencesFood {
 
   Future<void> _confirmReset() async {
     final AppLocalizations appLocalizations = AppLocalizations.of(context);
-    await showDialog<void>(
+    final SmoothColorsThemeExtension extension = context
+        .extension<SmoothColorsThemeExtension>();
+    final bool? reset = await showSmoothAlertModalSheet<bool>(
       context: context,
-      builder: (BuildContext context) => SmoothAlertDialog(
-        body: Text(appLocalizations.confirmResetPreferences),
-        positiveAction: SmoothActionButton(
-          text: appLocalizations.yes,
-          onPressed: () async {
-            await context.read<ProductPreferences>().resetImportances();
-            if (context.mounted) {
-              Navigator.of(context).pop();
-            }
-          },
-        ),
-        negativeAction: SmoothActionButton(
-          text: appLocalizations.no,
-          onPressed: () => Navigator.of(context).pop(),
-        ),
-      ),
+      title: appLocalizations.confirmResetPreferences,
+      message: Text(appLocalizations.confirmResetPreferences_message),
+      type: SmoothModalSheetType.error,
+      actionLabels: <String>[
+        appLocalizations.confirmResetPreferences_keep,
+        appLocalizations.reset_food_prefs,
+      ],
+      actionIcons: <Widget>[
+        Icon(Icons.check_circle_rounded, color: extension.success),
+        Icon(Icons.cancel_rounded, color: extension.error),
+      ],
+      actionValues: <bool>[false, true],
     );
+    if (reset == true && context.mounted) {
+      await context.read<ProductPreferences>().resetImportances();
+    }
   }
 
   /// Returns a slightly different version of [getContent] for the onboarding.

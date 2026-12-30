@@ -130,6 +130,9 @@ class _ProductQuestionsWidgetState extends State<ProductQuestionsWidget>
       _annotationVoted = await robotoffInsightHelper.areQuestionsAlreadyVoted(
         questions,
       );
+      if (!mounted) {
+        return;
+      }
     }
 
     if (questions.isNotEmpty == true && !_annotationVoted) {

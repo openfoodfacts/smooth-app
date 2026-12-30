@@ -38,10 +38,11 @@ class AnalyticsProductTracker {
 
 /// Card title for "Add new product" page.
 class AddNewProductTitle extends StatelessWidget {
-  const AddNewProductTitle(this.label, {this.maxLines});
+  const AddNewProductTitle(this.label, {this.maxLines, this.textAlign});
 
   final String label;
   final int? maxLines;
+  final TextAlign? textAlign;
 
   @override
   Widget build(BuildContext context) => Text(
@@ -51,6 +52,7 @@ class AddNewProductTitle extends StatelessWidget {
       fontWeight: FontWeight.bold,
     ),
     maxLines: maxLines,
+    textAlign: textAlign,
   );
 }
 

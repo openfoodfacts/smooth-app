@@ -92,6 +92,12 @@ class ProductPageState extends State<ProductPage>
   }
 
   @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     final ExternalScanCarouselManagerState carouselManager =
         ExternalScanCarouselManager.read(context);

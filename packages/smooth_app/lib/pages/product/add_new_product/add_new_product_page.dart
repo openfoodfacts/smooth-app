@@ -9,6 +9,7 @@ import 'package:smooth_app/data_models/product_list.dart';
 import 'package:smooth_app/data_models/up_to_date_mixin.dart';
 import 'package:smooth_app/database/dao_product_list.dart';
 import 'package:smooth_app/database/local_database.dart';
+import 'package:smooth_app/generic_lib/bottom_sheets/smooth_bottom_sheet.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/generic_lib/dialogs/smooth_alert_dialog.dart';
 import 'package:smooth_app/generic_lib/duration_constants.dart';
@@ -112,6 +113,8 @@ class _AddNewProductPageState extends State<AddNewProductPage>
   late ColorScheme _colorScheme;
 
   late DaoProductList _daoProductList;
+  late LocalDatabase _localDatabase;
+  late int _initialChangeId;
 
   final ProductList _history = ProductList.history();
 
@@ -150,8 +153,9 @@ class _AddNewProductPageState extends State<AddNewProductPage>
   @override
   void initState() {
     super.initState();
-    final LocalDatabase localDatabase = context.read<LocalDatabase>();
-    initUpToDate(widget.product, localDatabase);
+    _localDatabase = context.read<LocalDatabase>();
+    initUpToDate(widget.product, _localDatabase);
+    _initialChangeId = _localDatabase.upToDate.getLastChangeId(barcode);
 
     _editors = <ProductFieldEditor>[
       _packagingEditor,
@@ -185,7 +189,7 @@ class _AddNewProductPageState extends State<AddNewProductPage>
             _otherCount > 0 || _helper.isOneMainImagePopulated(upToDateProduct),
       ),
     ];
-    _daoProductList = DaoProductList(localDatabase);
+    _daoProductList = DaoProductList(_localDatabase);
     AnalyticsHelper.trackProductEvent(
       widget.events[EditProductAction.openPage]!,
       product: upToDateProduct,
@@ -209,28 +213,22 @@ class _AddNewProductPageState extends State<AddNewProductPage>
     if (_isPopulated) {
       return true;
     }
-    final bool? leaveThePage = await showDialog<bool>(
+    final SmoothColorsThemeExtension extension = context
+        .extension<SmoothColorsThemeExtension>();
+    final bool? leaveThePage = await showSmoothAlertModalSheet<bool>(
       context: context,
-      builder: (BuildContext context) => SmoothAlertDialog(
-        title: appLocalizations.new_product_leave_title,
-        actionsAxis: Axis.vertical,
-        body: Padding(
-          padding: const EdgeInsetsDirectional.only(
-            bottom: MEDIUM_SPACE,
-            start: MEDIUM_SPACE,
-            end: MEDIUM_SPACE,
-          ),
-          child: Text(appLocalizations.new_product_leave_message),
-        ),
-        positiveAction: SmoothActionButton(
-          text: appLocalizations.yes,
-          onPressed: () => Navigator.of(context).pop(true),
-        ),
-        negativeAction: SmoothActionButton(
-          text: appLocalizations.cancel,
-          onPressed: () => Navigator.of(context).pop(false),
-        ),
-      ),
+      title: appLocalizations.new_product_leave_title,
+      message: Text(appLocalizations.new_product_leave_message),
+      type: SmoothModalSheetType.error,
+      actionLabels: <String>[
+        appLocalizations.new_product_leave_keep_editing_button,
+        appLocalizations.new_product_leave_confirm_button,
+      ],
+      actionIcons: <Widget>[
+        Icon(Icons.edit_rounded, color: extension.success),
+        Icon(Icons.cancel_rounded, color: extension.error),
+      ],
+      actionValues: <bool>[false, true],
     );
     if (leaveThePage == true) {
       AnalyticsHelper.trackProductEvent(
@@ -262,7 +260,10 @@ class _AddNewProductPageState extends State<AddNewProductPage>
       AppLocalizations.of(context),
     );
     return WillPopScope2(
-      onWillPop: () async => (await _onWillPop(), null),
+      onWillPop: () async {
+        final bool shouldClose = await _onWillPop();
+        return (shouldClose, shouldClose ? _hasSavedChanges : null);
+      },
       child: SmoothScaffold(
         appBar: SmoothTopBar2(
           title: appBarTitles[_pageNumber],
@@ -368,6 +369,11 @@ class _AddNewProductPageState extends State<AddNewProductPage>
     }
   }
 
+  /// Returns true if the user saved at least one change during this visit.
+  bool get _hasSavedChanges =>
+      _localDatabase.upToDate.getLastChangeId(barcode) != _initialChangeId ||
+      _otherCount > 0;
+
   /// Returns true if at least one field is populated.
   bool get _isPopulated {
     for (final ProductFieldEditor editor in _editors) {
@@ -416,7 +422,7 @@ class _AddNewProductPageState extends State<AddNewProductPage>
             return;
           }
           if (widget.displayProductType && _pageNumber == 1) {
-            Navigator.of(context).pop();
+            Navigator.of(context).pop(_hasSavedChanges);
           } else {
             _pageController.previousPage(
               duration: SmoothAnimationsDuration.short,
@@ -431,7 +437,7 @@ class _AddNewProductPageState extends State<AddNewProductPage>
             : appLocalizations.next_label,
         onPressed: () async {
           if (_isLastPage) {
-            Navigator.of(context).pop();
+            Navigator.of(context).pop(_hasSavedChanges);
             return;
           }
           if (widget.displayProductType && _pageNumber == 0) {
@@ -458,6 +464,7 @@ class _AddNewProductPageState extends State<AddNewProductPage>
               stamp: BackgroundTaskDetailsStamp.productType,
               productType: _inputProductType,
             );
+            _initialChangeId = _localDatabase.upToDate.getLastChangeId(barcode);
           }
           _pageController.nextPage(
             duration: SmoothAnimationsDuration.short,
@@ -597,22 +604,22 @@ class _AddNewProductPageState extends State<AddNewProductPage>
         forceIconData: Icons.filter_2,
         disabled: !_categoryEditor.isPopulated(upToDateProduct),
       ),
-      Row(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: <Widget>[
-          AddNewProductScoreIcon(
-            iconUrl: attribute?.iconUrl,
-            defaultIconUrl: ProductDialogHelper.unknownSvgNova,
-          ),
-          Expanded(
-            child: AddNewProductTitle(
-              attribute?.descriptionShort ??
-                  appLocalizations.new_product_desc_nova_unknown,
-              maxLines: 5,
-            ),
-          ),
-        ],
+      // Same layout as the Nutri-Score and Green-Score sections:
+      // centered badge, then its description.
+      Center(
+        child: AddNewProductScoreIcon(
+          iconUrl: attribute?.iconUrl,
+          defaultIconUrl: ProductDialogHelper.unknownSvgNova,
+        ),
+      ),
+      const SizedBox(height: SMALL_SPACE),
+      Center(
+        child: AddNewProductTitle(
+          attribute?.descriptionShort ??
+              appLocalizations.new_product_desc_nova_unknown,
+          maxLines: 5,
+          textAlign: TextAlign.center,
+        ),
       ),
     ];
   }
@@ -727,7 +734,7 @@ class _AddNewProductPageState extends State<AddNewProductPage>
         language: ProductQuery.getLanguage(),
         isLoggedInMandatory: widget.isLoggedInMandatory,
       );
-      if (cropParameters != null) {
+      if (cropParameters != null && mounted) {
         setState(() => ++_otherCount);
       }
     },

@@ -131,8 +131,14 @@ class _MessageOverlay extends StatelessWidget {
               child: switch (model.getBarcodeState(
                 model.latestConsultedBarcode!,
               )) {
-                ScannedProductState.FOUND => _buildFoundCard(model),
-                ScannedProductState.CACHED => _buildFoundCard(model),
+                ScannedProductState.FOUND => _buildFoundCard(
+                  model,
+                  isCached: false,
+                ),
+                ScannedProductState.CACHED => _buildFoundCard(
+                  model,
+                  isCached: true,
+                ),
                 ScannedProductState.LOADING => _buildLoadingCard(model),
                 ScannedProductState.FOUND_BUT_CONSIDERED_AS_NOT_FOUND =>
                   _buildNotFoundCard(model),
@@ -147,10 +153,14 @@ class _MessageOverlay extends StatelessWidget {
     );
   }
 
-  Widget _buildFoundCard(ContinuousScanModel model) {
+  Widget _buildFoundCard(ContinuousScanModel model, {required bool isCached}) {
+    final String barcode = model.latestConsultedBarcode!;
     return ScanProductCardLoader(
-      barcode: model.latestConsultedBarcode!,
+      barcode: barcode,
       onRemoveProduct: (_) => _onRemoveProduct(model),
+      onProductUnavailable: isCached
+          ? () => model.retryBarcodeFetch(barcode)
+          : null,
     );
   }
 
@@ -162,9 +172,10 @@ class _MessageOverlay extends StatelessWidget {
   }
 
   Widget _buildNotFoundCard(ContinuousScanModel model) {
+    final String barcode = model.latestConsultedBarcode!;
     return ScanProductCardNotFound(
-      barcode: model.latestConsultedBarcode!,
-      onAddProduct: () => model.refresh(),
+      barcode: barcode,
+      onAddProduct: () => model.onProductAdded(barcode),
       onRemoveProduct: (_) => _onRemoveProduct(model),
     );
   }

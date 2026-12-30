@@ -75,6 +75,8 @@ abstract class PreferencesRoot extends StatefulWidget {
   final String? title;
   final Widget? customAppBar;
 
+  String? titleText(BuildContext context) => title;
+
   /// The screen view reported when this root is opened.
   String? get actionName => null;
 
@@ -120,7 +122,7 @@ abstract class PreferencesRoot extends StatefulWidget {
 
     return SliverPinnedHeader(
       child: SmoothAppBar(
-        title: Text(title!),
+        title: Text(titleText(context)!),
         leading: const SmoothBackButton(),
         actions: menu != null ? <Widget>[menu] : null,
       ),
