@@ -176,6 +176,19 @@ void main() {
       expect(helper.getValue(Nutrient.fat), 8);
     });
 
+    test('opens on the nutrients not on the packaging over manufacturer', () {
+      final NutritionContainerHelper helper = _helper(<Map<String, dynamic>>[
+        <String, dynamic>{
+          ..._inputSet(_packaging, 'serving', <String, Map<String, dynamic>>{}),
+          'unspecified_nutrients': <String>['fat'],
+        },
+        _inputSet(_manufacturer, '100g', <String, Map<String, dynamic>>{
+          'fat': _value('g', '2'),
+        }),
+      ]);
+      expect(helper.perSize, PerSize.serving);
+    });
+
     test('opens on the serving set with only nutrients not on it', () {
       final NutritionContainerHelper helper = _helper(<Map<String, dynamic>>[
         <String, dynamic>{
@@ -587,6 +600,40 @@ void main() {
           },
         ]),
       );
+    });
+
+    group('keeps an unlisted nutrient not on the packaging', () {
+      NutritionContainerHelper getHelper() => _helper(<Map<String, dynamic>>[
+        <String, dynamic>{
+          ..._inputSet(_packaging, '100g', <String, Map<String, dynamic>>{}),
+          'unspecified_nutrients': <String>['salt', 'sugars'],
+        },
+      ]);
+      List<Object?> getSentLists(NutritionContainerHelper helper) {
+        final Map<String, dynamic> body =
+            jsonDecode(_body(helper)!) as Map<String, dynamic>;
+        return <Object?>[
+          for (final dynamic set in body['input_sets'] as List<dynamic>)
+            (set as Map<String, dynamic>)['unspecified_nutrients'],
+        ];
+      }
+
+      test('when a listed one changes', () {
+        final NutritionContainerHelper helper = getHelper()
+          ..setModifier(Nutrient.sugars, null);
+        expect(getSentLists(helper), <List<String>>[
+          <String>['salt'],
+        ]);
+      });
+
+      test('when the per size changes', () {
+        final NutritionContainerHelper helper = getHelper()
+          ..perSize = PerSize.serving;
+        expect(getSentLists(helper), <List<String>>[
+          <String>['salt'],
+          <String>['sugars'],
+        ]);
+      });
     });
 
     test('moves the nutrients not on the packaging to the new per size', () {

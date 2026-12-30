@@ -601,18 +601,15 @@ class NutritionContainerHelper extends ChangeNotifier {
             if (entry.value == NutrientModifier.remove) entry.key,
         };
     final Set<Nutrient> initialUnspecified = getUnspecified(_initialModifiers);
-    final Set<Nutrient> loadedUnspecified = perSizeChanged
-        ? _loadedUnspecified[_perSize]!
-        : initialUnspecified;
-    final Set<Nutrient> unspecified = perSizeChanged
-        ? <Nutrient>{
-            ...loadedUnspecified.difference(<Nutrient>{
-              ...nutritionValues.keys,
-              ...initialUnspecified,
-            }),
-            ...getUnspecified(_modifiers),
-          }
-        : getUnspecified(_modifiers);
+    // Also has the nutrients that are not listed for the country.
+    final Set<Nutrient> loadedUnspecified = _loadedUnspecified[_perSize]!;
+    final Set<Nutrient> unspecified = <Nutrient>{
+      ...loadedUnspecified.difference(<Nutrient>{
+        ...nutritionValues.keys,
+        ...initialUnspecified,
+      }),
+      ...getUnspecified(_modifiers),
+    };
     // The server only replaces the list when it is sent.
     final bool sendUnspecified = !setEquals(loadedUnspecified, unspecified);
     final bool clearInitialUnspecified =
@@ -635,7 +632,11 @@ class NutritionContainerHelper extends ChangeNotifier {
         getPackagingSet(
           _initialPerSize,
           removedValues,
-          clearInitialUnspecified ? <Nutrient>[] : null,
+          clearInitialUnspecified
+              ? _loadedUnspecified[_initialPerSize]!
+                    .difference(initialUnspecified)
+                    .toList()
+              : null,
         ),
       if (nutritionValues.isNotEmpty || sendUnspecified)
         getPackagingSet(
