@@ -211,15 +211,7 @@ class _AddNewProductPageState extends State<AddNewProductPage>
   Future<bool> _onWillPop(Product upToDateProduct) async {
     final AppLocalizations appLocalizations = AppLocalizations.of(context);
     if (_isPopulated) {
-      if (_isBeautyMissingIngredients(upToDateProduct)) {
-        final bool? shouldLeave = await _showBeautyIngredientsRequiredDialog(
-          context,
-          appLocalizations,
-          upToDateProduct,
-        );
-        return shouldLeave == true;
-      }
-      return true;
+      return _canLeaveWithBeautyIngredientsCheck(upToDateProduct);
     }
     final SmoothColorsThemeExtension extension = context
         .extension<SmoothColorsThemeExtension>();
@@ -256,32 +248,41 @@ class _AddNewProductPageState extends State<AddNewProductPage>
         ImageField.INGREDIENTS,
       ).isEmpty;
 
-  Future<bool?> _showBeautyIngredientsRequiredDialog(
-    BuildContext context,
-    AppLocalizations appLocalizations,
+  Future<bool> _canLeaveWithBeautyIngredientsCheck(
     Product upToDateProduct,
-  ) => showDialog<bool>(
-    context: context,
-    builder: (BuildContext dialogContext) => SmoothAlertDialog(
+  ) async {
+    if (!_isPopulated || !_isBeautyMissingIngredients(upToDateProduct)) {
+      return true;
+    }
+    final AppLocalizations appLocalizations = AppLocalizations.of(context);
+    final SmoothColorsThemeExtension extension = context
+        .extension<SmoothColorsThemeExtension>();
+    final bool? shouldLeave = await showSmoothAlertModalSheet<bool>(
+      context: context,
       title: appLocalizations.beauty_product_ingredients_required_title,
-      body: Text(appLocalizations.beauty_product_ingredients_required_message),
-      positiveAction: SmoothActionButton(
-        text: appLocalizations.beauty_product_ingredients_required_action,
-        onPressed: () {
-          Navigator.of(dialogContext).pop(false);
-          _ingredientsEditor.edit(
-            context: context,
-            product: upToDateProduct,
-            isLoggedInMandatory: false,
-          );
-        },
+      message: Text(
+        appLocalizations.beauty_product_ingredients_required_message,
       ),
-      negativeAction: SmoothActionButton(
-        text: appLocalizations.ignore,
-        onPressed: () => Navigator.of(dialogContext).pop(true),
-      ),
-    ),
-  );
+      type: SmoothModalSheetType.info,
+      actionLabels: <String>[
+        appLocalizations.beauty_product_ingredients_required_action,
+        appLocalizations.ignore,
+      ],
+      actionIcons: <Widget>[
+        Icon(Icons.edit_rounded, color: extension.success),
+        Icon(Icons.close_rounded, color: extension.error),
+      ],
+      actionValues: <bool>[false, true],
+    );
+    if (shouldLeave == false && mounted) {
+      _ingredientsEditor.edit(
+        context: context,
+        product: upToDateProduct,
+        isLoggedInMandatory: false,
+      );
+    }
+    return shouldLeave == true;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -466,16 +467,9 @@ class _AddNewProductPageState extends State<AddNewProductPage>
             return;
           }
           if (widget.displayProductType && _pageNumber == 1) {
-            if (_isBeautyMissingIngredients(upToDateProduct)) {
-              final bool? shouldLeave =
-                  await _showBeautyIngredientsRequiredDialog(
-                    context,
-                    appLocalizations,
-                    upToDateProduct,
-                  );
-              if (shouldLeave != true || !mounted) {
-                return;
-              }
+            if (!await _canLeaveWithBeautyIngredientsCheck(upToDateProduct) ||
+                !mounted) {
+              return;
             }
             Navigator.of(context).pop(_hasSavedChanges);
           } else {
@@ -492,16 +486,9 @@ class _AddNewProductPageState extends State<AddNewProductPage>
             : appLocalizations.next_label,
         onPressed: () async {
           if (_isLastPage) {
-            if (_isBeautyMissingIngredients(upToDateProduct)) {
-              final bool? shouldLeave =
-                  await _showBeautyIngredientsRequiredDialog(
-                    context,
-                    appLocalizations,
-                    upToDateProduct,
-                  );
-              if (shouldLeave != true || !mounted) {
-                return;
-              }
+            if (!await _canLeaveWithBeautyIngredientsCheck(upToDateProduct) ||
+                !mounted) {
+              return;
             }
             Navigator.of(context).pop(_hasSavedChanges);
             return;
