@@ -52,7 +52,7 @@
 
     
 <section class="desc markdown">
-  <p>Nutrition facts of a <a href="https://pub.dev/documentation/openfoodfacts/3.32.0/openfoodfacts/Product-class.html">Product</a>: the packaging values, as sold.</p>
+  <p>Nutrition facts of a <a href="https://pub.dev/documentation/openfoodfacts/3.32.0/openfoodfacts/Product-class.html">Product</a>: the as sold values.</p>
 </section>
 
     <section>
@@ -133,7 +133,7 @@
 </dd>
 
         <dt id="getNutritionValues" class="callable">
-  <span class="name"><a href="../helpers_product_nutrition_extension/ProductNutritionExtension/getNutritionValues.html">getNutritionValues</a></span><span class="signature">(<wbr><span class="parameter" id="getNutritionValues-param-perSize"><span class="type-annotation"><a href="https://pub.dev/documentation/openfoodfacts/3.32.0/openfoodfacts/PerSize.html">PerSize</a></span> <span class="parameter-name">perSize</span></span>)
+  <span class="name"><a href="../helpers_product_nutrition_extension/ProductNutritionExtension/getNutritionValues.html">getNutritionValues</a></span><span class="signature">(<wbr><span class="parameter" id="getNutritionValues-param-perSize"><span class="type-annotation"><a href="https://pub.dev/documentation/openfoodfacts/3.32.0/openfoodfacts/PerSize.html">PerSize</a></span> <span class="parameter-name">perSize</span>, {</span><span class="parameter" id="getNutritionValues-param-sources"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">sources</span> = <span class="default-value">serverSources</span>, </span><span class="parameter" id="getNutritionValues-param-withOldValues"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">withOldValues</span> = <span class="default-value">true</span></span>})
     <span class="returntype parameter">&#8594; <a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://pub.dev/documentation/openfoodfacts/3.32.0/openfoodfacts/Nutrient.html">Nutrient</a></span>, <span class="type-parameter"><a href="https://pub.dev/documentation/openfoodfacts/3.32.0/openfoodfacts/NutritionValue-class.html">NutritionValue</a></span>&gt;</span></span>
   </span>
   
@@ -144,7 +144,8 @@
         <span>Available on <a href="https://pub.dev/documentation/openfoodfacts/3.32.0/openfoodfacts/Product-class.html">Product</a>,
         provided by the <a href="../helpers_product_nutrition_extension/ProductNutritionExtension.html">ProductNutritionExtension</a> extension</span>
       </p>
-  Returns the packaging as sold values for <code>perSize</code>.
+  Returns the as sold values for <code>perSize</code>, each one from the first of
+<code>sources</code> that has a number.
   
 
 </dd>
@@ -156,6 +157,35 @@
     
     
 
+  <section class="summary offset-anchor" id="constants">
+    <h2>Constants</h2>
+    <dl class="properties">
+        <dt id="editorSources" class="constant">
+    <span class="name "><a href="../helpers_product_nutrition_extension/ProductNutritionExtension/editorSources-constant.html">editorSources</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Sources in the editor's priority order: the end-user's values first.
+  
+
+</dd>
+
+        <dt id="serverSources" class="constant">
+    <span class="name "><a href="../helpers_product_nutrition_extension/ProductNutritionExtension/serverSources-constant.html">serverSources</a></span>
+  <span class="signature">&#8594; const <a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span>
+  
+
+</dt>
+<dd>
+  Sources in the server's priority order.
+  
+
+</dd>
+
+    </dl>
+  </section>
 </div> <!-- /.main-content -->
 <div id="dartdoc-sidebar-left" class="sidebar sidebar-offcanvas-left">
   <!-- The search input and breadcrumbs below are only responsively visible at low resolutions. -->

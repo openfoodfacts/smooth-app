@@ -53,43 +53,67 @@
     <section class="multi-line-signature">
       
 <span class="returntype"><a href="https://api.flutter.dev/flutter/dart-core/Map-class.html">Map</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://pub.dev/documentation/openfoodfacts/3.32.0/openfoodfacts/Nutrient.html">Nutrient</a></span>, <span class="type-parameter"><a href="https://pub.dev/documentation/openfoodfacts/3.32.0/openfoodfacts/NutritionValue-class.html">NutritionValue</a></span>&gt;</span></span>
-<span class="name ">getNutritionValues</span>(<wbr><ol class="parameter-list single-line"> <li><span class="parameter" id="getNutritionValues-param-perSize"><span class="type-annotation"><a href="https://pub.dev/documentation/openfoodfacts/3.32.0/openfoodfacts/PerSize.html">PerSize</a></span> <span class="parameter-name">perSize</span></span></li>
-</ol>)
+<span class="name ">getNutritionValues</span>(<wbr><ol class="parameter-list"> <li><span class="parameter" id="getNutritionValues-param-perSize"><span class="type-annotation"><a href="https://pub.dev/documentation/openfoodfacts/3.32.0/openfoodfacts/PerSize.html">PerSize</a></span> <span class="parameter-name">perSize</span>, {</span></li>
+<li><span class="parameter" id="getNutritionValues-param-sources"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/List-class.html">List</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/String-class.html">String</a></span>&gt;</span></span> <span class="parameter-name">sources</span> = <span class="default-value">serverSources</span>, </span></li>
+<li><span class="parameter" id="getNutritionValues-param-withOldValues"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">withOldValues</span> = <span class="default-value">true</span>, </span></li>
+</ol>})
 
       
 
     </section>
     
 <section class="desc markdown">
-  <p>Returns the packaging as sold values for <code>perSize</code>.</p>
-<p>Old <code>nutriments</code> values are converted, and overridden by the new ones.</p>
+  <p>Returns the as sold values for <code>perSize</code>, each one from the first of
+<code>sources</code> that has a number.</p>
+<p>Old <code>nutriments</code> values, if <code>withOldValues</code>, are converted and overridden
+by the new ones.</p>
 </section>
 
 
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">&#47;&#47; TODO(UrbanFercec): also read the manufacturer, per 100ml and per serving sets.
-Map&lt;Nutrient, NutritionValue&gt; getNutritionValues(PerSize perSize) {
+  <pre class="language-dart"><code class="language-dart">&#47;&#47; TODO(UrbanFercec): also read the per 100ml and per serving sets.
+Map&lt;Nutrient, NutritionValue&gt; getNutritionValues(
+  PerSize perSize, {
+  List&lt;String&gt; sources = serverSources,
+  bool withOldValues = true,
+}) {
   final Map&lt;Nutrient, NutritionValue&gt; result = &lt;Nutrient, NutritionValue&gt;{};
-  &lt;Nutrient, NutritionValue&gt;{
-    ..._getOldNutritionValues(perSize),
-    ...?NutritionHelper()
+  &#47;&#47; Also the nutrients without a number: a value cleared and not refreshed
+  &#47;&#47; yet is not in [result], but must still hide the old value.
+  final Set&lt;Nutrient&gt; inputNutrients = &lt;Nutrient&gt;{};
+  final List&lt;NutritionSet&gt; inputSets =
+      NutritionHelper().getInputSets(this) ?? &lt;NutritionSet&gt;[];
+  for (final String source in sources) {
+    NutritionHelper()
         .getNutritionSet(
-          NutritionHelper().getInputSets(this) ?? &lt;NutritionSet&gt;[],
+          inputSets,
           NutritionSetKey(
-            source: NutritionSetKey.sourcePackaging,
+            source: source,
             preparation: NutritionSetKey.preparationAsSold,
             perSize: perSize,
           ),
         )
-        ?.nutritionValues,
-  }.forEach((Nutrient nutrient, NutritionValue nutritionValue) {
-    final NutritionValue? numberValue = _getNumber(nutritionValue);
-    if (numberValue != null) {
-      result[nutrient] = numberValue;
-    }
-  });
+        ?.nutritionValues
+        ?.forEach((Nutrient nutrient, NutritionValue nutritionValue) {
+          inputNutrients.add(nutrient);
+          final NutritionValue? numberValue = _getNumber(nutritionValue);
+          if (numberValue != null) {
+            result.putIfAbsent(nutrient, () =&gt; numberValue);
+          }
+        });
+  }
+  if (withOldValues) {
+    _getOldNutritionValues(perSize).forEach((
+      Nutrient nutrient,
+      NutritionValue nutritionValue,
+    ) {
+      if (!inputNutrients.contains(nutrient)) {
+        result[nutrient] = nutritionValue;
+      }
+    });
+  }
   return result;
 }</code></pre>
 </section>

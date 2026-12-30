@@ -66,11 +66,33 @@
   required OrderedNutrients orderedNutrients,
   required Product product,
 }) {
+  &#47;&#47; TODO(UrbanFercec): all the per sizes, not only 100g and serving.
+  const List&lt;PerSize&gt; perSizes = &lt;PerSize&gt;[
+    PerSize.oneHundredGrams,
+    PerSize.serving,
+  ];
+  PerSize? firstPerSize(
+    List&lt;String&gt; sources, {
+    bool withOldValues = false,
+  }) =&gt; perSizes.firstWhereOrNull(
+    (PerSize perSize) =&gt; product
+        .getNutritionValues(
+          perSize,
+          sources: sources,
+          withOldValues: withOldValues,
+        )
+        .isNotEmpty,
+  );
+  &#47;&#47; The end-user&#39;s own per size wins over the manufacturer&#39;s, then the old
+  &#47;&#47; one.
   _initialPerSize = _perSize =
-      product.getNutritionValues(PerSize.oneHundredGrams).isEmpty &amp;&amp;
-          product.getNutritionValues(PerSize.serving).isNotEmpty
-      ? PerSize.serving
-      : PerSize.oneHundredGrams;
+      firstPerSize(&lt;String&gt;[NutritionSetKey.sourcePackaging]) ??
+      firstPerSize(&lt;String&gt;[NutritionSetKey.sourceManufacturer]) ??
+      firstPerSize(
+        ProductNutritionExtension.editorSources,
+        withOldValues: true,
+      ) ??
+      PerSize.oneHundredGrams;
   _loadNutrients(orderedNutrients.nutrients);
   _loadValues(product);
   setServingText(product.servingSize);
