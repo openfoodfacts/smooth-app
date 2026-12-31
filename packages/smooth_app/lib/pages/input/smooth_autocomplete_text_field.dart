@@ -30,6 +30,7 @@ class SmoothAutocompleteTextField extends StatefulWidget {
     this.textCapitalization,
     this.onSelected,
     this.enabled,
+    this.getExcludedSuggestions,
   });
 
   final FocusNode focusNode;
@@ -52,6 +53,11 @@ class SmoothAutocompleteTextField extends StatefulWidget {
   /// Additional specific action when a suggested item is selected.
   final Function(String)? onSelected;
 
+  /// Returns the items that should not be suggested, e.g. already selected.
+  ///
+  /// Called for each search, as the user may add or remove items meanwhile.
+  final Iterable<String> Function()? getExcludedSuggestions;
+
   @override
   State<SmoothAutocompleteTextField> createState() =>
       _SmoothAutocompleteTextFieldState();
@@ -61,6 +67,9 @@ class _SmoothAutocompleteTextFieldState
     extends State<SmoothAutocompleteTextField> {
   final Map<String, _SearchResults> _suggestions = <String, _SearchResults>{};
   bool _loading = false;
+
+  /// Last value asked for [_loading], which is only applied after the frame.
+  bool _requestedLoading = false;
   String? _selectedSearch;
 
   late DebouncedTextEditingController _debouncedController;
@@ -219,10 +228,11 @@ class _SmoothAutocompleteTextFieldState
   String get _searchInput => widget.controller.text.trim();
 
   void _setLoading(bool loading) {
-    if (_loading != loading) {
+    if (_requestedLoading != loading) {
+      _requestedLoading = loading;
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) {
-          setState(() => _loading = loading);
+        if (mounted && _loading != _requestedLoading) {
+          setState(() => _loading = _requestedLoading);
         }
       });
     }
@@ -236,10 +246,13 @@ class _SmoothAutocompleteTextFieldState
     final DateTime start = DateTime.now();
 
     if (_suggestions[search] != null) {
-      return _suggestions[search]!;
+      final _SearchResults results = _withoutExcluded(_suggestions[search]!);
+      _stopLoadingIfEmpty(search, results);
+      return results;
     } else if (widget.manager == null ||
         search.length < widget.minLengthForSuggestions) {
       _suggestions[search] = _SearchResults.empty();
+      _stopLoadingIfEmpty(search, _suggestions[search]!);
       return _suggestions[search]!;
     }
 
@@ -251,26 +264,65 @@ class _SmoothAutocompleteTextFieldState
       );
     } catch (_) {}
 
-    if (_suggestions[search]?.isEmpty ?? true && search == _searchInput) {
-      _setLoading(false);
-    }
+    final _SearchResults results = _withoutExcluded(
+      _suggestions[search] ?? _SearchResults.empty(),
+    );
+
+    _stopLoadingIfEmpty(search, results);
 
     if (_searchInput != search &&
         start.difference(DateTime.now()).inSeconds > 5) {
       // Ignore this request, it's too long and this is not even the current search
       return _SearchResults.empty();
     } else {
-      return _suggestions[search] ?? _SearchResults.empty();
+      return results;
     }
   }
+
+  /// Without results, the options are not built, and cannot stop the loading.
+  ///
+  /// Only for the current search: a more recent one may still be loading.
+  void _stopLoadingIfEmpty(String search, _SearchResults results) {
+    if (results.isEmpty && search == widget.controller.text) {
+      _setLoading(false);
+    }
+  }
+
+  /// Removes the items that should not be suggested, ignoring the case.
+  ///
+  /// The cached [results] are left untouched: an item that is excluded now may
+  /// be suggested again later, if the user removes it from the selection.
+  _SearchResults _withoutExcluded(_SearchResults results) {
+    final Set<String>? excluded = widget.getExcludedSuggestions
+        ?.call()
+        .map(_normalize)
+        .toSet();
+    if (excluded == null || excluded.isEmpty) {
+      return results;
+    }
+    return _SearchResults.filtered(
+      results,
+      (String suggestion) => !excluded.contains(_normalize(suggestion)),
+    );
+  }
+
+  static String _normalize(String value) => value.trim().toLowerCase();
 }
 
 @immutable
 class _SearchResults extends DelegatingList<String> {
-  _SearchResults(List<String>? results) : super(results ?? <String>[]);
+  _SearchResults(List<String>? results)
+    : _uniqueId = DateTime.now().millisecondsSinceEpoch,
+      super(results ?? <String>[]);
 
-  _SearchResults.empty() : super(<String>[]);
-  final int _uniqueId = DateTime.now().millisecondsSinceEpoch;
+  _SearchResults.empty() : this(null);
+
+  /// Keeps the id of [source], as it's still the result of the same search.
+  _SearchResults.filtered(_SearchResults source, bool Function(String) test)
+    : _uniqueId = source._uniqueId,
+      super(source.where(test).toList());
+
+  final int _uniqueId;
 
   @override
   bool operator ==(Object other) =>
