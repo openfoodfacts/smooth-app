@@ -53,7 +53,8 @@
     <section class="multi-line-signature">
       
 <span class="returntype"><a href="https://api.flutter.dev/flutter/dart-async/Future-class.html">Future</a><span class="signature">&lt;<wbr><span class="type-parameter"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span>&gt;</span></span>
-<span class="name ">loadNextPage</span>(<wbr>)
+<span class="name ">loadNextPage</span>(<wbr>{<ol class="parameter-list"> <li><span class="parameter" id="loadNextPage-param-advancePage"><span class="type-annotation"><a href="https://api.flutter.dev/flutter/dart-core/bool-class.html">bool</a></span> <span class="parameter-name">advancePage</span> = <span class="default-value">true</span>, </span></li>
+</ol>})
 
       
 
@@ -64,12 +65,12 @@
     
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
-  <pre class="language-dart"><code class="language-dart">Future&lt;bool&gt; loadNextPage() async {
+  <pre class="language-dart"><code class="language-dart">Future&lt;bool&gt; loadNextPage({bool advancePage = true}) async {
   final ProductListSupplier? refreshSupplier = supplier.getRefreshSupplier();
   if (refreshSupplier != null) {
     &#47;&#47; in that case, we were on a database supplier, on an empty page
     _supplier = refreshSupplier;
-  } else {
+  } else if (advancePage) {
     &#47;&#47; in that case, we were on a back-end supplier, on a loaded page
     supplier.productQuery.toNextPage();
   }

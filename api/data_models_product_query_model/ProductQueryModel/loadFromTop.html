@@ -65,6 +65,8 @@
 <section class="summary source-code" id="source">
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">Future&lt;bool&gt; loadFromTop() async {
+  final ProductListSupplier previousSupplier = _supplier;
+  final int previousPageNumber = previousSupplier.productQuery.pageNumber;
   final ProductListSupplier? refreshSupplier = supplier.getRefreshSupplier();
   if (refreshSupplier != null) {
     &#47;&#47; in that case, we were on a database supplier
@@ -73,7 +75,18 @@
     &#47;&#47; in that case, we were already on a back-end supplier
   }
   supplier.productQuery.toTopPage();
-  return _asyncLoad(fromScratch: true);
+  bool loaded = false;
+  try {
+    loaded = await _asyncLoad(fromScratch: true);
+  } finally {
+    if (!loaded) {
+      _supplier = previousSupplier;
+      while (supplier.productQuery.pageNumber &lt; previousPageNumber) {
+        supplier.productQuery.toNextPage();
+      }
+    }
+  }
+  return loaded;
 }</code></pre>
 </section>
 
