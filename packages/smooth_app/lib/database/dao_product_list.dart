@@ -68,7 +68,8 @@ class DaoProductList extends AbstractDao {
   static const String _hiveBoxName = 'barcodeLists';
   static const String _keySeparator = '::';
 
-  final Map<String, Future<void>> _pendingWrites = <String, Future<void>>{};
+  static final Map<String, Future<void>> _pendingWrites =
+      <String, Future<void>>{};
 
   Future<T> _synchronized<T>(String key, Future<T> Function() action) {
     final Future<void> previous = _pendingWrites[key] ?? Future<void>.value();

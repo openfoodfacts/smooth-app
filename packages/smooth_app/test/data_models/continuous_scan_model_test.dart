@@ -114,14 +114,15 @@ void main() {
 
   group('ContinuousScanModel barcode reconciliation', () {
     test(
-      'replaces scanned GS1 string with server canonical barcode and stops loading',
+      'replaces scanned raw barcode with server canonical barcode and reuses alias',
       () async {
-        int queryCount = 0;
+        const String rawBarcode = '0007622210449283';
+        final List<String> queriedBarcodes = <String>[];
         final ContinuousScanModel model = ContinuousScanModel(
           daoProduct: daoProduct,
           daoProductList: daoProductList,
           queryBarcode: (String barcode) async {
-            queryCount++;
+            queriedBarcodes.add(barcode);
             final Product product = _validProduct(canonicalBarcode);
             await daoProduct.put(
               product,
@@ -133,30 +134,30 @@ void main() {
         );
         await model.load(localDatabase);
 
-        final bool added = await model.onScan(gs1DataMatrix);
+        final bool added = await model.onScan(rawBarcode);
         expect(added, isTrue);
 
         await pumpEventQueue();
 
-        expect(queryCount, 1);
+        expect(queriedBarcodes, <String>[rawBarcode]);
         expect(model.getBarcodes(), <String>[canonicalBarcode]);
-        expect(model.getBarcodeState(gs1DataMatrix), isNull);
+        expect(model.getBarcodeState(rawBarcode), isNull);
         expect(
           model.getBarcodeState(canonicalBarcode),
           ScannedProductState.FOUND,
         );
         expect(model.latestConsultedBarcode, canonicalBarcode);
-        expect(await daoProduct.get(gs1DataMatrix), isNull);
+        expect(await daoProduct.get(rawBarcode), isNull);
         expect(await daoProduct.get(canonicalBarcode), isNotNull);
 
         final ProductList session = ProductList.scanSession();
         await daoProductList.get(session);
         expect(session.barcodes, <String>[canonicalBarcode]);
 
-        // Re-scanning the same GS1 code maps via the alias instead of re-fetching.
-        final bool addedAgain = await model.onScan(gs1DataMatrix);
+        // Re-scanning the same raw code maps via the alias instead of re-fetching.
+        final bool addedAgain = await model.onScan(rawBarcode);
         expect(addedAgain, isFalse);
-        expect(queryCount, 1);
+        expect(queriedBarcodes, <String>[rawBarcode]);
         expect(model.latestConsultedBarcode, canonicalBarcode);
       },
     );
@@ -198,19 +199,24 @@ void main() {
     test(
       'reconciles canonical barcode even when product is missing photos',
       () async {
+        const String rawBarcode = '0007622210449283';
+        final List<String> queriedBarcodes = <String>[];
         final ContinuousScanModel model = ContinuousScanModel(
           daoProduct: daoProduct,
           daoProductList: daoProductList,
-          queryBarcode: (String barcode) async =>
-              FetchedProduct.found(_incompleteProduct(canonicalBarcode)),
+          queryBarcode: (String barcode) async {
+            queriedBarcodes.add(barcode);
+            return FetchedProduct.found(_incompleteProduct(canonicalBarcode));
+          },
         );
         await model.load(localDatabase);
 
-        await model.onScan(gs1DataMatrix);
+        await model.onScan(rawBarcode);
         await pumpEventQueue();
 
+        expect(queriedBarcodes, <String>[rawBarcode]);
         expect(model.getBarcodes(), <String>[canonicalBarcode]);
-        expect(model.getBarcodeState(gs1DataMatrix), isNull);
+        expect(model.getBarcodeState(rawBarcode), isNull);
         expect(
           model.getBarcodeState(canonicalBarcode),
           ScannedProductState.FOUND_BUT_CONSIDERED_AS_NOT_FOUND,
@@ -218,6 +224,7 @@ void main() {
         expect(model.latestConsultedBarcode, canonicalBarcode);
 
         for (final ProductList list in <ProductList>[
+          ProductList.scanSession(),
           ProductList.scanHistory(),
           ProductList.history(),
         ]) {
@@ -254,6 +261,7 @@ void main() {
         expect(localDatabase.notifyCount, greaterThan(notifyBefore));
 
         for (final ProductList list in <ProductList>[
+          ProductList.scanSession(),
           ProductList.scanHistory(),
           ProductList.history(),
         ]) {
@@ -361,14 +369,17 @@ void main() {
     );
 
     test(
-      'serializes concurrent push and set mutations in DaoProductList',
+      'serializes concurrent push and set mutations across DaoProductList instances',
       () async {
+        final DaoProductList otherDaoProductList = DaoProductList(
+          localDatabase,
+        );
         final ProductList session = ProductList.scanSession();
         await daoProductList.push(session, gs1DataMatrix);
 
         await Future.wait<void>(<Future<void>>[
           daoProductList.set(session, gs1DataMatrix, false),
-          daoProductList.push(session, '11111111'),
+          otherDaoProductList.push(session, '11111111'),
           daoProductList.push(session, canonicalBarcode),
         ]);
 
