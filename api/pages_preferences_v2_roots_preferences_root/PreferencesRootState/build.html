@@ -187,11 +187,17 @@ Widget build(BuildContext context) {
 
   List&lt;PreferenceTile&gt; tiles = &lt;PreferenceTile&gt;[];
   if (displayTiles) {
-    tiles = &lt;PreferenceTile&gt;[
+    final List&lt;PreferenceTile&gt; results = &lt;PreferenceTile&gt;[
       ...widget.searchTiles(context, searchController.query!),
       ...widget.searchFoodTiles(context, searchController.query!),
+    ];
+    _searchTracker.onSearch(searchController.query!, results.length);
+    tiles = &lt;PreferenceTile&gt;[
+      ...results,
       ...widget.getExternalSearchTiles(context),
     ];
+  } else {
+    _searchTracker.cancel();
   }
 
   final WidgetBuilder? header = widget.getHeader();

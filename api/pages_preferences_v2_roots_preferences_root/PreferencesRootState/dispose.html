@@ -126,6 +126,7 @@ for suggestions on how to release resources more eagerly.</p>
   <h2><span>Implementation</span></h2>
   <pre class="language-dart"><code class="language-dart">@override
 void dispose() {
+  _searchTracker.flush();
   _scrollController.dispose();
   _focusNode.dispose();
   super.dispose();
