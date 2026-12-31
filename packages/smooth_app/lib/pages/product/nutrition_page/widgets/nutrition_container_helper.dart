@@ -347,12 +347,12 @@ class NutritionContainerHelper extends ChangeNotifier {
     final Unit? unit = getExtractedUnit(nutrient);
     if (unit != null) {
       setNutrientUnit(nutrient, unit);
-      AnalyticsHelper.trackRobotoffExtraction(
-        AnalyticsRobotoffEvents.robotoffNutritionInsightAccepted,
-        nutrient,
-        product,
-      );
     }
+    AnalyticsHelper.trackRobotoffExtraction(
+      AnalyticsRobotoffEvents.robotoffNutritionInsightAccepted,
+      nutrient,
+      product,
+    );
   }
 
   static bool isValidValueText(String text, NumberFormat numberFormat) {

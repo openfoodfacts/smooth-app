@@ -7,6 +7,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:matomo_tracker/matomo_tracker.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:provider/provider.dart';
 import 'package:provider/single_child_widget.dart';
@@ -380,6 +381,20 @@ void main() {
     expect(_field(tester).controller!.text, '0.5');
   });
 
+  testWidgets('Two "not on the packaging" taps in a frame keep the value', (
+    WidgetTester tester,
+  ) async {
+    await _pumpEditor(tester);
+    await tester.tap(find.bySemanticsLabel('Not on the packaging'));
+    await tester.tap(find.bySemanticsLabel('Not on the packaging'));
+    await tester.pump();
+    expect(_field(tester).controller!.text, '');
+
+    await tester.tap(find.text('='));
+    await tester.pump();
+    expect(_field(tester).controller!.text, '0.5');
+  });
+
   testWidgets('Submitting the value moves to the next nutrient', (
     WidgetTester tester,
   ) async {
@@ -513,6 +528,30 @@ void main() {
     expect(_rowValue(tester, _longName), '');
     expect(find.byTooltip('Add suggestion'), findsNothing);
     expect(find.text(label), findsNothing);
+  });
+
+  testWidgets('"Use all" tracks every nutrient, even without a unit', (
+    WidgetTester tester,
+  ) async {
+    final NutritionContainerHelper helper = await _pumpRows(tester);
+    await _extract(tester, helper, <String, dynamic>{
+      'fat_100g': <String, String>{'value': '3'},
+      'iron_100g': <String, String>{'value': '12', 'unit': 'mg'},
+    });
+    MatomoTracker.instance.dropActions();
+
+    await tester.tap(find.text('Use all predicted values'));
+    await tester.pump();
+    expect(_rowValue(tester, 'Fat'), '3 g');
+    expect(
+      MatomoTracker.instance.queue.map(
+        (Map<String, String> event) => (event['e_n'], event['e_a']),
+      ),
+      <(String, String)>[
+        ('robotoff nutrition insight accepted', 'fat'),
+        ('robotoff nutrition insight accepted', 'iron'),
+      ],
+    );
   });
 
   testWidgets('"Use all" follows the values and the per size', (

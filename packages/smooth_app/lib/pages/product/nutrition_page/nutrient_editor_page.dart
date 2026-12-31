@@ -118,12 +118,13 @@ class _NutrientEditorPageState extends State<NutrientEditorPage> {
     final bool hasValue = modifier != NutrientModifier.remove;
 
     void setModifier(NutrientModifier? newModifier) {
-      if (newModifier == modifier) {
+      final NutrientModifier? current = helper.getModifier(nutrient);
+      if (newModifier == current) {
         return;
       }
       if (newModifier == NutrientModifier.remove) {
         controller.text = '';
-      } else if (modifier == NutrientModifier.remove) {
+      } else if (current == NutrientModifier.remove) {
         controller.text = controller.previousValue ?? '';
       }
       helper.setModifier(nutrient, newModifier);
