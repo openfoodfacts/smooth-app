@@ -69,6 +69,8 @@ class _UnwantedIngredientsInputState extends State<UnwantedIngredientsInput> {
                   vertical: SMALL_SPACE,
                 ),
                 onSelected: _addIngredient,
+                getExcludedSuggestions: () =>
+                    _pendingPreferences.unwantedIngredients,
               ),
             ),
           ],
