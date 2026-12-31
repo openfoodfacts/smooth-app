@@ -230,7 +230,12 @@ class _AddBasicDetailsPageState extends State<AddBasicDetailsPage> {
       productType: _product.productType,
     );
 
-    return true;
+    if (!mounted) {
+      return false;
+    }
+    await _brandsHelper.saveRobotoffAnswers(context);
+
+    return mounted;
   }
 
   void _onValueChanged() {

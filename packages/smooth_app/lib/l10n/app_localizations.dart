@@ -5838,6 +5838,12 @@ abstract class AppLocalizations {
   /// **'Your search of {search} is in progress.\n\nPlease wait a few seconds…'**
   String product_search_loading_message(Object search);
 
+  /// Product search list - Error message shown when loading the next page of results fails
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load more results'**
+  String get product_search_could_not_load_more_results;
+
   /// User search (contributor): list tile title
   ///
   /// In en, this message translates to:
@@ -6440,11 +6446,17 @@ abstract class AppLocalizations {
   /// **'You\'re about to delete the list \"{name}\".\nAre you sure you want to continue?'**
   String confirm_delete_user_list_message(String name);
 
-  /// Button to delete a list
+  /// Button of the bottom sheet asking to confirm the deletion of a list: close it without deleting
   ///
   /// In en, this message translates to:
-  /// **'Yes, I confirm'**
-  String get confirm_delete_user_list_button;
+  /// **'Keep the list'**
+  String get confirm_delete_user_list_keep;
+
+  /// Button of the bottom sheet asking to confirm the deletion of a list: delete it
+  ///
+  /// In en, this message translates to:
+  /// **'Delete the list'**
+  String get confirm_delete_user_list_delete;
 
   /// Used when user selects a food preference. example: Vegan importance; mandatory
   ///

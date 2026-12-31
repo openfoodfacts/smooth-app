@@ -11,6 +11,7 @@ import 'package:smooth_app/database/local_database.dart';
 import 'package:smooth_app/generic_lib/duration_constants.dart';
 import 'package:smooth_app/helpers/analytics_helper.dart';
 import 'package:smooth_app/helpers/collections_helper.dart';
+import 'package:smooth_app/helpers/gs1_helper.dart';
 import 'package:smooth_app/query/barcode_product_query.dart';
 import 'package:smooth_app/services/smooth_services.dart';
 
@@ -50,6 +51,7 @@ class ContinuousScanModel with ChangeNotifier {
   String? _latestScannedBarcode;
   String? _latestFoundBarcode;
   String? _latestConsultedBarcode;
+  late LocalDatabase _localDatabase;
   late DaoProduct _daoProduct;
   late DaoProductList _daoProductList;
 
@@ -76,6 +78,7 @@ class ContinuousScanModel with ChangeNotifier {
 
   Future<ContinuousScanModel?> load(LocalDatabase localDatabase) async {
     try {
+      _localDatabase = localDatabase;
       _daoProduct = _daoProductOverride ?? DaoProduct(localDatabase);
       _daoProductList =
           _daoProductListOverride ?? DaoProductList(localDatabase);
@@ -128,28 +131,53 @@ class ContinuousScanModel with ChangeNotifier {
       return false;
     }
 
-    code = _fixBarcodeIfNecessary(code);
-    if (code.length < 4) {
+    String barcode = normalizeScannedBarcode(code);
+    if (barcode.length < 4) {
       return false;
     }
-    code = _barcodeAliases[code] ?? code;
+    barcode = _barcodeAliases[barcode] ?? barcode;
 
-    if (_latestScannedBarcode == code || _barcodes.contains(code)) {
-      lastConsultedBarcode = code;
+    if (_latestScannedBarcode == barcode || _barcodes.contains(barcode)) {
+      lastConsultedBarcode = barcode;
       return false;
     }
 
-    AnalyticsHelper.trackEvent(AnalyticsEvent.scanAction, barcode: code);
+    AnalyticsHelper.trackEvent(AnalyticsEvent.scanAction, barcode: barcode);
 
-    _latestScannedBarcode = code;
-    return _addBarcode(code);
+    _latestScannedBarcode = barcode;
+    return _addBarcode(barcode);
   }
 
   Future<bool> onCreateProduct(String? barcode) async {
     if (barcode == null) {
       return false;
     }
-    return _addBarcode(barcode);
+    final String normalized = normalizeScannedBarcode(barcode);
+    if (normalized.length < 4) {
+      return false;
+    }
+    return _addBarcode(normalized);
+  }
+
+  /// Keeps in the scan session a product the user has just added.
+  ///
+  /// A brand new product may still be considered as not found (e.g. while its
+  /// photos are being uploaded), and therefore was never saved in the scan
+  /// session: it would disappear from the carousel on the next refresh.
+  ///
+  /// The product only reaches the local database once uploaded: offline or on
+  /// a slow network, its local pending changes are enough.
+  Future<void> onProductAdded(String barcode) async {
+    if (await _daoProduct.get(barcode) == null &&
+        !_localDatabase.upToDate.hasPendingChanges(barcode)) {
+      // Nothing was saved, e.g. the user cancelled the creation.
+      return;
+    }
+    if (!_barcodes.contains(barcode)) {
+      _barcodes.add(barcode);
+    }
+    await _addProduct(barcode, ScannedProductState.CACHED);
+    lastConsultedBarcode = barcode;
   }
 
   Future<void> retryBarcodeFetch(String barcode) async {
@@ -390,18 +418,6 @@ class ContinuousScanModel with ChangeNotifier {
   Future<void> refresh() async {
     await _refresh();
     notifyListeners();
-  }
-
-  /// Sometimes the scanner may fail, this is a simple fix for now
-  /// But could be improved in the future
-  String _fixBarcodeIfNecessary(String code) {
-    code = code.replaceAll('-', '').trim();
-
-    if (code.length == 12) {
-      return '0$code';
-    } else {
-      return code;
-    }
   }
 
   /// Whether we can show the user an interface to compare products

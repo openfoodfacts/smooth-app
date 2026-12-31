@@ -28,6 +28,7 @@ class SimpleInputTextField extends StatefulWidget {
     this.allowEmojis,
     this.maxLines = 1,
     this.enabled,
+    this.getExcludedSuggestions,
   });
 
   final FocusNode focusNode;
@@ -51,6 +52,9 @@ class SimpleInputTextField extends StatefulWidget {
   final bool? allowEmojis;
   final int? maxLines;
   final bool? enabled;
+
+  /// cf. [SmoothAutocompleteTextField.getExcludedSuggestions].
+  final Iterable<String> Function()? getExcludedSuggestions;
 
   @override
   State<SimpleInputTextField> createState() => _SimpleInputTextFieldState();
@@ -109,6 +113,7 @@ class _SimpleInputTextFieldState extends State<SimpleInputTextField> {
               padding: widget.padding,
               enabled: widget.enabled,
               maxLines: widget.maxLines,
+              getExcludedSuggestions: widget.getExcludedSuggestions,
             ),
           ),
           if (widget.withClearButton)
