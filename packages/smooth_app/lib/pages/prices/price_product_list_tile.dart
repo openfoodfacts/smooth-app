@@ -50,6 +50,8 @@ class PriceProductListTile extends StatelessWidget {
                 ),
               if (product.originNames.isNotEmpty)
                 Text(product.originNames.join(', ')),
+              if (product.labelNames.isNotEmpty)
+                Text(product.labelNames.join(', ')),
             ],
           ),
         ),
