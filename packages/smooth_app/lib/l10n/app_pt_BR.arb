@@ -3012,7 +3012,7 @@
       "type": "String"
     }
   },
-  "product_search_could_not_load_more_results": "Could not load more results",
+  "product_search_could_not_load_more_results": "Não foi possível carregar mais resultados.",
   "@product_search_could_not_load_more_results": {
     "description": "Product search list - Error message shown when loading the next page of results fails"
   },
