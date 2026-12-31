@@ -49,28 +49,47 @@ void main() {
   }
 
   group('label builders', () {
-    test('taxonomyLabel prefers current language, then any name, then tag', () {
-      expect(
-        taxonomyLabel(
-          <OpenFoodFactsLanguage, String>{
-            OpenFoodFactsLanguage.ENGLISH: 'Beverages',
-            OpenFoodFactsLanguage.FRENCH: 'Boissons',
-          },
-          'en:beverages',
-        ),
-        equals('Beverages'),
-      );
-      expect(
-        taxonomyLabel(
-          <OpenFoodFactsLanguage, String>{
-            OpenFoodFactsLanguage.FRENCH: 'Boissons',
-          },
-          'en:beverages',
-        ),
-        equals('Boissons'),
-      );
-      expect(taxonomyLabel(null, 'en:beverages'), equals('en:beverages'));
-    });
+    test(
+      'taxonomyLabel prefers current language, then English, then any name, then tag',
+      () {
+        OpenFoodAPIConfiguration.globalLanguages = <OpenFoodFactsLanguage>[
+          OpenFoodFactsLanguage.HINDI,
+        ];
+        expect(
+          taxonomyLabel(
+            <OpenFoodFactsLanguage, String>{
+              OpenFoodFactsLanguage.GERMAN: 'Babynahrung',
+              OpenFoodFactsLanguage.ENGLISH: 'Baby foods',
+            },
+            'en:baby-foods',
+          ),
+          equals('Baby foods'),
+        );
+        expect(
+          taxonomyLabel(
+            <OpenFoodFactsLanguage, String>{
+              OpenFoodFactsLanguage.HINDI: 'शिशु आहार',
+              OpenFoodFactsLanguage.ENGLISH: 'Baby foods',
+            },
+            'en:baby-foods',
+          ),
+          equals('शिशु आहार'),
+        );
+        OpenFoodAPIConfiguration.globalLanguages = <OpenFoodFactsLanguage>[
+          OpenFoodFactsLanguage.ENGLISH,
+        ];
+        expect(
+          taxonomyLabel(
+            <OpenFoodFactsLanguage, String>{
+              OpenFoodFactsLanguage.FRENCH: 'Boissons',
+            },
+            'en:beverages',
+          ),
+          equals('Boissons'),
+        );
+        expect(taxonomyLabel(null, 'en:beverages'), equals('en:beverages'));
+      },
+    );
 
     test('additiveLabel formats E-number prefix and falls back cleanly', () {
       expect(
@@ -148,6 +167,30 @@ void main() {
             'en:e100',
           ),
           equals('E100 - Curcumin'),
+        );
+        expect(
+          additiveLabel(
+            <OpenFoodFactsLanguage, String>{
+              OpenFoodFactsLanguage.ENGLISH: '322',
+            },
+            <OpenFoodFactsLanguage, String>{
+              OpenFoodFactsLanguage.ENGLISH: 'E322i - Lecithin',
+            },
+            'en:e322i',
+          ),
+          equals('E322i - Lecithin'),
+        );
+        expect(
+          additiveLabel(
+            <OpenFoodFactsLanguage, String>{
+              OpenFoodFactsLanguage.ENGLISH: '10',
+            },
+            <OpenFoodFactsLanguage, String>{
+              OpenFoodFactsLanguage.ENGLISH: 'E100 - Curcumin',
+            },
+            'en:e100',
+          ),
+          equals('E10 - E100 - Curcumin'),
         );
       },
     );
@@ -296,4 +339,162 @@ void main() {
       expect(find.text('No matching results'), findsOneWidget);
     });
   });
+
+  group('TaxonomyListPage remote search', () {
+    const Map<String, String> rootCategories = <String, String>{
+      'en:baby-foods': 'Baby foods',
+      'en:beverages': 'Beverages',
+    };
+
+    test('only categories, labels, and ingredients use remote search', () {
+      expect(
+        exploreTaxonomyFacets
+            .where((TaxonomyFacet f) => f.usesRemoteSearch)
+            .map((TaxonomyFacet f) => f.tagFilterType),
+        equals(<TagFilterType>[
+          TagFilterType.CATEGORIES,
+          TagFilterType.LABELS,
+          TagFilterType.INGREDIENTS,
+        ]),
+      );
+      expect(
+        exploreTaxonomyFacets
+            .firstWhere(
+              (TaxonomyFacet f) => f.tagFilterType == TagFilterType.ADDITIVES,
+            )
+            .usesRemoteSearch,
+        isFalse,
+      );
+    });
+
+    testWidgets(
+      'keeps roots for empty query, searches via AutocompleteManager, and returns to roots',
+      (WidgetTester tester) async {
+        final List<String> requestedQueries = <String>[];
+        final _FakeAutocompleter autocompleter = _FakeAutocompleter((
+          String input,
+        ) async {
+          requestedQueries.add(input);
+          if (input == 'yogurt') {
+            return <String>['Fruit yogurts'];
+          }
+          return <String>[];
+        });
+        final TaxonomyFacet facet = TaxonomyFacet(
+          label: (AppLocalizations l10n) => l10n.explore_categories_title,
+          tagFilterType: TagFilterType.CATEGORIES,
+          tagType: TagType.CATEGORIES,
+          load: () async => rootCategories,
+          autocompleter: autocompleter,
+        );
+
+        await tester.pumpWidget(buildTestApp(TaxonomyListPage(facet)));
+        await tester.pumpAndSettle();
+
+        expect(find.text('Baby foods'), findsOneWidget);
+        expect(find.text('Beverages'), findsOneWidget);
+        expect(requestedQueries, isEmpty);
+
+        await tester.enterText(find.byType(TextFormField), 'yogurt');
+        await tester.pump(const Duration(milliseconds: 350));
+        await tester.pumpAndSettle();
+
+        expect(requestedQueries, equals(<String>['yogurt']));
+        expect(find.text('Fruit yogurts'), findsOneWidget);
+        expect(find.text('Baby foods'), findsNothing);
+
+        await tester.enterText(find.byType(TextFormField), 'zzzz');
+        await tester.pump(const Duration(milliseconds: 350));
+        await tester.pumpAndSettle();
+
+        expect(requestedQueries, equals(<String>['yogurt', 'zzzz']));
+        expect(find.text('No matching results'), findsOneWidget);
+
+        await tester.enterText(find.byType(TextFormField), '');
+        await tester.pumpAndSettle();
+
+        expect(find.text('Baby foods'), findsOneWidget);
+        expect(find.text('Beverages'), findsOneWidget);
+      },
+    );
+
+    testWidgets('shows retry on suggestion error and retries query', (
+      WidgetTester tester,
+    ) async {
+      int attempts = 0;
+      final _FakeAutocompleter autocompleter = _FakeAutocompleter((
+        String input,
+      ) async {
+        attempts++;
+        if (attempts == 1) {
+          throw Exception('network error');
+        }
+        return <String>['Fruit yogurts'];
+      });
+      final TaxonomyFacet facet = TaxonomyFacet(
+        label: (AppLocalizations l10n) => l10n.explore_categories_title,
+        tagFilterType: TagFilterType.CATEGORIES,
+        tagType: TagType.CATEGORIES,
+        load: () async => rootCategories,
+        autocompleter: autocompleter,
+      );
+
+      await tester.pumpWidget(buildTestApp(TaxonomyListPage(facet)));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byType(TextFormField), 'yogurt');
+      await tester.pump(const Duration(milliseconds: 350));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Could not load categories'), findsOneWidget);
+      expect(find.text('Retry'), findsOneWidget);
+
+      await tester.tap(find.text('Retry'));
+      await tester.pumpAndSettle();
+
+      expect(attempts, equals(2));
+      expect(find.text('Fruit yogurts'), findsOneWidget);
+    });
+
+    testWidgets('resolves tapped suggestion and shows error when unresolved', (
+      WidgetTester tester,
+    ) async {
+      final List<String> resolvedInputs = <String>[];
+      final TaxonomyFacet facet = TaxonomyFacet(
+        label: (AppLocalizations l10n) => l10n.explore_categories_title,
+        tagFilterType: TagFilterType.CATEGORIES,
+        tagType: TagType.CATEGORIES,
+        load: () async => rootCategories,
+        autocompleter: _FakeAutocompleter(
+          (String input) async => <String>['Fruit yogurts'],
+        ),
+        resolveTag: (String suggestion) async {
+          resolvedInputs.add(suggestion);
+          return null;
+        },
+      );
+
+      await tester.pumpWidget(buildTestApp(TaxonomyListPage(facet)));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byType(TextFormField), 'yogurt');
+      await tester.pump(const Duration(milliseconds: 350));
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Fruit yogurts'));
+      await tester.pumpAndSettle();
+
+      expect(resolvedInputs, equals(<String>['Fruit yogurts']));
+      expect(find.text('An error occurred'), findsOneWidget);
+    });
+  });
+}
+
+class _FakeAutocompleter implements Autocompleter {
+  _FakeAutocompleter(this._handler);
+
+  final Future<List<String>> Function(String input) _handler;
+
+  @override
+  Future<List<String>> getSuggestions(String input) => _handler(input);
 }

@@ -1,5 +1,4 @@
 import 'package:openfoodfacts/openfoodfacts.dart';
-import 'package:smooth_app/helpers/taxonomy_helper.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/query/product_query.dart';
 
@@ -9,11 +8,27 @@ class TaxonomyFacet {
     required this.label,
     required this.tagFilterType,
     required this.load,
+    this.tagType,
+    this.autocompleter,
+    this.resolveTag,
   });
 
   final String Function(AppLocalizations) label;
   final TagFilterType tagFilterType;
   final Future<Map<String, String>> Function() load;
+
+  /// When set, non-empty search queries use [AutocompleteManager] suggestions
+  /// instead of filtering the loaded root entries locally.
+  final TagType? tagType;
+
+  /// Optional override for fetching suggestions (used in tests).
+  final Autocompleter? autocompleter;
+
+  /// Optional override for resolving a suggestion string to a canonical tag
+  /// (used in tests).
+  final Future<String?> Function(String suggestion)? resolveTag;
+
+  bool get usesRemoteSearch => tagType != null;
 }
 
 /// Builds a display label for a taxonomy entry from its localized [name] or
@@ -37,12 +52,21 @@ String additiveLabel(
       : 'E$code';
   final String lowerName = displayName.toLowerCase();
   final String lowerCode = normalizedCode.toLowerCase();
-  if (lowerName == lowerCode ||
-      lowerName.startsWith('$lowerCode ') ||
-      lowerName.startsWith('$lowerCode-')) {
+  final RegExp codePrefix = RegExp(
+    '^${RegExp.escape(lowerCode)}[a-z]*(?:[\\s-]|\$)',
+  );
+  if (codePrefix.hasMatch(lowerName)) {
     return displayName;
   }
   return '$normalizedCode - $displayName';
+}
+
+List<OpenFoodFactsLanguage> _taxonomyLanguages() {
+  final OpenFoodFactsLanguage language = ProductQuery.getLanguage();
+  if (language == OpenFoodFactsLanguage.ENGLISH) {
+    return <OpenFoodFactsLanguage>[language];
+  }
+  return <OpenFoodFactsLanguage>[language, OpenFoodFactsLanguage.ENGLISH];
 }
 
 String? _localizedValue(Map<OpenFoodFactsLanguage, String>? values) {
@@ -52,6 +76,10 @@ String? _localizedValue(Map<OpenFoodFactsLanguage, String>? values) {
   final String? preferred = values[ProductQuery.getLanguage()];
   if (preferred != null && preferred.trim().isNotEmpty) {
     return preferred;
+  }
+  final String? english = values[OpenFoodFactsLanguage.ENGLISH];
+  if (english != null && english.trim().isNotEmpty) {
+    return english;
   }
   for (final String value in values.values) {
     if (value.trim().isNotEmpty) {
@@ -68,7 +96,7 @@ Future<Map<String, String>> _loadCategories() async {
         TaxonomyCategoryField
       >(
         TaxonomyCategoryQueryConfiguration.roots(
-          languages: <OpenFoodFactsLanguage>[ProductQuery.getLanguage()],
+          languages: _taxonomyLanguages(),
           country: ProductQuery.getCountry(),
           fields: <TaxonomyCategoryField>[TaxonomyCategoryField.NAME],
         ),
@@ -86,7 +114,7 @@ Future<Map<String, String>> _loadLabels() async {
   final Map<String, TaxonomyLabel>? result =
       await OpenFoodAPIClient.getTaxonomy<TaxonomyLabel, TaxonomyLabelField>(
         TaxonomyLabelQueryConfiguration.roots(
-          languages: <OpenFoodFactsLanguage>[ProductQuery.getLanguage()],
+          languages: _taxonomyLanguages(),
           country: ProductQuery.getCountry(),
           fields: <TaxonomyLabelField>[TaxonomyLabelField.NAME],
         ),
@@ -107,7 +135,7 @@ Future<Map<String, String>> _loadIngredients() async {
         TaxonomyIngredientField
       >(
         TaxonomyIngredientQueryConfiguration.roots(
-          languages: <OpenFoodFactsLanguage>[ProductQuery.getLanguage()],
+          languages: _taxonomyLanguages(),
           country: ProductQuery.getCountry(),
           fields: <TaxonomyIngredientField>[TaxonomyIngredientField.NAME],
         ),
@@ -122,7 +150,24 @@ Future<Map<String, String>> _loadIngredients() async {
 }
 
 Future<Map<String, String>> _loadAdditives() async {
-  final Map<String, TaxonomyAdditive> result = await fetchRootAdditives();
+  final Map<String, TaxonomyAdditive>? result =
+      await OpenFoodAPIClient.getTaxonomy<
+        TaxonomyAdditive,
+        TaxonomyAdditiveField
+      >(
+        TaxonomyAdditiveQueryConfiguration.roots(
+          languages: _taxonomyLanguages(),
+          country: ProductQuery.getCountry(),
+          includeChildren: true,
+          fields: <TaxonomyAdditiveField>[
+            TaxonomyAdditiveField.NAME,
+            TaxonomyAdditiveField.E_NUMBER,
+          ],
+        ),
+      );
+  if (result == null) {
+    return <String, String>{};
+  }
   return result.map<String, String>(
     (String tag, TaxonomyAdditive additive) => MapEntry<String, String>(
       tag,
@@ -136,16 +181,19 @@ final List<TaxonomyFacet> exploreTaxonomyFacets = <TaxonomyFacet>[
   TaxonomyFacet(
     label: (AppLocalizations l10n) => l10n.explore_categories_title,
     tagFilterType: TagFilterType.CATEGORIES,
+    tagType: TagType.CATEGORIES,
     load: _loadCategories,
   ),
   TaxonomyFacet(
     label: (AppLocalizations l10n) => l10n.explore_labels_title,
     tagFilterType: TagFilterType.LABELS,
+    tagType: TagType.LABELS,
     load: _loadLabels,
   ),
   TaxonomyFacet(
     label: (AppLocalizations l10n) => l10n.explore_ingredients_title,
     tagFilterType: TagFilterType.INGREDIENTS,
+    tagType: TagType.INGREDIENTS,
     load: _loadIngredients,
   ),
   TaxonomyFacet(
