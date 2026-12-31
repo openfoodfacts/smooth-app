@@ -117,7 +117,10 @@ Widget build(BuildContext context) {
     future: _loadLists(daoProductList),
     builder:
         (BuildContext context, AsyncSnapshot&lt;List&lt;ProductList&gt;&gt; snapshot) {
-          if (snapshot.connectionState != ConnectionState.done) {
+          &#47;&#47; Not while loading again: the rows must stay, as their menu may be
+          &#47;&#47; opened.
+          if (snapshot.connectionState != ConnectionState.done &amp;&amp;
+              !snapshot.hasData) {
             return const SliverToBoxAdapter(
               child: Center(child: CircularProgressIndicator.adaptive()),
             );
