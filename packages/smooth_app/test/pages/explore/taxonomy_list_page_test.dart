@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
@@ -487,6 +489,148 @@ void main() {
       expect(resolvedInputs, equals(<String>['Fruit yogurts']));
       expect(find.text('An error occurred'), findsOneWidget);
     });
+
+    testWidgets(
+      'ignores stale suggestion result and error after re-typing same query',
+      (WidgetTester tester) async {
+        final List<Completer<List<String>>> yogurtRequests =
+            <Completer<List<String>>>[];
+        final _FakeAutocompleter autocompleter = _FakeAutocompleter((
+          String input,
+        ) {
+          if (input == 'yogurt') {
+            final Completer<List<String>> completer = Completer<List<String>>();
+            yogurtRequests.add(completer);
+            return completer.future;
+          }
+          return Future<List<String>>.value(<String>['Milk']);
+        });
+        final TaxonomyFacet facet = TaxonomyFacet(
+          label: (AppLocalizations l10n) => l10n.explore_categories_title,
+          tagFilterType: TagFilterType.CATEGORIES,
+          tagType: TagType.CATEGORIES,
+          load: () async => rootCategories,
+          autocompleter: autocompleter,
+        );
+
+        await tester.pumpWidget(buildTestApp(TaxonomyListPage(facet)));
+        await tester.pumpAndSettle();
+
+        // First 'yogurt' request stays pending.
+        await tester.enterText(find.byType(TextFormField), 'yogurt');
+        await tester.pump(const Duration(milliseconds: 350));
+        expect(yogurtRequests.length, equals(1));
+
+        // Switch away to 'milk' (completes immediately).
+        await tester.enterText(find.byType(TextFormField), 'milk');
+        await tester.pump(const Duration(milliseconds: 350));
+        await tester.pumpAndSettle();
+        expect(find.text('Milk'), findsOneWidget);
+
+        // Return to 'yogurt' while the first request is still pending.
+        await tester.enterText(find.byType(TextFormField), 'yogurt');
+        await tester.pump(const Duration(milliseconds: 350));
+        expect(yogurtRequests.length, equals(2));
+
+        yogurtRequests[0].complete(<String>['Stale yogurt']);
+        await tester.pump();
+        expect(find.byType(CircularProgressIndicator), findsOneWidget);
+        expect(find.text('Stale yogurt'), findsNothing);
+
+        yogurtRequests[1].complete(<String>['Fresh yogurt']);
+        await tester.pumpAndSettle();
+        expect(find.text('Fresh yogurt'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'ignores stale suggestion error after switching away and back',
+      (WidgetTester tester) async {
+        final List<Completer<List<String>>> yogurtRequests =
+            <Completer<List<String>>>[];
+        final _FakeAutocompleter autocompleter = _FakeAutocompleter((
+          String input,
+        ) {
+          if (input == 'yogurt') {
+            final Completer<List<String>> completer = Completer<List<String>>();
+            yogurtRequests.add(completer);
+            return completer.future;
+          }
+          return Future<List<String>>.value(<String>['Milk']);
+        });
+        final TaxonomyFacet facet = TaxonomyFacet(
+          label: (AppLocalizations l10n) => l10n.explore_categories_title,
+          tagFilterType: TagFilterType.CATEGORIES,
+          tagType: TagType.CATEGORIES,
+          load: () async => rootCategories,
+          autocompleter: autocompleter,
+        );
+
+        await tester.pumpWidget(buildTestApp(TaxonomyListPage(facet)));
+        await tester.pumpAndSettle();
+
+        await tester.enterText(find.byType(TextFormField), 'yogurt');
+        await tester.pump(const Duration(milliseconds: 350));
+        expect(yogurtRequests.length, equals(1));
+
+        await tester.enterText(find.byType(TextFormField), 'milk');
+        await tester.pump(const Duration(milliseconds: 350));
+        await tester.pumpAndSettle();
+        expect(find.text('Milk'), findsOneWidget);
+
+        await tester.enterText(find.byType(TextFormField), 'yogurt');
+        await tester.pump(const Duration(milliseconds: 350));
+
+        yogurtRequests[0].completeError(Exception('stale error'));
+        await tester.pump();
+
+        expect(find.byType(CircularProgressIndicator), findsOneWidget);
+        expect(find.text('Could not load categories'), findsNothing);
+
+        yogurtRequests[1].complete(<String>['Fresh yogurt']);
+        await tester.pumpAndSettle();
+        expect(find.text('Fresh yogurt'), findsOneWidget);
+      },
+    );
+
+    testWidgets(
+      'shows error snackbar and stays tappable when resolveTag throws',
+      (WidgetTester tester) async {
+        int calls = 0;
+        final TaxonomyFacet facet = TaxonomyFacet(
+          label: (AppLocalizations l10n) => l10n.explore_categories_title,
+          tagFilterType: TagFilterType.CATEGORIES,
+          tagType: TagType.CATEGORIES,
+          load: () async => rootCategories,
+          autocompleter: _FakeAutocompleter(
+            (String input) async => <String>['Fruit yogurts'],
+          ),
+          resolveTag: (String suggestion) async {
+            calls++;
+            throw Exception('connection failed');
+          },
+        );
+
+        await tester.pumpWidget(buildTestApp(TaxonomyListPage(facet)));
+        await tester.pumpAndSettle();
+
+        await tester.enterText(find.byType(TextFormField), 'yogurt');
+        await tester.pump(const Duration(milliseconds: 350));
+        await tester.pumpAndSettle();
+
+        await tester.tap(find.text('Fruit yogurts'));
+        await tester.pumpAndSettle();
+
+        expect(calls, equals(1));
+        expect(find.text('An error occurred'), findsOneWidget);
+        expect(tester.takeException(), isNull);
+
+        await tester.tap(find.text('Fruit yogurts'));
+        await tester.pumpAndSettle();
+
+        expect(calls, equals(2));
+      },
+    );
   });
 }
 

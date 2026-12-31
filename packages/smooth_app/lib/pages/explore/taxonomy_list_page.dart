@@ -54,6 +54,7 @@ class _TaxonomyListPageState extends State<TaxonomyListPage> {
   List<String> _suggestions = <String>[];
   bool _loadingSuggestions = false;
   bool _suggestionsFailed = false;
+  int _suggestionRequestId = 0;
   bool _openingFacet = false;
 
   @override
@@ -228,11 +229,12 @@ class _TaxonomyListPageState extends State<TaxonomyListPage> {
               const SizedBox(height: LARGE_SPACE),
               ElevatedButton(
                 onPressed: () {
+                  final int requestId = ++_suggestionRequestId;
                   setState(() {
                     _loadingSuggestions = true;
                     _suggestionsFailed = false;
                   });
-                  _fetchSuggestions(trimmedQuery);
+                  _fetchSuggestions(trimmedQuery, requestId);
                 },
                 child: Text(appLocalizations.retry_button_label),
               ),
@@ -284,6 +286,7 @@ class _TaxonomyListPageState extends State<TaxonomyListPage> {
       return;
     }
     _searchDebounce?.cancel();
+    final int requestId = ++_suggestionRequestId;
     final String trimmed = nextQuery.trim();
     if (trimmed.isEmpty) {
       setState(() {
@@ -298,18 +301,20 @@ class _TaxonomyListPageState extends State<TaxonomyListPage> {
       _suggestionsFailed = false;
     });
     _searchDebounce = Timer(const Duration(milliseconds: 300), () {
-      _fetchSuggestions(trimmed);
+      _fetchSuggestions(trimmed, requestId);
     });
   }
 
-  Future<void> _fetchSuggestions(String query) async {
+  Future<void> _fetchSuggestions(String query, int requestId) async {
     final AutocompleteManager? manager = _autocompleteManager;
     if (manager == null) {
       return;
     }
     try {
       final List<String> results = await manager.getSuggestions(query);
-      if (!mounted || _query.trim() != query) {
+      if (!mounted ||
+          requestId != _suggestionRequestId ||
+          _query.trim() != query) {
         return;
       }
       setState(() {
@@ -318,7 +323,9 @@ class _TaxonomyListPageState extends State<TaxonomyListPage> {
         _suggestionsFailed = false;
       });
     } catch (_) {
-      if (!mounted || _query.trim() != query) {
+      if (!mounted ||
+          requestId != _suggestionRequestId ||
+          _query.trim() != query) {
         return;
       }
       setState(() {
@@ -368,10 +375,14 @@ class _TaxonomyListPageState extends State<TaxonomyListPage> {
           await UserPreferences.getUserPreferences();
       String? resolvedTag = tag;
       if (isSuggestion) {
-        resolvedTag = await _resolveSuggestionTag(
-          label,
-          userPreferences.latestProductType,
-        );
+        try {
+          resolvedTag = await _resolveSuggestionTag(
+            label,
+            userPreferences.latestProductType,
+          );
+        } catch (_) {
+          resolvedTag = null;
+        }
         if (resolvedTag == null) {
           if (mounted) {
             ScaffoldMessenger.of(context).showSnackBar(

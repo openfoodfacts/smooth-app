@@ -24,7 +24,11 @@ class SearchEmptyScreen extends StatelessWidget {
       appBar: includeAppBar
           ? AppBar(
               backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-              leading: const SmoothBackButton(),
+              leading: SmoothBackButton(
+                iconColor:
+                    Theme.of(context).appBarTheme.foregroundColor ??
+                    Theme.of(context).colorScheme.onSurface,
+              ),
               title: SearchAppBarTitle(title: name, editableAppBarTitle: false),
               actions: actions,
             )
