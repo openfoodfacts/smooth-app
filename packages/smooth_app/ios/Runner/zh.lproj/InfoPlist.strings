@@ -1,1 +1,1 @@
-NSCameraUsageDescription = "This app needs camera access to scan barcodes and to take product photos";
+NSCameraUsageDescription = "此應用程式需要相機存取權限，才能掃描條碼及拍攝產品照片";
