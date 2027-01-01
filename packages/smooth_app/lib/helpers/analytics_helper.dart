@@ -336,6 +336,9 @@ class AnalyticsHelper {
         ..environment =
             '${GlobalVars.storeLabel.name}-${GlobalVars.scannerLabel.name}';
     }, appRunner: appRunner);
+    if (!_crashReports && Sentry.isEnabled) {
+      await Sentry.close();
+    }
   }
 
   /// Don't call this method directly, it is automatically updated via the
@@ -417,9 +420,8 @@ class AnalyticsHelper {
 
     switch (_analyticsReporting) {
       case _AnalyticsTrackingMode.anonymous:
-        return _anonymousVisitorId;
       case _AnalyticsTrackingMode.disabled:
-        return '';
+        return _anonymousVisitorId;
       case _AnalyticsTrackingMode.enabled:
         return OpenFoodAPIConfiguration.uuid;
     }
