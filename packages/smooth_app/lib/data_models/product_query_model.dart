@@ -14,11 +14,13 @@ class ProductQueryModel with ChangeNotifier {
   late LoadingStatus _loadingStatus;
   String? _loadingError;
   List<String> displayBarcodes = <String>[];
+  int _totalSize = 0;
 
   bool isEmpty() => displayBarcodes.isEmpty;
 
   String? get loadingError => _loadingError;
   LoadingStatus get loadingStatus => _loadingStatus;
+  int get totalSize => _totalSize;
 
   Future<bool> _asyncLoad({
     bool notify = false,
@@ -38,12 +40,12 @@ class ProductQueryModel with ChangeNotifier {
     return _loadingStatus == LoadingStatus.LOADED;
   }
 
-  Future<bool> loadNextPage() async {
+  Future<bool> loadNextPage({bool advancePage = true}) async {
     final ProductListSupplier? refreshSupplier = supplier.getRefreshSupplier();
     if (refreshSupplier != null) {
       // in that case, we were on a database supplier, on an empty page
       _supplier = refreshSupplier;
-    } else {
+    } else if (advancePage) {
       // in that case, we were on a back-end supplier, on a loaded page
       supplier.productQuery.toNextPage();
     }
@@ -51,6 +53,8 @@ class ProductQueryModel with ChangeNotifier {
   }
 
   Future<bool> loadFromTop() async {
+    final ProductListSupplier previousSupplier = _supplier;
+    final int previousPageNumber = previousSupplier.productQuery.pageNumber;
     final ProductListSupplier? refreshSupplier = supplier.getRefreshSupplier();
     if (refreshSupplier != null) {
       // in that case, we were on a database supplier
@@ -59,7 +63,18 @@ class ProductQueryModel with ChangeNotifier {
       // in that case, we were already on a back-end supplier
     }
     supplier.productQuery.toTopPage();
-    return _asyncLoad(fromScratch: true);
+    bool loaded = false;
+    try {
+      loaded = await _asyncLoad(fromScratch: true);
+    } finally {
+      if (!loaded) {
+        _supplier = previousSupplier;
+        while (supplier.productQuery.pageNumber < previousPageNumber) {
+          supplier.productQuery.toNextPage();
+        }
+      }
+    }
+    return loaded;
   }
 
   Future<void> _process(
@@ -69,6 +84,9 @@ class ProductQueryModel with ChangeNotifier {
     if (fromScratch) {
       await supplier.clearBeyondTopPage();
       displayBarcodes.clear();
+      _totalSize = supplier.partialProductList.totalSize;
+    } else if (supplier.partialProductList.totalSize > 0) {
+      _totalSize = supplier.partialProductList.totalSize;
     }
     displayBarcodes.addAll(barcodes);
     _loadingStatus = LoadingStatus.LOADED;
