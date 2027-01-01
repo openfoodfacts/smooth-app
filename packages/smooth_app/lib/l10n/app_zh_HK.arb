@@ -542,8 +542,8 @@
   "myPreferences_not_configured_yet": "您尚未設置任何偏好。",
   "myPreferences_food_title": "食品偏好選項",
   "myPreferences_food_subtitle": "選擇對您最至關重要的食物資訊",
-  "myPreferences_food_compatibility_explainer": "Choose what information about food matters most to you, in order to rank food according to your preferences, see the information you care about first, and get a compatibility summary.",
-  "myPreferences_food_privacy": "Those food preferences stay on your device, and are not associated with your Open Food Facts contributor account if you have one.",
+  "myPreferences_food_compatibility_explainer": "選擇對你最重要的食品資訊，以便按你的偏好排序食品、優先查看你在意的資訊，並取得相容性摘要。",
+  "myPreferences_food_privacy": "這些食品偏好只會儲存在你的裝置上，即使你有 Open Food Facts 貢獻者帳戶，也不會與之關聯。",
   "@myPreferences_food_privacy": {
     "description": "Privacy reassurance, shown next to a lock icon under the food preferences explanation, both in the onboarding and in the food preferences page"
   },
@@ -557,11 +557,11 @@
   "@confirmResetPreferences": {
     "description": "Pop up title: Reassuring if the food preferences should really be reset"
   },
-  "confirmResetPreferences_message": "All your choices will go back to their default importance.",
+  "confirmResetPreferences_message": "你的所有選擇都會回復至預設的重要程度。",
   "@confirmResetPreferences_message": {
     "description": "Message of the bottom sheet asking if the food preferences should really be reset"
   },
-  "confirmResetPreferences_keep": "Keep my preferences",
+  "confirmResetPreferences_keep": "保留我的偏好",
   "@confirmResetPreferences_keep": {
     "description": "Button of the bottom sheet asking if the food preferences should really be reset: close it without resetting"
   },
@@ -632,15 +632,15 @@
     "description": "Title of the OxF selector."
   },
   "search_history": "搜索歷史",
-  "search_history_locations": "Location history",
+  "search_history_locations": "位置記錄",
   "@search_history_locations": {
     "description": "Title of the list of the locations previously selected, displayed above the search history"
   },
-  "search_location_select": "Select this shop",
+  "search_location_select": "選擇這間店舖",
   "@search_location_select": {
     "description": "Menu entry of a location in the search history: selects it as the search result"
   },
-  "search_location_menu_title": "Shop: {name}",
+  "search_location_menu_title": "店舖：{name}",
   "@search_location_menu_title": {
     "description": "Title of the menu of a location in the search history",
     "placeholders": {
@@ -649,15 +649,15 @@
       }
     }
   },
-  "search_location_remove": "Remove from history",
+  "search_location_remove": "從記錄中移除",
   "@search_location_remove": {
     "description": "Menu entry of a location in the search history: removes it from the history"
   },
-  "search_location_favorite_add": "Add to favorites",
+  "search_location_favorite_add": "加入最愛",
   "@search_location_favorite_add": {
     "description": "Tooltip of the heart of a location in the search history, when it is not a favorite"
   },
-  "search_location_favorite_remove": "Remove from favorites",
+  "search_location_favorite_remove": "從最愛移除",
   "@search_location_favorite_remove": {
     "description": "Tooltip of the heart of a location in the search history, when it is a favorite"
   },
@@ -766,11 +766,11 @@
   "@new_product_leave_message": {
     "description": "Alert dialog message when a user landed on the 'add new product' page, didn't input anything and tried to leave the page."
   },
-  "new_product_leave_confirm_button": "Leave this page",
+  "new_product_leave_confirm_button": "離開此頁面",
   "@new_product_leave_confirm_button": {
     "description": "Button in the 'Leave this page?' bottom sheet of the 'add new product' page, to leave the page."
   },
-  "new_product_leave_keep_editing_button": "Keep editing",
+  "new_product_leave_keep_editing_button": "繼續編輯",
   "@new_product_leave_keep_editing_button": {
     "description": "Button in the 'Leave this page?' bottom sheet of the 'add new product' page, to stay on the page."
   },
@@ -995,7 +995,7 @@
   "@nutrition_page_serving_size_explanation_bad_example1_explanation": {
     "description": "Example of an incorrect serving size"
   },
-  "nutrition_page_serving_size_explanation_bad_example1_example": "30 **gr**",
+  "nutrition_page_serving_size_explanation_bad_example1_example": "30 **克**",
   "@nutrition_page_serving_size_explanation_bad_example1_example": {
     "description": "Example of an incorrect serving size"
   },
@@ -1298,11 +1298,11 @@
   "@currency_chooser_label": {
     "description": "Label shown above a selector where the user can select their currency (in the preferences)"
   },
-  "currency_change_sheet_title": "Change currency?",
+  "currency_change_sheet_title": "更改貨幣？",
   "@currency_change_sheet_title": {
     "description": "Title of the sheet proposing to change the currency after the user changed the country"
   },
-  "currency_change_sheet_country": "Your country is now set to **{country}**.",
+  "currency_change_sheet_country": "你的國家現已設定為 **{country}**。",
   "@currency_change_sheet_country": {
     "description": "Message of the currency change sheet, stating the new country (shown in bold with the ** markers)",
     "placeholders": {
@@ -1312,11 +1312,11 @@
       }
     }
   },
-  "currency_change_sheet_question": "Would you like to change the default currency in the app:",
+  "currency_change_sheet_question": "你是否想更改應用程式的預設貨幣：",
   "@currency_change_sheet_question": {
     "description": "Question of the currency change sheet, shown above the current and the new currencies"
   },
-  "currency_change_sheet_action_approve": "Use {newCurrency}",
+  "currency_change_sheet_action_approve": "使用 {newCurrency}",
   "@currency_change_sheet_action_approve": {
     "description": "Action of the currency change sheet to switch to the currency of the new country",
     "placeholders": {
@@ -1326,7 +1326,7 @@
       }
     }
   },
-  "currency_change_sheet_action_keep": "Continue with {currency}",
+  "currency_change_sheet_action_keep": "繼續使用 {currency}",
   "@currency_change_sheet_action_keep": {
     "description": "Action of the currency change sheet to keep the current currency",
     "placeholders": {
@@ -1336,7 +1336,7 @@
       }
     }
   },
-  "currency_change_sheet_summary_semantics": "From {currency} to {newCurrency}",
+  "currency_change_sheet_summary_semantics": "由 {currency} 改為 {newCurrency}",
   "@currency_change_sheet_summary_semantics": {
     "description": "Screen reader label of the row showing the current and the new currencies in the currency change sheet",
     "placeholders": {
@@ -1479,7 +1479,7 @@
   "@compare_products_appbar_subtitle": {
     "description": "AppBar subtitle when in comparison mode"
   },
-  "compare_products_count_title": "{count,plural, other{Compare {count} products}}",
+  "compare_products_count_title": "{count,plural, other{比較 {count} 件產品}}",
   "@compare_products_count_title": {
     "description": "AppBar title of the side by side comparison page (always at least 2 products)",
     "placeholders": {
@@ -1488,7 +1488,7 @@
       }
     }
   },
-  "compare_products_compatibility_score": "Personal compatibility score",
+  "compare_products_compatibility_score": "個人相容性評分",
   "@compare_products_compatibility_score": {
     "description": "Title of the row with the compatibility score of each product (with the user's food preferences), on the side by side comparison page"
   },
@@ -2908,35 +2908,35 @@
   "prices_discount_type_pick_it_yourself": "自己挑選",
   "prices_discount_type_second_hand": "二手",
   "prices_discount_type_other": "其他",
-  "prices_discount_type_quantity_subtitle": "Tiered pricing, bundles, 2nd at -50%",
+  "prices_discount_type_quantity_subtitle": "階梯定價、組合優惠、第二件減 50%",
   "@prices_discount_type_quantity_subtitle": {
     "description": "Short description of a discount type, under its name in the discount type menu"
   },
-  "prices_discount_type_sale_subtitle": "Special offers",
+  "prices_discount_type_sale_subtitle": "特別優惠",
   "@prices_discount_type_sale_subtitle": {
     "description": "Short description of a discount type, under its name in the discount type menu"
   },
-  "prices_discount_type_seasonal_subtitle": "End of line, sales, one-off arrivals",
+  "prices_discount_type_seasonal_subtitle": "清貨、減價、單次到貨",
   "@prices_discount_type_seasonal_subtitle": {
     "description": "Short description of a discount type, under its name in the discount type menu"
   },
-  "prices_discount_type_loyalty_program_subtitle": "Card benefit, cashback, loyalty price",
+  "prices_discount_type_loyalty_program_subtitle": "會員卡優惠、現金回贈、忠誠價",
   "@prices_discount_type_loyalty_program_subtitle": {
     "description": "Short description of a discount type, under its name in the discount type menu"
   },
-  "prices_discount_type_expires_soon_subtitle": "Short date, anti-waste, clearance",
+  "prices_discount_type_expires_soon_subtitle": "臨近到期、惜食減廢、清倉",
   "@prices_discount_type_expires_soon_subtitle": {
     "description": "Short description of a discount type, under its name in the discount type menu"
   },
-  "prices_discount_type_pick_it_yourself_subtitle": "On-site harvest, direct from the producer, 5% off for pick-up (click & collect)",
+  "prices_discount_type_pick_it_yourself_subtitle": "現場收成、生產商直送、自取減 5%（網購自取）",
   "@prices_discount_type_pick_it_yourself_subtitle": {
     "description": "Short description of a discount type, under its name in the discount type menu"
   },
-  "prices_discount_type_second_hand_subtitle": "Second hand, refurbished, already used",
+  "prices_discount_type_second_hand_subtitle": "二手、翻新、已使用",
   "@prices_discount_type_second_hand_subtitle": {
     "description": "Short description of a discount type, under its name in the discount type menu"
   },
-  "prices_discount_type_other_subtitle": "Other reason for a price reduction",
+  "prices_discount_type_other_subtitle": "其他減價原因",
   "@prices_discount_type_other_subtitle": {
     "description": "Short description of a discount type, under its name in the discount type menu"
   },
@@ -3012,7 +3012,7 @@
       "type": "String"
     }
   },
-  "product_search_could_not_load_more_results": "Could not load more results",
+  "product_search_could_not_load_more_results": "無法載入更多結果",
   "@product_search_could_not_load_more_results": {
     "description": "Product search list - Error message shown when loading the next page of results fails"
   },
@@ -3053,8 +3053,8 @@
       }
     }
   },
-  "proof_action_open_external": "Open the image in an external browser",
-  "proof_action_experimental_assistant": "Experimental - open proof assistant",
+  "proof_action_open_external": "在外部瀏覽器中開啟圖片",
+  "proof_action_experimental_assistant": "實驗功能——開啟證明助手",
   "user_any_search_prices_title": "貢獻者價格： {user}",
   "@user_any_search_prices_title": {
     "description": "User prices (everybody except me): list tile title",
@@ -3159,7 +3159,7 @@
   "@edit_photo_unselect_button_label": {
     "description": "Edit 'unselect photo' button label"
   },
-  "confirm_keep_photo": "Keep the photo",
+  "confirm_keep_photo": "保留相片",
   "@confirm_keep_photo": {
     "description": "Button of the bottom sheet asking to confirm that a photo should be unselected: close it without unselecting"
   },
@@ -3299,7 +3299,7 @@
   "@add_basic_details_product_brand_help_info1": {
     "description": "Text explaining how to write brands"
   },
-  "add_basic_details_product_brand_help_info2_title": "Main brand",
+  "add_basic_details_product_brand_help_info2_title": "主要品牌",
   "@add_basic_details_product_brand_help_info2_title": {
     "description": "Text explaining how to write brands"
   },
@@ -3307,7 +3307,7 @@
   "@add_basic_details_product_brand_help_info2_content": {
     "description": "Text explaining how to write brands"
   },
-  "add_basic_details_product_brand_help_info3_title": "Other brands",
+  "add_basic_details_product_brand_help_info3_title": "其他品牌",
   "@add_basic_details_product_brand_help_info3_title": {
     "description": "Text explaining how to write brands"
   },
@@ -3381,7 +3381,7 @@
   "@confirm_clear": {
     "description": "Asking about whether to clear the history list or not"
   },
-  "confirm_keep_products": "Keep the products",
+  "confirm_keep_products": "保留產品",
   "@confirm_keep_products": {
     "description": "Button of the bottom sheet asking to confirm the removal of products from a list: close it without removing anything"
   },
@@ -3410,11 +3410,11 @@
       }
     }
   },
-  "confirm_delete_user_list_keep": "Keep the list",
+  "confirm_delete_user_list_keep": "保留清單",
   "@confirm_delete_user_list_keep": {
     "description": "Button of the bottom sheet asking to confirm the deletion of a list: close it without deleting"
   },
-  "confirm_delete_user_list_delete": "Delete the list",
+  "confirm_delete_user_list_delete": "刪除清單",
   "@confirm_delete_user_list_delete": {
     "description": "Button of the bottom sheet asking to confirm the deletion of a list: delete it"
   },
@@ -3893,15 +3893,15 @@
   "background_task_run_not_started": "尚未開始",
   "background_task_run_to_be_deleted": "待刪除",
   "background_task_question_stop": "您想盡快停止該任務嗎？",
-  "background_task_keep_button": "Keep the task",
+  "background_task_keep_button": "保留任務",
   "@background_task_keep_button": {
     "description": "Button in the bottom sheet of a pending contribution: close the sheet without changing anything."
   },
-  "background_task_retry_button": "Retry the task",
+  "background_task_retry_button": "重試任務",
   "@background_task_retry_button": {
     "description": "Button in the bottom sheet of a pending contribution that failed too many times: reset its failures so that it is tried again."
   },
-  "background_task_stop_button": "Stop the task",
+  "background_task_stop_button": "停止任務",
   "@background_task_stop_button": {
     "description": "Button in the bottom sheet of a pending contribution: stop and remove the task as soon as possible."
   },
@@ -4119,627 +4119,627 @@
   "@currency_selector_title": {
     "description": "Label written as the title of the dialog to select the user currency"
   },
-  "currency_name_aed": "UAE dirham",
+  "currency_name_aed": "阿聯酋迪拉姆",
   "@currency_name_aed": {
     "description": "Name of the AED currency, shown in the currency selector"
   },
-  "currency_name_afn": "Afghan afghani",
+  "currency_name_afn": "阿富汗尼",
   "@currency_name_afn": {
     "description": "Name of the AFN currency, shown in the currency selector"
   },
-  "currency_name_all": "Albanian lek",
+  "currency_name_all": "阿爾巴尼亞列克",
   "@currency_name_all": {
     "description": "Name of the ALL currency, shown in the currency selector"
   },
-  "currency_name_amd": "Armenian dram",
+  "currency_name_amd": "亞美尼亞德拉姆",
   "@currency_name_amd": {
     "description": "Name of the AMD currency, shown in the currency selector"
   },
-  "currency_name_ang": "Netherlands Antillean guilder",
+  "currency_name_ang": "荷屬安的列斯盾",
   "@currency_name_ang": {
     "description": "Name of the ANG currency, shown in the currency selector"
   },
-  "currency_name_aoa": "Angolan kwanza",
+  "currency_name_aoa": "安哥拉寬扎",
   "@currency_name_aoa": {
     "description": "Name of the AOA currency, shown in the currency selector"
   },
-  "currency_name_ars": "Argentine peso",
+  "currency_name_ars": "阿根廷披索",
   "@currency_name_ars": {
     "description": "Name of the ARS currency, shown in the currency selector"
   },
-  "currency_name_aud": "Australian dollar",
+  "currency_name_aud": "澳元",
   "@currency_name_aud": {
     "description": "Name of the AUD currency, shown in the currency selector"
   },
-  "currency_name_awg": "Aruban florin",
+  "currency_name_awg": "阿魯巴弗羅林",
   "@currency_name_awg": {
     "description": "Name of the AWG currency, shown in the currency selector"
   },
-  "currency_name_azn": "Azerbaijani manat",
+  "currency_name_azn": "阿塞拜疆馬納特",
   "@currency_name_azn": {
     "description": "Name of the AZN currency, shown in the currency selector"
   },
-  "currency_name_bam": "Bosnia-Herzegovina convertible mark",
+  "currency_name_bam": "波斯尼亞和黑塞哥維那可兌換馬克",
   "@currency_name_bam": {
     "description": "Name of the BAM currency, shown in the currency selector"
   },
-  "currency_name_bbd": "Barbadian dollar",
+  "currency_name_bbd": "巴巴多斯元",
   "@currency_name_bbd": {
     "description": "Name of the BBD currency, shown in the currency selector"
   },
-  "currency_name_bdt": "Bangladeshi taka",
+  "currency_name_bdt": "孟加拉塔卡",
   "@currency_name_bdt": {
     "description": "Name of the BDT currency, shown in the currency selector"
   },
-  "currency_name_bgn": "Bulgarian lev",
+  "currency_name_bgn": "保加利亞列弗",
   "@currency_name_bgn": {
     "description": "Name of the BGN currency, shown in the currency selector"
   },
-  "currency_name_bhd": "Bahraini dinar",
+  "currency_name_bhd": "巴林第納爾",
   "@currency_name_bhd": {
     "description": "Name of the BHD currency, shown in the currency selector"
   },
-  "currency_name_bif": "Burundian franc",
+  "currency_name_bif": "布隆迪法郎",
   "@currency_name_bif": {
     "description": "Name of the BIF currency, shown in the currency selector"
   },
-  "currency_name_bmd": "Bermudian dollar",
+  "currency_name_bmd": "百慕達元",
   "@currency_name_bmd": {
     "description": "Name of the BMD currency, shown in the currency selector"
   },
-  "currency_name_bnd": "Brunei dollar",
+  "currency_name_bnd": "汶萊元",
   "@currency_name_bnd": {
     "description": "Name of the BND currency, shown in the currency selector"
   },
-  "currency_name_bob": "Bolivian boliviano",
+  "currency_name_bob": "玻利維亞玻利維亞諾",
   "@currency_name_bob": {
     "description": "Name of the BOB currency, shown in the currency selector"
   },
-  "currency_name_brl": "Brazilian real",
+  "currency_name_brl": "巴西雷亞爾",
   "@currency_name_brl": {
     "description": "Name of the BRL currency, shown in the currency selector"
   },
-  "currency_name_bsd": "Bahamian dollar",
+  "currency_name_bsd": "巴哈馬元",
   "@currency_name_bsd": {
     "description": "Name of the BSD currency, shown in the currency selector"
   },
-  "currency_name_btn": "Bhutanese ngultrum",
+  "currency_name_btn": "不丹努爾特魯姆",
   "@currency_name_btn": {
     "description": "Name of the BTN currency, shown in the currency selector"
   },
-  "currency_name_bwp": "Botswanan pula",
+  "currency_name_bwp": "博茨瓦納普拉",
   "@currency_name_bwp": {
     "description": "Name of the BWP currency, shown in the currency selector"
   },
-  "currency_name_byn": "Belarusian ruble",
+  "currency_name_byn": "白俄羅斯盧布",
   "@currency_name_byn": {
     "description": "Name of the BYN currency, shown in the currency selector"
   },
-  "currency_name_bzd": "Belize dollar",
+  "currency_name_bzd": "伯利茲元",
   "@currency_name_bzd": {
     "description": "Name of the BZD currency, shown in the currency selector"
   },
-  "currency_name_cad": "Canadian dollar",
+  "currency_name_cad": "加拿大元",
   "@currency_name_cad": {
     "description": "Name of the CAD currency, shown in the currency selector"
   },
-  "currency_name_cdf": "Congolese franc",
+  "currency_name_cdf": "剛果法郎",
   "@currency_name_cdf": {
     "description": "Name of the CDF currency, shown in the currency selector"
   },
-  "currency_name_chf": "Swiss franc",
+  "currency_name_chf": "瑞士法郎",
   "@currency_name_chf": {
     "description": "Name of the CHF currency, shown in the currency selector"
   },
-  "currency_name_clp": "Chilean peso",
+  "currency_name_clp": "智利披索",
   "@currency_name_clp": {
     "description": "Name of the CLP currency, shown in the currency selector"
   },
-  "currency_name_cny": "Chinese yuan",
+  "currency_name_cny": "人民幣",
   "@currency_name_cny": {
     "description": "Name of the CNY currency, shown in the currency selector"
   },
-  "currency_name_cop": "Colombian peso",
+  "currency_name_cop": "哥倫比亞披索",
   "@currency_name_cop": {
     "description": "Name of the COP currency, shown in the currency selector"
   },
-  "currency_name_crc": "Costa Rican colon",
+  "currency_name_crc": "哥斯達黎加科朗",
   "@currency_name_crc": {
     "description": "Name of the CRC currency, shown in the currency selector"
   },
-  "currency_name_cuc": "Cuban convertible peso",
+  "currency_name_cuc": "古巴可兌換披索",
   "@currency_name_cuc": {
     "description": "Name of the CUC currency, shown in the currency selector"
   },
-  "currency_name_cup": "Cuban peso",
+  "currency_name_cup": "古巴披索",
   "@currency_name_cup": {
     "description": "Name of the CUP currency, shown in the currency selector"
   },
-  "currency_name_cve": "Cape Verdean escudo",
+  "currency_name_cve": "佛得角埃斯庫多",
   "@currency_name_cve": {
     "description": "Name of the CVE currency, shown in the currency selector"
   },
-  "currency_name_czk": "Czech koruna",
+  "currency_name_czk": "捷克克朗",
   "@currency_name_czk": {
     "description": "Name of the CZK currency, shown in the currency selector"
   },
-  "currency_name_djf": "Djiboutian franc",
+  "currency_name_djf": "吉布提法郎",
   "@currency_name_djf": {
     "description": "Name of the DJF currency, shown in the currency selector"
   },
-  "currency_name_dkk": "Danish krone",
+  "currency_name_dkk": "丹麥克朗",
   "@currency_name_dkk": {
     "description": "Name of the DKK currency, shown in the currency selector"
   },
-  "currency_name_dop": "Dominican peso",
+  "currency_name_dop": "多米尼加披索",
   "@currency_name_dop": {
     "description": "Name of the DOP currency, shown in the currency selector"
   },
-  "currency_name_dzd": "Algerian dinar",
+  "currency_name_dzd": "阿爾及利亞第納爾",
   "@currency_name_dzd": {
     "description": "Name of the DZD currency, shown in the currency selector"
   },
-  "currency_name_egp": "Egyptian pound",
+  "currency_name_egp": "埃及鎊",
   "@currency_name_egp": {
     "description": "Name of the EGP currency, shown in the currency selector"
   },
-  "currency_name_ern": "Eritrean nakfa",
+  "currency_name_ern": "厄立特里亞納克法",
   "@currency_name_ern": {
     "description": "Name of the ERN currency, shown in the currency selector"
   },
-  "currency_name_etb": "Ethiopian birr",
+  "currency_name_etb": "埃塞俄比亞比爾",
   "@currency_name_etb": {
     "description": "Name of the ETB currency, shown in the currency selector"
   },
-  "currency_name_eur": "Euro",
+  "currency_name_eur": "歐元",
   "@currency_name_eur": {
     "description": "Name of the EUR currency, shown in the currency selector"
   },
-  "currency_name_fjd": "Fijian dollar",
+  "currency_name_fjd": "斐濟元",
   "@currency_name_fjd": {
     "description": "Name of the FJD currency, shown in the currency selector"
   },
-  "currency_name_fkp": "Falkland Islands pound",
+  "currency_name_fkp": "福克蘭群島鎊",
   "@currency_name_fkp": {
     "description": "Name of the FKP currency, shown in the currency selector"
   },
-  "currency_name_gbp": "British pound",
+  "currency_name_gbp": "英鎊",
   "@currency_name_gbp": {
     "description": "Name of the GBP currency, shown in the currency selector"
   },
-  "currency_name_gel": "Georgian lari",
+  "currency_name_gel": "格魯吉亞拉里",
   "@currency_name_gel": {
     "description": "Name of the GEL currency, shown in the currency selector"
   },
-  "currency_name_ghs": "Ghanaian cedi",
+  "currency_name_ghs": "加納塞地",
   "@currency_name_ghs": {
     "description": "Name of the GHS currency, shown in the currency selector"
   },
-  "currency_name_gip": "Gibraltar pound",
+  "currency_name_gip": "直布羅陀鎊",
   "@currency_name_gip": {
     "description": "Name of the GIP currency, shown in the currency selector"
   },
-  "currency_name_gmd": "Gambian dalasi",
+  "currency_name_gmd": "岡比亞達拉西",
   "@currency_name_gmd": {
     "description": "Name of the GMD currency, shown in the currency selector"
   },
-  "currency_name_gnf": "Guinean franc",
+  "currency_name_gnf": "幾內亞法郎",
   "@currency_name_gnf": {
     "description": "Name of the GNF currency, shown in the currency selector"
   },
-  "currency_name_gtq": "Guatemalan quetzal",
+  "currency_name_gtq": "危地馬拉格查爾",
   "@currency_name_gtq": {
     "description": "Name of the GTQ currency, shown in the currency selector"
   },
-  "currency_name_gyd": "Guyanaese dollar",
+  "currency_name_gyd": "圭亞那元",
   "@currency_name_gyd": {
     "description": "Name of the GYD currency, shown in the currency selector"
   },
-  "currency_name_hkd": "Hong Kong dollar",
+  "currency_name_hkd": "港元",
   "@currency_name_hkd": {
     "description": "Name of the HKD currency, shown in the currency selector"
   },
-  "currency_name_hnl": "Honduran lempira",
+  "currency_name_hnl": "洪都拉斯倫皮拉",
   "@currency_name_hnl": {
     "description": "Name of the HNL currency, shown in the currency selector"
   },
-  "currency_name_hrk": "Croatian kuna",
+  "currency_name_hrk": "克羅地亞庫納",
   "@currency_name_hrk": {
     "description": "Name of the HRK currency, shown in the currency selector"
   },
-  "currency_name_htg": "Haitian gourde",
+  "currency_name_htg": "海地古德",
   "@currency_name_htg": {
     "description": "Name of the HTG currency, shown in the currency selector"
   },
-  "currency_name_huf": "Hungarian forint",
+  "currency_name_huf": "匈牙利福林",
   "@currency_name_huf": {
     "description": "Name of the HUF currency, shown in the currency selector"
   },
-  "currency_name_idr": "Indonesian rupiah",
+  "currency_name_idr": "印尼盾",
   "@currency_name_idr": {
     "description": "Name of the IDR currency, shown in the currency selector"
   },
-  "currency_name_ils": "Israeli new shekel",
+  "currency_name_ils": "以色列新謝克爾",
   "@currency_name_ils": {
     "description": "Name of the ILS currency, shown in the currency selector"
   },
-  "currency_name_inr": "Indian rupee",
+  "currency_name_inr": "印度盧比",
   "@currency_name_inr": {
     "description": "Name of the INR currency, shown in the currency selector"
   },
-  "currency_name_iqd": "Iraqi dinar",
+  "currency_name_iqd": "伊拉克第納爾",
   "@currency_name_iqd": {
     "description": "Name of the IQD currency, shown in the currency selector"
   },
-  "currency_name_irr": "Iranian rial",
+  "currency_name_irr": "伊朗里亞爾",
   "@currency_name_irr": {
     "description": "Name of the IRR currency, shown in the currency selector"
   },
-  "currency_name_isk": "Icelandic krona",
+  "currency_name_isk": "冰島克朗",
   "@currency_name_isk": {
     "description": "Name of the ISK currency, shown in the currency selector"
   },
-  "currency_name_jmd": "Jamaican dollar",
+  "currency_name_jmd": "牙買加元",
   "@currency_name_jmd": {
     "description": "Name of the JMD currency, shown in the currency selector"
   },
-  "currency_name_jod": "Jordanian dinar",
+  "currency_name_jod": "約旦第納爾",
   "@currency_name_jod": {
     "description": "Name of the JOD currency, shown in the currency selector"
   },
-  "currency_name_jpy": "Japanese yen",
+  "currency_name_jpy": "日圓",
   "@currency_name_jpy": {
     "description": "Name of the JPY currency, shown in the currency selector"
   },
-  "currency_name_kes": "Kenyan shilling",
+  "currency_name_kes": "肯雅先令",
   "@currency_name_kes": {
     "description": "Name of the KES currency, shown in the currency selector"
   },
-  "currency_name_kgs": "Kyrgystani som",
+  "currency_name_kgs": "吉爾吉斯索姆",
   "@currency_name_kgs": {
     "description": "Name of the KGS currency, shown in the currency selector"
   },
-  "currency_name_khr": "Cambodian riel",
+  "currency_name_khr": "柬埔寨瑞爾",
   "@currency_name_khr": {
     "description": "Name of the KHR currency, shown in the currency selector"
   },
-  "currency_name_kmf": "Comorian franc",
+  "currency_name_kmf": "科摩羅法郎",
   "@currency_name_kmf": {
     "description": "Name of the KMF currency, shown in the currency selector"
   },
-  "currency_name_kpw": "North Korean won",
+  "currency_name_kpw": "北韓圜",
   "@currency_name_kpw": {
     "description": "Name of the KPW currency, shown in the currency selector"
   },
-  "currency_name_krw": "South Korean won",
+  "currency_name_krw": "南韓圜",
   "@currency_name_krw": {
     "description": "Name of the KRW currency, shown in the currency selector"
   },
-  "currency_name_kwd": "Kuwaiti dinar",
+  "currency_name_kwd": "科威特第納爾",
   "@currency_name_kwd": {
     "description": "Name of the KWD currency, shown in the currency selector"
   },
-  "currency_name_kyd": "Cayman Islands dollar",
+  "currency_name_kyd": "開曼群島元",
   "@currency_name_kyd": {
     "description": "Name of the KYD currency, shown in the currency selector"
   },
-  "currency_name_kzt": "Kazakhstani tenge",
+  "currency_name_kzt": "哈薩克堅戈",
   "@currency_name_kzt": {
     "description": "Name of the KZT currency, shown in the currency selector"
   },
-  "currency_name_lak": "Laotian kip",
+  "currency_name_lak": "老撾基普",
   "@currency_name_lak": {
     "description": "Name of the LAK currency, shown in the currency selector"
   },
-  "currency_name_lbp": "Lebanese pound",
+  "currency_name_lbp": "黎巴嫩鎊",
   "@currency_name_lbp": {
     "description": "Name of the LBP currency, shown in the currency selector"
   },
-  "currency_name_lkr": "Sri Lankan rupee",
+  "currency_name_lkr": "斯里蘭卡盧比",
   "@currency_name_lkr": {
     "description": "Name of the LKR currency, shown in the currency selector"
   },
-  "currency_name_lrd": "Liberian dollar",
+  "currency_name_lrd": "利比里亞元",
   "@currency_name_lrd": {
     "description": "Name of the LRD currency, shown in the currency selector"
   },
-  "currency_name_lsl": "Lesotho loti",
+  "currency_name_lsl": "萊索托洛蒂",
   "@currency_name_lsl": {
     "description": "Name of the LSL currency, shown in the currency selector"
   },
-  "currency_name_lyd": "Libyan dinar",
+  "currency_name_lyd": "利比亞第納爾",
   "@currency_name_lyd": {
     "description": "Name of the LYD currency, shown in the currency selector"
   },
-  "currency_name_mad": "Moroccan dirham",
+  "currency_name_mad": "摩洛哥迪拉姆",
   "@currency_name_mad": {
     "description": "Name of the MAD currency, shown in the currency selector"
   },
-  "currency_name_mdl": "Moldovan leu",
+  "currency_name_mdl": "摩爾多瓦列伊",
   "@currency_name_mdl": {
     "description": "Name of the MDL currency, shown in the currency selector"
   },
-  "currency_name_mga": "Malagasy ariary",
+  "currency_name_mga": "馬達加斯加阿里亞里",
   "@currency_name_mga": {
     "description": "Name of the MGA currency, shown in the currency selector"
   },
-  "currency_name_mkd": "Macedonian denar",
+  "currency_name_mkd": "馬其頓第納爾",
   "@currency_name_mkd": {
     "description": "Name of the MKD currency, shown in the currency selector"
   },
-  "currency_name_mmk": "Myanmar kyat",
+  "currency_name_mmk": "緬甸元",
   "@currency_name_mmk": {
     "description": "Name of the MMK currency, shown in the currency selector"
   },
-  "currency_name_mnt": "Mongolian tugrik",
+  "currency_name_mnt": "蒙古圖格里克",
   "@currency_name_mnt": {
     "description": "Name of the MNT currency, shown in the currency selector"
   },
-  "currency_name_mop": "Macanese pataca",
+  "currency_name_mop": "澳門元",
   "@currency_name_mop": {
     "description": "Name of the MOP currency, shown in the currency selector"
   },
-  "currency_name_mru": "Mauritanian ouguiya",
+  "currency_name_mru": "毛里塔尼亞烏吉亞",
   "@currency_name_mru": {
     "description": "Name of the MRU currency, shown in the currency selector"
   },
-  "currency_name_mur": "Mauritian rupee",
+  "currency_name_mur": "毛里裘斯盧比",
   "@currency_name_mur": {
     "description": "Name of the MUR currency, shown in the currency selector"
   },
-  "currency_name_mvr": "Maldivian rufiyaa",
+  "currency_name_mvr": "馬爾代夫盧菲亞",
   "@currency_name_mvr": {
     "description": "Name of the MVR currency, shown in the currency selector"
   },
-  "currency_name_mwk": "Malawian kwacha",
+  "currency_name_mwk": "馬拉維克瓦查",
   "@currency_name_mwk": {
     "description": "Name of the MWK currency, shown in the currency selector"
   },
-  "currency_name_mxn": "Mexican peso",
+  "currency_name_mxn": "墨西哥披索",
   "@currency_name_mxn": {
     "description": "Name of the MXN currency, shown in the currency selector"
   },
-  "currency_name_myr": "Malaysian ringgit",
+  "currency_name_myr": "馬來西亞令吉",
   "@currency_name_myr": {
     "description": "Name of the MYR currency, shown in the currency selector"
   },
-  "currency_name_mzn": "Mozambican metical",
+  "currency_name_mzn": "莫桑比克梅蒂卡爾",
   "@currency_name_mzn": {
     "description": "Name of the MZN currency, shown in the currency selector"
   },
-  "currency_name_nad": "Namibian dollar",
+  "currency_name_nad": "納米比亞元",
   "@currency_name_nad": {
     "description": "Name of the NAD currency, shown in the currency selector"
   },
-  "currency_name_ngn": "Nigerian naira",
+  "currency_name_ngn": "尼日利亞奈拉",
   "@currency_name_ngn": {
     "description": "Name of the NGN currency, shown in the currency selector"
   },
-  "currency_name_nio": "Nicaraguan cordoba",
+  "currency_name_nio": "尼加拉瓜科多巴",
   "@currency_name_nio": {
     "description": "Name of the NIO currency, shown in the currency selector"
   },
-  "currency_name_nok": "Norwegian krone",
+  "currency_name_nok": "挪威克朗",
   "@currency_name_nok": {
     "description": "Name of the NOK currency, shown in the currency selector"
   },
-  "currency_name_npr": "Nepalese rupee",
+  "currency_name_npr": "尼泊爾盧比",
   "@currency_name_npr": {
     "description": "Name of the NPR currency, shown in the currency selector"
   },
-  "currency_name_nzd": "New Zealand dollar",
+  "currency_name_nzd": "新西蘭元",
   "@currency_name_nzd": {
     "description": "Name of the NZD currency, shown in the currency selector"
   },
-  "currency_name_omr": "Omani rial",
+  "currency_name_omr": "阿曼里亞爾",
   "@currency_name_omr": {
     "description": "Name of the OMR currency, shown in the currency selector"
   },
-  "currency_name_pab": "Panamanian balboa",
+  "currency_name_pab": "巴拿馬巴波亞",
   "@currency_name_pab": {
     "description": "Name of the PAB currency, shown in the currency selector"
   },
-  "currency_name_pen": "Peruvian sol",
+  "currency_name_pen": "秘魯索爾",
   "@currency_name_pen": {
     "description": "Name of the PEN currency, shown in the currency selector"
   },
-  "currency_name_pgk": "Papua New Guinean kina",
+  "currency_name_pgk": "巴布亞新幾內亞基那",
   "@currency_name_pgk": {
     "description": "Name of the PGK currency, shown in the currency selector"
   },
-  "currency_name_php": "Philippine peso",
+  "currency_name_php": "菲律賓披索",
   "@currency_name_php": {
     "description": "Name of the PHP currency, shown in the currency selector"
   },
-  "currency_name_pkr": "Pakistani rupee",
+  "currency_name_pkr": "巴基斯坦盧比",
   "@currency_name_pkr": {
     "description": "Name of the PKR currency, shown in the currency selector"
   },
-  "currency_name_pln": "Polish zloty",
+  "currency_name_pln": "波蘭茲羅提",
   "@currency_name_pln": {
     "description": "Name of the PLN currency, shown in the currency selector"
   },
-  "currency_name_pyg": "Paraguayan guarani",
+  "currency_name_pyg": "巴拉圭瓜拉尼",
   "@currency_name_pyg": {
     "description": "Name of the PYG currency, shown in the currency selector"
   },
-  "currency_name_qar": "Qatari riyal",
+  "currency_name_qar": "卡塔爾里亞爾",
   "@currency_name_qar": {
     "description": "Name of the QAR currency, shown in the currency selector"
   },
-  "currency_name_ron": "Romanian leu",
+  "currency_name_ron": "羅馬尼亞列伊",
   "@currency_name_ron": {
     "description": "Name of the RON currency, shown in the currency selector"
   },
-  "currency_name_rsd": "Serbian dinar",
+  "currency_name_rsd": "塞爾維亞第納爾",
   "@currency_name_rsd": {
     "description": "Name of the RSD currency, shown in the currency selector"
   },
-  "currency_name_rub": "Russian ruble",
+  "currency_name_rub": "俄羅斯盧布",
   "@currency_name_rub": {
     "description": "Name of the RUB currency, shown in the currency selector"
   },
-  "currency_name_rwf": "Rwandan franc",
+  "currency_name_rwf": "盧旺達法郎",
   "@currency_name_rwf": {
     "description": "Name of the RWF currency, shown in the currency selector"
   },
-  "currency_name_sar": "Saudi riyal",
+  "currency_name_sar": "沙地阿拉伯里亞爾",
   "@currency_name_sar": {
     "description": "Name of the SAR currency, shown in the currency selector"
   },
-  "currency_name_sbd": "Solomon Islands dollar",
+  "currency_name_sbd": "所羅門群島元",
   "@currency_name_sbd": {
     "description": "Name of the SBD currency, shown in the currency selector"
   },
-  "currency_name_scr": "Seychellois rupee",
+  "currency_name_scr": "塞舌爾盧比",
   "@currency_name_scr": {
     "description": "Name of the SCR currency, shown in the currency selector"
   },
-  "currency_name_sdg": "Sudanese pound",
+  "currency_name_sdg": "蘇丹鎊",
   "@currency_name_sdg": {
     "description": "Name of the SDG currency, shown in the currency selector"
   },
-  "currency_name_sek": "Swedish krona",
+  "currency_name_sek": "瑞典克朗",
   "@currency_name_sek": {
     "description": "Name of the SEK currency, shown in the currency selector"
   },
-  "currency_name_sgd": "Singapore dollar",
+  "currency_name_sgd": "新加坡元",
   "@currency_name_sgd": {
     "description": "Name of the SGD currency, shown in the currency selector"
   },
-  "currency_name_shp": "Saint Helena pound",
+  "currency_name_shp": "聖赫勒拿鎊",
   "@currency_name_shp": {
     "description": "Name of the SHP currency, shown in the currency selector"
   },
-  "currency_name_sle": "Sierra Leonean leone",
+  "currency_name_sle": "塞拉利昂利昂",
   "@currency_name_sle": {
     "description": "Name of the SLE currency, shown in the currency selector"
   },
-  "currency_name_sos": "Somali shilling",
+  "currency_name_sos": "索馬里先令",
   "@currency_name_sos": {
     "description": "Name of the SOS currency, shown in the currency selector"
   },
-  "currency_name_srd": "Surinamese dollar",
+  "currency_name_srd": "蘇里南元",
   "@currency_name_srd": {
     "description": "Name of the SRD currency, shown in the currency selector"
   },
-  "currency_name_ssp": "South Sudanese pound",
+  "currency_name_ssp": "南蘇丹鎊",
   "@currency_name_ssp": {
     "description": "Name of the SSP currency, shown in the currency selector"
   },
-  "currency_name_stn": "Sao Tome and Principe dobra",
+  "currency_name_stn": "聖多美和普林西比多布拉",
   "@currency_name_stn": {
     "description": "Name of the STN currency, shown in the currency selector"
   },
-  "currency_name_svc": "Salvadoran colon",
+  "currency_name_svc": "薩爾瓦多科朗",
   "@currency_name_svc": {
     "description": "Name of the SVC currency, shown in the currency selector"
   },
-  "currency_name_syp": "Syrian pound",
+  "currency_name_syp": "敘利亞鎊",
   "@currency_name_syp": {
     "description": "Name of the SYP currency, shown in the currency selector"
   },
-  "currency_name_szl": "Swazi lilangeni",
+  "currency_name_szl": "斯威士蘭里蘭吉尼",
   "@currency_name_szl": {
     "description": "Name of the SZL currency, shown in the currency selector"
   },
-  "currency_name_thb": "Thai baht",
+  "currency_name_thb": "泰銖",
   "@currency_name_thb": {
     "description": "Name of the THB currency, shown in the currency selector"
   },
-  "currency_name_tjs": "Tajikistani somoni",
+  "currency_name_tjs": "塔吉克斯坦索莫尼",
   "@currency_name_tjs": {
     "description": "Name of the TJS currency, shown in the currency selector"
   },
-  "currency_name_tmt": "Turkmenistani manat",
+  "currency_name_tmt": "土庫曼斯坦馬納特",
   "@currency_name_tmt": {
     "description": "Name of the TMT currency, shown in the currency selector"
   },
-  "currency_name_tnd": "Tunisian dinar",
+  "currency_name_tnd": "突尼斯第納爾",
   "@currency_name_tnd": {
     "description": "Name of the TND currency, shown in the currency selector"
   },
-  "currency_name_top": "Tongan paanga",
+  "currency_name_top": "湯加潘加",
   "@currency_name_top": {
     "description": "Name of the TOP currency, shown in the currency selector"
   },
-  "currency_name_try": "Turkish lira",
+  "currency_name_try": "土耳其里拉",
   "@currency_name_try": {
     "description": "Name of the TRY currency, shown in the currency selector"
   },
-  "currency_name_ttd": "Trinidad and Tobago dollar",
+  "currency_name_ttd": "千里達及托巴哥元",
   "@currency_name_ttd": {
     "description": "Name of the TTD currency, shown in the currency selector"
   },
-  "currency_name_twd": "New Taiwan dollar",
+  "currency_name_twd": "新台幣",
   "@currency_name_twd": {
     "description": "Name of the TWD currency, shown in the currency selector"
   },
-  "currency_name_tzs": "Tanzanian shilling",
+  "currency_name_tzs": "坦桑尼亞先令",
   "@currency_name_tzs": {
     "description": "Name of the TZS currency, shown in the currency selector"
   },
-  "currency_name_uah": "Ukrainian hryvnia",
+  "currency_name_uah": "烏克蘭格里夫納",
   "@currency_name_uah": {
     "description": "Name of the UAH currency, shown in the currency selector"
   },
-  "currency_name_ugx": "Ugandan shilling",
+  "currency_name_ugx": "烏干達先令",
   "@currency_name_ugx": {
     "description": "Name of the UGX currency, shown in the currency selector"
   },
-  "currency_name_usd": "US dollar",
+  "currency_name_usd": "美元",
   "@currency_name_usd": {
     "description": "Name of the USD currency, shown in the currency selector"
   },
-  "currency_name_uyu": "Uruguayan peso",
+  "currency_name_uyu": "烏拉圭披索",
   "@currency_name_uyu": {
     "description": "Name of the UYU currency, shown in the currency selector"
   },
-  "currency_name_uzs": "Uzbekistani som",
+  "currency_name_uzs": "烏茲別克索姆",
   "@currency_name_uzs": {
     "description": "Name of the UZS currency, shown in the currency selector"
   },
-  "currency_name_ves": "Venezuelan bolivar",
+  "currency_name_ves": "委內瑞拉玻利瓦爾",
   "@currency_name_ves": {
     "description": "Name of the VES currency, shown in the currency selector"
   },
-  "currency_name_vnd": "Vietnamese dong",
+  "currency_name_vnd": "越南盾",
   "@currency_name_vnd": {
     "description": "Name of the VND currency, shown in the currency selector"
   },
-  "currency_name_vuv": "Vanuatu vatu",
+  "currency_name_vuv": "瓦努阿圖瓦圖",
   "@currency_name_vuv": {
     "description": "Name of the VUV currency, shown in the currency selector"
   },
-  "currency_name_wst": "Samoan tala",
+  "currency_name_wst": "薩摩亞塔拉",
   "@currency_name_wst": {
     "description": "Name of the WST currency, shown in the currency selector"
   },
-  "currency_name_xaf": "Central African CFA franc",
+  "currency_name_xaf": "中非法郎",
   "@currency_name_xaf": {
     "description": "Name of the XAF currency, shown in the currency selector"
   },
-  "currency_name_xcd": "East Caribbean dollar",
+  "currency_name_xcd": "東加勒比元",
   "@currency_name_xcd": {
     "description": "Name of the XCD currency, shown in the currency selector"
   },
-  "currency_name_xof": "West African CFA franc",
+  "currency_name_xof": "西非法郎",
   "@currency_name_xof": {
     "description": "Name of the XOF currency, shown in the currency selector"
   },
-  "currency_name_xpf": "CFP franc",
+  "currency_name_xpf": "太平洋法郎",
   "@currency_name_xpf": {
     "description": "Name of the XPF currency, shown in the currency selector"
   },
-  "currency_name_yer": "Yemeni rial",
+  "currency_name_yer": "也門里亞爾",
   "@currency_name_yer": {
     "description": "Name of the YER currency, shown in the currency selector"
   },
-  "currency_name_zar": "South African rand",
+  "currency_name_zar": "南非蘭特",
   "@currency_name_zar": {
     "description": "Name of the ZAR currency, shown in the currency selector"
   },
-  "currency_name_zmw": "Zambian kwacha",
+  "currency_name_zmw": "贊比亞克瓦查",
   "@currency_name_zmw": {
     "description": "Name of the ZMW currency, shown in the currency selector"
   },
@@ -4772,11 +4772,11 @@
     "description": "Button description to create a new list (long sentence)"
   },
   "nutriscore_generic": "Nutri-Score",
-  "nutriscore_a": "Nutri-Score A",
-  "nutriscore_b": "Nutri-Score B",
-  "nutriscore_c": "Nutri-Score C",
-  "nutriscore_d": "Nutri-Score D",
-  "nutriscore_e": "Nutri-Score E",
+  "nutriscore_a": "Nutri-Score A 級",
+  "nutriscore_b": "Nutri-Score B 級",
+  "nutriscore_c": "Nutri-Score C 級",
+  "nutriscore_d": "Nutri-Score D 級",
+  "nutriscore_e": "Nutri-Score E 級",
   "nutriscore_new_formula": "Nutri-Score {letter} （新計算方式）",
   "@nutriscore_new_formula": {
     "description": "A generic string to define a Nutri-Score V2 with a letter [eg: \"Nutri-Score A (New calculation)\"]",
@@ -5040,7 +5040,7 @@
   },
   "guide_open_pet_food_facts_features_title": "Open Pet Food Facts 的特點",
   "guide_open_pet_food_facts_features_arg1_title": "獲取您的不受歡迎成分警報",
-  "guide_open_pet_food_facts_features_arg1_paragraph1": "Is your pet allergic to any ingredients? You can set a list of pet food ingredients to avoid, right in the app!",
+  "guide_open_pet_food_facts_features_arg1_paragraph1": "你的寵物是否對某些成分過敏？你可以在應用程式內直接設定寵物食品的避用成分清單！",
   "guide_open_pet_food_facts_tips_title": "拍攝好照片的提示",
   "guide_open_pet_food_facts_tips_arg1_title": "不要做的",
   "guide_open_pet_food_facts_tips_arg1_text1": "避免陰影和眩光。",
@@ -5070,7 +5070,7 @@
   },
   "guide_open_beauty_facts_features_title": "Open Beauty Facts 的特點",
   "guide_open_beauty_facts_features_arg1_title": "獲取您的不受歡迎成分警報",
-  "guide_open_beauty_facts_features_arg1_paragraph1": "Are you allergic to any ingredients? Want to avoid comedogenic substances? Want to steer away from controversial components? You can set a list of cosmetic ingredients to avoid, right in the app!",
+  "guide_open_beauty_facts_features_arg1_paragraph1": "你對某些成分過敏嗎？想避開致痘物質？想遠離具爭議的成分？你可以在應用程式內直接設定化妝品的避用成分清單！",
   "guide_open_beauty_facts_tips_title": "拍攝優秀照片的提示",
   "guide_open_beauty_facts_tips_arg1_title": "不要做的",
   "guide_open_beauty_facts_tips_arg1_text1": "避免陰影和眩光。",
@@ -5163,7 +5163,7 @@
   "@error_loading_photo": {
     "description": "Error message when loading a photo fails to load"
   },
-  "photo_viewer_action_use_picture_as": "Use as…",
+  "photo_viewer_action_use_picture_as": "用作……",
   "@photo_viewer_action_use_picture_as": {
     "description": "An action to use the current picture to be used as front/ingredients…"
   },
@@ -5196,11 +5196,11 @@
   "@photo_viewer_details_contributor_title": {
     "description": "Label for the author of a photo"
   },
-  "photo_viewer_details_size_title": "Size",
+  "photo_viewer_details_size_title": "大小",
   "@photo_viewer_details_size_title": {
     "description": "Label for the size of a photo"
   },
-  "photo_viewer_details_size_value": "{width} x {height} pixels",
+  "photo_viewer_details_size_value": "{width} x {height} 像素",
   "@photo_viewer_details_size_value": {
     "description": "Value for the size of a photo",
     "placeholders": {
@@ -5527,7 +5527,7 @@
       }
     }
   },
-  "product_page_for_me_attributes_order_importance": "Importance",
+  "product_page_for_me_attributes_order_importance": "重要性",
   "@product_page_for_me_attributes_order_importance": {
     "description": "Button to order the attributes by importance in the For me tab on the product page"
   },
@@ -5573,7 +5573,7 @@
   "@folksonomy_action_external_link_title": {
     "description": "Label of the 'open external link' action on a folksonomy entry"
   },
-  "folksonomy_action_report": "Report an issue",
+  "folksonomy_action_report": "報告問題",
   "@folksonomy_action_report": {
     "description": "Label of the action on a folksonomy entry that opens Nutri-Patrol (the moderation tool) to report a problem with it"
   },
@@ -5647,7 +5647,7 @@
   "@nutrition_facts_extract_failed": {
     "description": "Message to indicate that the extraction of nutrients from a picture failed"
   },
-  "prices_discount": "Discount",
+  "prices_discount": "折扣",
   "@prices_discount": {
     "description": "Label for the discount on prices"
   },
@@ -6096,7 +6096,7 @@
   "@preferences_dev_mode_product_list_import_title": {
     "description": "Title for product list import feature"
   },
-  "preferences_dev_mode_new_home_page_title": "Enable new Home Page",
+  "preferences_dev_mode_new_home_page_title": "啟用新首頁",
   "@preferences_dev_mode_new_home_page_title": {
     "description": "Title for enabling the new home page feature"
   },
@@ -6112,7 +6112,7 @@
   "@preferences_faq_nutriscore_v2_subtitle": {
     "description": "Subtitle for Nutri-Score V2 in FAQ"
   },
-  "preferences_faq_traffic_lights_subtitle": "Discover the UK FSA methodology",
+  "preferences_faq_traffic_lights_subtitle": "了解英國 FSA 的評估方法",
   "@preferences_faq_traffic_lights_subtitle": {
     "description": "Subtitle for Traffic Lights in FAQ"
   },
@@ -6689,31 +6689,31 @@
       }
     }
   },
-  "donation_page_headline": "Open Food Facts is funded by the people who use it",
+  "donation_page_headline": "Open Food Facts 由使用它的人資助",
   "@donation_page_headline": {
     "description": "Headline at the top of the donation page"
   },
-  "donation_where_it_goes_title": "Where it goes",
+  "donation_where_it_goes_title": "資金去向",
   "@donation_where_it_goes_title": {
     "description": "Title of the block listing what a donation pays for"
   },
-  "donation_where_it_goes_servers": "Servers and storage",
+  "donation_where_it_goes_servers": "伺服器與儲存",
   "@donation_where_it_goes_servers": {
     "description": "First thing a donation pays for"
   },
-  "donation_where_it_goes_engineer": "One full-time engineer",
+  "donation_where_it_goes_engineer": "一名全職工程師",
   "@donation_where_it_goes_engineer": {
     "description": "Second thing a donation pays for"
   },
-  "donation_where_it_goes_services": "Services and tooling",
+  "donation_where_it_goes_services": "服務與工具",
   "@donation_where_it_goes_services": {
     "description": "Third thing a donation pays for"
   },
-  "donation_tiers_title": "Monthly, cancel any time",
+  "donation_tiers_title": "每月付款，可隨時取消",
   "@donation_tiers_title": {
     "description": "Title of the block listing the monthly donation amounts"
   },
-  "donation_tier_amount_monthly": "{amount} a month",
+  "donation_tier_amount_monthly": "每月 {amount}",
   "@donation_tier_amount_monthly": {
     "description": "A monthly donation amount, already formatted with its currency - or, on the custom-amount field, just the currency symbol on its own",
     "placeholders": {
@@ -6722,7 +6722,7 @@
       }
     }
   },
-  "donation_tier_scans": "pays for {scans} scans",
+  "donation_tier_scans": "可支付 {scans} 次掃描",
   "@donation_tier_scans": {
     "description": "How many product scans a monthly donation covers, as an approximation",
     "placeholders": {
@@ -6731,19 +6731,19 @@
       }
     }
   },
-  "donation_custom_amount_hint": "Custom amount",
+  "donation_custom_amount_hint": "自訂金額",
   "@donation_custom_amount_hint": {
     "description": "Hint of the field where a donor types an amount of their own instead of picking one of the offered ones"
   },
-  "donation_custom_amount_error": "Enter an amount",
+  "donation_custom_amount_error": "輸入金額",
   "@donation_custom_amount_error": {
     "description": "Error shown under the donation amount field when what the donor typed cannot be read as an amount"
   },
-  "donation_cta_monthly": "Support monthly",
+  "donation_cta_monthly": "每月支援",
   "@donation_cta_monthly": {
     "description": "Main button of the donation page, opens the donation form with the selected monthly amount"
   },
-  "donation_cta_one_off": "Give once instead",
+  "donation_cta_one_off": "改為單次捐款",
   "@donation_cta_one_off": {
     "description": "Secondary link of the donation page, opens the donation form for a single gift"
   },
@@ -6751,11 +6751,11 @@
   "@donation_already_donated": {
     "description": "Quiet link under the donation buttons; tapping it stops the app asking for a donation for a year"
   },
-  "donation_already_donated_thanks": "Thank you! We won't ask again for a year.",
+  "donation_already_donated_thanks": "謝謝你！我們一年內不會再詢問。",
   "@donation_already_donated_thanks": {
     "description": "Confirmation shown after tapping 'I already donated'"
   },
-  "donation_reminder_title": "{count, plural, one{Join the {count} person keeping Open Food Facts free.} other{Join the {count} people keeping Open Food Facts free.}}",
+  "donation_reminder_title": "{count, plural, one{加入 {count} 位讓 Open Food Facts 保持免費的人。} other{加入 {count} 位讓 Open Food Facts 保持免費的人。}}",
   "@donation_reminder_title": {
     "description": "Headline of the donation reminder sheet, with the number of donors from the feed",
     "placeholders": {
@@ -6769,7 +6769,7 @@
   "@donation_reminder_title_generic": {
     "description": "Headline of the donation reminder sheet when the feed carries no usable donor count"
   },
-  "donation_reminder_body": "A non-profit, built by volunteers, with no ads and no investors. A small monthly gift keeps it free for everyone.",
+  "donation_reminder_body": "我們是非牟利組織，由義工建立，沒有廣告，也沒有投資者。每月一點小額捐款，就能讓它對所有人保持免費。",
   "@donation_reminder_body": {
     "description": "Body line of the donation reminder sheet"
   },
@@ -6777,7 +6777,7 @@
   "@donation_reminder_not_now": {
     "description": "Quiet button on the donation reminder sheet that closes it without changing anything"
   },
-  "donation_reminder_cta": "Give {amount} a month",
+  "donation_reminder_cta": "每月捐款 {amount}",
   "@donation_reminder_cta": {
     "description": "Primary button on the donation reminder sheet; amount is the selected tier, already formatted with its currency",
     "placeholders": {
@@ -6787,7 +6787,7 @@
       }
     }
   },
-  "donation_tier_scans_short": "{scans} scans",
+  "donation_tier_scans_short": "{scans} 次掃描",
   "@donation_tier_scans_short": {
     "description": "Second line of a tier chip on the donation reminder sheet: how many scans a month the amount above it covers",
     "placeholders": {
@@ -6797,7 +6797,7 @@
       }
     }
   },
-  "donation_tier_chip_amount": "**{amount}** /month",
+  "donation_tier_chip_amount": "**{amount}**／月",
   "@donation_tier_chip_amount": {
     "description": "Tier chip on the donation reminder sheet: a monthly amount, already formatted with its currency. The part between ** is shown large; keep the ** around the amount.",
     "placeholders": {
@@ -6807,7 +6807,7 @@
       }
     }
   },
-  "donation_reminder_funding": "**{raised}** of {goal}",
+  "donation_reminder_funding": "**{raised}**，目標為 {goal}",
   "@donation_reminder_funding": {
     "description": "Campaign meter on the donation reminder sheet: how much has been raised out of the goal. Both values arrive already formatted with their currency. The part between ** is shown in bold; keep the ** around the raised amount.",
     "placeholders": {
