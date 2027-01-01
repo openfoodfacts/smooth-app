@@ -251,7 +251,7 @@ class _AddNewProductPageState extends State<AddNewProductPage>
   Future<bool> _canLeaveWithBeautyIngredientsCheck(
     Product upToDateProduct,
   ) async {
-    if (!_isPopulated || !_isBeautyMissingIngredients(upToDateProduct)) {
+    if (!_isBeautyMissingIngredients(upToDateProduct)) {
       return true;
     }
     final AppLocalizations appLocalizations = AppLocalizations.of(context);
@@ -278,7 +278,7 @@ class _AddNewProductPageState extends State<AddNewProductPage>
       _ingredientsEditor.edit(
         context: context,
         product: upToDateProduct,
-        isLoggedInMandatory: false,
+        isLoggedInMandatory: widget.isLoggedInMandatory,
       );
     }
     return shouldLeave == true;
