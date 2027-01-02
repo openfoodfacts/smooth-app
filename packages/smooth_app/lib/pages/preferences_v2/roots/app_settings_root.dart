@@ -5,6 +5,7 @@ import 'package:smooth_app/knowledge_panel/knowledge_panels/knowledge_panel_card
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/preferences_v2/cards/preference_card.dart';
 import 'package:smooth_app/pages/preferences_v2/roots/preferences_root.dart';
+import 'package:smooth_app/pages/preferences_v2/tiles/app_settings_tiles/city_zipcode_tile.dart';
 import 'package:smooth_app/pages/preferences_v2/tiles/app_settings_tiles/country_selector/country_selector_tile.dart';
 import 'package:smooth_app/pages/preferences_v2/tiles/app_settings_tiles/currency_selector/currency_selector_tile.dart';
 import 'package:smooth_app/pages/preferences_v2/tiles/app_settings_tiles/language_selector/language_selector_tile.dart';
@@ -49,6 +50,7 @@ class AppSettingsRoot extends PreferencesRoot {
           _buildLanguageTile(appLocalizations),
           _buildCountryTile(appLocalizations),
           _buildCurrencyTile(appLocalizations),
+          _buildCityZipcodeTile(appLocalizations, iconColor),
         ],
       ),
       PreferenceCard(
@@ -137,6 +139,16 @@ class AppSettingsRoot extends PreferencesRoot {
     return CurrencySelectorTile(
       title: appLocalizations.currency_picker_label,
       autoValidate: false,
+    );
+  }
+
+  CityZipcodeTile _buildCityZipcodeTile(
+    AppLocalizations appLocalizations,
+    Color iconColor,
+  ) {
+    return CityZipcodeTile(
+      title: appLocalizations.preferences_app_settings_city_zipcode_title,
+      iconColor: iconColor,
     );
   }
 
