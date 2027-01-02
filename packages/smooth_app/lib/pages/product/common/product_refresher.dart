@@ -12,7 +12,8 @@ import 'package:smooth_app/data_models/preferences/user_preferences.dart';
 import 'package:smooth_app/database/dao_folksonomy.dart';
 import 'package:smooth_app/database/dao_product.dart';
 import 'package:smooth_app/database/local_database.dart';
-import 'package:smooth_app/generic_lib/dialogs/smooth_alert_dialog.dart';
+import 'package:smooth_app/generic_lib/bottom_sheets/smooth_bottom_sheet.dart';
+import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/generic_lib/loading_dialog.dart';
 import 'package:smooth_app/generic_lib/widgets/smooth_snackbar.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
@@ -35,43 +36,34 @@ class ProductRefresher {
       return true;
     }
     final AppLocalizations appLocalizations = AppLocalizations.of(context);
-    await showDialog<void>(
+    // Closing the sheet works like "Cancel" (null).
+    final bool? signIn = await showSmoothAlertModalSheet<bool>(
       context: context,
-      builder: (BuildContext context) => SmoothAlertDialog(
-        body: Column(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      title: appLocalizations.join_us,
+      message: SizedBox(
+        width: double.infinity,
+        child: Column(
+          spacing: MEDIUM_SPACE,
           children: <Widget>[
-            SvgPicture.asset(
-              'assets/onboarding/globe.svg',
-              height: MediaQuery.sizeOf(context).height * .5,
-            ),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 25),
-              child: Text(
-                appLocalizations.account_create_message,
-                style: const TextStyle(fontWeight: FontWeight.bold),
-              ),
-            ),
+            SvgPicture.asset('assets/onboarding/globe.svg', height: 120.0),
+            Text(appLocalizations.account_create_message),
           ],
         ),
-        actionsAxis: Axis.vertical,
-        positiveAction: SmoothActionButton(
-          text: appLocalizations.join_us,
-          onPressed: () async {
-            Navigator.of(context).pop(); // remove dialog
-            await Navigator.of(context, rootNavigator: true).push<dynamic>(
-              MaterialPageRoute<dynamic>(
-                builder: (BuildContext context) => const LoginPage(),
-              ),
-            );
-          },
-        ),
-        negativeAction: SmoothActionButton(
-          text: appLocalizations.cancel,
-          onPressed: () => Navigator.of(context).pop(),
-        ),
       ),
+      actionLabels: <String>[appLocalizations.cancel, appLocalizations.sign_in],
+      actionIcons: const <Widget>[
+        Icon(Icons.close_rounded),
+        Icon(Icons.login_rounded),
+      ],
+      actionValues: const <bool>[false, true],
     );
+    if (signIn == true && context.mounted) {
+      await Navigator.of(context, rootNavigator: true).push<dynamic>(
+        MaterialPageRoute<dynamic>(
+          builder: (BuildContext context) => const LoginPage(),
+        ),
+      );
+    }
     return false;
   }
 

@@ -35,6 +35,7 @@ import 'package:smooth_app/themes/color_provider.dart';
 import 'package:smooth_app/themes/contrast_provider.dart';
 import 'package:smooth_app/themes/theme_provider.dart';
 import 'package:smooth_app/widgets/smooth_menu_button.dart';
+import 'package:smooth_app/widgets/smooth_view_padding.dart';
 
 import '../tests_utils/local_database_mock.dart';
 import '../tests_utils/mocks.dart';
@@ -94,21 +95,24 @@ void main() {
     Locale locale = const Locale('en'),
   }) async {
     await tester.pumpWidget(
-      MockSmoothApp(
-        userPreferences,
-        UserManagementProvider(),
-        productPreferences,
-        themeProvider,
-        textContrastProvider,
-        colorProvider,
-        Builder(
-          builder: (BuildContext context) => Localizations.override(
-            context: context,
-            locale: locale,
-            child: PreferencesPage(),
+      // Like in main.dart: the bottom sheets read the view padding.
+      SmoothViewPadding(
+        child: MockSmoothApp(
+          userPreferences,
+          UserManagementProvider(),
+          productPreferences,
+          themeProvider,
+          textContrastProvider,
+          colorProvider,
+          Builder(
+            builder: (BuildContext context) => Localizations.override(
+              context: context,
+              locale: locale,
+              child: PreferencesPage(),
+            ),
           ),
+          localDatabase: MockLocalDatabase(),
         ),
-        localDatabase: MockLocalDatabase(),
       ),
     );
     await tester.pump();
