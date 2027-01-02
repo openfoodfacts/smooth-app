@@ -8,10 +8,17 @@ import 'package:smooth_app/widgets/smooth_indicator_icon.dart';
 import 'package:smooth_app/widgets/text/text_highlighter.dart';
 
 class PinchToZoomExplainer extends StatelessWidget {
-  const PinchToZoomExplainer({this.backgroundColor, this.customBorder});
+  const PinchToZoomExplainer({
+    this.backgroundColor,
+    this.customBorder,
+    this.padding,
+    this.iconSize,
+  });
 
   final Color? backgroundColor;
   final ShapeBorder? customBorder;
+  final EdgeInsetsGeometry? padding;
+  final double? iconSize;
 
   @override
   Widget build(BuildContext context) {
@@ -59,7 +66,8 @@ class PinchToZoomExplainer extends StatelessWidget {
           child: SmoothIndicatorIcon(
             customBorder: customBorder,
             backgroundColor: backgroundColor,
-            icon: const icons.PinchToZoom(),
+            padding: padding,
+            icon: icons.PinchToZoom(size: iconSize),
           ),
         ),
       ),

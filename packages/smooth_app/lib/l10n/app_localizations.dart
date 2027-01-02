@@ -2603,6 +2603,24 @@ abstract class AppLocalizations {
   /// **'Unable to load the photo'**
   String get nutrition_page_photo_error;
 
+  /// Button label: puts the value extracted from the photo into the nutrient field
+  ///
+  /// In en, this message translates to:
+  /// **'Use'**
+  String get nutrition_page_use_extracted_value;
+
+  /// Button label: puts all the values extracted from the photo into the nutrient fields
+  ///
+  /// In en, this message translates to:
+  /// **'Use all predicted values'**
+  String get nutrition_page_use_all_extracted_values;
+
+  /// Accessibility label of the button that marks a nutrient as not written on the packaging
+  ///
+  /// In en, this message translates to:
+  /// **'Not on the packaging'**
+  String get nutrition_page_not_on_packaging;
+
   /// No description provided for @more_photos.
   ///
   /// In en, this message translates to:

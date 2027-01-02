@@ -173,6 +173,25 @@ void main() {
         expect(_get(product, Nutrient.fat), <Object?>[null, null]);
         expect(_get(product, Nutrient.iron), <Object?>[0.005, Unit.G]);
       });
+
+      test('are hidden for a nutrient not on the packaging', () {
+        final Product product =
+            _product(<Map<String, dynamic>>[
+                <String, dynamic>{
+                  ..._inputSet(<String, Map<String, dynamic>>{}),
+                  'unspecified_nutrients': <String>['fat'],
+                },
+              ])
+              // ignore: deprecated_member_use
+              ..nutriments = oldProduct.nutriments;
+        expect(_get(product, Nutrient.fat), <Object?>[null, null]);
+        expect(_get(product, Nutrient.iron), <Object?>[0.005, Unit.G]);
+        expect(
+          product.getUnspecifiedNutrients(PerSize.oneHundredGrams),
+          <Nutrient>{Nutrient.fat},
+        );
+        expect(product.getUnspecifiedNutrients(PerSize.serving), isEmpty);
+      });
     });
 
     test('no nutrition data: local change, then packaging', () {

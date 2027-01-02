@@ -167,7 +167,7 @@ class _SliverCardWithRoundedHeaderDelegate
 
   @override
   bool shouldRebuild(_SliverCardWithRoundedHeaderDelegate oldDelegate) =>
-      oldDelegate.color != color;
+      oldDelegate.color != color || oldDelegate.height != height;
 }
 
 class _SliverCardWithRoundedHeaderClipPainter extends CustomPainter {

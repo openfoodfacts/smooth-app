@@ -108,7 +108,8 @@ class _EditProductImageViewerState extends State<EditProductImageViewer>
                         child: Tooltip(
                           message: AppLocalizations.of(context).close,
                           child: const SmoothIndicatorIcon(
-                            icon: icons.Close(size: 14.0),
+                            padding: EdgeInsetsDirectional.all(MEDIUM_SPACE),
+                            icon: icons.Close(size: 20.0),
                           ),
                         ),
                       ),
@@ -120,7 +121,10 @@ class _EditProductImageViewerState extends State<EditProductImageViewer>
                   end: 3.5,
                   child: Offstage(
                     offstage: _animation.value != 1.0,
-                    child: const PinchToZoomExplainer(),
+                    child: const PinchToZoomExplainer(
+                      padding: EdgeInsetsDirectional.all(MEDIUM_SPACE),
+                      iconSize: 20.0,
+                    ),
                   ),
                 ),
               ],

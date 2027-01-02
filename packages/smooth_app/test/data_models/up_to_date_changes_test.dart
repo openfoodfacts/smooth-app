@@ -59,6 +59,34 @@ void main() {
       });
     });
 
+    test('replaces the nutrients not on the packaging when sent', () {
+      final Map<String, dynamic> unspecified = _nutrition(
+        <Map<String, dynamic>>[
+          <String, dynamic>{
+            ..._inputSet('100g', <String, dynamic>{}),
+            'unspecified_nutrients': <String>['fat', 'iron'],
+          },
+        ],
+      );
+      final Map<String, dynamic> kept = UpToDateChanges.mergeNutrition(
+        unspecified,
+        _nutrition(<Map<String, dynamic>>[
+          _inputSet('100g', <String, dynamic>{'fat': _gramValue('5')}),
+        ]),
+      );
+      expect(_sets(kept)[0]['unspecified_nutrients'], <String>['fat', 'iron']);
+      final Map<String, dynamic> replaced = UpToDateChanges.mergeNutrition(
+        unspecified,
+        _nutrition(<Map<String, dynamic>>[
+          <String, dynamic>{
+            ..._inputSet('100g', <String, dynamic>{'fat': _gramValue('5')}),
+            'unspecified_nutrients': <String>['iron'],
+          },
+        ]),
+      );
+      expect(_sets(replaced)[0]['unspecified_nutrients'], <String>['iron']);
+    });
+
     test('appends a new set', () {
       final Map<String, dynamic> result = UpToDateChanges.mergeNutrition(
         initial,

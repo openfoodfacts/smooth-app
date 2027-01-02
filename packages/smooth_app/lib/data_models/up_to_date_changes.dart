@@ -81,6 +81,10 @@ class UpToDateChanges {
           ...?inputSets[index]['nutrients'] as Map<String, dynamic>?,
           ...?newSet['nutrients'] as Map<String, dynamic>?,
         };
+        if (newSet.containsKey('unspecified_nutrients')) {
+          inputSets[index]['unspecified_nutrients'] =
+              newSet['unspecified_nutrients'];
+        }
       }
     }
     return <String, dynamic>{...?initial, 'input_sets': inputSets};
