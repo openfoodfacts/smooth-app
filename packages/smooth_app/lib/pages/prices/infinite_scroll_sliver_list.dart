@@ -89,8 +89,10 @@ class _InfiniteScrollSliverListState<T>
     if (!mounted) {
       return;
     }
-    setState(() {});
     await widget.manager.loadMore(context);
+    if (mounted) {
+      setState(() {});
+    }
   }
 
   @override
