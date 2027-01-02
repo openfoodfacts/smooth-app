@@ -132,6 +132,7 @@ class _ProductListPageState extends State<ProductListPage>
         dismissible = productList.barcodes.isNotEmpty;
         break;
       case ProductListType.HTTP_SEARCH_CATEGORY:
+      case ProductListType.HTTP_SEARCH_TAG:
       case ProductListType.HTTP_SEARCH_KEYWORDS:
       case ProductListType.HTTP_USER_CONTRIBUTOR:
       case ProductListType.HTTP_USER_INFORMER:

@@ -132,6 +132,7 @@ class ProductQueryPageHelper {
     switch (productList.listType) {
       case ProductListType.HTTP_SEARCH_KEYWORDS:
       case ProductListType.HTTP_SEARCH_CATEGORY:
+      case ProductListType.HTTP_SEARCH_TAG:
       case ProductListType.HTTP_USER_CONTRIBUTOR:
       case ProductListType.HTTP_USER_INFORMER:
       case ProductListType.HTTP_USER_PHOTOGRAPHER:
