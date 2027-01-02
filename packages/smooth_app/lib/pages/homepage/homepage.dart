@@ -173,7 +173,6 @@ class HomePageState extends State<HomePage> {
                           MediaQuery.viewPaddingOf(context).bottom,
                     ),
                     const HomePageFlexibleHeader(),
-                    //const HomePageMostScannedProducts(),
                     const HomePageScanHistory(),
                     const SliverFillRemaining(),
                   ],

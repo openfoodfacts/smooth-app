@@ -164,7 +164,6 @@ languages:
   - changed-files:
       - any-glob-to-any-file:
           - 'packages/smooth_app/lib/generic_lib/widgets/languages_selector.dart'
-          - 'packages/smooth_app/lib/pages/preferences/language_selector/**/*'
           - 'packages/smooth_app/lib/pages/preferences/user_preferences_languages_list.dart'
           - 'packages/smooth_app/lib/pages/preferences_v2/tiles/app_settings_tiles/language_selector/**/*'
           - 'packages/smooth_app/lib/pages/product/edit_language_tabbar.dart'
@@ -401,7 +400,6 @@ User lists:
           - 'packages/smooth_app/lib/data_models/*product_list_supplier.dart'
           - 'packages/smooth_app/lib/data_models/up_to_date_product_list_*.dart'
           - 'packages/smooth_app/lib/database/dao_product_list.dart'
-          - 'packages/smooth_app/lib/helpers/product_list_loader.dart'
           - 'packages/smooth_app/lib/helpers/temp_product_list_share_helper.dart'
           - 'packages/smooth_app/test/database/dao_product_list_test.dart'
 
@@ -782,12 +780,6 @@ folksonomy engine:
   - changed-files:
       - any-glob-to-any-file:
           - 'packages/smooth_app/lib/pages/product/edit_ocr/ocr_ingredients_helper.dart'
-
-✏️ Editing - Categories:
-  - changed-files:
-      - any-glob-to-any-file:
-          - 'packages/smooth_app/lib/generic_lib/dialogs/smooth_category_picker.dart'
-          - 'packages/smooth_app/test/smooth_ui_library/dialogs/smooth_category_picker_test.dart'
 
 OCR page:
   - changed-files:
