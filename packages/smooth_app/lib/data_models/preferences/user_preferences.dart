@@ -125,6 +125,7 @@ class UserPreferences extends ChangeNotifier {
 
   /// User picture source
   static const String _TAG_USER_PICTURE_SOURCE = 'userPictureSource';
+  static const String _TAG_LAST_PICTURE_SOURCE = 'lastPictureSource';
 
   /// If the in-app review was asked at least one time (false by default)
   static const String _TAG_IN_APP_REVIEW_ALREADY_DISPLAYED =
@@ -627,10 +628,56 @@ class UserPreferences extends ChangeNotifier {
       _sharedPreferences.getString(_TAG_ACTIVE_ATTRIBUTE_GROUP) ??
       AttributeGroup.ATTRIBUTE_GROUP_NUTRITIONAL_QUALITY;
 
-  UserPictureSource get userPictureSource => UserPictureSource.fromString(
-    _sharedPreferences.getString(_TAG_USER_PICTURE_SOURCE) ??
-        UserPictureSource.defaultValue.tag,
-  );
+  UserPictureSource? _readPictureSource(String tagKey) {
+    final String? tag = _sharedPreferences.getString(tagKey);
+    if (tag == null) {
+      return null;
+    }
+    try {
+      return UserPictureSource.fromString(tag);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Returns the explicitly configured [UserPictureSource] if one was saved,
+  /// or null if the user has not set an explicit preference.
+  UserPictureSource? get explicitUserPictureSource =>
+      _readPictureSource(_TAG_USER_PICTURE_SOURCE);
+
+  /// Returns the persistently remembered last picture source (Camera or Gallery),
+  /// or null if no photo source has been selected yet.
+  UserPictureSource? get lastPictureSource {
+    final UserPictureSource? source = _readPictureSource(
+      _TAG_LAST_PICTURE_SOURCE,
+    );
+    return source == UserPictureSource.SELECT ? null : source;
+  }
+
+  /// Persistently stores the last selected picture source (Camera or Gallery),
+  /// or clears it when [source] is `null`.
+  Future<void> setLastPictureSource(UserPictureSource? source) async {
+    if (source == UserPictureSource.SELECT) {
+      return;
+    }
+    if (source == null) {
+      await _sharedPreferences.remove(_TAG_LAST_PICTURE_SOURCE);
+    } else {
+      await _sharedPreferences.setString(_TAG_LAST_PICTURE_SOURCE, source.tag);
+    }
+    notifyListeners();
+  }
+
+  /// Returns the user choice regarding the picture source.
+  ///
+  /// Precedence:
+  /// 1. An explicitly configured setting in preferences ([_TAG_USER_PICTURE_SOURCE]).
+  /// 2. The persistently remembered last-used source ([lastPictureSource]).
+  /// 3. The default value ([UserPictureSource.defaultValue], i.e. SELECT).
+  UserPictureSource get userPictureSource =>
+      explicitUserPictureSource ??
+      lastPictureSource ??
+      UserPictureSource.defaultValue;
 
   Future<void> setUserPictureSource(UserPictureSource source) async {
     await _sharedPreferences.setString(_TAG_USER_PICTURE_SOURCE, source.tag);
