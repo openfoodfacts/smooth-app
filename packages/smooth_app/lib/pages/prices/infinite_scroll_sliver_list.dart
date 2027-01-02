@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:sliver_tools/sliver_tools.dart';
+import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/generic_lib/empty_screen_layout.dart';
 import 'package:smooth_app/helpers/provider_helper.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
@@ -102,7 +103,30 @@ class _InfiniteScrollSliverListState<T>
     }
 
     if (_error != null) {
-      return SliverFillRemaining(child: Center(child: Text(_error.toString())));
+      final AppLocalizations appLocalizations = AppLocalizations.of(context);
+
+      return SliverFillRemaining(
+        child: Center(
+          child: Padding(
+            padding: const EdgeInsetsDirectional.all(LARGE_SPACE),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Text(
+                  appLocalizations.error_occurred,
+                  textAlign: TextAlign.center,
+                ),
+                const SizedBox(height: MEDIUM_SPACE),
+                ElevatedButton(
+                  onPressed: _initialLoad,
+                  child: Text(appLocalizations.retry_button_label),
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
     }
 
     final List<T> items = widget.manager.items;

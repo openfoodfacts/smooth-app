@@ -125,6 +125,9 @@ abstract class InfiniteScrollManager<T> {
       await fetchInit(context);
       await fetchData(pageNumber);
     } catch (e) {
+      if (pageNumber == _initialPage) {
+        rethrow;
+      }
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           SmoothFloatingSnackbar(
