@@ -1,8 +1,13 @@
-Submodule containing all the logic of the Smoothie app.
+# Smooth App
 
-In the future, it will receive as parameters:
-- a barcode decoding algorithm  
-- how to manage the review on the app store
+The `smooth_app` package contains the main application logic and user interface for the next generation of Open Food Facts mobile apps.
+
+It uses separate packages for barcode scanning and app-store integrations. This modular architecture provides shared interfaces and multiple implementations for different platforms and distribution channels.
+
+**Related packages:**
+
+- `packages/scanner/` – Barcode scanning interfaces and implementations, including ML Kit and ZXing.
+- `packages/app_store/` – App-store interfaces and implementations, including Apple App Store, Google Play, and URI-based integrations.
 
 ## Documentation
 
