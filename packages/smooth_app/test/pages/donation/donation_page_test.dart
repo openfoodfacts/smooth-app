@@ -12,6 +12,7 @@ import 'package:smooth_app/data_models/preferences/user_preferences.dart';
 import 'package:smooth_app/data_models/product_preferences.dart';
 import 'package:smooth_app/data_models/user_management_provider.dart';
 import 'package:smooth_app/generic_lib/buttons/smooth_large_button_with_icon.dart';
+import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/donation/donation_ladder_outline.dart';
 import 'package:smooth_app/pages/donation/donation_offer.dart';
 import 'package:smooth_app/pages/donation/donation_page.dart';
@@ -97,6 +98,34 @@ List<Map<String, String>> _eventsNamed(String name) => MatomoTracker
     .queue
     .where((Map<String, String> event) => event['e_n'] == name)
     .toList();
+
+/// Records the URLs that `url_launcher` is asked to open.
+List<String> _recordLaunches() {
+  final List<String> launches = <String>[];
+  const MethodChannel channel = MethodChannel(
+    'plugins.flutter.io/url_launcher',
+  );
+  TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+      .setMockMethodCallHandler(channel, (MethodCall call) async {
+        if (call.method == 'launch') {
+          launches.add(
+            (call.arguments as Map<Object?, Object?>)['url']! as String,
+          );
+        }
+        return true;
+      });
+  addTearDown(
+    () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(channel, null),
+  );
+  return launches;
+}
+
+Finder _customAmountError(WidgetTester tester) => find.text(
+  AppLocalizations.of(
+    tester.element(find.byType(TextFormField)),
+  ).donation_custom_amount_error,
+);
 
 String _selectedAmount(WidgetTester tester) => tester
     .widget<PreferenceTile>(
@@ -393,6 +422,91 @@ void main() {
     await tester.pump();
 
     expect(find.text('Enter an amount'), findsOneWidget);
+  });
+
+  for (final (String locale, Map<String, String> amounts)
+      in <(String, Map<String, String>)>[
+        (
+          'en',
+          <String, String>{
+            '7': '7',
+            '5,50': '5.50',
+            '5.50': '5.50',
+            '5,5': '5.50',
+            '19.99': '19.99',
+            '999999999.99': '999999999.99',
+            // Still typing.
+            '7,': '7',
+            '7,00': '7',
+          },
+        ),
+        ('de', <String, String>{'5,50': '5.50', '5.50': '5.50'}),
+        ('fa', <String, String>{'۵٫۵۰': '5.50', '5,50': '5.50'}),
+      ]) {
+    testWidgets('DonationPage sends the cents of a custom amount in $locale', (
+      WidgetTester tester,
+    ) async {
+      final List<String> launches = _recordLaunches();
+      await _pumpDonationPage(tester, locale: Locale(locale));
+
+      for (final MapEntry<String, String> amount in amounts.entries) {
+        await tester.enterText(find.byType(TextFormField), amount.key);
+        await tester.pump();
+
+        expect(_customAmountError(tester), findsNothing, reason: amount.key);
+        expect(_selectedCheckBox, findsNothing, reason: amount.key);
+
+        await tester.ensureVisible(find.byType(SmoothLargeButtonWithIcon));
+        await tester.pump();
+        await tester.tap(find.byType(SmoothLargeButtonWithIcon));
+        await tester.pump();
+
+        expect(
+          Uri.parse(launches.last).queryParameters['amount'],
+          amount.value,
+          reason: amount.key,
+        );
+      }
+      expect(launches, hasLength(amounts.length));
+    });
+  }
+
+  for (final String locale in <String>['en', 'de']) {
+    testWidgets('DonationPage refuses an unclear custom amount in $locale', (
+      WidgetTester tester,
+    ) async {
+      await _pumpDonationPage(tester, locale: Locale(locale));
+
+      for (final String amount in <String>[
+        '1,000',
+        '1.000',
+        '1,000.50',
+        '5,5,0',
+        ',50',
+        '0,50',
+        '-5',
+        '1000000000',
+        '100000000000000.01',
+      ]) {
+        await tester.enterText(find.byType(TextFormField), amount);
+        await tester.pump();
+
+        expect(_customAmountError(tester), findsOneWidget, reason: amount);
+        // Back to the amount of the ladder, which is what the CTA will send.
+        expect(_selectedCheckBox, findsOneWidget, reason: amount);
+      }
+    });
+  }
+
+  testWidgets('the custom-amount keyboard has a decimal separator', (
+    WidgetTester tester,
+  ) async {
+    await _pumpDonationPage(tester);
+
+    expect(
+      tester.widget<TextField>(find.byType(TextField)).keyboardType,
+      const TextInputType.numberWithOptions(decimal: true),
+    );
   });
 
   testWidgets('DonationPage formats the amounts and the scan anchors', (
