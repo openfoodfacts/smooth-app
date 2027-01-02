@@ -27,22 +27,25 @@ class WorldMapPage extends StatelessWidget {
         children: <Widget>[
           ...children,
           SafeArea(
-            child: RichAttributionWidget(
-              animationConfig: const ScaleRAWA(),
+            child: ExpandableAttributionLayer(
               alignment: Directionality.of(context) == TextDirection.ltr
-                  ? AttributionAlignment.bottomRight
-                  : AttributionAlignment.bottomLeft,
-              showFlutterMapAttribution: false,
-              attributions: <SourceAttribution>[
-                TextSourceAttribution(
-                  AppLocalizations.of(
-                    context,
-                  ).open_street_map_contributor_attribution,
-                  onTap: () => LaunchUrlHelper.launchURL(
-                    'https://www.openstreetmap.org/copyright',
+                  ? Alignment.bottomRight
+                  : Alignment.bottomLeft,
+              expandedBuilder: (BuildContext context) => GestureDetector(
+                onTap: () => LaunchUrlHelper.launchURL(
+                  'https://www.openstreetmap.org/copyright',
+                ),
+                child: MouseRegion(
+                  cursor: SystemMouseCursors.click,
+                  child: Text(
+                    '© ${AppLocalizations.of(context).open_street_map_contributor_attribution}',
+                    style: TextStyle(
+                      decoration: TextDecoration.underline,
+                      decorationColor: DefaultTextStyle.of(context).style.color,
+                    ),
                   ),
                 ),
-              ],
+              ),
             ),
           ),
         ],
