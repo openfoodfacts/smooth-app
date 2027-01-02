@@ -75,31 +75,31 @@
   "@food_preferences_page_title_introduction": {
     "description": "Title for the introduction page of the food preferences wizard"
   },
-  "food_preferences_page_title_diets": "Diets",
+  "food_preferences_page_title_diets": "Диеты",
   "@food_preferences_page_title_diets": {
     "description": "Title for the diets page of the food preferences wizard"
   },
-  "food_preferences_page_title_allergies": "Allergies",
+  "food_preferences_page_title_allergies": "Аллергии",
   "@food_preferences_page_title_allergies": {
     "description": "Title for the allergies page of the food preferences wizard"
   },
-  "food_preferences_page_title_unwanted_foods": "What I don't eat",
+  "food_preferences_page_title_unwanted_foods": "Что я не ем",
   "@food_preferences_page_title_unwanted_foods": {
     "description": "Title for the unwanted foods page of the food preferences wizard"
   },
-  "food_preferences_page_title_foods_to_avoid": "What I prefer to avoid",
+  "food_preferences_page_title_foods_to_avoid": "Что я предпочитаю избегать",
   "@food_preferences_page_title_foods_to_avoid": {
     "description": "Title for the foods to avoid page of the food preferences wizard"
   },
-  "food_preferences_page_title_environment": "Environmental preferences",
+  "food_preferences_page_title_environment": "Экологические предпочтения",
   "@food_preferences_page_title_environment": {
     "description": "Title for the environment preferences page of the food preferences wizard"
   },
-  "food_preferences_page_title_summary": "Profile ready",
+  "food_preferences_page_title_summary": "Профиль готов",
   "@food_preferences_page_title_summary": {
     "description": "Title for the summary/confirmation page of the food preferences wizard"
   },
-  "food_preferences_step_prefix": "Step {stepNumber}: ",
+  "food_preferences_step_prefix": "Шаг {stepNumber}: ",
   "@food_preferences_step_prefix": {
     "description": "Step number prefix shown before the page title in the food preferences wizard",
     "placeholders": {
@@ -109,11 +109,11 @@
       }
     }
   },
-  "food_preferences_no_selection": "No selection",
+  "food_preferences_no_selection": "Ничего не выбрано",
   "@food_preferences_no_selection": {
     "description": "Text shown when no preferences are selected in a category on the summary page"
   },
-  "food_preferences_empty_state": "No attributes available for this category.",
+  "food_preferences_empty_state": "Для этой категории нет доступных атрибутов.",
   "@food_preferences_empty_state": {
     "description": "Text shown when a preference category has no attributes available"
   },
@@ -121,7 +121,7 @@
   "@food_preferences_error_loading": {
     "description": "Error message shown when the food preferences fail to load from the server"
   },
-  "food_preferences_summary_description": "Here is your profile:",
+  "food_preferences_summary_description": "Вот ваш профиль:",
   "@food_preferences_summary_description": {
     "description": "Description text shown at the top of the preferences summary page"
   },
@@ -133,27 +133,27 @@
   "@food_preferences_page_description_diets": {
     "description": "Description for the diets page of the food preferences wizard"
   },
-  "food_preferences_page_description_allergies": "Select the allergens you need to avoid for your food safety.",
+  "food_preferences_page_description_allergies": "Выберите аллергены, которых нужно избегать для безопасности вашего питания.",
   "@food_preferences_page_description_allergies": {
     "description": "Description for the allergies page of the food preferences wizard"
   },
-  "food_preferences_page_description_unwanted_foods": "Indicate the foods or ingredients you don't eat.",
+  "food_preferences_page_description_unwanted_foods": "Укажите продукты или ингредиенты, которые вы не едите.",
   "@food_preferences_page_description_unwanted_foods": {
     "description": "Description for the unwanted foods page of the food preferences wizard"
   },
-  "food_preferences_page_description_foods_to_avoid": "Select the foods you prefer to avoid without it being a strict prohibition.",
+  "food_preferences_page_description_foods_to_avoid": "Выберите продукты, которых вы предпочитаете избегать, без строгого запрета.",
   "@food_preferences_page_description_foods_to_avoid": {
     "description": "Description for the foods to avoid page of the food preferences wizard"
   },
-  "food_preferences_page_description_environment": "Indicate your environmental preferences for more sustainable recommendations.",
+  "food_preferences_page_description_environment": "Укажите ваши экологические предпочтения, чтобы получать более устойчивые рекомендации.",
   "@food_preferences_page_description_environment": {
     "description": "Description for the environment preferences page of the food preferences wizard"
   },
-  "food_preferences_search_ingredients_hint": "Search for ingredients",
+  "food_preferences_search_ingredients_hint": "Поиск ингредиентов",
   "@food_preferences_search_ingredients_hint": {
     "description": "Hint text for the search field when adding unwanted ingredients in food preferences"
   },
-  "food_preferences_ingredient_already_added": "Ingredient already added",
+  "food_preferences_ingredient_already_added": "Ингредиент уже добавлен",
   "@food_preferences_ingredient_already_added": {
     "description": "Snackbar message shown when user tries to add an ingredient that is already in the list"
   },
@@ -331,8 +331,8 @@
   "sign_up_page_action_ok": "Поздравляем! Ваша учётная запись успешно зарегистрирована.",
   "sign_up_page_display_name_hint": "Название",
   "sign_up_page_display_name_error_empty": "Пожалуйста, введите имя пользователя",
-  "sign_up_page_email_hint": "E-mail",
-  "sign_up_page_email_error_empty": "E-mail is required",
+  "sign_up_page_email_hint": "Эл. почта",
+  "sign_up_page_email_error_empty": "Необходимо указать эл. почту",
   "sign_up_page_email_error_invalid": "Неверный e-mail",
   "sign_up_page_username_hint": "Имя пользователя: Общедоступно",
   "sign_up_page_username_error_empty": "Введите имя пользователя",
@@ -474,7 +474,7 @@
   "@contribute_translate_header": {
     "description": "Button label + pop up window title: Shows information about helping by translating"
   },
-  "contribute_data_quality": "Data Quality",
+  "contribute_data_quality": "Качество данных",
   "@contribute_data_quality": {
     "description": "label for a tile that is on the contribute page linking to the Data Quality wiki page"
   },
@@ -539,7 +539,7 @@
   "myPreferences_profile_subtitle": "Управляйте своей учётной записью участника Open Food Facts.",
   "myPreferences_settings_title": "Настройки",
   "myPreferences_settings_subtitle": "Тёмный режим, Языки…",
-  "myPreferences_not_configured_yet": "You haven't set any preference yet.",
+  "myPreferences_not_configured_yet": "Вы ещё не настроили ни одного предпочтения.",
   "myPreferences_food_title": "Предпочтения в еде",
   "myPreferences_food_subtitle": "Выберите, какая информация о еде представляет для вас наибольший интерес.",
   "myPreferences_food_compatibility_explainer": "Выберите информацию о еде, которая представляет для вас наибольший интерес, чтобы отсортировывать еду в соответствии с вашими предпочтениями, показывать нужную вам информацию в первую очередь, а также получать данные о совместимости.",
@@ -547,15 +547,23 @@
   "@myPreferences_food_privacy": {
     "description": "Privacy reassurance, shown next to a lock icon under the food preferences explanation, both in the onboarding and in the food preferences page"
   },
-  "myPreferences_beauty_title": "Preferences for cosmetics",
-  "myPreferences_beauty_subtitle": "Choose what information about cosmetics products matters most to you.",
-  "myPreferences_product_title": "Preferences for other products",
-  "myPreferences_product_subtitle": "Choose what information about other products matters most to you.",
-  "myPreferences_pet_food_title": "Preferences for pet food",
-  "myPreferences_pet_food_subtitle": "Choose what information about pet food matters most to you.",
+  "myPreferences_beauty_title": "Предпочтения для косметики",
+  "myPreferences_beauty_subtitle": "Выберите, какая информация о косметике для вас важнее всего.",
+  "myPreferences_product_title": "Предпочтения для других товаров",
+  "myPreferences_product_subtitle": "Выберите, какая информация о других товарах для вас важнее всего.",
+  "myPreferences_pet_food_title": "Предпочтения по кормам для питомцев",
+  "myPreferences_pet_food_subtitle": "Выберите, какая информация о кормах для питомцев для вас важнее всего.",
   "confirmResetPreferences": "Сбросить предпочтения?",
   "@confirmResetPreferences": {
     "description": "Pop up title: Reassuring if the food preferences should really be reset"
+  },
+  "confirmResetPreferences_message": "Все ваши предпочтения вернутся к уровню важности по умолчанию.",
+  "@confirmResetPreferences_message": {
+    "description": "Message of the bottom sheet asking if the food preferences should really be reset"
+  },
+  "confirmResetPreferences_keep": "Оставить мои предпочтения",
+  "@confirmResetPreferences_keep": {
+    "description": "Button of the bottom sheet asking if the food preferences should really be reset: close it without resetting"
   },
   "myPersonalizedRanking": "Мой персональный рейтинг",
   "@myPersonalizedRanking": {
@@ -624,15 +632,15 @@
     "description": "Title of the OxF selector."
   },
   "search_history": "История поиска",
-  "search_history_locations": "Location history",
+  "search_history_locations": "История местоположений",
   "@search_history_locations": {
     "description": "Title of the list of the locations previously selected, displayed above the search history"
   },
-  "search_location_select": "Select this shop",
+  "search_location_select": "Выбрать этот магазин",
   "@search_location_select": {
     "description": "Menu entry of a location in the search history: selects it as the search result"
   },
-  "search_location_menu_title": "Shop: {name}",
+  "search_location_menu_title": "Магазин: {name}",
   "@search_location_menu_title": {
     "description": "Title of the menu of a location in the search history",
     "placeholders": {
@@ -641,15 +649,15 @@
       }
     }
   },
-  "search_location_remove": "Remove from history",
+  "search_location_remove": "Удалить из истории",
   "@search_location_remove": {
     "description": "Menu entry of a location in the search history: removes it from the history"
   },
-  "search_location_favorite_add": "Add to favorites",
+  "search_location_favorite_add": "Добавить в избранное",
   "@search_location_favorite_add": {
     "description": "Tooltip of the heart of a location in the search history, when it is not a favorite"
   },
-  "search_location_favorite_remove": "Remove from favorites",
+  "search_location_favorite_remove": "Убрать из избранного",
   "@search_location_favorite_remove": {
     "description": "Tooltip of the heart of a location in the search history, when it is a favorite"
   },
@@ -757,6 +765,14 @@
   "new_product_leave_message": "Похоже, вы ничего не ввели. Вы уверены, что хотите покинуть эту страницу?",
   "@new_product_leave_message": {
     "description": "Alert dialog message when a user landed on the 'add new product' page, didn't input anything and tried to leave the page."
+  },
+  "new_product_leave_confirm_button": "Покинуть страницу",
+  "@new_product_leave_confirm_button": {
+    "description": "Button in the 'Leave this page?' bottom sheet of the 'add new product' page, to leave the page."
+  },
+  "new_product_leave_keep_editing_button": "Продолжить редактирование",
+  "@new_product_leave_keep_editing_button": {
+    "description": "Button in the 'Leave this page?' bottom sheet of the 'add new product' page, to stay on the page."
   },
   "new_product_dialog_description": "Пожалуйста, сделайте фотографии упаковки, чтобы добавить этот продукт в нашу общую базу данных",
   "@new_product_dialog_description": {
@@ -1014,7 +1030,7 @@
   "@more_photos": {},
   "view_more_photo_button": "Просмотреть все существующие фотографии для этого продукта",
   "@view_more_photo_button": {},
-  "no_settings_found": "No settings found",
+  "no_settings_found": "Настройки не найдены",
   "@no_settings_found": {},
   "no_product_found": "Продукт не найден",
   "@no_product_found": {},
@@ -1059,7 +1075,7 @@
   },
   "product_image_outdated": "Это изображение может быть устаревшим",
   "product_image_outdated_explanations_title": "Это изображение может быть устаревшим",
-  "product_image_outdated_explanations_content": "This image was taken more than a year ago.\n**Please check that it's still up-to-date**.\n\nThis is **just a warning**. If the content is still the same, you can ignore this message.",
+  "product_image_outdated_explanations_content": "Это изображение было сделано более года назад.\n**Пожалуйста, проверьте, что оно всё ещё актуально**.\n\nЭто **всего лишь предупреждение**. Если содержимое не изменилось, вы можете проигнорировать это сообщение.",
   "@product_image_outdated_explanations_content": {
     "description": "Please keep the ** syntax to make the text bold"
   },
@@ -1150,7 +1166,7 @@
   "tagline_app_review_button_negative": "Не очень…",
   "tagline_app_review_button_later": "Позже",
   "tagline_feed_news_button": "Подробнее",
-  "tagline_feed_funding_goal": "of {goal}",
+  "tagline_feed_funding_goal": "из {goal}",
   "@tagline_feed_funding_goal": {
     "description": "Second line of the home news card when a funding campaign publishes its figures: the campaign goal. The value arrives already formatted by the app, so do not add currency symbols, digits or separators.",
     "placeholders": {
@@ -1160,7 +1176,7 @@
       }
     }
   },
-  "tagline_feed_funding_shortfall": "{shortfall} short",
+  "tagline_feed_funding_shortfall": "не хватает {shortfall}",
   "@tagline_feed_funding_shortfall": {
     "description": "Third line of the home news card when a funding campaign publishes its figures: how much money is still missing. The amount arrives already formatted by the app.",
     "placeholders": {
@@ -1170,7 +1186,7 @@
       }
     }
   },
-  "tagline_feed_funding_months_left": "{months,plural, =1{one month left} other{{months} months left}}",
+  "tagline_feed_funding_months_left": "{months,plural, =1{остался 1 месяц} one{остался {months} месяц} few{осталось {months} месяца} many{осталось {months} месяцев} other{осталось {months} месяцев}}",
   "@tagline_feed_funding_months_left": {
     "description": "How long a funding campaign still runs, shown on the home news card next to the missing amount.",
     "placeholders": {
@@ -1282,11 +1298,11 @@
   "@currency_chooser_label": {
     "description": "Label shown above a selector where the user can select their currency (in the preferences)"
   },
-  "currency_change_sheet_title": "Change currency?",
+  "currency_change_sheet_title": "Сменить валюту?",
   "@currency_change_sheet_title": {
     "description": "Title of the sheet proposing to change the currency after the user changed the country"
   },
-  "currency_change_sheet_country": "Your country is now set to **{country}**.",
+  "currency_change_sheet_country": "Теперь ваша страна указана как **{country}**.",
   "@currency_change_sheet_country": {
     "description": "Message of the currency change sheet, stating the new country (shown in bold with the ** markers)",
     "placeholders": {
@@ -1296,11 +1312,11 @@
       }
     }
   },
-  "currency_change_sheet_question": "Would you like to change the default currency in the app:",
+  "currency_change_sheet_question": "Хотите изменить валюту по умолчанию в приложении:",
   "@currency_change_sheet_question": {
     "description": "Question of the currency change sheet, shown above the current and the new currencies"
   },
-  "currency_change_sheet_action_approve": "Use {newCurrency}",
+  "currency_change_sheet_action_approve": "Использовать {newCurrency}",
   "@currency_change_sheet_action_approve": {
     "description": "Action of the currency change sheet to switch to the currency of the new country",
     "placeholders": {
@@ -1310,7 +1326,7 @@
       }
     }
   },
-  "currency_change_sheet_action_keep": "Continue with {currency}",
+  "currency_change_sheet_action_keep": "Продолжить с {currency}",
   "@currency_change_sheet_action_keep": {
     "description": "Action of the currency change sheet to keep the current currency",
     "placeholders": {
@@ -1320,7 +1336,7 @@
       }
     }
   },
-  "currency_change_sheet_summary_semantics": "From {currency} to {newCurrency}",
+  "currency_change_sheet_summary_semantics": "С {currency} на {newCurrency}",
   "@currency_change_sheet_summary_semantics": {
     "description": "Screen reader label of the row showing the current and the new currencies in the currency change sheet",
     "placeholders": {
@@ -1462,6 +1478,19 @@
   "compare_products_appbar_subtitle": "Пожалуйста, выберите не менее двух продуктов",
   "@compare_products_appbar_subtitle": {
     "description": "AppBar subtitle when in comparison mode"
+  },
+  "compare_products_count_title": "{count, plural, one{Сравнить {count} продукт} few{Сравнить {count} продукта} many{Сравнить {count} продуктов} other{Сравнить {count} продукта}}",
+  "@compare_products_count_title": {
+    "description": "AppBar title of the side by side comparison page (always at least 2 products)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "compare_products_compatibility_score": "Персональная оценка совместимости",
+  "@compare_products_compatibility_score": {
+    "description": "Title of the row with the compatibility score of each product (with the user's food preferences), on the side by side comparison page"
   },
   "retry_button_label": "Повтор",
   "connect_with_us": "Мы в соцсетях",
@@ -2527,7 +2556,7 @@
   "prices_website_button": "Открыть на сайте Open Prices",
   "prices_bulk_proof_upload_select": "Добавляйте ценники прямо из галереи",
   "prices_bulk_proof_upload_warning": "После выбора изображений вы не сможете их редактировать!",
-  "prices_bulk_proof_upload_warning_ai": "AI will run on your proofs to extract prices.",
+  "prices_bulk_proof_upload_warning_ai": "ИИ обработает ваши подтверждения, чтобы извлечь цены.",
   "prices_bulk_proof_upload_community_switch": "Разрешить сообществу проверять цены, полученные с помощью ИИ.",
   "prices_bulk_proof_upload_subtitle": "Несколько ценников",
   "prices_bulk_proof_upload_title": "Массовая загрузка",
@@ -2806,15 +2835,15 @@
   "prices_amount_no_product": "Не хватает одного товара!",
   "prices_amount_price_incorrect": "Некорректное значение",
   "prices_amount_price_mandatory": "Обязательное значение",
-  "prices_amount_update_currency": "Update currency",
+  "prices_amount_update_currency": "Обновить валюту",
   "prices_currency_subtitle": "Валюта",
   "prices_date_subtitle": "Дата",
   "prices_location_subtitle": "Магазин",
   "prices_location_find": "Найти магазин",
   "prices_location_mandatory": "Вам нужно выбрать магазин!",
   "prices_location_search_broader": "Не смогли найти то, что искали? Давайте попробуем более широкий поиск!",
-  "prices_location_open_map": "View the shop on the map",
-  "prices_location_edit": "Select another shop",
+  "prices_location_open_map": "Посмотреть магазин на карте",
+  "prices_location_edit": "Выбрать другой магазин",
   "prices_proof_subtitle": "Доказательство",
   "prices_proof_empty_title": "Пока нет доказательств!",
   "prices_proof_empty_explanation": "Начните с добавления фотографии **чека** или **ценника**!",
@@ -2871,7 +2900,7 @@
     "description": "Menu item to open the Open Prices guide"
   },
   "prices_discount_type": "Тип скидки",
-  "prices_discount_type_quantity": "Quantity discount",
+  "prices_discount_type_quantity": "Скидка за количество",
   "prices_discount_type_sale": "Скидка",
   "prices_discount_type_seasonal": "Сезонное",
   "prices_discount_type_loyalty_program": "Программа лояльности",
@@ -2879,35 +2908,35 @@
   "prices_discount_type_pick_it_yourself": "Выбирай сам",
   "prices_discount_type_second_hand": "Вторая рука",
   "prices_discount_type_other": "Прочее",
-  "prices_discount_type_quantity_subtitle": "Tiered pricing, bundles, 2nd at -50%",
+  "prices_discount_type_quantity_subtitle": "Ступенчатые цены, наборы, второй товар со скидкой 50%",
   "@prices_discount_type_quantity_subtitle": {
     "description": "Short description of a discount type, under its name in the discount type menu"
   },
-  "prices_discount_type_sale_subtitle": "Special offers",
+  "prices_discount_type_sale_subtitle": "Специальные предложения",
   "@prices_discount_type_sale_subtitle": {
     "description": "Short description of a discount type, under its name in the discount type menu"
   },
-  "prices_discount_type_seasonal_subtitle": "End of line, sales, one-off arrivals",
+  "prices_discount_type_seasonal_subtitle": "Конец линейки, распродажи, разовые поступления",
   "@prices_discount_type_seasonal_subtitle": {
     "description": "Short description of a discount type, under its name in the discount type menu"
   },
-  "prices_discount_type_loyalty_program_subtitle": "Card benefit, cashback, loyalty price",
+  "prices_discount_type_loyalty_program_subtitle": "Выгода по карте, кешбэк, цена по программе лояльности",
   "@prices_discount_type_loyalty_program_subtitle": {
     "description": "Short description of a discount type, under its name in the discount type menu"
   },
-  "prices_discount_type_expires_soon_subtitle": "Short date, anti-waste, clearance",
+  "prices_discount_type_expires_soon_subtitle": "Истекающий срок годности, борьба с отходами, распродажа остатков",
   "@prices_discount_type_expires_soon_subtitle": {
     "description": "Short description of a discount type, under its name in the discount type menu"
   },
-  "prices_discount_type_pick_it_yourself_subtitle": "On-site harvest, direct from the producer, 5% off for pick-up (click & collect)",
+  "prices_discount_type_pick_it_yourself_subtitle": "Сбор урожая на месте, напрямую от производителя, скидка 5% при самовывозе (click & collect)",
   "@prices_discount_type_pick_it_yourself_subtitle": {
     "description": "Short description of a discount type, under its name in the discount type menu"
   },
-  "prices_discount_type_second_hand_subtitle": "Second hand, refurbished, already used",
+  "prices_discount_type_second_hand_subtitle": "Б/у, восстановленные, уже использованные",
   "@prices_discount_type_second_hand_subtitle": {
     "description": "Short description of a discount type, under its name in the discount type menu"
   },
-  "prices_discount_type_other_subtitle": "Other reason for a price reduction",
+  "prices_discount_type_other_subtitle": "Другая причина снижения цены",
   "@prices_discount_type_other_subtitle": {
     "description": "Short description of a discount type, under its name in the discount type menu"
   },
@@ -2983,6 +3012,10 @@
       "type": "String"
     }
   },
+  "product_search_could_not_load_more_results": "Не удалось загрузить больше результатов",
+  "@product_search_could_not_load_more_results": {
+    "description": "Product search list - Error message shown when loading the next page of results fails"
+  },
   "user_search_contributor_title": "Добавленные мной продукты",
   "@user_search_contributor_title": {
     "description": "User search (contributor): list tile title"
@@ -3020,8 +3053,8 @@
       }
     }
   },
-  "proof_action_open_external": "Open the image in an external browser",
-  "proof_action_experimental_assistant": "Experimental - open proof assistant",
+  "proof_action_open_external": "Открыть изображение во внешнем браузере",
+  "proof_action_experimental_assistant": "Экспериментально — открыть помощника по проверке",
   "user_any_search_prices_title": "Цены для участников: {user}",
   "@user_any_search_prices_title": {
     "description": "User prices (everybody except me): list tile title",
@@ -3125,6 +3158,10 @@
   "edit_photo_unselect_button_label": "Отменить выбор фото",
   "@edit_photo_unselect_button_label": {
     "description": "Edit 'unselect photo' button label"
+  },
+  "confirm_keep_photo": "Оставить фото",
+  "@confirm_keep_photo": {
+    "description": "Button of the bottom sheet asking to confirm that a photo should be unselected: close it without unselecting"
   },
   "edit_photo_select_existing_button_label": "Выберите существующее изображение",
   "@edit_photo_select_existing_button_label": {
@@ -3344,6 +3381,10 @@
   "@confirm_clear": {
     "description": "Asking about whether to clear the history list or not"
   },
+  "confirm_keep_products": "Оставить продукты",
+  "@confirm_keep_products": {
+    "description": "Button of the bottom sheet asking to confirm the removal of products from a list: close it without removing anything"
+  },
   "alert_clear_selected_user_list": "Вы собираетесь очистить выбранные элементы в своей истории",
   "confirm_clear_selected_user_list": "Вы уверены, что хотите продолжить?",
   "alert_select_items_to_clear": "Пожалуйста, выберите один или несколько элементов для очистки",
@@ -3369,9 +3410,13 @@
       }
     }
   },
-  "confirm_delete_user_list_button": "Да, я подтверждаю.",
-  "@confirm_delete_user_list_button": {
-    "description": "Button to delete a list"
+  "confirm_delete_user_list_keep": "Оставить список",
+  "@confirm_delete_user_list_keep": {
+    "description": "Button of the bottom sheet asking to confirm the deletion of a list: close it without deleting"
+  },
+  "confirm_delete_user_list_delete": "Удалить список",
+  "@confirm_delete_user_list_delete": {
+    "description": "Button of the bottom sheet asking to confirm the deletion of a list: delete it"
   },
   "importance_label": "Важность {name}: {id}",
   "@importance_label": {
@@ -3848,6 +3893,18 @@
   "background_task_run_not_started": "Пока не начато",
   "background_task_run_to_be_deleted": "для удаления",
   "background_task_question_stop": "Хотите ли вы остановить эту задачу как можно скорее?",
+  "background_task_keep_button": "Оставить задачу",
+  "@background_task_keep_button": {
+    "description": "Button in the bottom sheet of a pending contribution: close the sheet without changing anything."
+  },
+  "background_task_retry_button": "Повторить задачу",
+  "@background_task_retry_button": {
+    "description": "Button in the bottom sheet of a pending contribution that failed too many times: reset its failures so that it is tried again."
+  },
+  "background_task_stop_button": "Остановить задачу",
+  "@background_task_stop_button": {
+    "description": "Button in the bottom sheet of a pending contribution: stop and remove the task as soon as possible."
+  },
   "feed_back": "Обратная связь",
   "undo": "Отменить",
   "copy_email_to_clip_board": "Скопировать адрес эл. почты в буфер обмена",
@@ -3855,7 +3912,7 @@
     "description": "Button: Copy the email adress to the clipboard. Shown when an automatic opening of an email application is not possible"
   },
   "please_send_us_an_email_to": "Пожалуйста, отправьте нам вручную электронное письмо на адрес",
-  "email_copied_to_clip_board": "E-mail copied to clipboard!",
+  "email_copied_to_clip_board": "Эл. почта скопирована в буфер обмена!",
   "select_accent_color": "Выберите акцентный цвет",
   "@select_accent_color": {
     "description": "Accent Color for the application in AMOLED mode."
@@ -4045,7 +4102,7 @@
   "@offline_product_data_title": {
     "description": "Offline Product Data"
   },
-  "available_for_download": "{num} products available for immediate scanning",
+  "available_for_download": "{num} продуктов доступно для немедленного сканирования",
   "@available_for_download": {
     "description": "text to show details of products available for download",
     "placeholders": {
@@ -4062,627 +4119,627 @@
   "@currency_selector_title": {
     "description": "Label written as the title of the dialog to select the user currency"
   },
-  "currency_name_aed": "UAE dirham",
+  "currency_name_aed": "Дирхам ОАЭ",
   "@currency_name_aed": {
     "description": "Name of the AED currency, shown in the currency selector"
   },
-  "currency_name_afn": "Afghan afghani",
+  "currency_name_afn": "Афганский афгани",
   "@currency_name_afn": {
     "description": "Name of the AFN currency, shown in the currency selector"
   },
-  "currency_name_all": "Albanian lek",
+  "currency_name_all": "Албанский лек",
   "@currency_name_all": {
     "description": "Name of the ALL currency, shown in the currency selector"
   },
-  "currency_name_amd": "Armenian dram",
+  "currency_name_amd": "Армянский драм",
   "@currency_name_amd": {
     "description": "Name of the AMD currency, shown in the currency selector"
   },
-  "currency_name_ang": "Netherlands Antillean guilder",
+  "currency_name_ang": "Нидерландский антильский гульден",
   "@currency_name_ang": {
     "description": "Name of the ANG currency, shown in the currency selector"
   },
-  "currency_name_aoa": "Angolan kwanza",
+  "currency_name_aoa": "Ангольская кванза",
   "@currency_name_aoa": {
     "description": "Name of the AOA currency, shown in the currency selector"
   },
-  "currency_name_ars": "Argentine peso",
+  "currency_name_ars": "Аргентинское песо",
   "@currency_name_ars": {
     "description": "Name of the ARS currency, shown in the currency selector"
   },
-  "currency_name_aud": "Australian dollar",
+  "currency_name_aud": "Австралийский доллар",
   "@currency_name_aud": {
     "description": "Name of the AUD currency, shown in the currency selector"
   },
-  "currency_name_awg": "Aruban florin",
+  "currency_name_awg": "Арубанский флорин",
   "@currency_name_awg": {
     "description": "Name of the AWG currency, shown in the currency selector"
   },
-  "currency_name_azn": "Azerbaijani manat",
+  "currency_name_azn": "Азербайджанский манат",
   "@currency_name_azn": {
     "description": "Name of the AZN currency, shown in the currency selector"
   },
-  "currency_name_bam": "Bosnia-Herzegovina convertible mark",
+  "currency_name_bam": "Конвертируемая марка Боснии и Герцеговины",
   "@currency_name_bam": {
     "description": "Name of the BAM currency, shown in the currency selector"
   },
-  "currency_name_bbd": "Barbadian dollar",
+  "currency_name_bbd": "Барбадосский доллар",
   "@currency_name_bbd": {
     "description": "Name of the BBD currency, shown in the currency selector"
   },
-  "currency_name_bdt": "Bangladeshi taka",
+  "currency_name_bdt": "Бангладешская така",
   "@currency_name_bdt": {
     "description": "Name of the BDT currency, shown in the currency selector"
   },
-  "currency_name_bgn": "Bulgarian lev",
+  "currency_name_bgn": "Болгарский лев",
   "@currency_name_bgn": {
     "description": "Name of the BGN currency, shown in the currency selector"
   },
-  "currency_name_bhd": "Bahraini dinar",
+  "currency_name_bhd": "Бахрейнский динар",
   "@currency_name_bhd": {
     "description": "Name of the BHD currency, shown in the currency selector"
   },
-  "currency_name_bif": "Burundian franc",
+  "currency_name_bif": "Бурундийский франк",
   "@currency_name_bif": {
     "description": "Name of the BIF currency, shown in the currency selector"
   },
-  "currency_name_bmd": "Bermudian dollar",
+  "currency_name_bmd": "Бермудский доллар",
   "@currency_name_bmd": {
     "description": "Name of the BMD currency, shown in the currency selector"
   },
-  "currency_name_bnd": "Brunei dollar",
+  "currency_name_bnd": "Брунейский доллар",
   "@currency_name_bnd": {
     "description": "Name of the BND currency, shown in the currency selector"
   },
-  "currency_name_bob": "Bolivian boliviano",
+  "currency_name_bob": "Боливийский боливиано",
   "@currency_name_bob": {
     "description": "Name of the BOB currency, shown in the currency selector"
   },
-  "currency_name_brl": "Brazilian real",
+  "currency_name_brl": "Бразильский реал",
   "@currency_name_brl": {
     "description": "Name of the BRL currency, shown in the currency selector"
   },
-  "currency_name_bsd": "Bahamian dollar",
+  "currency_name_bsd": "Багамский доллар",
   "@currency_name_bsd": {
     "description": "Name of the BSD currency, shown in the currency selector"
   },
-  "currency_name_btn": "Bhutanese ngultrum",
+  "currency_name_btn": "Бутанский нгултрум",
   "@currency_name_btn": {
     "description": "Name of the BTN currency, shown in the currency selector"
   },
-  "currency_name_bwp": "Botswanan pula",
+  "currency_name_bwp": "Ботсванская пула",
   "@currency_name_bwp": {
     "description": "Name of the BWP currency, shown in the currency selector"
   },
-  "currency_name_byn": "Belarusian ruble",
+  "currency_name_byn": "Белорусский рубль",
   "@currency_name_byn": {
     "description": "Name of the BYN currency, shown in the currency selector"
   },
-  "currency_name_bzd": "Belize dollar",
+  "currency_name_bzd": "Белизский доллар",
   "@currency_name_bzd": {
     "description": "Name of the BZD currency, shown in the currency selector"
   },
-  "currency_name_cad": "Canadian dollar",
+  "currency_name_cad": "Канадский доллар",
   "@currency_name_cad": {
     "description": "Name of the CAD currency, shown in the currency selector"
   },
-  "currency_name_cdf": "Congolese franc",
+  "currency_name_cdf": "Конголезский франк",
   "@currency_name_cdf": {
     "description": "Name of the CDF currency, shown in the currency selector"
   },
-  "currency_name_chf": "Swiss franc",
+  "currency_name_chf": "Швейцарский франк",
   "@currency_name_chf": {
     "description": "Name of the CHF currency, shown in the currency selector"
   },
-  "currency_name_clp": "Chilean peso",
+  "currency_name_clp": "Чилийское песо",
   "@currency_name_clp": {
     "description": "Name of the CLP currency, shown in the currency selector"
   },
-  "currency_name_cny": "Chinese yuan",
+  "currency_name_cny": "Китайский юань",
   "@currency_name_cny": {
     "description": "Name of the CNY currency, shown in the currency selector"
   },
-  "currency_name_cop": "Colombian peso",
+  "currency_name_cop": "Колумбийское песо",
   "@currency_name_cop": {
     "description": "Name of the COP currency, shown in the currency selector"
   },
-  "currency_name_crc": "Costa Rican colon",
+  "currency_name_crc": "Коста-риканский колон",
   "@currency_name_crc": {
     "description": "Name of the CRC currency, shown in the currency selector"
   },
-  "currency_name_cuc": "Cuban convertible peso",
+  "currency_name_cuc": "Кубинское конвертируемое песо",
   "@currency_name_cuc": {
     "description": "Name of the CUC currency, shown in the currency selector"
   },
-  "currency_name_cup": "Cuban peso",
+  "currency_name_cup": "Кубинское песо",
   "@currency_name_cup": {
     "description": "Name of the CUP currency, shown in the currency selector"
   },
-  "currency_name_cve": "Cape Verdean escudo",
+  "currency_name_cve": "эскудо Кабо-Верде",
   "@currency_name_cve": {
     "description": "Name of the CVE currency, shown in the currency selector"
   },
-  "currency_name_czk": "Czech koruna",
+  "currency_name_czk": "чешская крона",
   "@currency_name_czk": {
     "description": "Name of the CZK currency, shown in the currency selector"
   },
-  "currency_name_djf": "Djiboutian franc",
+  "currency_name_djf": "франк Джибути",
   "@currency_name_djf": {
     "description": "Name of the DJF currency, shown in the currency selector"
   },
-  "currency_name_dkk": "Danish krone",
+  "currency_name_dkk": "датская крона",
   "@currency_name_dkk": {
     "description": "Name of the DKK currency, shown in the currency selector"
   },
-  "currency_name_dop": "Dominican peso",
+  "currency_name_dop": "доминиканский песо",
   "@currency_name_dop": {
     "description": "Name of the DOP currency, shown in the currency selector"
   },
-  "currency_name_dzd": "Algerian dinar",
+  "currency_name_dzd": "алжирский динар",
   "@currency_name_dzd": {
     "description": "Name of the DZD currency, shown in the currency selector"
   },
-  "currency_name_egp": "Egyptian pound",
+  "currency_name_egp": "египетский фунт",
   "@currency_name_egp": {
     "description": "Name of the EGP currency, shown in the currency selector"
   },
-  "currency_name_ern": "Eritrean nakfa",
+  "currency_name_ern": "эритрейская накфа",
   "@currency_name_ern": {
     "description": "Name of the ERN currency, shown in the currency selector"
   },
-  "currency_name_etb": "Ethiopian birr",
+  "currency_name_etb": "эфиопский быр",
   "@currency_name_etb": {
     "description": "Name of the ETB currency, shown in the currency selector"
   },
-  "currency_name_eur": "Euro",
+  "currency_name_eur": "евро",
   "@currency_name_eur": {
     "description": "Name of the EUR currency, shown in the currency selector"
   },
-  "currency_name_fjd": "Fijian dollar",
+  "currency_name_fjd": "фиджийский доллар",
   "@currency_name_fjd": {
     "description": "Name of the FJD currency, shown in the currency selector"
   },
-  "currency_name_fkp": "Falkland Islands pound",
+  "currency_name_fkp": "фунт Фолклендских островов",
   "@currency_name_fkp": {
     "description": "Name of the FKP currency, shown in the currency selector"
   },
-  "currency_name_gbp": "British pound",
+  "currency_name_gbp": "британский фунт",
   "@currency_name_gbp": {
     "description": "Name of the GBP currency, shown in the currency selector"
   },
-  "currency_name_gel": "Georgian lari",
+  "currency_name_gel": "грузинский лари",
   "@currency_name_gel": {
     "description": "Name of the GEL currency, shown in the currency selector"
   },
-  "currency_name_ghs": "Ghanaian cedi",
+  "currency_name_ghs": "ганский седи",
   "@currency_name_ghs": {
     "description": "Name of the GHS currency, shown in the currency selector"
   },
-  "currency_name_gip": "Gibraltar pound",
+  "currency_name_gip": "гибралтарский фунт",
   "@currency_name_gip": {
     "description": "Name of the GIP currency, shown in the currency selector"
   },
-  "currency_name_gmd": "Gambian dalasi",
+  "currency_name_gmd": "гамбийский даласи",
   "@currency_name_gmd": {
     "description": "Name of the GMD currency, shown in the currency selector"
   },
-  "currency_name_gnf": "Guinean franc",
+  "currency_name_gnf": "гвинейский франк",
   "@currency_name_gnf": {
     "description": "Name of the GNF currency, shown in the currency selector"
   },
-  "currency_name_gtq": "Guatemalan quetzal",
+  "currency_name_gtq": "гватемальский кетсаль",
   "@currency_name_gtq": {
     "description": "Name of the GTQ currency, shown in the currency selector"
   },
-  "currency_name_gyd": "Guyanaese dollar",
+  "currency_name_gyd": "гайанский доллар",
   "@currency_name_gyd": {
     "description": "Name of the GYD currency, shown in the currency selector"
   },
-  "currency_name_hkd": "Hong Kong dollar",
+  "currency_name_hkd": "гонконгский доллар",
   "@currency_name_hkd": {
     "description": "Name of the HKD currency, shown in the currency selector"
   },
-  "currency_name_hnl": "Honduran lempira",
+  "currency_name_hnl": "гондурасская лемпира",
   "@currency_name_hnl": {
     "description": "Name of the HNL currency, shown in the currency selector"
   },
-  "currency_name_hrk": "Croatian kuna",
+  "currency_name_hrk": "хорватская куна",
   "@currency_name_hrk": {
     "description": "Name of the HRK currency, shown in the currency selector"
   },
-  "currency_name_htg": "Haitian gourde",
+  "currency_name_htg": "гаитянский гурд",
   "@currency_name_htg": {
     "description": "Name of the HTG currency, shown in the currency selector"
   },
-  "currency_name_huf": "Hungarian forint",
+  "currency_name_huf": "венгерский форинт",
   "@currency_name_huf": {
     "description": "Name of the HUF currency, shown in the currency selector"
   },
-  "currency_name_idr": "Indonesian rupiah",
+  "currency_name_idr": "индонезийская рупия",
   "@currency_name_idr": {
     "description": "Name of the IDR currency, shown in the currency selector"
   },
-  "currency_name_ils": "Israeli new shekel",
+  "currency_name_ils": "новый израильский шекель",
   "@currency_name_ils": {
     "description": "Name of the ILS currency, shown in the currency selector"
   },
-  "currency_name_inr": "Indian rupee",
+  "currency_name_inr": "индийская рупия",
   "@currency_name_inr": {
     "description": "Name of the INR currency, shown in the currency selector"
   },
-  "currency_name_iqd": "Iraqi dinar",
+  "currency_name_iqd": "иракский динар",
   "@currency_name_iqd": {
     "description": "Name of the IQD currency, shown in the currency selector"
   },
-  "currency_name_irr": "Iranian rial",
+  "currency_name_irr": "иранский риал",
   "@currency_name_irr": {
     "description": "Name of the IRR currency, shown in the currency selector"
   },
-  "currency_name_isk": "Icelandic krona",
+  "currency_name_isk": "исландская крона",
   "@currency_name_isk": {
     "description": "Name of the ISK currency, shown in the currency selector"
   },
-  "currency_name_jmd": "Jamaican dollar",
+  "currency_name_jmd": "ямайский доллар",
   "@currency_name_jmd": {
     "description": "Name of the JMD currency, shown in the currency selector"
   },
-  "currency_name_jod": "Jordanian dinar",
+  "currency_name_jod": "иорданский динар",
   "@currency_name_jod": {
     "description": "Name of the JOD currency, shown in the currency selector"
   },
-  "currency_name_jpy": "Japanese yen",
+  "currency_name_jpy": "японская иена",
   "@currency_name_jpy": {
     "description": "Name of the JPY currency, shown in the currency selector"
   },
-  "currency_name_kes": "Kenyan shilling",
+  "currency_name_kes": "кенийский шиллинг",
   "@currency_name_kes": {
     "description": "Name of the KES currency, shown in the currency selector"
   },
-  "currency_name_kgs": "Kyrgystani som",
+  "currency_name_kgs": "киргизский сом",
   "@currency_name_kgs": {
     "description": "Name of the KGS currency, shown in the currency selector"
   },
-  "currency_name_khr": "Cambodian riel",
+  "currency_name_khr": "камбоджийский риель",
   "@currency_name_khr": {
     "description": "Name of the KHR currency, shown in the currency selector"
   },
-  "currency_name_kmf": "Comorian franc",
+  "currency_name_kmf": "коморский франк",
   "@currency_name_kmf": {
     "description": "Name of the KMF currency, shown in the currency selector"
   },
-  "currency_name_kpw": "North Korean won",
+  "currency_name_kpw": "северокорейская вона",
   "@currency_name_kpw": {
     "description": "Name of the KPW currency, shown in the currency selector"
   },
-  "currency_name_krw": "South Korean won",
+  "currency_name_krw": "южнокорейская вона",
   "@currency_name_krw": {
     "description": "Name of the KRW currency, shown in the currency selector"
   },
-  "currency_name_kwd": "Kuwaiti dinar",
+  "currency_name_kwd": "кувейтский динар",
   "@currency_name_kwd": {
     "description": "Name of the KWD currency, shown in the currency selector"
   },
-  "currency_name_kyd": "Cayman Islands dollar",
+  "currency_name_kyd": "доллар Каймановых островов",
   "@currency_name_kyd": {
     "description": "Name of the KYD currency, shown in the currency selector"
   },
-  "currency_name_kzt": "Kazakhstani tenge",
+  "currency_name_kzt": "казахстанский тенге",
   "@currency_name_kzt": {
     "description": "Name of the KZT currency, shown in the currency selector"
   },
-  "currency_name_lak": "Laotian kip",
+  "currency_name_lak": "лаосский кип",
   "@currency_name_lak": {
     "description": "Name of the LAK currency, shown in the currency selector"
   },
-  "currency_name_lbp": "Lebanese pound",
+  "currency_name_lbp": "ливанский фунт",
   "@currency_name_lbp": {
     "description": "Name of the LBP currency, shown in the currency selector"
   },
-  "currency_name_lkr": "Sri Lankan rupee",
+  "currency_name_lkr": "шри-ланкийская рупия",
   "@currency_name_lkr": {
     "description": "Name of the LKR currency, shown in the currency selector"
   },
-  "currency_name_lrd": "Liberian dollar",
+  "currency_name_lrd": "либерийский доллар",
   "@currency_name_lrd": {
     "description": "Name of the LRD currency, shown in the currency selector"
   },
-  "currency_name_lsl": "Lesotho loti",
+  "currency_name_lsl": "лоти Лесото",
   "@currency_name_lsl": {
     "description": "Name of the LSL currency, shown in the currency selector"
   },
-  "currency_name_lyd": "Libyan dinar",
+  "currency_name_lyd": "ливийский динар",
   "@currency_name_lyd": {
     "description": "Name of the LYD currency, shown in the currency selector"
   },
-  "currency_name_mad": "Moroccan dirham",
+  "currency_name_mad": "марокканский дирхам",
   "@currency_name_mad": {
     "description": "Name of the MAD currency, shown in the currency selector"
   },
-  "currency_name_mdl": "Moldovan leu",
+  "currency_name_mdl": "молдавский лей",
   "@currency_name_mdl": {
     "description": "Name of the MDL currency, shown in the currency selector"
   },
-  "currency_name_mga": "Malagasy ariary",
+  "currency_name_mga": "малагасийский ариари",
   "@currency_name_mga": {
     "description": "Name of the MGA currency, shown in the currency selector"
   },
-  "currency_name_mkd": "Macedonian denar",
+  "currency_name_mkd": "македонский денар",
   "@currency_name_mkd": {
     "description": "Name of the MKD currency, shown in the currency selector"
   },
-  "currency_name_mmk": "Myanmar kyat",
+  "currency_name_mmk": "мьянманский кьят",
   "@currency_name_mmk": {
     "description": "Name of the MMK currency, shown in the currency selector"
   },
-  "currency_name_mnt": "Mongolian tugrik",
+  "currency_name_mnt": "монгольский тугрик",
   "@currency_name_mnt": {
     "description": "Name of the MNT currency, shown in the currency selector"
   },
-  "currency_name_mop": "Macanese pataca",
+  "currency_name_mop": "патака Макао",
   "@currency_name_mop": {
     "description": "Name of the MOP currency, shown in the currency selector"
   },
-  "currency_name_mru": "Mauritanian ouguiya",
+  "currency_name_mru": "мавританская угия",
   "@currency_name_mru": {
     "description": "Name of the MRU currency, shown in the currency selector"
   },
-  "currency_name_mur": "Mauritian rupee",
+  "currency_name_mur": "маврикийская рупия",
   "@currency_name_mur": {
     "description": "Name of the MUR currency, shown in the currency selector"
   },
-  "currency_name_mvr": "Maldivian rufiyaa",
+  "currency_name_mvr": "мальдивская руфия",
   "@currency_name_mvr": {
     "description": "Name of the MVR currency, shown in the currency selector"
   },
-  "currency_name_mwk": "Malawian kwacha",
+  "currency_name_mwk": "малавийская квача",
   "@currency_name_mwk": {
     "description": "Name of the MWK currency, shown in the currency selector"
   },
-  "currency_name_mxn": "Mexican peso",
+  "currency_name_mxn": "мексиканский песо",
   "@currency_name_mxn": {
     "description": "Name of the MXN currency, shown in the currency selector"
   },
-  "currency_name_myr": "Malaysian ringgit",
+  "currency_name_myr": "малайзийский ринггит",
   "@currency_name_myr": {
     "description": "Name of the MYR currency, shown in the currency selector"
   },
-  "currency_name_mzn": "Mozambican metical",
+  "currency_name_mzn": "мозамбикский метикал",
   "@currency_name_mzn": {
     "description": "Name of the MZN currency, shown in the currency selector"
   },
-  "currency_name_nad": "Namibian dollar",
+  "currency_name_nad": "намибийский доллар",
   "@currency_name_nad": {
     "description": "Name of the NAD currency, shown in the currency selector"
   },
-  "currency_name_ngn": "Nigerian naira",
+  "currency_name_ngn": "нигерийская найра",
   "@currency_name_ngn": {
     "description": "Name of the NGN currency, shown in the currency selector"
   },
-  "currency_name_nio": "Nicaraguan cordoba",
+  "currency_name_nio": "никарагуанская кордоба",
   "@currency_name_nio": {
     "description": "Name of the NIO currency, shown in the currency selector"
   },
-  "currency_name_nok": "Norwegian krone",
+  "currency_name_nok": "норвежская крона",
   "@currency_name_nok": {
     "description": "Name of the NOK currency, shown in the currency selector"
   },
-  "currency_name_npr": "Nepalese rupee",
+  "currency_name_npr": "непальская рупия",
   "@currency_name_npr": {
     "description": "Name of the NPR currency, shown in the currency selector"
   },
-  "currency_name_nzd": "New Zealand dollar",
+  "currency_name_nzd": "новозеландский доллар",
   "@currency_name_nzd": {
     "description": "Name of the NZD currency, shown in the currency selector"
   },
-  "currency_name_omr": "Omani rial",
+  "currency_name_omr": "оманский риал",
   "@currency_name_omr": {
     "description": "Name of the OMR currency, shown in the currency selector"
   },
-  "currency_name_pab": "Panamanian balboa",
+  "currency_name_pab": "панамская бальбоа",
   "@currency_name_pab": {
     "description": "Name of the PAB currency, shown in the currency selector"
   },
-  "currency_name_pen": "Peruvian sol",
+  "currency_name_pen": "перуанский соль",
   "@currency_name_pen": {
     "description": "Name of the PEN currency, shown in the currency selector"
   },
-  "currency_name_pgk": "Papua New Guinean kina",
+  "currency_name_pgk": "кина Папуа — Новой Гвинеи",
   "@currency_name_pgk": {
     "description": "Name of the PGK currency, shown in the currency selector"
   },
-  "currency_name_php": "Philippine peso",
+  "currency_name_php": "филиппинский песо",
   "@currency_name_php": {
     "description": "Name of the PHP currency, shown in the currency selector"
   },
-  "currency_name_pkr": "Pakistani rupee",
+  "currency_name_pkr": "пакистанская рупия",
   "@currency_name_pkr": {
     "description": "Name of the PKR currency, shown in the currency selector"
   },
-  "currency_name_pln": "Polish zloty",
+  "currency_name_pln": "польский злотый",
   "@currency_name_pln": {
     "description": "Name of the PLN currency, shown in the currency selector"
   },
-  "currency_name_pyg": "Paraguayan guarani",
+  "currency_name_pyg": "парагвайский гуарани",
   "@currency_name_pyg": {
     "description": "Name of the PYG currency, shown in the currency selector"
   },
-  "currency_name_qar": "Qatari riyal",
+  "currency_name_qar": "катарский риал",
   "@currency_name_qar": {
     "description": "Name of the QAR currency, shown in the currency selector"
   },
-  "currency_name_ron": "Romanian leu",
+  "currency_name_ron": "румынский лей",
   "@currency_name_ron": {
     "description": "Name of the RON currency, shown in the currency selector"
   },
-  "currency_name_rsd": "Serbian dinar",
+  "currency_name_rsd": "сербский динар",
   "@currency_name_rsd": {
     "description": "Name of the RSD currency, shown in the currency selector"
   },
-  "currency_name_rub": "Russian ruble",
+  "currency_name_rub": "российский рубль",
   "@currency_name_rub": {
     "description": "Name of the RUB currency, shown in the currency selector"
   },
-  "currency_name_rwf": "Rwandan franc",
+  "currency_name_rwf": "руандийский франк",
   "@currency_name_rwf": {
     "description": "Name of the RWF currency, shown in the currency selector"
   },
-  "currency_name_sar": "Saudi riyal",
+  "currency_name_sar": "саудовский риял",
   "@currency_name_sar": {
     "description": "Name of the SAR currency, shown in the currency selector"
   },
-  "currency_name_sbd": "Solomon Islands dollar",
+  "currency_name_sbd": "доллар Соломоновых Островов",
   "@currency_name_sbd": {
     "description": "Name of the SBD currency, shown in the currency selector"
   },
-  "currency_name_scr": "Seychellois rupee",
+  "currency_name_scr": "сейшельская рупия",
   "@currency_name_scr": {
     "description": "Name of the SCR currency, shown in the currency selector"
   },
-  "currency_name_sdg": "Sudanese pound",
+  "currency_name_sdg": "суданский фунт",
   "@currency_name_sdg": {
     "description": "Name of the SDG currency, shown in the currency selector"
   },
-  "currency_name_sek": "Swedish krona",
+  "currency_name_sek": "шведская крона",
   "@currency_name_sek": {
     "description": "Name of the SEK currency, shown in the currency selector"
   },
-  "currency_name_sgd": "Singapore dollar",
+  "currency_name_sgd": "сингапурский доллар",
   "@currency_name_sgd": {
     "description": "Name of the SGD currency, shown in the currency selector"
   },
-  "currency_name_shp": "Saint Helena pound",
+  "currency_name_shp": "фунт острова Святой Елены",
   "@currency_name_shp": {
     "description": "Name of the SHP currency, shown in the currency selector"
   },
-  "currency_name_sle": "Sierra Leonean leone",
+  "currency_name_sle": "леоне Сьерра-Леоне",
   "@currency_name_sle": {
     "description": "Name of the SLE currency, shown in the currency selector"
   },
-  "currency_name_sos": "Somali shilling",
+  "currency_name_sos": "сомалийский шиллинг",
   "@currency_name_sos": {
     "description": "Name of the SOS currency, shown in the currency selector"
   },
-  "currency_name_srd": "Surinamese dollar",
+  "currency_name_srd": "суринамский доллар",
   "@currency_name_srd": {
     "description": "Name of the SRD currency, shown in the currency selector"
   },
-  "currency_name_ssp": "South Sudanese pound",
+  "currency_name_ssp": "южносуданский фунт",
   "@currency_name_ssp": {
     "description": "Name of the SSP currency, shown in the currency selector"
   },
-  "currency_name_stn": "Sao Tome and Principe dobra",
+  "currency_name_stn": "добра Сан-Томе и Принсипи",
   "@currency_name_stn": {
     "description": "Name of the STN currency, shown in the currency selector"
   },
-  "currency_name_svc": "Salvadoran colon",
+  "currency_name_svc": "сальвадорский колон",
   "@currency_name_svc": {
     "description": "Name of the SVC currency, shown in the currency selector"
   },
-  "currency_name_syp": "Syrian pound",
+  "currency_name_syp": "сирийский фунт",
   "@currency_name_syp": {
     "description": "Name of the SYP currency, shown in the currency selector"
   },
-  "currency_name_szl": "Swazi lilangeni",
+  "currency_name_szl": "лилангени Эсватини",
   "@currency_name_szl": {
     "description": "Name of the SZL currency, shown in the currency selector"
   },
-  "currency_name_thb": "Thai baht",
+  "currency_name_thb": "тайский бат",
   "@currency_name_thb": {
     "description": "Name of the THB currency, shown in the currency selector"
   },
-  "currency_name_tjs": "Tajikistani somoni",
+  "currency_name_tjs": "таджикский сомони",
   "@currency_name_tjs": {
     "description": "Name of the TJS currency, shown in the currency selector"
   },
-  "currency_name_tmt": "Turkmenistani manat",
+  "currency_name_tmt": "туркменский манат",
   "@currency_name_tmt": {
     "description": "Name of the TMT currency, shown in the currency selector"
   },
-  "currency_name_tnd": "Tunisian dinar",
+  "currency_name_tnd": "тунисский динар",
   "@currency_name_tnd": {
     "description": "Name of the TND currency, shown in the currency selector"
   },
-  "currency_name_top": "Tongan paanga",
+  "currency_name_top": "тонганская паанга",
   "@currency_name_top": {
     "description": "Name of the TOP currency, shown in the currency selector"
   },
-  "currency_name_try": "Turkish lira",
+  "currency_name_try": "турецкая лира",
   "@currency_name_try": {
     "description": "Name of the TRY currency, shown in the currency selector"
   },
-  "currency_name_ttd": "Trinidad and Tobago dollar",
+  "currency_name_ttd": "доллар Тринидада и Тобаго",
   "@currency_name_ttd": {
     "description": "Name of the TTD currency, shown in the currency selector"
   },
-  "currency_name_twd": "New Taiwan dollar",
+  "currency_name_twd": "новый тайваньский доллар",
   "@currency_name_twd": {
     "description": "Name of the TWD currency, shown in the currency selector"
   },
-  "currency_name_tzs": "Tanzanian shilling",
+  "currency_name_tzs": "танзанийский шиллинг",
   "@currency_name_tzs": {
     "description": "Name of the TZS currency, shown in the currency selector"
   },
-  "currency_name_uah": "Ukrainian hryvnia",
+  "currency_name_uah": "украинская гривна",
   "@currency_name_uah": {
     "description": "Name of the UAH currency, shown in the currency selector"
   },
-  "currency_name_ugx": "Ugandan shilling",
+  "currency_name_ugx": "угандийский шиллинг",
   "@currency_name_ugx": {
     "description": "Name of the UGX currency, shown in the currency selector"
   },
-  "currency_name_usd": "US dollar",
+  "currency_name_usd": "доллар США",
   "@currency_name_usd": {
     "description": "Name of the USD currency, shown in the currency selector"
   },
-  "currency_name_uyu": "Uruguayan peso",
+  "currency_name_uyu": "уругвайский песо",
   "@currency_name_uyu": {
     "description": "Name of the UYU currency, shown in the currency selector"
   },
-  "currency_name_uzs": "Uzbekistani som",
+  "currency_name_uzs": "узбекский сум",
   "@currency_name_uzs": {
     "description": "Name of the UZS currency, shown in the currency selector"
   },
-  "currency_name_ves": "Venezuelan bolivar",
+  "currency_name_ves": "венесуэльский боливар",
   "@currency_name_ves": {
     "description": "Name of the VES currency, shown in the currency selector"
   },
-  "currency_name_vnd": "Vietnamese dong",
+  "currency_name_vnd": "вьетнамский донг",
   "@currency_name_vnd": {
     "description": "Name of the VND currency, shown in the currency selector"
   },
-  "currency_name_vuv": "Vanuatu vatu",
+  "currency_name_vuv": "вату Вануату",
   "@currency_name_vuv": {
     "description": "Name of the VUV currency, shown in the currency selector"
   },
-  "currency_name_wst": "Samoan tala",
+  "currency_name_wst": "самоанская тала",
   "@currency_name_wst": {
     "description": "Name of the WST currency, shown in the currency selector"
   },
-  "currency_name_xaf": "Central African CFA franc",
+  "currency_name_xaf": "центральноафриканский франк КФА",
   "@currency_name_xaf": {
     "description": "Name of the XAF currency, shown in the currency selector"
   },
-  "currency_name_xcd": "East Caribbean dollar",
+  "currency_name_xcd": "восточно-карибский доллар",
   "@currency_name_xcd": {
     "description": "Name of the XCD currency, shown in the currency selector"
   },
-  "currency_name_xof": "West African CFA franc",
+  "currency_name_xof": "западноафриканский франк КФА",
   "@currency_name_xof": {
     "description": "Name of the XOF currency, shown in the currency selector"
   },
-  "currency_name_xpf": "CFP franc",
+  "currency_name_xpf": "франк КФП",
   "@currency_name_xpf": {
     "description": "Name of the XPF currency, shown in the currency selector"
   },
-  "currency_name_yer": "Yemeni rial",
+  "currency_name_yer": "йеменский риал",
   "@currency_name_yer": {
     "description": "Name of the YER currency, shown in the currency selector"
   },
-  "currency_name_zar": "South African rand",
+  "currency_name_zar": "южноафриканский рэнд",
   "@currency_name_zar": {
     "description": "Name of the ZAR currency, shown in the currency selector"
   },
-  "currency_name_zmw": "Zambian kwacha",
+  "currency_name_zmw": "замбийская квача",
   "@currency_name_zmw": {
     "description": "Name of the ZMW currency, shown in the currency selector"
   },
@@ -4983,7 +5040,7 @@
   },
   "guide_open_pet_food_facts_features_title": "Особенности Open Pet Food Facts",
   "guide_open_pet_food_facts_features_arg1_title": "Получайте оповещения о нежелательных ингредиентах",
-  "guide_open_pet_food_facts_features_arg1_paragraph1": "Is your pet allergic to any ingredients? You can set a list of pet food ingredients to avoid, right in the app!",
+  "guide_open_pet_food_facts_features_arg1_paragraph1": "Есть ли у вашего питомца аллергия на какие-либо ингредиенты? Вы можете составить список ингредиентов корма для питомцев, которых стоит избегать, прямо в приложении!",
   "guide_open_pet_food_facts_tips_title": "Советы по съемке отличных фотографий",
   "guide_open_pet_food_facts_tips_arg1_title": "Что нельзя делать",
   "guide_open_pet_food_facts_tips_arg1_text1": "Избегайте теней и бликов.",
@@ -5013,7 +5070,7 @@
   },
   "guide_open_beauty_facts_features_title": "Особенности Open Beauty Facts",
   "guide_open_beauty_facts_features_arg1_title": "Получайте оповещения о нежелательных ингредиентах",
-  "guide_open_beauty_facts_features_arg1_paragraph1": "Are you allergic to any ingredients? Want to avoid comedogenic substances? Want to steer away from controversial components? You can set a list of cosmetic ingredients to avoid, right in the app!",
+  "guide_open_beauty_facts_features_arg1_paragraph1": "Есть ли у вас аллергия на какие-либо ингредиенты? Хотите избегать комедогенных веществ? Хотите держаться подальше от спорных компонентов? Вы можете составить список ингредиентов косметики, которых стоит избегать, прямо в приложении!",
   "guide_open_beauty_facts_tips_title": "Советы по съемке отличных фотографий",
   "guide_open_beauty_facts_tips_arg1_title": "Что нельзя делать",
   "guide_open_beauty_facts_tips_arg1_text1": "Избегайте теней и бликов.",
@@ -5163,7 +5220,7 @@
   "@photo_viewer_details_url_title": {
     "description": "Label for the link of a photo"
   },
-  "photo_viewer_details_original_title": "View original image",
+  "photo_viewer_details_original_title": "Открыть оригинал изображения",
   "@photo_viewer_details_original_title": {
     "description": "Label for the button to view the original full resolution image in browser"
   },
@@ -5292,7 +5349,7 @@
       }
     }
   },
-  "barcode_probably_invalid": "Probably invalid barcode",
+  "barcode_probably_invalid": "Возможно, штрихкод некорректен",
   "@barcode_probably_invalid": {
     "description": "Warning message. Keep it short."
   },
@@ -5516,6 +5573,10 @@
   "@folksonomy_action_external_link_title": {
     "description": "Label of the 'open external link' action on a folksonomy entry"
   },
+  "folksonomy_action_report": "Сообщить о проблеме",
+  "@folksonomy_action_report": {
+    "description": "Label of the action on a folksonomy entry that opens Nutri-Patrol (the moderation tool) to report a problem with it"
+  },
   "folksonomy_action_external_link_warning": "Внешние ссылки могут быть небезопасны. Вы действительно хотите туда зайти?",
   "@folksonomy_action_external_link_warning": {
     "description": "Warning about the 'open external link' action on a folksonomy entry"
@@ -5630,15 +5691,15 @@
   "@prices_stats_total": {
     "description": "Label for total count"
   },
-  "prices_stats_with_barcode": "With a barcode",
+  "prices_stats_with_barcode": "Со штрихкодом",
   "@prices_stats_with_barcode": {
     "description": "Label for count with barcode"
   },
-  "prices_stats_with_category": "With a category",
+  "prices_stats_with_category": "С категорией",
   "@prices_stats_with_category": {
     "description": "Label for count with category"
   },
-  "prices_stats_with_discount": "With a discount",
+  "prices_stats_with_discount": "Со скидкой",
   "@prices_stats_with_discount": {
     "description": "Label for count with discount"
   },
@@ -5690,11 +5751,11 @@
   "@prices_stats_receipt": {
     "description": "Label for receipt count"
   },
-  "prices_stats_gdpr_request": "GDPR request",
+  "prices_stats_gdpr_request": "Запрос GDPR",
   "@prices_stats_gdpr_request": {
     "description": "Label for GDPR request count"
   },
-  "prices_stats_shop_import": "Shop import",
+  "prices_stats_shop_import": "Импорт из магазина",
   "@prices_stats_shop_import": {
     "description": "Label for shop import count"
   },
@@ -5702,7 +5763,7 @@
   "@prices_stats_challenges": {
     "description": "Label for challenges count"
   },
-  "prices_stats_linked_to_price_tag": "Prices linked to a price tag",
+  "prices_stats_linked_to_price_tag": "Цены, привязанные к ценнику",
   "@prices_stats_linked_to_price_tag": {
     "description": "Label for prices linked to a price tag count"
   },
@@ -5714,7 +5775,7 @@
   "@prices_stats_years": {
     "description": "Label for years count"
   },
-  "prices_stats_by_source_title": "Prices and proofs per source",
+  "prices_stats_by_source_title": "Цены и подтверждения по источникам",
   "@prices_stats_by_source_title": {
     "description": "Title for prices and proofs per source section"
   },
@@ -6035,7 +6096,7 @@
   "@preferences_dev_mode_product_list_import_title": {
     "description": "Title for product list import feature"
   },
-  "preferences_dev_mode_new_home_page_title": "Enable new Home Page",
+  "preferences_dev_mode_new_home_page_title": "Включить новую главную страницу",
   "@preferences_dev_mode_new_home_page_title": {
     "description": "Title for enabling the new home page feature"
   },
@@ -6051,7 +6112,7 @@
   "@preferences_faq_nutriscore_v2_subtitle": {
     "description": "Subtitle for Nutri-Score V2 in FAQ"
   },
-  "preferences_faq_traffic_lights_subtitle": "Discover the UK FSA methodology",
+  "preferences_faq_traffic_lights_subtitle": "Узнайте о методологии FSA Великобритании",
   "@preferences_faq_traffic_lights_subtitle": {
     "description": "Subtitle for Traffic Lights in FAQ"
   },
@@ -6457,7 +6518,7 @@
       }
     }
   },
-  "proof_count": "{count} proofs",
+  "proof_count": "Подтверждений: {count}",
   "@proof_count": {
     "description": "Number of proofs (when we don't know the total)",
     "placeholders": {
@@ -6481,7 +6542,7 @@
       }
     }
   },
-  "contributors_count": "{count} contributors",
+  "contributors_count": "Участников: {count}",
   "@contributors_count": {
     "description": "Number of contributors (when we don't know the total)",
     "placeholders": {
@@ -6628,31 +6689,31 @@
       }
     }
   },
-  "donation_page_headline": "Open Food Facts is funded by the people who use it",
+  "donation_page_headline": "Open Food Facts финансируется теми, кто им пользуется",
   "@donation_page_headline": {
     "description": "Headline at the top of the donation page"
   },
-  "donation_where_it_goes_title": "Where it goes",
+  "donation_where_it_goes_title": "Куда идут деньги",
   "@donation_where_it_goes_title": {
     "description": "Title of the block listing what a donation pays for"
   },
-  "donation_where_it_goes_servers": "Servers and storage",
+  "donation_where_it_goes_servers": "Серверы и хранилище",
   "@donation_where_it_goes_servers": {
     "description": "First thing a donation pays for"
   },
-  "donation_where_it_goes_engineer": "One full-time engineer",
+  "donation_where_it_goes_engineer": "Один инженер на полной ставке",
   "@donation_where_it_goes_engineer": {
     "description": "Second thing a donation pays for"
   },
-  "donation_where_it_goes_services": "Services and tooling",
+  "donation_where_it_goes_services": "Сервисы и инструменты",
   "@donation_where_it_goes_services": {
     "description": "Third thing a donation pays for"
   },
-  "donation_tiers_title": "Monthly, cancel any time",
+  "donation_tiers_title": "Ежемесячно, отмена в любой момент",
   "@donation_tiers_title": {
     "description": "Title of the block listing the monthly donation amounts"
   },
-  "donation_tier_amount_monthly": "{amount} a month",
+  "donation_tier_amount_monthly": "{amount} в месяц",
   "@donation_tier_amount_monthly": {
     "description": "A monthly donation amount, already formatted with its currency - or, on the custom-amount field, just the currency symbol on its own",
     "placeholders": {
@@ -6661,7 +6722,7 @@
       }
     }
   },
-  "donation_tier_scans": "pays for {scans} scans",
+  "donation_tier_scans": "хватает на {scans} сканирований",
   "@donation_tier_scans": {
     "description": "How many product scans a monthly donation covers, as an approximation",
     "placeholders": {
@@ -6670,19 +6731,19 @@
       }
     }
   },
-  "donation_custom_amount_hint": "Custom amount",
+  "donation_custom_amount_hint": "Своя сумма",
   "@donation_custom_amount_hint": {
     "description": "Hint of the field where a donor types an amount of their own instead of picking one of the offered ones"
   },
-  "donation_custom_amount_error": "Enter an amount",
+  "donation_custom_amount_error": "Введите сумму",
   "@donation_custom_amount_error": {
     "description": "Error shown under the donation amount field when what the donor typed cannot be read as an amount"
   },
-  "donation_cta_monthly": "Support monthly",
+  "donation_cta_monthly": "Поддерживать ежемесячно",
   "@donation_cta_monthly": {
     "description": "Main button of the donation page, opens the donation form with the selected monthly amount"
   },
-  "donation_cta_one_off": "Give once instead",
+  "donation_cta_one_off": "Пожертвовать один раз",
   "@donation_cta_one_off": {
     "description": "Secondary link of the donation page, opens the donation form for a single gift"
   },
@@ -6690,11 +6751,11 @@
   "@donation_already_donated": {
     "description": "Quiet link under the donation buttons; tapping it stops the app asking for a donation for a year"
   },
-  "donation_already_donated_thanks": "Thank you! We won't ask again for a year.",
+  "donation_already_donated_thanks": "Спасибо! Целый год мы больше не будем вас просить.",
   "@donation_already_donated_thanks": {
     "description": "Confirmation shown after tapping 'I already donated'"
   },
-  "donation_reminder_title": "{count, plural, one{Join the {count} person keeping Open Food Facts free.} other{Join the {count} people keeping Open Food Facts free.}}",
+  "donation_reminder_title": "{count, plural, one{Присоединяйтесь к {count} человеку, который помогает сохранять Open Food Facts бесплатным.} few{Присоединяйтесь к {count} людям, которые помогают сохранять Open Food Facts бесплатным.} many{Присоединяйтесь к {count} людям, которые помогают сохранять Open Food Facts бесплатным.} other{Присоединяйтесь к {count} людям, которые помогают сохранять Open Food Facts бесплатным.}}",
   "@donation_reminder_title": {
     "description": "Headline of the donation reminder sheet, with the number of donors from the feed",
     "placeholders": {
@@ -6708,7 +6769,7 @@
   "@donation_reminder_title_generic": {
     "description": "Headline of the donation reminder sheet when the feed carries no usable donor count"
   },
-  "donation_reminder_body": "A non-profit, built by volunteers, with no ads and no investors. A small monthly gift keeps it free for everyone.",
+  "donation_reminder_body": "Некоммерческий проект, созданный волонтёрами, без рекламы и инвесторов. Небольшое ежемесячное пожертвование помогает проекту оставаться бесплатным для всех.",
   "@donation_reminder_body": {
     "description": "Body line of the donation reminder sheet"
   },
@@ -6716,7 +6777,7 @@
   "@donation_reminder_not_now": {
     "description": "Quiet button on the donation reminder sheet that closes it without changing anything"
   },
-  "donation_reminder_cta": "Give {amount} a month",
+  "donation_reminder_cta": "Жертвовать {amount} в месяц",
   "@donation_reminder_cta": {
     "description": "Primary button on the donation reminder sheet; amount is the selected tier, already formatted with its currency",
     "placeholders": {
@@ -6726,7 +6787,7 @@
       }
     }
   },
-  "donation_tier_scans_short": "{scans} scans",
+  "donation_tier_scans_short": "{scans} сканирований",
   "@donation_tier_scans_short": {
     "description": "Second line of a tier chip on the donation reminder sheet: how many scans a month the amount above it covers",
     "placeholders": {
@@ -6736,7 +6797,7 @@
       }
     }
   },
-  "donation_tier_chip_amount": "**{amount}** /month",
+  "donation_tier_chip_amount": "**{amount}** в месяц",
   "@donation_tier_chip_amount": {
     "description": "Tier chip on the donation reminder sheet: a monthly amount, already formatted with its currency. The part between ** is shown large; keep the ** around the amount.",
     "placeholders": {
@@ -6746,7 +6807,7 @@
       }
     }
   },
-  "donation_reminder_funding": "**{raised}** of {goal}",
+  "donation_reminder_funding": "**{raised}** из {goal}",
   "@donation_reminder_funding": {
     "description": "Campaign meter on the donation reminder sheet: how much has been raised out of the goal. Both values arrive already formatted with their currency. The part between ** is shown in bold; keep the ** around the raised amount.",
     "placeholders": {

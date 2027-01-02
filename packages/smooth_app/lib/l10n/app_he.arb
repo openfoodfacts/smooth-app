@@ -557,6 +557,14 @@
   "@confirmResetPreferences": {
     "description": "Pop up title: Reassuring if the food preferences should really be reset"
   },
+  "confirmResetPreferences_message": "כל הבחירות שלך יוחזרו לחשיבותן כברירת מחדל.",
+  "@confirmResetPreferences_message": {
+    "description": "Message of the bottom sheet asking if the food preferences should really be reset"
+  },
+  "confirmResetPreferences_keep": "שמירה על ההעדפות שלי",
+  "@confirmResetPreferences_keep": {
+    "description": "Button of the bottom sheet asking if the food preferences should really be reset: close it without resetting"
+  },
   "myPersonalizedRanking": "הדירוג המותאם שלי",
   "@myPersonalizedRanking": {
     "description": "When you press this button, all products (in list or category) are sorted according to your preferences."
@@ -624,15 +632,15 @@
     "description": "Title of the OxF selector."
   },
   "search_history": "היסטוריית חיפוש",
-  "search_history_locations": "Location history",
+  "search_history_locations": "היסטוריית מקומות",
   "@search_history_locations": {
     "description": "Title of the list of the locations previously selected, displayed above the search history"
   },
-  "search_location_select": "Select this shop",
+  "search_location_select": "בחירת החנות הזאת",
   "@search_location_select": {
     "description": "Menu entry of a location in the search history: selects it as the search result"
   },
-  "search_location_menu_title": "Shop: {name}",
+  "search_location_menu_title": "חנות: {name}",
   "@search_location_menu_title": {
     "description": "Title of the menu of a location in the search history",
     "placeholders": {
@@ -641,7 +649,7 @@
       }
     }
   },
-  "search_location_remove": "Remove from history",
+  "search_location_remove": "הסרה מההיסטוריה",
   "@search_location_remove": {
     "description": "Menu entry of a location in the search history: removes it from the history"
   },
@@ -757,6 +765,14 @@
   "new_product_leave_message": "נראה כאילו לא מילאת כלום. לעזוב את העמוד הזה?",
   "@new_product_leave_message": {
     "description": "Alert dialog message when a user landed on the 'add new product' page, didn't input anything and tried to leave the page."
+  },
+  "new_product_leave_confirm_button": "לעזוב את העמוד הזה",
+  "@new_product_leave_confirm_button": {
+    "description": "Button in the 'Leave this page?' bottom sheet of the 'add new product' page, to leave the page."
+  },
+  "new_product_leave_keep_editing_button": "להמשיך בעריכה",
+  "@new_product_leave_keep_editing_button": {
+    "description": "Button in the 'Leave this page?' bottom sheet of the 'add new product' page, to stay on the page."
   },
   "new_product_dialog_description": "נא לצלם את האריזה כדי להוסיף \nאת המוצר הזה למסד הנתונים השיתופי שלנו",
   "@new_product_dialog_description": {
@@ -937,7 +953,7 @@
   "nutrition_page_nutritional_info_value_positive": "כן",
   "nutrition_page_nutritional_info_value_negative": "לא",
   "nutrition_page_nutritional_info_open_photo": "פתיחת תמונה",
-  "nutrition_page_nutritional_info_explanation_title": "Good practices: Nutritional information",
+  "nutrition_page_nutritional_info_explanation_title": "שיטות עבודה מומלצות: פירוט תזונתי",
   "@nutrition_page_nutritional_info_explanation_title": {
     "description": "Title for the help section about Nutritional information"
   },
@@ -1462,6 +1478,19 @@
   "compare_products_appbar_subtitle": "נא לבחור שני מוצרים לפחות",
   "@compare_products_appbar_subtitle": {
     "description": "AppBar subtitle when in comparison mode"
+  },
+  "compare_products_count_title": "{count,plural, other{Compare {count} products}}",
+  "@compare_products_count_title": {
+    "description": "AppBar title of the side by side comparison page (always at least 2 products)",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "compare_products_compatibility_score": "Personal compatibility score",
+  "@compare_products_compatibility_score": {
+    "description": "Title of the row with the compatibility score of each product (with the user's food preferences), on the side by side comparison page"
   },
   "retry_button_label": "ניסיון חוזר",
   "connect_with_us": "להתחבר אלינו",
@@ -2983,6 +3012,10 @@
       "type": "String"
     }
   },
+  "product_search_could_not_load_more_results": "Could not load more results",
+  "@product_search_could_not_load_more_results": {
+    "description": "Product search list - Error message shown when loading the next page of results fails"
+  },
   "user_search_contributor_title": "מוצרים שהוספתי",
   "@user_search_contributor_title": {
     "description": "User search (contributor): list tile title"
@@ -3125,6 +3158,10 @@
   "edit_photo_unselect_button_label": "ביטול בחירת תמונה",
   "@edit_photo_unselect_button_label": {
     "description": "Edit 'unselect photo' button label"
+  },
+  "confirm_keep_photo": "Keep the photo",
+  "@confirm_keep_photo": {
+    "description": "Button of the bottom sheet asking to confirm that a photo should be unselected: close it without unselecting"
   },
   "edit_photo_select_existing_button_label": "בחירת תמונה קיימת",
   "@edit_photo_select_existing_button_label": {
@@ -3344,6 +3381,10 @@
   "@confirm_clear": {
     "description": "Asking about whether to clear the history list or not"
   },
+  "confirm_keep_products": "Keep the products",
+  "@confirm_keep_products": {
+    "description": "Button of the bottom sheet asking to confirm the removal of products from a list: close it without removing anything"
+  },
   "alert_clear_selected_user_list": "פעולה זאת תמחק את הפריטים הנבחרים מההיסטוריה שלך",
   "confirm_clear_selected_user_list": "להמשיך?",
   "alert_select_items_to_clear": "נא לבחור פריט אחד או יותר",
@@ -3369,9 +3410,13 @@
       }
     }
   },
-  "confirm_delete_user_list_button": "כן, מקובל עליי",
-  "@confirm_delete_user_list_button": {
-    "description": "Button to delete a list"
+  "confirm_delete_user_list_keep": "Keep the list",
+  "@confirm_delete_user_list_keep": {
+    "description": "Button of the bottom sheet asking to confirm the deletion of a list: close it without deleting"
+  },
+  "confirm_delete_user_list_delete": "Delete the list",
+  "@confirm_delete_user_list_delete": {
+    "description": "Button of the bottom sheet asking to confirm the deletion of a list: delete it"
   },
   "importance_label": "חשיבות {name}: {id}",
   "@importance_label": {
@@ -3848,6 +3893,18 @@
   "background_task_run_not_started": "טרם החל",
   "background_task_run_to_be_deleted": "למחיקה",
   "background_task_question_stop": "לעצור את המשימה הזאת בהקדם האפשרי?",
+  "background_task_keep_button": "Keep the task",
+  "@background_task_keep_button": {
+    "description": "Button in the bottom sheet of a pending contribution: close the sheet without changing anything."
+  },
+  "background_task_retry_button": "Retry the task",
+  "@background_task_retry_button": {
+    "description": "Button in the bottom sheet of a pending contribution that failed too many times: reset its failures so that it is tried again."
+  },
+  "background_task_stop_button": "Stop the task",
+  "@background_task_stop_button": {
+    "description": "Button in the bottom sheet of a pending contribution: stop and remove the task as soon as possible."
+  },
   "feed_back": "משוב",
   "undo": "ביטול",
   "copy_email_to_clip_board": "העתקת כתובת דוא״ל ללוח",
@@ -4094,27 +4151,27 @@
   "@currency_name_aud": {
     "description": "Name of the AUD currency, shown in the currency selector"
   },
-  "currency_name_awg": "Aruban florin",
+  "currency_name_awg": "פלורין של ארובה",
   "@currency_name_awg": {
     "description": "Name of the AWG currency, shown in the currency selector"
   },
-  "currency_name_azn": "Azerbaijani manat",
+  "currency_name_azn": "מאנאט אזרבייג׳ני",
   "@currency_name_azn": {
     "description": "Name of the AZN currency, shown in the currency selector"
   },
-  "currency_name_bam": "Bosnia-Herzegovina convertible mark",
+  "currency_name_bam": "מארק סחיר של בוסניה והרצגובינה",
   "@currency_name_bam": {
     "description": "Name of the BAM currency, shown in the currency selector"
   },
-  "currency_name_bbd": "Barbadian dollar",
+  "currency_name_bbd": "דולר ברבדיאני",
   "@currency_name_bbd": {
     "description": "Name of the BBD currency, shown in the currency selector"
   },
-  "currency_name_bdt": "Bangladeshi taka",
+  "currency_name_bdt": "טאקה בנגלדשי",
   "@currency_name_bdt": {
     "description": "Name of the BDT currency, shown in the currency selector"
   },
-  "currency_name_bgn": "Bulgarian lev",
+  "currency_name_bgn": "לב בולגרי",
   "@currency_name_bgn": {
     "description": "Name of the BGN currency, shown in the currency selector"
   },
@@ -4166,7 +4223,7 @@
   "@currency_name_cad": {
     "description": "Name of the CAD currency, shown in the currency selector"
   },
-  "currency_name_cdf": "Congolese franc",
+  "currency_name_cdf": "פרנק קונגולזי",
   "@currency_name_cdf": {
     "description": "Name of the CDF currency, shown in the currency selector"
   },
@@ -4222,7 +4279,7 @@
   "@currency_name_dzd": {
     "description": "Name of the DZD currency, shown in the currency selector"
   },
-  "currency_name_egp": "Egyptian pound",
+  "currency_name_egp": "לירה מצרית",
   "@currency_name_egp": {
     "description": "Name of the EGP currency, shown in the currency selector"
   },
@@ -4230,15 +4287,15 @@
   "@currency_name_ern": {
     "description": "Name of the ERN currency, shown in the currency selector"
   },
-  "currency_name_etb": "Ethiopian birr",
+  "currency_name_etb": "ביר אתיופי",
   "@currency_name_etb": {
     "description": "Name of the ETB currency, shown in the currency selector"
   },
-  "currency_name_eur": "Euro",
+  "currency_name_eur": "אירו",
   "@currency_name_eur": {
     "description": "Name of the EUR currency, shown in the currency selector"
   },
-  "currency_name_fjd": "Fijian dollar",
+  "currency_name_fjd": "דולר פיג׳י",
   "@currency_name_fjd": {
     "description": "Name of the FJD currency, shown in the currency selector"
   },
@@ -4246,11 +4303,11 @@
   "@currency_name_fkp": {
     "description": "Name of the FKP currency, shown in the currency selector"
   },
-  "currency_name_gbp": "British pound",
+  "currency_name_gbp": "לירה שטרלינג",
   "@currency_name_gbp": {
     "description": "Name of the GBP currency, shown in the currency selector"
   },
-  "currency_name_gel": "Georgian lari",
+  "currency_name_gel": "לארי גאורגי",
   "@currency_name_gel": {
     "description": "Name of the GEL currency, shown in the currency selector"
   },
@@ -4262,23 +4319,23 @@
   "@currency_name_gip": {
     "description": "Name of the GIP currency, shown in the currency selector"
   },
-  "currency_name_gmd": "Gambian dalasi",
+  "currency_name_gmd": "דלאסי גמבי",
   "@currency_name_gmd": {
     "description": "Name of the GMD currency, shown in the currency selector"
   },
-  "currency_name_gnf": "Guinean franc",
+  "currency_name_gnf": "פרנק גינאי",
   "@currency_name_gnf": {
     "description": "Name of the GNF currency, shown in the currency selector"
   },
-  "currency_name_gtq": "Guatemalan quetzal",
+  "currency_name_gtq": "קצאל גואטמלי",
   "@currency_name_gtq": {
     "description": "Name of the GTQ currency, shown in the currency selector"
   },
-  "currency_name_gyd": "Guyanaese dollar",
+  "currency_name_gyd": "דולר גיאני",
   "@currency_name_gyd": {
     "description": "Name of the GYD currency, shown in the currency selector"
   },
-  "currency_name_hkd": "Hong Kong dollar",
+  "currency_name_hkd": "דולר הונג קונגי",
   "@currency_name_hkd": {
     "description": "Name of the HKD currency, shown in the currency selector"
   },
@@ -4286,7 +4343,7 @@
   "@currency_name_hnl": {
     "description": "Name of the HNL currency, shown in the currency selector"
   },
-  "currency_name_hrk": "Croatian kuna",
+  "currency_name_hrk": "קונה קרואטית",
   "@currency_name_hrk": {
     "description": "Name of the HRK currency, shown in the currency selector"
   },
@@ -4294,55 +4351,55 @@
   "@currency_name_htg": {
     "description": "Name of the HTG currency, shown in the currency selector"
   },
-  "currency_name_huf": "Hungarian forint",
+  "currency_name_huf": "פורינט הונגרי",
   "@currency_name_huf": {
     "description": "Name of the HUF currency, shown in the currency selector"
   },
-  "currency_name_idr": "Indonesian rupiah",
+  "currency_name_idr": "רופיה אינדונזית",
   "@currency_name_idr": {
     "description": "Name of the IDR currency, shown in the currency selector"
   },
-  "currency_name_ils": "Israeli new shekel",
+  "currency_name_ils": "שקל ישראלי חדש",
   "@currency_name_ils": {
     "description": "Name of the ILS currency, shown in the currency selector"
   },
-  "currency_name_inr": "Indian rupee",
+  "currency_name_inr": "רופיה הודית",
   "@currency_name_inr": {
     "description": "Name of the INR currency, shown in the currency selector"
   },
-  "currency_name_iqd": "Iraqi dinar",
+  "currency_name_iqd": "דינר עיראקי",
   "@currency_name_iqd": {
     "description": "Name of the IQD currency, shown in the currency selector"
   },
-  "currency_name_irr": "Iranian rial",
+  "currency_name_irr": "ריאל איראני",
   "@currency_name_irr": {
     "description": "Name of the IRR currency, shown in the currency selector"
   },
-  "currency_name_isk": "Icelandic krona",
+  "currency_name_isk": "קרונה איסלנדית",
   "@currency_name_isk": {
     "description": "Name of the ISK currency, shown in the currency selector"
   },
-  "currency_name_jmd": "Jamaican dollar",
+  "currency_name_jmd": "דולר ג׳מייקני",
   "@currency_name_jmd": {
     "description": "Name of the JMD currency, shown in the currency selector"
   },
-  "currency_name_jod": "Jordanian dinar",
+  "currency_name_jod": "דינר ירדני",
   "@currency_name_jod": {
     "description": "Name of the JOD currency, shown in the currency selector"
   },
-  "currency_name_jpy": "Japanese yen",
+  "currency_name_jpy": "ין יפני",
   "@currency_name_jpy": {
     "description": "Name of the JPY currency, shown in the currency selector"
   },
-  "currency_name_kes": "Kenyan shilling",
+  "currency_name_kes": "שילינג קנייתי",
   "@currency_name_kes": {
     "description": "Name of the KES currency, shown in the currency selector"
   },
-  "currency_name_kgs": "Kyrgystani som",
+  "currency_name_kgs": "סום קירגיזי",
   "@currency_name_kgs": {
     "description": "Name of the KGS currency, shown in the currency selector"
   },
-  "currency_name_khr": "Cambodian riel",
+  "currency_name_khr": "ריאל קמבודי",
   "@currency_name_khr": {
     "description": "Name of the KHR currency, shown in the currency selector"
   },
@@ -4350,15 +4407,15 @@
   "@currency_name_kmf": {
     "description": "Name of the KMF currency, shown in the currency selector"
   },
-  "currency_name_kpw": "North Korean won",
+  "currency_name_kpw": "וון צפון־קוריאני",
   "@currency_name_kpw": {
     "description": "Name of the KPW currency, shown in the currency selector"
   },
-  "currency_name_krw": "South Korean won",
+  "currency_name_krw": "וון דרום־קוריאני",
   "@currency_name_krw": {
     "description": "Name of the KRW currency, shown in the currency selector"
   },
-  "currency_name_kwd": "Kuwaiti dinar",
+  "currency_name_kwd": "דינר כווייתי",
   "@currency_name_kwd": {
     "description": "Name of the KWD currency, shown in the currency selector"
   },
@@ -4366,7 +4423,7 @@
   "@currency_name_kyd": {
     "description": "Name of the KYD currency, shown in the currency selector"
   },
-  "currency_name_kzt": "Kazakhstani tenge",
+  "currency_name_kzt": "טנגה קזחית",
   "@currency_name_kzt": {
     "description": "Name of the KZT currency, shown in the currency selector"
   },
@@ -4374,15 +4431,15 @@
   "@currency_name_lak": {
     "description": "Name of the LAK currency, shown in the currency selector"
   },
-  "currency_name_lbp": "Lebanese pound",
+  "currency_name_lbp": "לירה לבנונית",
   "@currency_name_lbp": {
     "description": "Name of the LBP currency, shown in the currency selector"
   },
-  "currency_name_lkr": "Sri Lankan rupee",
+  "currency_name_lkr": "רופי סרי לנקי",
   "@currency_name_lkr": {
     "description": "Name of the LKR currency, shown in the currency selector"
   },
-  "currency_name_lrd": "Liberian dollar",
+  "currency_name_lrd": "דולר ליברי",
   "@currency_name_lrd": {
     "description": "Name of the LRD currency, shown in the currency selector"
   },
@@ -4394,7 +4451,7 @@
   "@currency_name_lyd": {
     "description": "Name of the LYD currency, shown in the currency selector"
   },
-  "currency_name_mad": "Moroccan dirham",
+  "currency_name_mad": "דירהם מרוקאי",
   "@currency_name_mad": {
     "description": "Name of the MAD currency, shown in the currency selector"
   },
@@ -4470,11 +4527,11 @@
   "@currency_name_npr": {
     "description": "Name of the NPR currency, shown in the currency selector"
   },
-  "currency_name_nzd": "New Zealand dollar",
+  "currency_name_nzd": "דולר ניו זילנדי",
   "@currency_name_nzd": {
     "description": "Name of the NZD currency, shown in the currency selector"
   },
-  "currency_name_omr": "Omani rial",
+  "currency_name_omr": "ריאל עומאני",
   "@currency_name_omr": {
     "description": "Name of the OMR currency, shown in the currency selector"
   },
@@ -4498,7 +4555,7 @@
   "@currency_name_pkr": {
     "description": "Name of the PKR currency, shown in the currency selector"
   },
-  "currency_name_pln": "Polish zloty",
+  "currency_name_pln": "זלוטי פולני",
   "@currency_name_pln": {
     "description": "Name of the PLN currency, shown in the currency selector"
   },
@@ -4506,19 +4563,19 @@
   "@currency_name_pyg": {
     "description": "Name of the PYG currency, shown in the currency selector"
   },
-  "currency_name_qar": "Qatari riyal",
+  "currency_name_qar": "ריאל קטרי",
   "@currency_name_qar": {
     "description": "Name of the QAR currency, shown in the currency selector"
   },
-  "currency_name_ron": "Romanian leu",
+  "currency_name_ron": "לאו רומני",
   "@currency_name_ron": {
     "description": "Name of the RON currency, shown in the currency selector"
   },
-  "currency_name_rsd": "Serbian dinar",
+  "currency_name_rsd": "דינר סרבי",
   "@currency_name_rsd": {
     "description": "Name of the RSD currency, shown in the currency selector"
   },
-  "currency_name_rub": "Russian ruble",
+  "currency_name_rub": "רובל רוסי",
   "@currency_name_rub": {
     "description": "Name of the RUB currency, shown in the currency selector"
   },
@@ -4526,27 +4583,27 @@
   "@currency_name_rwf": {
     "description": "Name of the RWF currency, shown in the currency selector"
   },
-  "currency_name_sar": "Saudi riyal",
+  "currency_name_sar": "ריאל סעודי",
   "@currency_name_sar": {
     "description": "Name of the SAR currency, shown in the currency selector"
   },
-  "currency_name_sbd": "Solomon Islands dollar",
+  "currency_name_sbd": "דולר של איי שלמה",
   "@currency_name_sbd": {
     "description": "Name of the SBD currency, shown in the currency selector"
   },
-  "currency_name_scr": "Seychellois rupee",
+  "currency_name_scr": "רופי סיישלי",
   "@currency_name_scr": {
     "description": "Name of the SCR currency, shown in the currency selector"
   },
-  "currency_name_sdg": "Sudanese pound",
+  "currency_name_sdg": "לירה סודנית",
   "@currency_name_sdg": {
     "description": "Name of the SDG currency, shown in the currency selector"
   },
-  "currency_name_sek": "Swedish krona",
+  "currency_name_sek": "כתר שוודי",
   "@currency_name_sek": {
     "description": "Name of the SEK currency, shown in the currency selector"
   },
-  "currency_name_sgd": "Singapore dollar",
+  "currency_name_sgd": "דולר סינגפורי",
   "@currency_name_sgd": {
     "description": "Name of the SGD currency, shown in the currency selector"
   },
@@ -4554,11 +4611,11 @@
   "@currency_name_shp": {
     "description": "Name of the SHP currency, shown in the currency selector"
   },
-  "currency_name_sle": "Sierra Leonean leone",
+  "currency_name_sle": "ליאון סיירה לאוני",
   "@currency_name_sle": {
     "description": "Name of the SLE currency, shown in the currency selector"
   },
-  "currency_name_sos": "Somali shilling",
+  "currency_name_sos": "שילינג סומלי",
   "@currency_name_sos": {
     "description": "Name of the SOS currency, shown in the currency selector"
   },
@@ -4578,7 +4635,7 @@
   "@currency_name_svc": {
     "description": "Name of the SVC currency, shown in the currency selector"
   },
-  "currency_name_syp": "Syrian pound",
+  "currency_name_syp": "לירה סורית",
   "@currency_name_syp": {
     "description": "Name of the SYP currency, shown in the currency selector"
   },
@@ -4586,7 +4643,7 @@
   "@currency_name_szl": {
     "description": "Name of the SZL currency, shown in the currency selector"
   },
-  "currency_name_thb": "Thai baht",
+  "currency_name_thb": "באט תאילנדי",
   "@currency_name_thb": {
     "description": "Name of the THB currency, shown in the currency selector"
   },
@@ -4606,7 +4663,7 @@
   "@currency_name_top": {
     "description": "Name of the TOP currency, shown in the currency selector"
   },
-  "currency_name_try": "Turkish lira",
+  "currency_name_try": "לירה טורקית",
   "@currency_name_try": {
     "description": "Name of the TRY currency, shown in the currency selector"
   },
@@ -4618,7 +4675,7 @@
   "@currency_name_twd": {
     "description": "Name of the TWD currency, shown in the currency selector"
   },
-  "currency_name_tzs": "Tanzanian shilling",
+  "currency_name_tzs": "שילינג טנזני",
   "@currency_name_tzs": {
     "description": "Name of the TZS currency, shown in the currency selector"
   },
@@ -4626,11 +4683,11 @@
   "@currency_name_uah": {
     "description": "Name of the UAH currency, shown in the currency selector"
   },
-  "currency_name_ugx": "Ugandan shilling",
+  "currency_name_ugx": "שילינג אוגנדי",
   "@currency_name_ugx": {
     "description": "Name of the UGX currency, shown in the currency selector"
   },
-  "currency_name_usd": "US dollar",
+  "currency_name_usd": "דולר אמריקאי",
   "@currency_name_usd": {
     "description": "Name of the USD currency, shown in the currency selector"
   },
@@ -4638,15 +4695,15 @@
   "@currency_name_uyu": {
     "description": "Name of the UYU currency, shown in the currency selector"
   },
-  "currency_name_uzs": "Uzbekistani som",
+  "currency_name_uzs": "סום אוזבקי",
   "@currency_name_uzs": {
     "description": "Name of the UZS currency, shown in the currency selector"
   },
-  "currency_name_ves": "Venezuelan bolivar",
+  "currency_name_ves": "בוליבר ונצואלי ",
   "@currency_name_ves": {
     "description": "Name of the VES currency, shown in the currency selector"
   },
-  "currency_name_vnd": "Vietnamese dong",
+  "currency_name_vnd": "דונג וייטנאמי",
   "@currency_name_vnd": {
     "description": "Name of the VND currency, shown in the currency selector"
   },
@@ -4674,11 +4731,11 @@
   "@currency_name_xpf": {
     "description": "Name of the XPF currency, shown in the currency selector"
   },
-  "currency_name_yer": "Yemeni rial",
+  "currency_name_yer": "ריאל תימני",
   "@currency_name_yer": {
     "description": "Name of the YER currency, shown in the currency selector"
   },
-  "currency_name_zar": "South African rand",
+  "currency_name_zar": "ראנד דרום אפריקאי",
   "@currency_name_zar": {
     "description": "Name of the ZAR currency, shown in the currency selector"
   },
@@ -4760,7 +4817,7 @@
   "contact_title_press_page": "עמוד לעיתונאים",
   "contact_title_press_email": "יצירת קשר לעיתונאים",
   "contact_title_newsletter": "הרשמה לרשימת התפוצה שלנו",
-  "contact_title_calendar": "Subscribe to our community calendar",
+  "contact_title_calendar": "הרשמה ללוח השנה הקהילתי שלנו",
   "hunger_games_loading_line1": "נא להמתין מספר שניות…",
   "hunger_games_loading_line2": "אנו מורידים את השאלות!",
   "hunger_games_error_label": "געוואלד! משהו השתבש… לא הצלחנו לטעון את השאלות.",
@@ -4998,12 +5055,12 @@
   "guide_open_pet_food_facts_scores_title": "A note on scoring",
   "guide_open_pet_food_facts_scores_paragraph1": "Developing a scoring system for pet food **is not a priority right now**. The methodology would be complex, as nutritional needs vary greatly by species, age, and health condition. We haven’t found any independant scientific team yet, able to develop such a score.",
   "guide_open_pet_food_facts_share_link": "https://world-he.openpetfoodfacts.org/discover",
-  "guide_open_beauty_facts_title": "Welcome to Open Beauty Facts!",
+  "guide_open_beauty_facts_title": "ברוך בואך ל־Open Beauty Facts!",
   "@guide_open_beauty_facts_title": {
     "description": "The title of the guide (please don't forget the use of non-breaking spaces)"
   },
-  "guide_open_beauty_facts_what_is_open_beauty_facts_title": "What is Open Beauty Facts?",
-  "guide_open_beauty_facts_what_is_open_beauty_facts_paragraph1": "Open Beauty Facts is a collaborative database of **cosmetic products**.",
+  "guide_open_beauty_facts_what_is_open_beauty_facts_title": "מה זה Open Beauty Facts?",
+  "guide_open_beauty_facts_what_is_open_beauty_facts_paragraph1": "Open Beauty Facts הוא מסד נתונים שיתופי של **מוצרי טיפוח**.",
   "@guide_open_beauty_facts_what_is_open_beauty_facts_paragraph1": {
     "description": "Text between asterisks (eg: **My Text**) means text in bold. Please try to keep it."
   },
@@ -5024,17 +5081,17 @@
   "guide_open_beauty_facts_tips_arg2_text1": "להשתמש בתאורה טובה ואחידה.",
   "guide_open_beauty_facts_tips_arg2_text2": "לוודא שהטקסט חד וקריא.",
   "guide_open_beauty_facts_tips_arg2_text3": "לצלם את כל רשימת הרכיבים.",
-  "guide_open_beauty_facts_tips_arg2_text4": "Take as many picture as need if the bottle is curved.",
-  "guide_open_beauty_facts_tips_arg2_text5": "You might need to peel the label to see the list of ingredients.",
+  "guide_open_beauty_facts_tips_arg2_text4": "כדאי לצלם כמה שיותר תמונות בהתאם לצורך אם הבקבוק מעוקל.",
+  "guide_open_beauty_facts_tips_arg2_text5": "ייתכן שכדאי לקלף את התווית כדי לראות את רשימת הרכיבים.",
   "guide_open_beauty_facts_tips_arg2_text6": "להשאיר את המוצר על משטח ישר.",
   "guide_open_beauty_facts_scores_title": "A note on scoring",
   "guide_open_beauty_facts_scores_paragraph1": "Unlike food products, the world of cosmetics **does not have a universally recognized, government-backed scoring system like the Nutri-Score**. Ingredient effects can be highly personal and depend on skin type, allergies, and individual concerns.",
   "guide_open_beauty_facts_share_link": "https://world-he.openbeautyfacts.org/discover",
-  "guide_open_prices_title": "Welcome to Open Prices!",
+  "guide_open_prices_title": "ברוך בואך ל־Open Prices!",
   "@guide_open_prices_title": {
     "description": "The title of the guide (please don't forget the use of non-breaking spaces)"
   },
-  "guide_open_prices_what_is_open_prices_title": "What is Open Prices?",
+  "guide_open_prices_what_is_open_prices_title": "מה זה Open Prices ?",
   "guide_open_prices_what_is_open_prices_paragraph1": "Open Prices is a project to **collect and share prices of products around the world**. It's a publicly available dataset that can be used for research, analysis, and more. Open Prices is developed and maintained by Open Food Facts.",
   "@guide_open_prices_what_is_open_prices_paragraph1": {
     "description": "Text between asterisks (eg: **My Text**) means text in bold. Please try to keep it."
@@ -5080,16 +5137,16 @@
   "guide_open_products_facts_features_arg2_text": "Whenever a French reparability index is available, we’ll display it. Moreover, **you can start collecting the variables using the Folksonomy Engine**; so that we can recompute it ourselves in the future, even in countries where it’s not available.",
   "guide_open_products_facts_features_arg3_title": "Find ways to donate/resell your product",
   "guide_open_products_facts_features_arg3_text": "We provide links to **third party circular friendly services** that help you get the kind of product you’re looking for, as a second hand product, to be more gentle on planetary resources.\nNote that we’re not paid to do that, and that the system only works as an example for two websites in France. You can help expand this system by documenting more sites on the wiki.",
-  "guide_open_products_facts_information_title": "What information is useful?",
+  "guide_open_products_facts_information_title": "איזה מידע שימושי?",
   "guide_open_products_facts_information_text": "For such a wide range of items, **the data we collect is flexible**. To do that, **we created the Folksonomy Engine**.",
   "guide_open_products_facts_folksonomy_title": "The Folksonomy Engine",
   "guide_open_products_facts_folksonomy_paragraph1": "The Folksonomy Engine is a tool to help you complete products with relevant properties. This helps improve search and discoverability, but also compute and display interesting things in the future.",
   "guide_open_products_facts_folksonomy_paragraph2": "You can add any keys and values like: **compatibility_with_5G_mobile_network: yes**",
   "guide_open_products_facts_folksonomy_paragraph3": "You’ll get autosuggestion of possible properties, and you are very welcome to add and document new ones on your favorite kinds of products.",
   "guide_open_products_facts_share_link": "https://world-he.openproductsfacts.org/discover",
-  "guide_open_preferences_button_title": "Open food preferences",
+  "guide_open_preferences_button_title": "פתיחת העדפות מזון",
   "guide_coming_soon_button_title": "בקרוב",
-  "guide_learn_more_subtitle": "Tap to learn more",
+  "guide_learn_more_subtitle": "לחיצה למידע נוסף",
   "preview_badge": "תצוגה מקדימה",
   "@preview_badge": {
     "description": "Badge to indicate that the product is in preview mode (Be careful with this translation)"
@@ -5515,6 +5572,10 @@
   "folksonomy_action_external_link_title": "פתיחת קישור חיצוני",
   "@folksonomy_action_external_link_title": {
     "description": "Label of the 'open external link' action on a folksonomy entry"
+  },
+  "folksonomy_action_report": "דיווח על בעיה",
+  "@folksonomy_action_report": {
+    "description": "Label of the action on a folksonomy entry that opens Nutri-Patrol (the moderation tool) to report a problem with it"
   },
   "folksonomy_action_external_link_warning": "קישורים חיצוניים עלולים להיות מפוקפקים. בכל זאת לבקר בו?",
   "@folksonomy_action_external_link_warning": {
@@ -6035,7 +6096,7 @@
   "@preferences_dev_mode_product_list_import_title": {
     "description": "Title for product list import feature"
   },
-  "preferences_dev_mode_new_home_page_title": "Enable new Home Page",
+  "preferences_dev_mode_new_home_page_title": "הפעלת דף הבית החדש",
   "@preferences_dev_mode_new_home_page_title": {
     "description": "Title for enabling the new home page feature"
   },
@@ -6099,7 +6160,7 @@
   "@preferences_connect_newsletter_subtitle": {
     "description": "Subtitle for newsletter tile"
   },
-  "preferences_connect_community_calendar_title": "Subscribe to our community calendar",
+  "preferences_connect_community_calendar_title": "הרשמה ללוח השנה הקהילתי שלנו",
   "@preferences_connect_community_calendar_title": {
     "description": "Title for community calendar tile"
   },
@@ -6632,27 +6693,27 @@
   "@donation_page_headline": {
     "description": "Headline at the top of the donation page"
   },
-  "donation_where_it_goes_title": "Where it goes",
+  "donation_where_it_goes_title": "היכן זה מושקע",
   "@donation_where_it_goes_title": {
     "description": "Title of the block listing what a donation pays for"
   },
-  "donation_where_it_goes_servers": "Servers and storage",
+  "donation_where_it_goes_servers": "שרתים ואחסון",
   "@donation_where_it_goes_servers": {
     "description": "First thing a donation pays for"
   },
-  "donation_where_it_goes_engineer": "One full-time engineer",
+  "donation_where_it_goes_engineer": "מהנדס במשרה מלאה",
   "@donation_where_it_goes_engineer": {
     "description": "Second thing a donation pays for"
   },
-  "donation_where_it_goes_services": "Services and tooling",
+  "donation_where_it_goes_services": "שירות וכלים",
   "@donation_where_it_goes_services": {
     "description": "Third thing a donation pays for"
   },
-  "donation_tiers_title": "Monthly, cancel any time",
+  "donation_tiers_title": "חודשית, אפשר לבטל בכל עת",
   "@donation_tiers_title": {
     "description": "Title of the block listing the monthly donation amounts"
   },
-  "donation_tier_amount_monthly": "{amount} a month",
+  "donation_tier_amount_monthly": "{amount} לחודש",
   "@donation_tier_amount_monthly": {
     "description": "A monthly donation amount, already formatted with its currency - or, on the custom-amount field, just the currency symbol on its own",
     "placeholders": {
@@ -6661,7 +6722,7 @@
       }
     }
   },
-  "donation_tier_scans": "pays for {scans} scans",
+  "donation_tier_scans": "תשלום בגין {scans} סריקות",
   "@donation_tier_scans": {
     "description": "How many product scans a monthly donation covers, as an approximation",
     "placeholders": {
@@ -6670,19 +6731,19 @@
       }
     }
   },
-  "donation_custom_amount_hint": "Custom amount",
+  "donation_custom_amount_hint": "סכום מותאם אישית",
   "@donation_custom_amount_hint": {
     "description": "Hint of the field where a donor types an amount of their own instead of picking one of the offered ones"
   },
-  "donation_custom_amount_error": "Enter an amount",
+  "donation_custom_amount_error": "נא למלא סכום",
   "@donation_custom_amount_error": {
     "description": "Error shown under the donation amount field when what the donor typed cannot be read as an amount"
   },
-  "donation_cta_monthly": "Support monthly",
+  "donation_cta_monthly": "תמיכה חודשית",
   "@donation_cta_monthly": {
     "description": "Main button of the donation page, opens the donation form with the selected monthly amount"
   },
-  "donation_cta_one_off": "Give once instead",
+  "donation_cta_one_off": "תרומה חד־פעמית במקום",
   "@donation_cta_one_off": {
     "description": "Secondary link of the donation page, opens the donation form for a single gift"
   },
@@ -6690,7 +6751,7 @@
   "@donation_already_donated": {
     "description": "Quiet link under the donation buttons; tapping it stops the app asking for a donation for a year"
   },
-  "donation_already_donated_thanks": "Thank you! We won't ask again for a year.",
+  "donation_already_donated_thanks": "תודה! לא נבקש ממך שוב למשך שנה.",
   "@donation_already_donated_thanks": {
     "description": "Confirmation shown after tapping 'I already donated'"
   },
@@ -6726,7 +6787,7 @@
       }
     }
   },
-  "donation_tier_scans_short": "{scans} scans",
+  "donation_tier_scans_short": "{scans} סריקות",
   "@donation_tier_scans_short": {
     "description": "Second line of a tier chip on the donation reminder sheet: how many scans a month the amount above it covers",
     "placeholders": {
@@ -6736,7 +6797,7 @@
       }
     }
   },
-  "donation_tier_chip_amount": "**{amount}** /month",
+  "donation_tier_chip_amount": "**{amount}**  לחודש",
   "@donation_tier_chip_amount": {
     "description": "Tier chip on the donation reminder sheet: a monthly amount, already formatted with its currency. The part between ** is shown large; keep the ** around the amount.",
     "placeholders": {
@@ -6746,7 +6807,7 @@
       }
     }
   },
-  "donation_reminder_funding": "**{raised}** of {goal}",
+  "donation_reminder_funding": "**{raised}** מתוך {goal}",
   "@donation_reminder_funding": {
     "description": "Campaign meter on the donation reminder sheet: how much has been raised out of the goal. Both values arrive already formatted with their currency. The part between ** is shown in bold; keep the ** around the raised amount.",
     "placeholders": {
