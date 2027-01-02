@@ -19,6 +19,13 @@ class UpToDateProductProvider {
   /// For a given barcode, returns the latest change timestamp.
   final Map<String, int> _timestamps = <String, int>{};
 
+  int _changeCounter = 0;
+  final Map<String, int> _lastChangeIds = <String, int>{};
+
+  /// Monotonic counter incremented each time a local user change is queued
+  /// for [barcode], or `0` if none has been queued in this session.
+  int getLastChangeId(String barcode) => _lastChangeIds[barcode] ?? 0;
+
   /// Latest downloaded product for a barcode.
   final Map<String, Product> _latestDownloadedProducts = <String, Product>{};
 
@@ -113,6 +120,7 @@ class UpToDateProductProvider {
     Product minimalistProduct,
   ) async {
     final String barcode = minimalistProduct.barcode!;
+    _lastChangeIds[barcode] = ++_changeCounter;
     await _changes.add(key, minimalistProduct);
     _timestamps[barcode] = LocalDatabase.nowInMillis();
     localDatabase.notifyListeners();
