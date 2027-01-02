@@ -59,6 +59,44 @@ class _SearchFieldState extends State<SearchField> {
   void initState() {
     super.initState();
     _focusNode = widget.focusNode ?? FocusNode();
+
+    if (widget.autofocus && widget.heroTag != null) {
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => _autofocusAfterTransition(),
+      );
+    }
+  }
+
+  /// Requests the focus at the end of the page transition.
+  ///
+  /// Needed when there is no Hero animation, because the previous page doesn't
+  /// display its search bar (e.g. the user has scrolled down).
+  void _autofocusAfterTransition() {
+    if (!mounted) {
+      return;
+    }
+    final Animation<double>? animation = ModalRoute.of(context)?.animation;
+    if (animation == null || animation.isCompleted) {
+      _focusNode.requestFocus();
+      return;
+    }
+
+    void onStatusChanged(AnimationStatus status) {
+      if (status.isAnimating) {
+        return;
+      }
+      animation.removeStatusListener(onStatusChanged);
+      if (status.isCompleted) {
+        // The Hero animation, if any, gives the field back after this frame
+        WidgetsBinding.instance.addPostFrameCallback((_) {
+          if (mounted) {
+            _focusNode.requestFocus();
+          }
+        });
+      }
+    }
+
+    animation.addStatusListener(onStatusChanged);
   }
 
   @override
