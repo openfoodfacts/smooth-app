@@ -119,4 +119,35 @@ void main() {
       }
     });
   }
+
+  test('getMaterialColorFromColor sets primary ARGB value and shades', () {
+    const Color baseColor = Color(0x80345678);
+    final MaterialColor materialColor = SmoothTheme.getMaterialColorFromColor(
+      baseColor,
+    );
+
+    expect(materialColor.toARGB32(), baseColor.toARGB32());
+    expect(materialColor[500], baseColor);
+    expect(materialColor[50], SmoothTheme.getShade(baseColor, value: 0.5));
+    expect(materialColor[100], SmoothTheme.getShade(baseColor, value: 0.4));
+    expect(materialColor[200], SmoothTheme.getShade(baseColor, value: 0.3));
+    expect(materialColor[300], SmoothTheme.getShade(baseColor, value: 0.2));
+    expect(materialColor[400], SmoothTheme.getShade(baseColor, value: 0.1));
+    expect(
+      materialColor[600],
+      SmoothTheme.getShade(baseColor, value: 0.1, darker: true),
+    );
+    expect(
+      materialColor[700],
+      SmoothTheme.getShade(baseColor, value: 0.15, darker: true),
+    );
+    expect(
+      materialColor[800],
+      SmoothTheme.getShade(baseColor, value: 0.2, darker: true),
+    );
+    expect(
+      materialColor[900],
+      SmoothTheme.getShade(baseColor, value: 0.25, darker: true),
+    );
+  });
 }
