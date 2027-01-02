@@ -107,10 +107,10 @@ class ProductListItemPopupSideBySide extends ProductListItemPopupItem {
 class ProductListItemPopupRank extends ProductListItemPopupItem {
   @override
   String getTitle(AppLocalizations appLocalizations) =>
-      appLocalizations.compare_products_mode;
+      appLocalizations.product_list_your_ranking;
 
   @override
-  Widget getIcon() => const icons.Compare.alt();
+  Widget getIcon() => const icons.Trophy();
 
   @override
   Future<bool> doSomething({
