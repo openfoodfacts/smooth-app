@@ -104,49 +104,58 @@ class _InfiniteScrollPriceManager extends InfiniteScrollManager<Price> {
   @override
   Widget buildItem({required BuildContext context, required Price item}) {
     final PriceProduct? priceProduct = item.product;
+    final AppLocalizations appLocalizations = AppLocalizations.of(context);
 
     final SmoothColorsThemeExtension extension = context
         .extension<SmoothColorsThemeExtension>();
     final bool lightTheme = context.lightTheme();
 
-    return SmoothCard(
-      elevation: 5.0,
-      elevationColor: Colors.black26,
-      margin: EdgeInsetsDirectional.only(
-        top: MEDIUM_SPACE,
-        start: model.displayEachProduct ? 16.0 : 8.0,
-        end: model.displayEachProduct ? 16.0 : 8.0,
-      ),
-      padding: EdgeInsets.zero,
-      color: lightTheme ? null : extension.primaryUltraBlack,
-      child: InkWell(
-        onTap: () => _showOptionsMenu(context, item),
-        onLongPress: () => _showOptionsMenu(context, item),
-        borderRadius: ROUNDED_BORDER_RADIUS,
-        child: Padding(
-          padding: const EdgeInsetsDirectional.all(SMALL_SPACE),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.start,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: <Widget>[
-              if (model.displayEachProduct && priceProduct != null)
-                PriceProductWidget(priceProduct)
-              else if (model.displayEachProduct)
-                PriceCategoryWidget(item),
-              PriceDataWidget(
-                item,
-                model: model,
-                showOptionsMenu: () => _showOptionsMenu(context, item),
-                padding: model.displayEachProduct
-                    ? const EdgeInsetsDirectional.only(
-                        start: SMALL_SPACE,
-                        end: SMALL_SPACE,
-                        top: SMALL_SPACE,
-                        bottom: VERY_SMALL_SPACE,
-                      )
-                    : null,
-              ),
-            ],
+    return Semantics(
+      container: true,
+      explicitChildNodes: true,
+      label: appLocalizations.prices_entry_menu_title(item.owner),
+      button: true,
+      onTap: () => _showOptionsMenu(context, item),
+      child: SmoothCard(
+        elevation: 5.0,
+        elevationColor: Colors.black26,
+        margin: EdgeInsetsDirectional.only(
+          top: MEDIUM_SPACE,
+          start: model.displayEachProduct ? 16.0 : 8.0,
+          end: model.displayEachProduct ? 16.0 : 8.0,
+        ),
+        padding: EdgeInsets.zero,
+        color: lightTheme ? null : extension.primaryUltraBlack,
+        child: InkWell(
+          excludeFromSemantics: true,
+          onTap: () => _showOptionsMenu(context, item),
+          onLongPress: () => _showOptionsMenu(context, item),
+          borderRadius: ROUNDED_BORDER_RADIUS,
+          child: Padding(
+            padding: const EdgeInsetsDirectional.all(SMALL_SPACE),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                if (model.displayEachProduct && priceProduct != null)
+                  PriceProductWidget(priceProduct)
+                else if (model.displayEachProduct)
+                  PriceCategoryWidget(item),
+                PriceDataWidget(
+                  item,
+                  model: model,
+                  showOptionsMenu: () => _showOptionsMenu(context, item),
+                  padding: model.displayEachProduct
+                      ? const EdgeInsetsDirectional.only(
+                          start: SMALL_SPACE,
+                          end: SMALL_SPACE,
+                          top: SMALL_SPACE,
+                          bottom: VERY_SMALL_SPACE,
+                        )
+                      : null,
+                ),
+              ],
+            ),
           ),
         ),
       ),

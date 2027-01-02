@@ -156,4 +156,23 @@ void main() {
     expect(find.byType(icons.Location), findsNothing);
     expect(find.byType(SmoothRoundMenuButton), findsOneWidget);
   });
+
+  testWidgets('options menu has a separate accessible button', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(wrapWidget(buildPrice()));
+
+    final Semantics menuSemantics = tester.widget<Semantics>(
+      find
+          .ancestor(
+            of: find.byType(SmoothRoundMenuButton),
+            matching: find.byType(Semantics),
+          )
+          .first,
+    );
+    expect(menuSemantics.container, isTrue);
+    expect(menuSemantics.properties.label, 'Show menu');
+    expect(menuSemantics.properties.button, isTrue);
+    expect(menuSemantics.properties.onTap, isNotNull);
+  });
 }
