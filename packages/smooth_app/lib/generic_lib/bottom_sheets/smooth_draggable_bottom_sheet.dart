@@ -73,7 +73,10 @@ class SmoothDraggableBottomSheetState
                   minChildSize: widget.minHeightFraction ?? 0.0,
                   maxChildSize: widget.maxHeightFraction,
                   initialChildSize:
-                      widget.initHeightFraction + keyboardFraction,
+                      (widget.initHeightFraction + keyboardFraction).clamp(
+                        widget.minHeightFraction ?? 0.0,
+                        widget.maxHeightFraction,
+                      ),
                   snap: true,
                   controller: _controller,
                   builder: (BuildContext context, ScrollController controller) {
