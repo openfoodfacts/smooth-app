@@ -94,6 +94,28 @@ class DaoOsmLocation extends AbstractSqlDao {
     }
   }
 
+  static const int _neverSelected = 0;
+
+  Future<bool> hasHistory(OsmLocation location) async {
+    final List<Map<String, Object?>> rows = await localDatabase.database.query(
+      _table,
+      columns: <String>[_columnLastAccess],
+      where: '$_columnId = ? AND $_columnType = ?',
+      whereArgs: <Object>[location.osmId, location.osmType.offTag],
+    );
+    return rows.isNotEmpty && rows.single[_columnLastAccess] != _neverSelected;
+  }
+
+  /// Removes the selection timestamp while keeping the cached location.
+  Future<void> clearHistory(OsmLocation location) async {
+    await localDatabase.database.update(
+      _table,
+      <String, Object?>{_columnLastAccess: _neverSelected},
+      where: '$_columnId = ? AND $_columnType = ?',
+      whereArgs: <Object>[location.osmId, location.osmType.offTag],
+    );
+  }
+
   /// Deletes the [OsmLocation] that matches the key.
   Future<int> delete(OsmLocation osmLocation) async =>
       localDatabase.database.delete(
@@ -102,36 +124,50 @@ class DaoOsmLocation extends AbstractSqlDao {
         whereArgs: <Object>[osmLocation.osmId, osmLocation.osmType.offTag],
       );
 
-  /// Returns all the [OsmLocation]s, ordered by descending last access.
-  Future<List<OsmLocation>> getAll() async {
+  /// Recent selections first. Search can also include never-selected favorites.
+  Future<List<OsmLocation>> getAll({
+    bool Function(OsmLocation)? includeUnselected,
+  }) async {
     final List<OsmLocation> result = <OsmLocation>[];
     final List<Map<String, dynamic>> queryResults = await localDatabase.database
         .query(_table, columns: _columns, orderBy: '$_columnLastAccess DESC');
     for (final Map<String, dynamic> row in queryResults) {
       final OsmLocation? item = _getItemFromQueryResult(row);
-      if (item != null) {
+      if (item != null &&
+          (row[_columnLastAccess] != _neverSelected ||
+              (includeUnselected?.call(item) ?? false))) {
         result.add(item);
       }
     }
     return result;
   }
 
-  Future<int> put(OsmLocation osmLocation) async =>
-      localDatabase.database.insert(_table, <String, Object?>{
-        _columnId: osmLocation.osmId,
-        _columnType: osmLocation.osmType.offTag,
-        _columnLongitude: osmLocation.longitude,
-        _columnLatitude: osmLocation.latitude,
-        _columnName: osmLocation.name,
-        _columnStreet: osmLocation.street,
-        _columnCity: osmLocation.city,
-        _columnPostCode: osmLocation.postcode,
-        _columnCountry: osmLocation.country,
-        _columnCountryCode: osmLocation.countryCode,
-        _columnOsmKey: osmLocation.osmKey,
-        _columnOsmValue: osmLocation.osmValue,
-        _columnLastAccess: LocalDatabase.nowInMillis(),
-      });
+  /// A favorite may come directly from search. Zero means never selected.
+  /// Ignore conflicts so partial results cannot replace a cached address or date.
+  Future<int> put(OsmLocation osmLocation, {bool favoriteOnly = false}) async =>
+      localDatabase.database.insert(
+        _table,
+        <String, Object?>{
+          _columnId: osmLocation.osmId,
+          _columnType: osmLocation.osmType.offTag,
+          _columnLongitude: osmLocation.longitude,
+          _columnLatitude: osmLocation.latitude,
+          _columnName: osmLocation.name,
+          _columnStreet: osmLocation.street,
+          _columnCity: osmLocation.city,
+          _columnPostCode: osmLocation.postcode,
+          _columnCountry: osmLocation.country,
+          _columnCountryCode: osmLocation.countryCode,
+          _columnOsmKey: osmLocation.osmKey,
+          _columnOsmValue: osmLocation.osmValue,
+          _columnLastAccess: favoriteOnly
+              ? _neverSelected
+              : LocalDatabase.nowInMillis(),
+        },
+        conflictAlgorithm: favoriteOnly
+            ? ConflictAlgorithm.ignore
+            : ConflictAlgorithm.replace,
+      );
 
   OsmLocation? _getItemFromQueryResult(Map<String, dynamic> row) {
     final LocationOSMType? type = LocationOSMType.fromOffTag(

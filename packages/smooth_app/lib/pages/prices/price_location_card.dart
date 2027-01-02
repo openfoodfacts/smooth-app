@@ -4,16 +4,13 @@ import 'package:smooth_app/database/dao_osm_location.dart';
 import 'package:smooth_app/database/local_database.dart';
 import 'package:smooth_app/generic_lib/buttons/smooth_large_button_with_icon.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
-import 'package:smooth_app/generic_lib/widgets/smooth_back_button.dart';
 import 'package:smooth_app/generic_lib/widgets/smooth_card.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/locations/location_map_page.dart';
 import 'package:smooth_app/pages/locations/osm_location.dart';
 import 'package:smooth_app/pages/locations/osm_location_kind.dart';
 import 'package:smooth_app/pages/locations/search_location_helper.dart';
-import 'package:smooth_app/pages/locations/search_location_preloaded_item.dart';
 import 'package:smooth_app/pages/prices/price_model.dart';
-import 'package:smooth_app/pages/search/search_page.dart';
 import 'package:smooth_app/resources/app_icons.dart' as icons;
 
 /// Card that displays the location for price adding.
@@ -84,30 +81,7 @@ class PriceLocationCard extends StatelessWidget {
 
   Future<void> _onTap(BuildContext context) async {
     final LocalDatabase localDatabase = context.read<LocalDatabase>();
-    final List<SearchLocationPreloadedItem> preloadedList =
-        <SearchLocationPreloadedItem>[];
-    final List<OsmLocation> locations = await DaoOsmLocation(
-      localDatabase,
-    ).getAll();
-    if (!context.mounted) {
-      return;
-    }
-    for (final OsmLocation osmLocation in locations) {
-      preloadedList.add(
-        SearchLocationPreloadedItem(osmLocation, popFirst: false),
-      );
-    }
-    final OsmLocation? osmLocation = await Navigator.push<OsmLocation>(
-      context,
-      MaterialPageRoute<OsmLocation>(
-        builder: (BuildContext context) => SearchPage(
-          SearchLocationHelper(),
-          preloadedList: preloadedList,
-          autofocus: false,
-          backButtonType: BackButtonType.close,
-        ),
-      ),
-    );
+    final OsmLocation? osmLocation = await SearchLocationHelper.pick(context);
     if (osmLocation == null) {
       return;
     }

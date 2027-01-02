@@ -2,6 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:smooth_app/database/dao_string_list.dart';
 import 'package:smooth_app/database/local_database.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
+import 'package:smooth_app/pages/product/common/search_preloaded_item.dart';
 
 typedef SearchQueryCallback = void Function(String query);
 
@@ -33,6 +34,8 @@ abstract class SearchHelper extends ValueNotifier<SearchQuery?> {
   Widget? getLeadingWidget(BuildContext context) => null;
 
   String? getPreloadedItemsTitle(AppLocalizations appLocalizations) => null;
+
+  List<SearchPreloadedItem>? get preloadedItems => null;
 
   Widget? getPreloadedItemsTitleIcon() => null;
 

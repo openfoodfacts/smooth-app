@@ -118,7 +118,12 @@ class _SearchPageState extends State<SearchPage> {
             builder: (BuildContext context, SearchHelper searchHelper, _) {
               /// Show the history when there is no search
               if (searchHelper.value == null) {
+                final List<SearchPreloadedItem>? preloadedItems =
+                    searchHelper.preloadedItems;
                 return SearchHistoryView(
+                  key: preloadedItems == null
+                      ? null
+                      : ObjectKey(preloadedItems),
                   focusNode: _searchFocusNode,
                   onTap: (String query) =>
                       widget.searchHelper.searchWithController(
@@ -129,7 +134,9 @@ class _SearchPageState extends State<SearchPage> {
                       ),
                   searchHelper: widget.searchHelper,
                   preloadedList:
-                      widget.preloadedList ?? <SearchPreloadedItem>[],
+                      preloadedItems ??
+                      widget.preloadedList ??
+                      <SearchPreloadedItem>[],
                 );
               } else {
                 /// A custom [Navigator] is used to intercept the World
