@@ -12357,6 +12357,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'**{raised}** of {goal}'**
   String donation_reminder_funding(String raised, String goal);
+
+  /// Dialog title shown when a user tries to finish adding a beauty product without an ingredient list.
+  ///
+  /// In en, this message translates to:
+  /// **'Ingredients required'**
+  String get beauty_product_ingredients_required_title;
+
+  /// Dialog message shown when a user tries to finish adding a beauty product without an ingredient list.
+  ///
+  /// In en, this message translates to:
+  /// **'An ingredient list is essential for Open Beauty Facts products. Please add an ingredient photo or extract the ingredients before finishing.'**
+  String get beauty_product_ingredients_required_message;
+
+  /// Button label to go add ingredients for a beauty product.
+  ///
+  /// In en, this message translates to:
+  /// **'Add ingredients'**
+  String get beauty_product_ingredients_required_action;
 }
 
 class _AppLocalizationsDelegate

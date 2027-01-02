@@ -208,10 +208,10 @@ class _AddNewProductPageState extends State<AddNewProductPage>
     setState(() {});
   }
 
-  Future<bool> _onWillPop() async {
+  Future<bool> _onWillPop(Product upToDateProduct) async {
     final AppLocalizations appLocalizations = AppLocalizations.of(context);
     if (_isPopulated) {
-      return true;
+      return _canLeaveWithBeautyIngredientsCheck(upToDateProduct);
     }
     final SmoothColorsThemeExtension extension = context
         .extension<SmoothColorsThemeExtension>();
@@ -239,6 +239,51 @@ class _AddNewProductPageState extends State<AddNewProductPage>
     return leaveThePage ?? false;
   }
 
+  bool _isBeautyMissingIngredients(Product upToDateProduct) =>
+      (_inputProductType ?? upToDateProduct.productType) ==
+          ProductType.beauty &&
+      !_ingredientsEditor.isPopulated(upToDateProduct) &&
+      getProductImageLanguages(
+        upToDateProduct,
+        ImageField.INGREDIENTS,
+      ).isEmpty;
+
+  Future<bool> _canLeaveWithBeautyIngredientsCheck(
+    Product upToDateProduct,
+  ) async {
+    if (!_isBeautyMissingIngredients(upToDateProduct)) {
+      return true;
+    }
+    final AppLocalizations appLocalizations = AppLocalizations.of(context);
+    final SmoothColorsThemeExtension extension = context
+        .extension<SmoothColorsThemeExtension>();
+    final bool? shouldLeave = await showSmoothAlertModalSheet<bool>(
+      context: context,
+      title: appLocalizations.beauty_product_ingredients_required_title,
+      message: Text(
+        appLocalizations.beauty_product_ingredients_required_message,
+      ),
+      type: SmoothModalSheetType.info,
+      actionLabels: <String>[
+        appLocalizations.beauty_product_ingredients_required_action,
+        appLocalizations.ignore,
+      ],
+      actionIcons: <Widget>[
+        Icon(Icons.edit_rounded, color: extension.success),
+        Icon(Icons.close_rounded, color: extension.error),
+      ],
+      actionValues: <bool>[false, true],
+    );
+    if (shouldLeave == false && mounted) {
+      _ingredientsEditor.edit(
+        context: context,
+        product: upToDateProduct,
+        isLoggedInMandatory: widget.isLoggedInMandatory,
+      );
+    }
+    return shouldLeave == true;
+  }
+
   @override
   Widget build(BuildContext context) {
     _colorScheme = Theme.of(context).colorScheme;
@@ -261,7 +306,7 @@ class _AddNewProductPageState extends State<AddNewProductPage>
     );
     return WillPopScope2(
       onWillPop: () async {
-        final bool shouldClose = await _onWillPop();
+        final bool shouldClose = await _onWillPop(upToDateProduct);
         return (shouldClose, shouldClose ? _hasSavedChanges : null);
       },
       child: SmoothScaffold(
@@ -422,6 +467,10 @@ class _AddNewProductPageState extends State<AddNewProductPage>
             return;
           }
           if (widget.displayProductType && _pageNumber == 1) {
+            if (!await _canLeaveWithBeautyIngredientsCheck(upToDateProduct) ||
+                !mounted) {
+              return;
+            }
             Navigator.of(context).pop(_hasSavedChanges);
           } else {
             _pageController.previousPage(
@@ -437,6 +486,10 @@ class _AddNewProductPageState extends State<AddNewProductPage>
             : appLocalizations.next_label,
         onPressed: () async {
           if (_isLastPage) {
+            if (!await _canLeaveWithBeautyIngredientsCheck(upToDateProduct) ||
+                !mounted) {
+              return;
+            }
             Navigator.of(context).pop(_hasSavedChanges);
             return;
           }
