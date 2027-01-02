@@ -95,7 +95,7 @@ class _NutrientRowState extends State<NutrientRow>
         .robotoffNutrientExtraction
         ?.getNutrientEntity(
           widget.orderedNutrient.nutrient!,
-          PerSize.oneHundredGrams,
+          widget.nutritionContainer.perSize,
         );
 
     String? extractionValue = robotoffNutrientEntity?.value;

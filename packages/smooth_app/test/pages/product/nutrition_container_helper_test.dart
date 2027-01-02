@@ -1,10 +1,17 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:intl/intl.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:smooth_app/data_models/preferences/user_preferences.dart';
 import 'package:smooth_app/helpers/text_input_formatters_helper.dart';
 import 'package:smooth_app/pages/product/nutrition_page/widgets/nutrition_container_helper.dart';
+import 'package:smooth_app/query/product_query.dart';
+
+import '../../tests_utils/mocks.dart';
 
 const String _packaging = 'packaging';
 const String _manufacturer = 'manufacturer';
@@ -26,6 +33,14 @@ final OrderedNutrients _orderedNutrients = OrderedNutrients(
         id: id,
         unit: 'g',
         displayInEditForm: true,
+        name: id,
+      ),
+    for (final String id in <String>['calcium', 'magnesium'])
+      OrderedNutrient(
+        important: false,
+        id: id,
+        unit: 'g',
+        displayInEditForm: false,
         name: id,
       ),
   ],
@@ -68,6 +83,37 @@ void _type(
   Nutrient nutrient,
   String text,
 ) => helper.setNutrientValueText(nutrient, text, _format);
+
+/// Runs the extraction, with a photo that has these [nutrients].
+Future<void> _extract(
+  NutritionContainerHelper helper,
+  List<String> nutrients, {
+  bool hasTypedValues = false,
+}) => http.runWithClient(
+  () => helper.fetchRobotoffExtraction(
+    Product(barcode: '1'),
+    hasTypedValues: () => hasTypedValues,
+  ),
+  () => MockClient(
+    (_) async => http.Response(
+      jsonEncode(<String, dynamic>{
+        'status': 'found',
+        'count': 1,
+        'insights': <Map<String, dynamic>>[
+          <String, dynamic>{
+            'data': <String, dynamic>{
+              'nutrients': <String, dynamic>{
+                for (final String nutrient in nutrients)
+                  nutrient: <String, dynamic>{'value': '6', 'unit': 'g'},
+              },
+            },
+          },
+        ],
+      }),
+      200,
+    ),
+  ),
+);
 
 String? _body(NutritionContainerHelper helper) {
   final List<Product> products = helper.getChangedProducts('1');
@@ -515,6 +561,133 @@ void main() {
       final NutritionContainerHelper helper = _helper(sets, servingSize: '30 g')
         ..setServingText('30 g');
       expect(helper.getChangedProducts('1'), isEmpty);
+    });
+  });
+
+  group('NutritionContainerHelper extraction', () {
+    final List<Map<String, dynamic>> servingSets = <Map<String, dynamic>>[
+      _inputSet(_packaging, 'serving', <String, Map<String, dynamic>>{
+        'fat': _value('g', '6'),
+      }),
+    ];
+    final List<Map<String, dynamic>> hundredGramsSets = <Map<String, dynamic>>[
+      _inputSet(_packaging, '100g', <String, Map<String, dynamic>>{
+        'fat': _value('g', '21'),
+      }),
+    ];
+
+    setUpAll(() async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      SharedPreferences.setMockInitialValues(mockSharedPreferences());
+      await mockMatomo();
+      OpenFoodAPIConfiguration.userAgent = UserAgent(name: 'extraction-test');
+      ProductQuery.uriRobotoffHelper = uriHelperRobotoffTest;
+      await ProductQuery.setCountry(
+        await UserPreferences.getUserPreferences(),
+        'us',
+      );
+    });
+
+    test('keeps the serving values per serving', () async {
+      for (final List<String> nutrients in <List<String>>[
+        <String>['fat_serving'],
+        <String>['fat_100g'],
+        <String>['fat_100g', 'fat_serving'],
+      ]) {
+        final NutritionContainerHelper helper = _helper(servingSets);
+        await _extract(helper, nutrients);
+        expect(helper.robotoffNutrientExtraction, isNotNull);
+        expect(helper.perSize, PerSize.serving, reason: '$nutrients');
+        expect(helper.getChangedProducts('1'), isEmpty);
+      }
+    });
+
+    test('keeps the 100g values per 100g', () async {
+      for (final List<String> nutrients in <List<String>>[
+        <String>['fat_serving'],
+        <String>['fat_100g'],
+        <String>['fat_100g', 'fat_serving'],
+      ]) {
+        final NutritionContainerHelper helper = _helper(hundredGramsSets);
+        await _extract(helper, nutrients);
+        expect(helper.perSize, PerSize.oneHundredGrams, reason: '$nutrients');
+        expect(helper.getChangedProducts('1'), isEmpty);
+      }
+    });
+
+    test('without values, is per serving only if the photo is', () async {
+      for (final (List<String> nutrients, PerSize expected)
+          in <(List<String>, PerSize)>[
+            (<String>['fat_serving'], PerSize.serving),
+            (<String>['fat_100g'], PerSize.oneHundredGrams),
+            (<String>['fat_100g', 'fat_serving'], PerSize.oneHundredGrams),
+            (<String>['serving_size'], PerSize.oneHundredGrams),
+          ]) {
+        final NutritionContainerHelper helper = _helper(
+          <Map<String, dynamic>>[],
+        );
+        await _extract(helper, nutrients);
+        expect(helper.perSize, expected, reason: '$nutrients');
+        expect(helper.isEdited(), isFalse, reason: '$nutrients');
+      }
+    });
+
+    test('saves the values typed after the switch per serving', () async {
+      final NutritionContainerHelper helper = _helper(<Map<String, dynamic>>[]);
+      await _extract(helper, <String>['fat_serving']);
+      _type(helper, Nutrient.fat, '6');
+      expect(
+        _body(helper),
+        _expected(<Map<String, dynamic>>[
+          <String, dynamic>{
+            'per': 'serving',
+            'preparation': 'as_sold',
+            'source': 'packaging',
+            'nutrients': <String, dynamic>{
+              'fat': <String, dynamic>{'unit': 'g', 'value_string': '6'},
+            },
+          },
+        ]),
+      );
+    });
+
+    test('does not change the per size of typed values', () async {
+      final NutritionContainerHelper helper = _helper(<Map<String, dynamic>>[]);
+      await _extract(helper, <String>['fat_serving'], hasTypedValues: true);
+      expect(helper.perSize, PerSize.oneHundredGrams);
+    });
+
+    test('adds the extracted nutrients of the per size', () async {
+      for (final (List<Map<String, dynamic>> sets, Nutrient added)
+          in <(List<Map<String, dynamic>>, Nutrient)>[
+            (servingSets, Nutrient.calcium),
+            (hundredGramsSets, Nutrient.magnesium),
+          ]) {
+        final NutritionContainerHelper helper = _helper(sets);
+        await _extract(helper, <String>['calcium_serving', 'magnesium_100g']);
+        expect(
+          helper
+              .getDisplayableNutrients()
+              .map((OrderedNutrient item) => item.nutrient)
+              .where(
+                (Nutrient? nutrient) =>
+                    nutrient == Nutrient.calcium ||
+                    nutrient == Nutrient.magnesium,
+              ),
+          <Nutrient>[added],
+        );
+      }
+    });
+
+    test('adds the extracted nutrients of the new per size', () async {
+      final NutritionContainerHelper helper = _helper(servingSets);
+      await _extract(helper, <String>['magnesium_100g']);
+      Iterable<Nutrient?> displayed() => helper.getDisplayableNutrients().map(
+        (OrderedNutrient item) => item.nutrient,
+      );
+      expect(displayed(), isNot(contains(Nutrient.magnesium)));
+      helper.perSize = PerSize.oneHundredGrams;
+      expect(displayed(), contains(Nutrient.magnesium));
     });
   });
 }

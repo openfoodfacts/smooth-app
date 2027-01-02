@@ -475,10 +475,29 @@ class _NutritionPageBodyState extends State<_NutritionPageBody> {
                                           return;
                                         }
 
+                                        final Iterable<TextEditingController>
+                                        controllers = context
+                                            .read<
+                                              Map<
+                                                Nutrient,
+                                                TextEditingControllerWithHistory
+                                              >
+                                            >()
+                                            .values;
+
                                         final bool success =
                                             await nutritionContainer
                                                 .fetchRobotoffExtraction(
                                                   widget.product,
+                                                  hasTypedValues: () =>
+                                                      controllers.any(
+                                                        (
+                                                          TextEditingController
+                                                          item,
+                                                        ) => item.text
+                                                            .trim()
+                                                            .isNotEmpty,
+                                                      ),
                                                 );
 
                                         if (context.mounted) {
