@@ -18,6 +18,7 @@ import 'package:smooth_app/resources/app_icons.dart' as icons;
 import 'package:smooth_app/widgets/smooth_app_bar.dart';
 import 'package:smooth_app/widgets/smooth_scaffold.dart';
 import 'package:smooth_app/widgets/smooth_switch.dart';
+import 'package:smooth_app/widgets/table/html_tag_remover.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// Sign Up Page. Pop's true if the sign up was successful.
@@ -397,7 +398,12 @@ class _SignUpPageState extends State<SignUpPage> with TraceableClientMixin {
         )) {
           errorMessage = appLocalisations.sign_up_page_server_busy;
         } else {
-          // Let's try to find the error in
+          // Let's try to find the error in the server's HTML.
+          // The server answers in the user's language, so an error that the
+          // API client only knows in English (eg "email already used" in
+          // French) ends up here, and may contain links: we display it as
+          // plain text.
+          final HtmlTagRemover htmlTagRemover = HtmlTagRemover();
           final Iterable<RegExpMatch> allMatches = RegExp(
             '(<li class="error">)(.*?)(</li>)',
           ).allMatches(status.error!);
@@ -408,11 +414,11 @@ class _SignUpPageState extends State<SignUpPage> with TraceableClientMixin {
                 buffer.write('\n\n');
               }
 
-              buffer.write(match.group(2));
+              buffer.write(htmlTagRemover.extract(match.group(2)!).trim());
             }
             errorMessage = buffer.toString();
           } else {
-            errorMessage = status.error;
+            errorMessage = htmlTagRemover.extract(status.error!).trim();
           }
         }
       }
