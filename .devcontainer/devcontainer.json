@@ -1,5 +1,5 @@
 {
-  "image": "ghcr.io/adrianjagielak/flutter:3.50.0@sha256:df307034ac2efd6542589c5074ddbef8c79c6ad43e33b5c98075b4ce6490a50b",
+  "image": "ghcr.io/adrianjagielak/flutter:3.50.4@sha256:9b9b6f9e534164a540bad2e4358e8781d949834785490ff91cc2ac444fbec720",
   "forwardPorts": [
     3000
   ],

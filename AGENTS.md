@@ -11,14 +11,14 @@ variations, and extensive testing infrastructure.
 
 ### Flutter Version Management
 
-- **CRITICAL**: This app requires Flutter version **3.50.0** exactly (as specified in
+- **CRITICAL**: This app requires Flutter version **3.50.4** exactly (as specified in
   `flutter-version.txt`)
 - **ALWAYS** use FVM (Flutter Version Management) for consistent Flutter versions:
   ```bash
   # Install FVM first: https://fvm.app/documentation/getting-started/installation
-  fvm install 3.50.0
-  fvm use 3.50.0
-  fvm flutter --version  # Should show Flutter 3.50.0
+  fvm install 3.50.4
+  fvm use 3.50.4
+  fvm flutter --version  # Should show Flutter 3.50.4
   ```
 - Export Flutter to PATH: `export PATH="$(fvm flutter sdk-path)/bin:$PATH"`
 
@@ -200,7 +200,7 @@ If you encounter build issues:
 
 ### Important Files
 
-- `flutter-version.txt` - Specifies required Flutter version (3.50.0)
+- `flutter-version.txt` - Specifies required Flutter version (3.50.4)
 - `packages/smooth_app/pubspec.yaml` - Main app dependencies
 - `packages/smooth_app/lib/entrypoints/` - Platform-specific entry points
 - `packages/smooth_app/integration_test/` - End-to-end test scenarios
