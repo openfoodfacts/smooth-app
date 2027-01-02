@@ -370,7 +370,7 @@ class TextWithBubbleParts extends StatelessWidget {
     int lastMatch = 0;
 
     for (final RegExpMatch match in matches) {
-      if (matches.first.start > 0) {
+      if (match.start > lastMatch) {
         chunks.add((text.substring(lastMatch, match.start), false));
       }
 
