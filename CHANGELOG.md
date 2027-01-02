@@ -1,5 +1,43 @@
 # Changelog
 
+## [4.26.0](https://github.com/openfoodfacts/smooth-app/compare/v4.25.0...v4.26.0) (2027-01-02)
+
+
+### 🚀 Features
+
+* 5868 - bottom sheets for creating, renaming and deleting a list ([#8115](https://github.com/openfoodfacts/smooth-app/issues/8115)) ([635a982](https://github.com/openfoodfacts/smooth-app/commit/635a982372d5a17578e95336c276e55a46049adf))
+* 6972 - track the settings search queries (with the number of results) ([#8135](https://github.com/openfoodfacts/smooth-app/issues/8135)) ([d7b7b3f](https://github.com/openfoodfacts/smooth-app/commit/d7b7b3f23b3906bc171a6eee6919a5e1051f4d54))
+
+
+### 🐛 Bug Fixes
+
+* 5096 - do not suggest items that are already selected in autocompletes ([#8251](https://github.com/openfoodfacts/smooth-app/issues/8251)) ([7f6f2c3](https://github.com/openfoodfacts/smooth-app/commit/7f6f2c3768a52214f563d86bdfc5082d754b4164))
+* 5962 - keep newly added products in the scan carousel ([#8221](https://github.com/openfoodfacts/smooth-app/issues/8221)) ([f8e3bce](https://github.com/openfoodfacts/smooth-app/commit/f8e3bce4d719899aa51eb9202a51e6d9139ae909))
+* 6779 - regenerate the F-Droid lockfile ([#8265](https://github.com/openfoodfacts/smooth-app/issues/8265)) ([8e6681f](https://github.com/openfoodfacts/smooth-app/commit/8e6681f25ff6c1cc07a6f5bfcfdb1942db4010bf))
+* 7846 - read the producer's nutrition values ([#8028](https://github.com/openfoodfacts/smooth-app/issues/8028)) ([5c73165](https://github.com/openfoodfacts/smooth-app/commit/5c731653b8c4e3ea0f9be57239f136c4b023966b))
+* 8213 - the actions of the menu of a list work again in "Select a list" ([#8214](https://github.com/openfoodfacts/smooth-app/issues/8214)) ([858b635](https://github.com/openfoodfacts/smooth-app/commit/858b635f5c51cd020e8306e2bb88de573629c909))
+* **l10n:** prevent zh-HK from overwriting zh-TW (app_zh.arb) on Crowdin sync ([#8240](https://github.com/openfoodfacts/smooth-app/issues/8240)) ([809e5f5](https://github.com/openfoodfacts/smooth-app/commit/809e5f521d1bacebe956183ecb4ebc7c4d411452))
+* send Robotoff brand answers from the basic details screen ([#8185](https://github.com/openfoodfacts/smooth-app/issues/8185)) ([2744a28](https://github.com/openfoodfacts/smooth-app/commit/2744a285b483109df6a829115ed8b004337e135c))
+* show a retry row when loading more search results fails ([#8220](https://github.com/openfoodfacts/smooth-app/issues/8220)) ([76098b3](https://github.com/openfoodfacts/smooth-app/commit/76098b374c60513e7083141b32274a57b8ac91df))
+
+
+### 🤖 Automation
+
+* skip add-to-project workflow for Dependabot PRs ([#8231](https://github.com/openfoodfacts/smooth-app/issues/8231)) ([8e7738b](https://github.com/openfoodfacts/smooth-app/commit/8e7738b35904ac557a42748b9913e67aff96ef5c))
+
+
+### 👷 Refactoring
+
+* Improve GS1 support with full parser library ([#7772](https://github.com/openfoodfacts/smooth-app/issues/7772)) ([d97b47b](https://github.com/openfoodfacts/smooth-app/commit/d97b47b15ca86f6c9baf9095f6cf291f3658bb16))
+
+
+### 🛠 Miscellaneous
+
+* **deps:** bump fastlane in /packages/smooth_app/android ([#8281](https://github.com/openfoodfacts/smooth-app/issues/8281)) ([f13ff12](https://github.com/openfoodfacts/smooth-app/commit/f13ff121b8d14c5d60a44d1ad5a879e5bfc20cd1))
+* **deps:** bump fastlane in /packages/smooth_app/ios ([#8280](https://github.com/openfoodfacts/smooth-app/issues/8280)) ([e4d555a](https://github.com/openfoodfacts/smooth-app/commit/e4d555ace14eee47c6b5d3251c1064b637979c33))
+* **deps:** bump googleapis/release-please-action ([#8226](https://github.com/openfoodfacts/smooth-app/issues/8226)) ([af09ae3](https://github.com/openfoodfacts/smooth-app/commit/af09ae30b68ebae4c01c0a33c02a73558730c13b))
+* **deps:** bump googleapis/release-please-action ([#8242](https://github.com/openfoodfacts/smooth-app/issues/8242)) ([7c73bc4](https://github.com/openfoodfacts/smooth-app/commit/7c73bc48dbe9586e65a8a61acde029eab75e67a7))
+
 ## [4.25.0](https://github.com/openfoodfacts/smooth-app/compare/v4.24.0...v4.25.0) (2026-12-15)
 
 
