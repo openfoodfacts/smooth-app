@@ -153,10 +153,12 @@ abstract class ProductQuery {
       await uuidString.put(_UUID_NAME, uuid);
     }
     OpenFoodAPIConfiguration.uuid = uuid;
-    await Sentry.configureScope((Scope scope) {
-      scope.contexts['uuid'] = OpenFoodAPIConfiguration.uuid;
-      scope.setUser(SentryUser(username: OpenFoodAPIConfiguration.uuid));
-    });
+    if (Sentry.isEnabled) {
+      await Sentry.configureScope((Scope scope) {
+        scope.contexts['uuid'] = OpenFoodAPIConfiguration.uuid;
+        scope.setUser(SentryUser(username: OpenFoodAPIConfiguration.uuid));
+      });
+    }
   }
 
   /// We don't track users for READ operations if they didn't consent.

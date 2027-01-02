@@ -92,7 +92,9 @@ Future<void> launchSmoothApp({
 
   _enableEdgeToEdgeMode();
 
-  if (kReleaseMode) {
+  _userPreferences = await UserPreferences.getUserPreferences();
+
+  if (kReleaseMode && _userPreferences.crashReports) {
     await AnalyticsHelper.initSentry(
       appRunner: () => runApp(const SmoothApp()),
     );
@@ -267,7 +269,7 @@ class _SmoothAppState extends State<SmoothApp> {
           child: RiveAnimationsLoader(
             child: AppNavigator(
               observers: <NavigatorObserver>[
-                SentryNavigatorObserver(),
+                if (Sentry.isEnabled) SentryNavigatorObserver(),
                 matomoLocalObserver,
               ],
               child: Builder(builder: _buildApp),
@@ -301,29 +303,31 @@ class _SmoothAppState extends State<SmoothApp> {
       (UserPreferences up) => up.appLanguageCode,
     );
 
-    return SmoothViewPadding(
-      child: SentryScreenshotWidget(
-        child: MaterialApp.router(
-          locale: languageCode != null ? Locale(languageCode) : null,
-          localizationsDelegates: appLocalizationsDelegates,
-          supportedLocales: AppLocalizations.supportedLocales,
-          debugShowCheckedModeBanner: !(kReleaseMode || _screenshots),
-          theme: SmoothTheme.getThemeData(
-            Brightness.light,
-            themeProvider,
-            () => context.watch<ColorProvider>(),
-            () => context.watch<TextContrastProvider>(),
-          ),
-          darkTheme: SmoothTheme.getThemeData(
-            Brightness.dark,
-            themeProvider,
-            () => context.watch<ColorProvider>(),
-            () => context.watch<TextContrastProvider>(),
-          ),
-          themeMode: themeProvider.currentThemeMode,
-          routerConfig: AppNavigator.of(context).router,
-        ),
+    final Widget routerApp = MaterialApp.router(
+      locale: languageCode != null ? Locale(languageCode) : null,
+      localizationsDelegates: appLocalizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      debugShowCheckedModeBanner: !(kReleaseMode || _screenshots),
+      theme: SmoothTheme.getThemeData(
+        Brightness.light,
+        themeProvider,
+        () => context.watch<ColorProvider>(),
+        () => context.watch<TextContrastProvider>(),
       ),
+      darkTheme: SmoothTheme.getThemeData(
+        Brightness.dark,
+        themeProvider,
+        () => context.watch<ColorProvider>(),
+        () => context.watch<TextContrastProvider>(),
+      ),
+      themeMode: themeProvider.currentThemeMode,
+      routerConfig: AppNavigator.of(context).router,
+    );
+
+    return SmoothViewPadding(
+      child: Sentry.isEnabled
+          ? SentryScreenshotWidget(child: routerApp)
+          : routerApp,
     );
   }
 
