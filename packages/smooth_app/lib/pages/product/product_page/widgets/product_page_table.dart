@@ -1,7 +1,6 @@
 import 'package:collection/collection.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
-import 'package:smooth_app/helpers/launch_url_helper.dart';
 import 'package:smooth_app/resources/app_icons.dart' as icons;
 import 'package:smooth_app/themes/smooth_theme_colors.dart';
 import 'package:smooth_app/themes/theme_provider.dart';
@@ -67,18 +66,28 @@ class _ProductPageTableHeader extends StatelessWidget {
   }
 }
 
+/// Cell of a [ProductPageTableRow].
+class ProductPageTableCell {
+  const ProductPageTableCell(this.text, {this.onLinkTap});
+
+  final String text;
+
+  /// If not null, [text] is displayed as a link, with this action.
+  final ValueChanged<BuildContext>? onLinkTap;
+}
+
 class ProductPageTableRow extends TableRow {
   const ProductPageTableRow({required this.columns, super.key});
 
-  final List<String> columns;
+  final List<ProductPageTableCell> columns;
 
   @override
   List<Widget> get children => columns
-      .map((String col) {
-        Widget child = Text(col);
-        final bool isLink = col.startsWith('http');
+      .map((ProductPageTableCell cell) {
+        Widget child = Text(cell.text);
+        final ValueChanged<BuildContext>? onLinkTap = cell.onLinkTap;
 
-        if (isLink) {
+        if (onLinkTap != null) {
           child = Row(
             spacing: VERY_SMALL_SPACE,
             children: <Widget>[
@@ -93,10 +102,10 @@ class ProductPageTableRow extends TableRow {
           child: child,
         );
 
-        if (isLink) {
-          return InkWell(
-            onTap: () => LaunchUrlHelper.launchURL(col),
-            child: child,
+        if (onLinkTap != null) {
+          return Builder(
+            builder: (BuildContext context) =>
+                InkWell(onTap: () => onLinkTap(context), child: child),
           );
         }
 

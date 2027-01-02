@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/folksonomy/folksonomy_page.dart';
+import 'package:smooth_app/pages/folksonomy/folksonomy_product_tag_extension.dart';
 import 'package:smooth_app/pages/folksonomy/folksonomy_provider.dart';
 import 'package:smooth_app/pages/product/product_page/widgets/product_page_table.dart';
 import 'package:smooth_app/pages/product/product_page/widgets/product_page_title.dart';
@@ -115,9 +116,13 @@ class _FolksonomyCardBody extends StatelessWidget {
               rows: displayTags
                   .map(
                     (ProductTag item) => ProductPageTableRow(
-                      columns: <String>[
-                        item.key.replaceAll(':', '\n'),
-                        item.value,
+                      columns: <ProductPageTableCell>[
+                        ProductPageTableCell(item.key.replaceAll(':', '\n')),
+                        ProductPageTableCell(
+                          item.value,
+                          // Warns the user before opening the link.
+                          onLinkTap: item.isAnUrl() ? item.visitUrl : null,
+                        ),
                       ],
                     ),
                   )
