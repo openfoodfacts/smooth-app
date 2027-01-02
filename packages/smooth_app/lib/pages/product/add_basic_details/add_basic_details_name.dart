@@ -19,6 +19,7 @@ import 'package:smooth_app/pages/preferences/user_preferences_languages_list.dar
 import 'package:smooth_app/pages/product/gallery_view/product_image_gallery_view.dart';
 import 'package:smooth_app/pages/product/multilingual_helper.dart';
 import 'package:smooth_app/pages/product/owner_field_info.dart';
+import 'package:smooth_app/pages/product/product_type_extensions.dart';
 import 'package:smooth_app/query/product_query.dart';
 import 'package:smooth_app/resources/app_icons.dart' as icons;
 import 'package:smooth_app/themes/smooth_theme_colors.dart';
@@ -331,7 +332,9 @@ class _ProductNameInputWidgetState extends State<_ProductNameInputWidget> {
                     type: TextFieldTypes.PLAIN_TEXT,
                     textCapitalization: TextCapitalization.sentences,
                     hintText:
-                        appLocalizations.add_basic_details_product_name_hint,
+                        (context.watch<Product?>()?.productType ??
+                                ProductType.food)
+                            .getProductNameHint(appLocalizations),
                     hintTextStyle: SmoothTextFormField.defaultHintTextStyle(
                       context,
                     ),
@@ -546,6 +549,8 @@ class _ProductNameExplanation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final AppLocalizations appLocalizations = AppLocalizations.of(context);
+    final ProductType productType =
+        context.watch<Product?>()?.productType ?? ProductType.food;
 
     return ExplanationTitleIcon(
       title: appLocalizations.add_basic_details_product_name_help_title,
@@ -559,19 +564,19 @@ class _ProductNameExplanation extends StatelessWidget {
           ),
           ExplanationGoodExamplesContainer(
             items: <String>[
-              appLocalizations
-                  .add_basic_details_product_name_help_good_examples_1,
-              appLocalizations
-                  .add_basic_details_product_name_help_good_examples_2,
+              productType.getProductNameHelpGoodExamples1(appLocalizations),
+              productType.getProductNameHelpGoodExamples2(appLocalizations),
             ],
           ),
           const SizedBox(height: SMALL_SPACE),
           ExplanationBadExamplesContainer(
             items: <String>[
-              appLocalizations
-                  .add_basic_details_product_name_help_bad_examples_1_example,
-              appLocalizations
-                  .add_basic_details_product_name_help_bad_examples_2_example,
+              productType.getProductNameHelpBadExamples1Example(
+                appLocalizations,
+              ),
+              productType.getProductNameHelpBadExamples2Example(
+                appLocalizations,
+              ),
             ],
             explanations: <String>[
               appLocalizations
