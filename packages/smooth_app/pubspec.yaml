@@ -23,7 +23,7 @@ dependencies:
   flutter_svg: 2.5.1
   vector_graphics: 1.3.2
   flutter_map: 8.3.2
-  html: 0.15.7
+  html: 0.15.8
   flutter_widget_from_html_core: 0.17.4
   flutter_secure_storage: 11.2.0
   hive: 2.2.3
