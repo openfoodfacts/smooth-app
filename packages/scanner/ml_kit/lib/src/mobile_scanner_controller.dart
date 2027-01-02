@@ -15,32 +15,58 @@ class MLKitScannerController implements CustomScannerController {
   final AvailableCamerasState _availableCamerasState;
   final CameraFacingState _cameraFacingState;
 
+  Future<void> _pendingTransition = Future<void>.value();
+  Future<void>? _disposeFuture;
+
   bool _isStarted = false;
   bool _isStarting = false;
   bool _isClosing = false;
   bool _isClosed = false;
+  bool _isDisposed = false;
+
+  Future<void> _enqueueTransition(Future<void> Function() action) {
+    final Future<void> next = _pendingTransition
+        .catchError((Object _) {})
+        .then((_) => action());
+    _pendingTransition = next;
+    return next;
+  }
 
   @override
-  Future<void> start() async {
-    if (isStarted || _isStarting || isClosing) {
-      return;
-    }
-
-    _isStarting = true;
-    _isClosed = false;
-    try {
-      _controller.addListener(_onControllerChanged);
-      await _controller.start();
-      _isStarted = true;
-
-      if (isTorchOn) {
-        // Slight delay, because it doesn't always work if called immediately
-        Future<void>.delayed(const Duration(milliseconds: 250), () {
-          turnTorchOn();
-        });
+  Future<void> start() {
+    return _enqueueTransition(() async {
+      if (_isDisposed || _isStarted) {
+        return;
       }
-      _isStarting = false;
-    } catch (_) {}
+
+      _isStarting = true;
+      _isClosed = false;
+      try {
+        _controller.removeListener(_onControllerChanged);
+        _controller.addListener(_onControllerChanged);
+        await _controller.start();
+        if (_isDisposed) {
+          _controller.removeListener(_onControllerChanged);
+          return;
+        }
+        _isStarted = true;
+
+        if (isTorchOn) {
+          // Slight delay, because it doesn't always work if called immediately
+          Future<void>.delayed(const Duration(milliseconds: 250), () {
+            if (isStarted && !_isDisposed) {
+              turnTorchOn();
+            }
+          });
+        }
+      } catch (_) {
+        if (!_isDisposed) {
+          _controller.removeListener(_onControllerChanged);
+        }
+      } finally {
+        _isStarting = false;
+      }
+    });
   }
 
   @override
@@ -62,25 +88,34 @@ class MLKitScannerController implements CustomScannerController {
   @override
   bool get isStarted => _isStarted;
 
+  bool get isStarting => _isStarting;
+
   bool get isClosing => _isClosing;
 
   bool get isClosed => _isClosed;
 
-  @override
-  Future<void> stop() async {
-    if (isClosed || isClosing || _isStarting) {
-      return;
-    }
+  bool get isDisposed => _isDisposed;
 
-    _isClosing = true;
-    _isStarting = false;
-    _isStarted = false;
-    try {
-      await _controller.stop();
-      _controller.removeListener(_onControllerChanged);
-      _isClosing = false;
-      _isClosed = true;
-    } catch (_) {}
+  @override
+  Future<void> stop() {
+    return _enqueueTransition(() async {
+      if (_isDisposed || _isClosed) {
+        return;
+      }
+
+      _isClosing = true;
+      _isStarted = false;
+      try {
+        await _controller.stop();
+        _isClosed = true;
+      } catch (_) {
+      } finally {
+        if (!_isDisposed) {
+          _controller.removeListener(_onControllerChanged);
+        }
+        _isClosing = false;
+      }
+    });
   }
 
   @override
@@ -95,6 +130,9 @@ class MLKitScannerController implements CustomScannerController {
 
   @override
   void turnTorchOff() {
+    if (_isDisposed) {
+      return;
+    }
     if (isTorchOn) {
       unawaited(_controller.toggleTorch());
     }
@@ -102,6 +140,9 @@ class MLKitScannerController implements CustomScannerController {
 
   @override
   void turnTorchOn() {
+    if (_isDisposed) {
+      return;
+    }
     if (!isTorchOn) {
       unawaited(_controller.toggleTorch());
     }
@@ -121,6 +162,9 @@ class MLKitScannerController implements CustomScannerController {
 
   @override
   void toggleCamera() {
+    if (_isDisposed) {
+      return;
+    }
     _controller.switchCamera();
     if (_controller.facing == CameraFacing.front) {
       _torchState.value = null;
@@ -131,7 +175,26 @@ class MLKitScannerController implements CustomScannerController {
     }
   }
 
-  Future<void> dispose() => _controller.dispose();
+  Future<void> dispose() {
+    if (_disposeFuture != null) {
+      return _disposeFuture!;
+    }
+
+    _isDisposed = true;
+    _disposeFuture = _enqueueTransition(() async {
+      _isStarting = false;
+      _isClosing = false;
+      _isStarted = false;
+      _isClosed = true;
+      try {
+        _controller.removeListener(_onControllerChanged);
+      } catch (_) {}
+      try {
+        await _controller.dispose();
+      } catch (_) {}
+    });
+    return _disposeFuture!;
+  }
 
   @override
   Widget buildCameraView({required void Function(String barcode) onScan}) =>
