@@ -80,6 +80,21 @@ enum PreferencesPageProjects {
         padding: padding,
       );
 
+  static final Map<String, Future<List<AttributeGroup>?>> _groupRequests =
+      <String, Future<List<AttributeGroup>?>>{};
+
+  // Reuse the request and its result for this project and language
+  Future<List<AttributeGroup>?> getAttributeGroups() {
+    final String key = '$projectKey:${ProductQuery.getLanguage().code}';
+    return _groupRequests.putIfAbsent(key, () async {
+      final List<AttributeGroup>? groups = await fetchAttributeGroups();
+      if (groups == null || groups.isEmpty) {
+        _groupRequests.remove(key);
+      }
+      return groups;
+    });
+  }
+
   Future<List<AttributeGroup>?> fetchAttributeGroups() async {
     try {
       final String languageCode = ProductQuery.getLanguage().code;
@@ -88,7 +103,6 @@ enum PreferencesPageProjects {
         uriHelper: getUriProductHelper(),
       );
 
-      // TODO(monsieurtanuki): cache it?
       final http.Response response = await http.get(uri);
       if (response.statusCode != 200) {
         return null;

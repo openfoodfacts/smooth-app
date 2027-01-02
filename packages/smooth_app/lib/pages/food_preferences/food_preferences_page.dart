@@ -48,7 +48,7 @@ class _FoodPreferencesPageState extends State<FoodPreferencesPage> {
 
     // Try to fetch attribute groups for the specific project
     final List<AttributeGroup>? fetchedGroups = await widget.project
-        .fetchAttributeGroups();
+        .getAttributeGroups();
 
     if (fetchedGroups != null && fetchedGroups.isNotEmpty) {
       _attributeGroups = fetchedGroups;
