@@ -41,18 +41,21 @@ class PriceLocationCard extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
                 SmoothCardHeaderButton(
-                  tooltip: appLocalizations.owner_field_info_title,
+                  tooltip: appLocalizations.prices_location_open_map,
                   circled: true,
                   onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute<OsmLocation>(
-                      builder: (BuildContext context) =>
-                          LocationMapPage(location, popFirst: false),
+                    MaterialPageRoute<void>(
+                      builder: (BuildContext context) => LocationMapPage(
+                        location,
+                        popFirst: false,
+                        returnLocation: false,
+                      ),
                     ),
                   ),
                   child: const icons.Map(size: 12.0),
                 ),
                 SmoothCardHeaderButton(
-                  tooltip: appLocalizations.owner_field_info_title,
+                  tooltip: appLocalizations.prices_location_edit,
                   circled: true,
                   onTap: () => _onTap(context),
                   child: const icons.Edit(size: 12.0),
