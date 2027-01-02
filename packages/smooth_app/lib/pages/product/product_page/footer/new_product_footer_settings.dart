@@ -11,6 +11,7 @@ import 'package:smooth_app/helpers/haptic_feedback_helper.dart';
 import 'package:smooth_app/helpers/provider_helper.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
 import 'package:smooth_app/pages/product/product_page/footer/new_product_footer.dart';
+import 'package:smooth_app/pages/product/product_page/widgets/product_page_reorder_buttons.dart';
 import 'package:smooth_app/resources/app_icons.dart' as icons;
 import 'package:smooth_app/themes/smooth_theme_colors.dart';
 import 'package:smooth_app/themes/theme_provider.dart';
@@ -278,7 +279,7 @@ class _ProductActionBarModalItemEditorState
                   ),
                 ),
                 const SizedBox(width: MEDIUM_SPACE),
-                _ProductActionBarModalItemActionMoveUp(
+                ProductPageMoveUpButton(
                   visible: widget.entry.visible,
                   enabled: widget.canMoveUp,
                   onTap: () {
@@ -291,7 +292,7 @@ class _ProductActionBarModalItemEditorState
                   },
                 ),
                 const SizedBox(width: SMALL_SPACE),
-                _ProductActionBarModalItemActionMoveDown(
+                ProductPageMoveDownButton(
                   visible: widget.entry.visible,
                   enabled: widget.canMoveDown,
                   onTap: () {
@@ -363,67 +364,6 @@ class _ProductActionBarModalItemEditorState
   }
 }
 
-class _ProductActionBarModalItemActionMoveUp extends StatelessWidget {
-  const _ProductActionBarModalItemActionMoveUp({
-    required this.visible,
-    required this.enabled,
-    required this.onTap,
-  });
-
-  final bool visible;
-  final bool enabled;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final SmoothColorsThemeExtension extension = Theme.of(
-      context,
-    ).extension<SmoothColorsThemeExtension>()!;
-
-    return _ProductActionBarModalItemAction(
-      icon: const icons.Chevron.up(size: 14.0),
-      semanticsLabel: AppLocalizations.of(
-        context,
-      ).product_page_action_bar_item_move_up,
-      enabled: enabled,
-      visible: visible,
-      disabledColor: visible ? extension.primaryLight : extension.primaryMedium,
-      onTap: enabled ? onTap : () {},
-    );
-  }
-}
-
-class _ProductActionBarModalItemActionMoveDown extends StatelessWidget {
-  const _ProductActionBarModalItemActionMoveDown({
-    required this.visible,
-    required this.enabled,
-    required this.onTap,
-  });
-
-  final bool visible;
-  final bool enabled;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final SmoothColorsThemeExtension extension = Theme.of(
-      context,
-    ).extension<SmoothColorsThemeExtension>()!;
-
-    return _ProductActionBarModalItemAction(
-      icon: const icons.Chevron.down(size: 14.0),
-      padding: const EdgeInsetsDirectional.only(top: 1.0),
-      semanticsLabel: AppLocalizations.of(
-        context,
-      ).product_page_action_bar_item_move_down,
-      enabled: enabled,
-      visible: visible,
-      disabledColor: visible ? extension.primaryLight : extension.primaryMedium,
-      onTap: enabled ? onTap : () {},
-    );
-  }
-}
-
 class _ProductActionBarModalItemActionVisibility extends StatelessWidget {
   const _ProductActionBarModalItemActionVisibility({
     required this.visible,
@@ -437,7 +377,7 @@ class _ProductActionBarModalItemActionVisibility extends StatelessWidget {
   Widget build(BuildContext context) {
     final AppLocalizations localizations = AppLocalizations.of(context);
 
-    return _ProductActionBarModalItemAction(
+    return ProductPageReorderButton(
       icon: visible
           ? const icons.Eye.visible(size: 20.0)
           : const icons.Eye.invisible(size: 19.5),
@@ -452,148 +392,6 @@ class _ProductActionBarModalItemActionVisibility extends StatelessWidget {
       visible: true,
       onTap: onTap,
     );
-  }
-}
-
-class _ProductActionBarModalItemAction extends StatefulWidget {
-  const _ProductActionBarModalItemAction({
-    required this.icon,
-    required this.semanticsLabel,
-    required this.enabled,
-    required this.visible,
-    required this.onTap,
-    this.padding,
-    this.enabledColor,
-    this.disabledColor,
-  });
-
-  final Widget icon;
-  final EdgeInsetsGeometry? padding;
-  final String semanticsLabel;
-  final bool enabled;
-  final bool visible;
-  final Color? enabledColor;
-  final Color? disabledColor;
-  final VoidCallback onTap;
-
-  @override
-  State<_ProductActionBarModalItemAction> createState() =>
-      _ProductActionBarModalItemActionState();
-}
-
-class _ProductActionBarModalItemActionState
-    extends State<_ProductActionBarModalItemAction>
-    with SingleTickerProviderStateMixin {
-  late AnimationController _controller;
-  Animation<Color?>? _colorAnimation;
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = AnimationController(
-      vsync: this,
-      duration: SmoothAnimationsDuration.medium,
-    );
-  }
-
-  @override
-  void didUpdateWidget(covariant _ProductActionBarModalItemAction oldWidget) {
-    super.didUpdateWidget(oldWidget);
-
-    final SmoothColorsThemeExtension extension = Theme.of(
-      context,
-    ).extension<SmoothColorsThemeExtension>()!;
-
-    Color? initColor;
-    Color? endColor;
-
-    if (widget.enabled != oldWidget.enabled) {
-      initColor = oldWidget.enabled
-          ? (oldWidget.enabledColor ?? _enabledColor(extension))
-          : (oldWidget.disabledColor ?? _disabledColor(extension));
-      endColor = widget.enabled
-          ? (widget.enabledColor ?? _enabledColor(extension))
-          : (widget.disabledColor ?? _disabledColor(extension));
-    } else if (widget.enabledColor != oldWidget.enabledColor) {
-      initColor = oldWidget.enabledColor ?? _enabledColor(extension);
-      endColor = widget.enabledColor ?? _enabledColor(extension);
-    } else if (widget.disabledColor != oldWidget.disabledColor) {
-      initColor = oldWidget.disabledColor ?? _disabledColor(extension);
-      endColor = widget.disabledColor ?? _disabledColor(extension);
-    }
-
-    if (initColor == null || endColor == null) {
-      return;
-    }
-
-    _controller.stop();
-
-    _colorAnimation =
-        ColorTween(begin: initColor, end: endColor).animate(_controller)
-          ..addListener(() {
-            setState(() {});
-          });
-
-    _controller.forward();
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final SmoothColorsThemeExtension extension = Theme.of(
-      context,
-    ).extension<SmoothColorsThemeExtension>()!;
-
-    return Semantics(
-      label: widget.semanticsLabel,
-      button: true,
-      excludeSemantics: true,
-      child: Tooltip(
-        message: widget.semanticsLabel,
-        preferBelow: false,
-        child: IconTheme(
-          data: IconThemeData(
-            color: context.lightTheme() || widget.enabled || !widget.visible
-                ? Colors.white
-                : Colors.transparent,
-          ),
-          child: InkWell(
-            onTap: widget.onTap,
-            customBorder: const CircleBorder(),
-            child: SizedBox.square(
-              dimension: 34.0,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color:
-                      _colorAnimation?.value ??
-                      (widget.enabled
-                          ? widget.enabledColor ?? _enabledColor(extension)
-                          : widget.disabledColor ?? _disabledColor(extension)),
-                ),
-                child: Padding(
-                  padding: widget.padding ?? EdgeInsets.zero,
-                  child: Center(child: widget.icon),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Color _enabledColor(SmoothColorsThemeExtension extension) {
-    return extension.primarySemiDark;
-  }
-
-  Color _disabledColor(SmoothColorsThemeExtension extension) {
-    return extension.primaryMedium;
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
   }
 }
 
