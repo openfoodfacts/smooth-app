@@ -138,7 +138,8 @@ class _ProductImageViewerState extends State<ProductImageViewer>
                                     barcode: barcode,
                                     productType: upToDateProduct.productType,
                                     language: widget.language,
-                                    isLoggedInMandatory: true,
+                                    isLoggedInMandatory:
+                                        widget.isLoggedInMandatory,
                                   );
                                 },
                               ),
