@@ -1230,6 +1230,18 @@ abstract class AppLocalizations {
   /// **'Do you wish to include application logs in attachment to your email?'**
   String get support_via_email_include_logs_dialog_body;
 
+  /// Button of the bottom sheet asking whether the app logs should be attached to the support email: attach them
+  ///
+  /// In en, this message translates to:
+  /// **'Include the logs'**
+  String get support_via_email_include_logs_yes;
+
+  /// Button of the bottom sheet asking whether the app logs should be attached to the support email: don't attach them
+  ///
+  /// In en, this message translates to:
+  /// **'Send without logs'**
+  String get support_via_email_include_logs_no;
+
   /// No description provided for @termsOfUse.
   ///
   /// In en, this message translates to:

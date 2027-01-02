@@ -1,13 +1,13 @@
 import 'package:app_store_shared/app_store_shared.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:openfoodfacts/openfoodfacts.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:smooth_app/data_models/preferences/user_preferences.dart';
 import 'package:smooth_app/data_models/product_preferences.dart';
 import 'package:smooth_app/data_models/user_management_provider.dart';
-import 'package:smooth_app/generic_lib/dialogs/smooth_alert_dialog.dart';
 import 'package:smooth_app/helpers/global_vars.dart';
 import 'package:smooth_app/pages/preferences_v2/roots/connect/connect_root.dart';
 import 'package:smooth_app/pages/preferences_v2/roots/preferences_root.dart';
@@ -78,7 +78,8 @@ void main() {
           await tester.tap(find.text(needle));
           await tester.pumpAndSettle();
           await expectGoldenMatches(
-            find.byType(SmoothAlertDialog),
+            // "Send app logs?" is now a bottom sheet (#5868).
+            find.byType(BottomSheet),
             'user_preferences_page_dialogs_$tag-${theme.toLowerCase()}.png',
           );
           expect(tester, meetsGuideline(textContrastGuideline));

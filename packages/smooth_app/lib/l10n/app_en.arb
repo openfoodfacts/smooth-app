@@ -425,6 +425,14 @@
   "support_via_email": "Send us an e-mail",
   "support_via_email_include_logs_dialog_title": "Send app logs?",
   "support_via_email_include_logs_dialog_body": "Do you wish to include application logs in attachment to your email?",
+  "support_via_email_include_logs_yes": "Include the logs",
+  "@support_via_email_include_logs_yes": {
+    "description": "Button of the bottom sheet asking whether the app logs should be attached to the support email: attach them"
+  },
+  "support_via_email_include_logs_no": "Send without logs",
+  "@support_via_email_include_logs_no": {
+    "description": "Button of the bottom sheet asking whether the app logs should be attached to the support email: don't attach them"
+  },
   "termsOfUse": "Terms of use",
   "@termsOfUse": {},
   "legalNotices": "Legal notices",
