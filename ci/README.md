@@ -34,5 +34,9 @@ Runs all tests in the repository with coverage.
 ### `update_assets.sh`
 Updates assets in the repository.
 
+### `update_fdroid_lockfile.sh`
+Regenerates `packages/smooth_app/pubspec-fdroid.lock` from `pubspec.lock`, for the F-Droid builds.
+Runs automatically when the dependencies change on `develop`, cf. `.github/workflows/update-fdroid-lockfile.yml`.
+
 ### `rename_package_name_F-Droid.sh`
 Renames package name for F-Droid builds.

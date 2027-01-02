@@ -1,0 +1,60 @@
+name: Update F-Droid lockfile
+
+permissions:
+  contents: write
+  pull-requests: write
+
+on:
+  # Allow to be run manually
+  workflow_dispatch:
+  push:
+    branches: [ develop ]
+    paths:
+      - 'packages/**/pubspec.yaml'
+      - 'packages/smooth_app/pubspec.lock'
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+jobs:
+  update-fdroid-lockfile:
+    if: github.repository_owner == 'openfoodfacts'
+    runs-on: ubuntu-latest
+
+    steps:
+
+    - name: Checkout
+      uses: actions/checkout@v7
+      with:
+        # Even if started from another branch, as the PR is for develop
+        ref: develop
+
+    # Get the Flutter version from ./flutter-version.txt
+    - run: echo "FLUTTER_VERSION=$(cat flutter-version.txt)" >> $GITHUB_OUTPUT
+      id: flutter-version
+
+    - name: Setup Flutter
+      uses: subosito/flutter-action@v2
+      with:
+        cache: true
+        flutter-version: ${{ steps.flutter-version.outputs.FLUTTER_VERSION }}
+
+    - name: Update the lockfile
+      run: ci/update_fdroid_lockfile.sh
+
+    # Does nothing if the lockfile didn't change
+    - name: Create Pull Request
+      uses: peter-evans/create-pull-request@v8
+      with:
+        token: ${{ secrets.GITHUB_TOKEN }}
+        base: develop
+        add-paths: packages/smooth_app/pubspec-fdroid.lock
+        commit-message: 'chore: Update F-Droid lockfile'
+        signoff: false
+        branch: auto-update-fdroid-lockfile
+        delete-branch: true
+        title: 'chore: Update F-Droid lockfile'
+        body: |
+          `pubspec.lock` changed, so `pubspec-fdroid.lock` was regenerated with `ci/update_fdroid_lockfile.sh`.
+          Without it, the F-Droid build fails (#6779): please merge before the next release.

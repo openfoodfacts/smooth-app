@@ -41,6 +41,8 @@ F-Droid:
       - any-glob-to-any-file:
           - 'packages/smooth_app/lib/entrypoints/android/main_fdroid.dart'
           - 'packages/smooth_app/pubspec-fdroid.lock'
+          - 'ci/update_fdroid_lockfile.sh'
+          - '.github/workflows/update-fdroid-lockfile.yml'
           - 'ci/rename_package_name_F-Droid.sh'
           - '.run/Android (Fdroid).dart.run.xml'
 
