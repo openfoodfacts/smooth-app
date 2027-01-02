@@ -38,6 +38,7 @@ class MultilingualHelper extends ChangeNotifier {
     List<ProductImage>? selectedImages,
     ImageField? imageField,
     OpenFoodFactsLanguage? productLanguage,
+    OpenFoodFactsLanguage? preferredLanguage,
   }) {
     void setMultilingualText(
       OpenFoodFactsLanguage language,
@@ -69,6 +70,15 @@ class MultilingualHelper extends ChangeNotifier {
 
     // trying to set the language, from multilingual texts
     if (_initialMultilingualTexts.isNotEmpty) {
+      if (preferredLanguage != null &&
+          preferredLanguage != OpenFoodFactsLanguage.UNDEFINED) {
+        _currentLanguage = preferredLanguage;
+        _initialMultilingualTexts[_currentLanguage] ??= '';
+        _currentMultilingualTexts[_currentLanguage] ??= '';
+        controller.text = _currentMultilingualTexts[_currentLanguage]!;
+        return;
+      }
+
       // fallback
       _currentLanguage = _initialMultilingualTexts.keys.first;
       final OpenFoodFactsLanguage language = ProductQuery.getLanguage();
@@ -94,7 +104,11 @@ class MultilingualHelper extends ChangeNotifier {
       if (productLanguage == OpenFoodFactsLanguage.UNDEFINED) {
         productLanguage = null;
       }
-      _currentLanguage = productLanguage ?? ProductQuery.getLanguage();
+      _currentLanguage =
+          (preferredLanguage != null &&
+              preferredLanguage != OpenFoodFactsLanguage.UNDEFINED)
+          ? preferredLanguage
+          : (productLanguage ?? ProductQuery.getLanguage());
       setMultilingualText(_currentLanguage, '');
       controller.text = '';
       return;

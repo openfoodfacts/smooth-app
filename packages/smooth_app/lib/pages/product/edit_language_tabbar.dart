@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 import 'package:smooth_app/generic_lib/design_constants.dart';
 import 'package:smooth_app/generic_lib/widgets/languages_selector.dart';
 import 'package:smooth_app/helpers/border_radius_helper.dart';
+import 'package:smooth_app/helpers/product_latest_language_helper.dart';
 import 'package:smooth_app/helpers/provider_helper.dart';
 import 'package:smooth_app/helpers/ui_helpers.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
@@ -173,6 +174,10 @@ class _EditLanguageTabBarState extends State<EditLanguageTabBar>
                                   })
                                 : null,
                             onTabChanged: (OpenFoodFactsLanguage value) {
+                              ProductLatestLanguageHelper.set(
+                                provider.product?.barcode,
+                                value,
+                              );
                               widget.onTabChanged.call(value);
                             },
                             padding: widget.padding.add(
@@ -382,6 +387,13 @@ class _EditLanguageProvider
       }
     }
 
+    final OpenFoodFactsLanguage? cachedLanguage =
+        ProductLatestLanguageHelper.get(product?.barcode);
+    if (cachedLanguage != null && !languages.contains(cachedLanguage)) {
+      languages.add(cachedLanguage);
+      states.add(defaultLanguageMissingState);
+    }
+
     if (!const ListEquality<OpenFoodFactsLanguage>().equals(
       value.languages,
       languages,
@@ -389,7 +401,7 @@ class _EditLanguageProvider
       value = _EditLanguageTabBarProviderState(
         languages: languages,
         languagesStates: states,
-        selectedLanguage: mainLanguage ?? userLanguage,
+        selectedLanguage: cachedLanguage ?? mainLanguage ?? userLanguage,
         initialValue: initial,
       );
     }
@@ -422,6 +434,7 @@ class _EditLanguageProvider
     if (value.languages == null) {
       throw Exception('Languages are not loaded');
     }
+    ProductLatestLanguageHelper.set(product?.barcode, language);
 
     if (value.languages!.contains(language)) {
       value = _EditLanguageTabBarProviderState(
