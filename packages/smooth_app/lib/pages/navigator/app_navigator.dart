@@ -25,9 +25,11 @@ import 'package:smooth_app/pages/navigator/error_page.dart';
 import 'package:smooth_app/pages/navigator/external_page.dart';
 import 'package:smooth_app/pages/navigator/external_page_webview.dart';
 import 'package:smooth_app/pages/navigator/slide_up_transition.dart';
+import 'package:smooth_app/pages/navigator/user_products_deep_link.dart';
 import 'package:smooth_app/pages/onboarding/onboarding_flow_navigator.dart';
 import 'package:smooth_app/pages/preferences/user_preferences_page.dart';
 import 'package:smooth_app/pages/product/add_new_product/add_new_product_page.dart';
+import 'package:smooth_app/pages/product/common/user_products_loader_page.dart';
 import 'package:smooth_app/pages/product/edit_product/edit_product_page.dart';
 import 'package:smooth_app/pages/product/product_loader_page.dart';
 import 'package:smooth_app/pages/product/product_page/new_product_header.dart';
@@ -36,6 +38,7 @@ import 'package:smooth_app/pages/scan/carousel/scan_carousel_manager.dart';
 import 'package:smooth_app/pages/search/search_page.dart';
 import 'package:smooth_app/pages/search/search_product_helper.dart';
 import 'package:smooth_app/pages/user_management/sign_up_page.dart';
+import 'package:smooth_app/query/paged_user_product_query.dart';
 import 'package:smooth_app/query/product_query.dart';
 import 'package:smooth_app/widgets/text/text_extensions.dart';
 
@@ -312,6 +315,26 @@ class _SmoothGoRouter {
               },
             ),
             GoRoute(
+              path: '${_InternalAppRoutes.USER_PRODUCTS_PAGE}/:type',
+              builder: (BuildContext context, GoRouterState state) {
+                final UserSearchType? type = UserSearchType.values
+                    .firstWhereOrNull(
+                      (UserSearchType type) =>
+                          type.name == state.pathParameters['type'],
+                    );
+
+                // Those lists only exist for the logged in user
+                if (type == null || !ProductQuery.isLoggedIn()) {
+                  return ErrorPage(url: state.uri.toString());
+                }
+
+                return UserProductsLoaderPage(
+                  key: ValueKey<UserSearchType>(type),
+                  type: type,
+                );
+              },
+            ),
+            GoRoute(
               path: _InternalAppRoutes.SIGNUP_PAGE,
               builder: (_, _) => const SignUpPage(),
             ),
@@ -364,7 +387,15 @@ class _SmoothGoRouter {
         if (path.isNotEmpty) {
           final int subPaths = path.count('/');
 
-          if (subPaths > 1) {
+          // Checked before barcodes, as a user id may only contain digits
+          final UserSearchType? userSearchType = getUserSearchTypeFromDeepLink(
+            state.uri.pathSegments,
+            OpenFoodAPIConfiguration.globalUser?.userId,
+          );
+
+          if (userSearchType != null) {
+            return AppRoutes.USER_PRODUCTS(userSearchType);
+          } else if (subPaths > 1) {
             final String? barcode = _extractProductBarcode(path);
 
             if (barcode != null) {
@@ -510,6 +541,7 @@ class _InternalAppRoutes {
   static const String EXTERNAL_PAGE = '_external';
   static const String EXTERNAL_WEBVIEW_PAGE = '_external_webview';
   static const String SIGNUP_PAGE = '_signup';
+  static const String USER_PRODUCTS_PAGE = '_user_products';
   static const String DONATE_PAGE = '_donate';
 
   static const String _GUIDES = '_guides';
@@ -611,6 +643,10 @@ class AppRoutes {
       '/${_InternalAppRoutes._GUIDES}/${_InternalAppRoutes.GUIDE_OPEN_PRICES_PAGE}';
 
   static String get SIGNUP => '/${_InternalAppRoutes.SIGNUP_PAGE}';
+
+  // One of the logged in user's product lists (eg: "Products I added")
+  static String USER_PRODUCTS(UserSearchType type) =>
+      '/${_InternalAppRoutes.USER_PRODUCTS_PAGE}/${type.name}';
 
   // Donation screen, keeping the entry point attributable
   static String DONATE(DonationSource source) =>
