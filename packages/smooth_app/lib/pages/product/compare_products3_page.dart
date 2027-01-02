@@ -82,6 +82,14 @@ class _CompareProducts3PageState extends State<CompareProducts3Page>
     final ProductPreferences productPreferences = context
         .watch<ProductPreferences>();
     final List<List<Attribute>> scoreAttributesArray = <List<Attribute>>[];
+    final Size screenSize = MediaQuery.sizeOf(context);
+    final double columnWidth = widget.products.length <= 2
+        ? (screenSize.width - 16.0 - 16.0 * (widget.products.length - 1)) /
+              widget.products.length
+        : (screenSize.width - 16.0) * 0.42;
+    final double totalWidth =
+        columnWidth * widget.products.length +
+        16.0 * (widget.products.length - 1);
     final List<Widget> scoreWidgets = <Widget>[];
     for (final Product product in widget.products) {
       final MatchedProductV2 matchedProduct = MatchedProductV2(
@@ -91,7 +99,8 @@ class _CompareProducts3PageState extends State<CompareProducts3Page>
       final ProductCompatibilityHelper helper =
           ProductCompatibilityHelper.product(matchedProduct);
       scoreWidgets.add(
-        Expanded(
+        SizedBox(
+          width: columnWidth,
           child: Container(
             color: helper.getColor(context),
             child: Center(
@@ -112,13 +121,13 @@ class _CompareProducts3PageState extends State<CompareProducts3Page>
     final List<String> brands = <String>[];
     final List<String> quantities = <String>[];
     final List<Widget> pictures = <Widget>[];
-    final Size screenSize = MediaQuery.sizeOf(context);
     for (final Product product in widget.products) {
       names.add(getProductName(product, appLocalizations));
       brands.add(getProductBrands(product, appLocalizations));
       quantities.add(product.quantity ?? '');
       pictures.add(
-        Expanded(
+        SizedBox(
+          width: columnWidth,
           child: Center(
             child: SmoothMainProductImage(
               product: product,
@@ -172,6 +181,7 @@ class _CompareProducts3PageState extends State<CompareProducts3Page>
             values: values,
             // Translated name (e.g. "Saturated fat"), not the enum name.
             title: orderedNutrient.name ?? nutrient.name,
+            columnWidth: columnWidth,
           ),
         );
       }
@@ -185,39 +195,49 @@ class _CompareProducts3PageState extends State<CompareProducts3Page>
           appLocalizations.compare_products_count_title(widget.products.length),
         ),
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(8.0),
-        child: ListView(
-          children: <Widget>[
-            Center(
-              child: Text(
-                appLocalizations.compare_products_compatibility_score,
-              ),
+      body: SingleChildScrollView(
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.all(8.0),
+          child: SizedBox(
+            width: totalWidth,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Center(
+                  child: Text(
+                    appLocalizations.compare_products_compatibility_score,
+                  ),
+                ),
+                _getWidgetRow(scoreWidgets),
+                _getTextRow(names, columnWidth),
+                const SizedBox(height: 8.0),
+                _getTextRow(brands, columnWidth),
+                const SizedBox(height: 8.0),
+                _getTextRow(quantities, columnWidth),
+                _getWidgetRow(pictures),
+                const Divider(),
+                for (int i = 0; i < scoreAttributesArray.first.length; i++)
+                  _getAttributeRow(
+                    attributesArray: scoreAttributesArray,
+                    index: i,
+                    products: widget.products,
+                    columnWidth: columnWidth,
+                  ),
+                ...nutrientValues.map((Widget w) => w),
+              ],
             ),
-            _getWidgetRow(scoreWidgets),
-            _getTextRow(names),
-            const SizedBox(height: 8.0),
-            _getTextRow(brands),
-            const SizedBox(height: 8.0),
-            _getTextRow(quantities),
-            _getWidgetRow(pictures),
-            const Divider(),
-            for (int i = 0; i < scoreAttributesArray.first.length; i++)
-              _getAttributeRow(
-                attributesArray: scoreAttributesArray,
-                index: i,
-                products: widget.products,
-              ),
-            ...nutrientValues,
-          ],
+          ),
         ),
       ),
     );
   }
 
-  Row _getTextRow(List<String> texts) => _getWidgetRow(<Widget>[
-    for (final String text in texts) Expanded(child: Text(text)),
-  ]);
+  Row _getTextRow(List<String> texts, double columnWidth) =>
+      _getWidgetRow(<Widget>[
+        for (final String text in texts)
+          SizedBox(width: columnWidth, child: Text(text)),
+      ]);
 
   Row _getWidgetRow(List<Widget> widgets) {
     final List<Widget> children = <Widget>[];
@@ -278,6 +298,7 @@ class _CompareProducts3PageState extends State<CompareProducts3Page>
     required List<List<Attribute>> attributesArray,
     required int index,
     required List<Product> products,
+    required double columnWidth,
   }) {
     final List<Widget> children = <Widget>[];
     late String title;
@@ -286,7 +307,8 @@ class _CompareProducts3PageState extends State<CompareProducts3Page>
       title = attribute.name!;
       final Product product = products[i];
       Widget? child = _getChild(attribute, product);
-      child = Expanded(
+      child = SizedBox(
+        width: columnWidth,
         child: Container(
           height: 36,
           color: getAttributeDisplayBackgroundColor(
@@ -327,6 +349,7 @@ class _CompareProducts3PageState extends State<CompareProducts3Page>
   Widget _getNutrientRow({
     required List<NutritionValue?> values,
     required String title,
+    required double columnWidth,
   }) {
     final List<Widget> children = <Widget>[];
     for (final NutritionValue? value in values) {
@@ -338,7 +361,7 @@ class _CompareProducts3PageState extends State<CompareProducts3Page>
                 style: const TextStyle(fontWeight: FontWeight.w500),
               ),
             );
-      child = Expanded(child: SizedBox(height: 36, child: child));
+      child = SizedBox(width: columnWidth, height: 36, child: child);
       children.add(child);
     }
     return Column(
