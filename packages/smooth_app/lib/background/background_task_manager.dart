@@ -1,10 +1,11 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:flutter/rendering.dart';
+import 'package:flutter/foundation.dart';
 import 'package:smooth_app/background/background_task.dart';
 import 'package:smooth_app/background/background_task_queue.dart';
 import 'package:smooth_app/background/background_task_refresh_later.dart';
+import 'package:smooth_app/background/non_retryable_background_task_exception.dart';
 import 'package:smooth_app/background/operation_type.dart';
 import 'package:smooth_app/data_models/login_result.dart';
 import 'package:smooth_app/database/dao_instant_string.dart';
@@ -21,6 +22,15 @@ class BackgroundTaskManager {
   final BackgroundTaskQueue queue;
 
   static Map<BackgroundTaskQueue, BackgroundTaskManager>? _instances;
+
+  @visibleForTesting
+  static void resetForTesting() {
+    _instances = null;
+  }
+
+  @visibleForTesting
+  Future<void> runForTesting({bool forceNowIfPossible = true}) =>
+      _runAsync(forceNowIfPossible);
 
   static BackgroundTaskManager getInstance(
     LocalDatabase localDatabase, {
@@ -241,6 +251,10 @@ class BackgroundTaskManager {
           if (task.hasImmediateNextTask) {
             runAgain = true;
           }
+        } on NonRetryableBackgroundTaskException catch (e) {
+          debugPrint('Non-retryable background task error ($e)');
+          Logs.w('Non-retryable background task error', ex: e);
+          await _setTaskErrorStatus(taskId, '$e', permanent: true);
         } catch (e) {
           // Most likely, no internet, no reason to go on.
           if (LoginResult.isNoNetworkException(e.toString())) {
@@ -266,8 +280,9 @@ class BackgroundTaskManager {
 
   Future<void> _setTaskErrorStatus(
     String taskId,
-    String status,
-  ) async {
+    String status, {
+    bool permanent = false,
+  }) async {
     _debugPrint('setStatus - $taskId: $status');
 
     final DaoInstantString daoInstantString = DaoInstantString(localDatabase);
@@ -284,8 +299,8 @@ class BackgroundTaskManager {
       final int count = await daoInt.getNextSequenceNumber(
         taskIdToCountDaoIntKey(taskId),
       );
-      // if the background task failed too often, we "stale" it.
-      if (count >= 50) {
+      // if the background task failed permanently or too often, we "stale" it.
+      if (permanent || count >= 50) {
         await daoInt.put(taskIdToStaleStatusDaoIntKey(taskId), count);
       }
     }

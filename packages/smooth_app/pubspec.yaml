@@ -100,7 +100,11 @@ dependencies:
   scanner_zxing:
     path: ../scanner/zxing
 
-  openfoodfacts: 3.32.0
+  openfoodfacts:
+    git:
+      url: https://github.com/openfoodfacts/openfoodfacts-dart.git
+      ref: stitch/fix-invalid-barcode-permanent-error-jm0-f74ea9e8-c5b0-4684-bac4-1eaaf9d6985f
+  # openfoodfacts: 3.32.0
   # openfoodfacts:
   #   path: ../../../openfoodfacts-dart
 

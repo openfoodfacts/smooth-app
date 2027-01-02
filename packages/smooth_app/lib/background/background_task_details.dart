@@ -6,6 +6,7 @@ import 'package:provider/provider.dart';
 import 'package:smooth_app/background/background_task_barcode.dart';
 import 'package:smooth_app/background/background_task_product_change.dart';
 import 'package:smooth_app/background/background_task_queue.dart';
+import 'package:smooth_app/background/non_retryable_background_task_exception.dart';
 import 'package:smooth_app/background/operation_type.dart';
 import 'package:smooth_app/database/local_database.dart';
 import 'package:smooth_app/l10n/app_localizations.dart';
@@ -84,7 +85,7 @@ class BackgroundTaskDetails extends BackgroundTaskBarcode
     bool showSnackBar = true,
   }) async {
     if (BackgroundTaskBarcode.isBarcodeToBeIgnored(
-      minimalistProduct.barcode!,
+      minimalistProduct.barcode,
       context,
     )) {
       return;
@@ -206,13 +207,16 @@ class BackgroundTaskDetails extends BackgroundTaskBarcode
           isInvalidUser = true;
         }
       }
-      throw Exception(
-        'Could not save product - API V2'
-        ' - status=${status.status}'
-        ' - errors=${status.error}'
-        ' - status_verbose=${status.statusVerbose}'
-        ' ${isInvalidUser ? _getIncompleteUserData() : ''}',
-      );
+      final String message =
+          'Could not save product - API V2'
+          ' - status=${status.status}'
+          ' - errors=${status.error}'
+          ' - status_verbose=${status.statusVerbose}'
+          ' ${isInvalidUser ? _getIncompleteUserData() : ''}';
+      if (status.isInvalidCode()) {
+        throw NonRetryableBackgroundTaskException(message);
+      }
+      throw Exception(message);
     }
   }
 

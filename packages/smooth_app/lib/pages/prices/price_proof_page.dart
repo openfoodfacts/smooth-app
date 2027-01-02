@@ -49,7 +49,7 @@ class _PriceProofPageState extends State<PriceProofPage> {
         ProductQuery.getWriteUser().userId == widget.proof.owner;
     final String title = isMyProof
         ? appLocalizations.user_search_proof_title
-        : appLocalizations.search_proof_title(widget.proof.owner);
+        : appLocalizations.search_proof_title(widget.proof.owner ?? '');
 
     final String url = _getUrl(false);
 
