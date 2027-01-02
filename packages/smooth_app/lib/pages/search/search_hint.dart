@@ -24,10 +24,12 @@ class SearchHint extends StatelessWidget {
         clipBehavior: Clip.none,
         children: <Widget>[
           HintArrowAnimation(size: 70.0, color: color),
-          PositionedDirectional(
-            top: 50.0,
-            start: 30.0,
-            end: SMALL_SPACE,
+          Padding(
+            padding: const EdgeInsetsDirectional.only(
+              top: 50.0,
+              start: 30.0,
+              end: SMALL_SPACE,
+            ),
             child: Text(
               text,
               style: TextStyle(

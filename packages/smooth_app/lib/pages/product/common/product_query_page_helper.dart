@@ -17,6 +17,7 @@ class ProductQueryPageHelper {
     required BuildContext context,
     bool editableAppBarTitle = true,
     bool searchResult = true,
+    bool editableTitle = true,
   }) async {
     final ProductListSupplier supplier =
         await ProductListSupplier.getBestSupplier(productQuery, localDatabase);
@@ -26,6 +27,7 @@ class ProductQueryPageHelper {
       name: name,
       includeAppBar: editableAppBarTitle,
       searchResult: searchResult,
+      editableTitle: editableTitle,
     );
   }
 
@@ -36,6 +38,7 @@ class ProductQueryPageHelper {
     required BuildContext context,
     bool editableAppBarTitle = true,
     bool searchResult = true,
+    bool editableTitle = true,
     SearchQueryCallback? editQueryCallback,
   }) async {
     final Widget widget = await getBestChoiceWidget(
@@ -45,6 +48,7 @@ class ProductQueryPageHelper {
       context: context,
       editableAppBarTitle: editableAppBarTitle,
       searchResult: searchResult,
+      editableTitle: editableTitle,
     );
 
     if (!context.mounted) {
@@ -132,6 +136,7 @@ class ProductQueryPageHelper {
     switch (productList.listType) {
       case ProductListType.HTTP_SEARCH_KEYWORDS:
       case ProductListType.HTTP_SEARCH_CATEGORY:
+      case ProductListType.HTTP_SEARCH_TAG:
       case ProductListType.HTTP_USER_CONTRIBUTOR:
       case ProductListType.HTTP_USER_INFORMER:
       case ProductListType.HTTP_USER_PHOTOGRAPHER:

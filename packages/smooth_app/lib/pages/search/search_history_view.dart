@@ -77,20 +77,31 @@ class _SearchHistoryViewState extends State<SearchHistoryView> {
 
   @override
   Widget build(BuildContext context) {
+    final Widget? topWidget = widget.searchHelper.getTopWidget(context);
     final int count = _queries.length + _items.length;
     if (count == 0) {
-      return Padding(
-        padding: EdgeInsetsDirectional.only(
-          top: 2.0,
-          start: widget.searchHelper.getLeadingWidget(context) != null
-              ? VERY_LARGE_SPACE
-              : SMALL_SPACE,
-        ),
-        child: Align(
-          alignment: AlignmentDirectional.topStart,
-          child: SearchHint(
-            text: widget.searchHelper.getHelpText(AppLocalizations.of(context)),
-          ),
+      return SingleChildScrollView(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: <Widget>[
+            ?topWidget,
+            Padding(
+              padding: EdgeInsetsDirectional.only(
+                top: 2.0,
+                start: widget.searchHelper.getLeadingWidget(context) != null
+                    ? VERY_LARGE_SPACE
+                    : SMALL_SPACE,
+              ),
+              child: Align(
+                alignment: AlignmentDirectional.topStart,
+                child: SearchHint(
+                  text: widget.searchHelper.getHelpText(
+                    AppLocalizations.of(context),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       );
     }
@@ -120,6 +131,7 @@ class _SearchHistoryViewState extends State<SearchHistoryView> {
           Expanded(
             child: CustomScrollView(
               slivers: <Widget>[
+                if (topWidget != null) SliverToBoxAdapter(child: topWidget),
                 if (_showItems && itemsTitle != null)
                   SliverToBoxAdapter(
                     child: _SearchHistoryTitle(

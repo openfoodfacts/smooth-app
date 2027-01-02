@@ -42,12 +42,14 @@ class ProductQueryPage extends StatefulWidget {
     required this.name,
     this.includeAppBar = true,
     this.searchResult = true,
+    this.editableTitle = true,
   });
 
   final ProductListSupplier productListSupplier;
   final String name;
   final bool includeAppBar;
   final bool searchResult;
+  final bool editableTitle;
 
   @override
   State<ProductQueryPage> createState() => _ProductQueryPageState();
@@ -182,7 +184,8 @@ class _ProductQueryPageState extends State<ProductQueryPage>
                 title: widget.searchResult
                     ? widget.name
                     : appLocalizations.product_search_same_category,
-                editableAppBarTitle: widget.searchResult,
+                editableAppBarTitle:
+                    widget.searchResult && widget.editableTitle,
                 multiLines: !widget.searchResult,
               ),
               subTitle: !widget.searchResult ? Text(widget.name) : null,
@@ -472,6 +475,7 @@ class _ProductQueryPageState extends State<ProductQueryPage>
                                 name: widget.name,
                                 context: context,
                                 editableAppBarTitle: widget.includeAppBar,
+                                editableTitle: widget.editableTitle,
                               ),
                           child: Padding(
                             padding: const EdgeInsetsDirectional.symmetric(
@@ -575,6 +579,7 @@ class _ProductQueryPageState extends State<ProductQueryPage>
       name: widget.name,
       context: context,
       editableAppBarTitle: editableAppBarTitle,
+      editableTitle: widget.editableTitle,
     ),
   );
 

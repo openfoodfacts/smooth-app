@@ -32,6 +32,9 @@ abstract class SearchHelper extends ValueNotifier<SearchQuery?> {
   /// An optional leading widget for the search bar.
   Widget? getLeadingWidget(BuildContext context) => null;
 
+  /// An optional widget displayed at the top of the search history.
+  Widget? getTopWidget(BuildContext context) => null;
+
   String? getPreloadedItemsTitle(AppLocalizations appLocalizations) => null;
 
   Widget? getPreloadedItemsTitleIcon() => null;
