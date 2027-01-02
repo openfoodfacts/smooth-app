@@ -9,6 +9,10 @@ on:
       VERSION_CODE:
         required: true
         type: string
+      RELEASE_NOTES:
+        required: false
+        type: string
+        default: ''
     secrets:
       SENTRY_AUTH_TOKEN:
         required: true
@@ -152,3 +156,4 @@ jobs:
           CI_RELEASE: true
           FASTLANE_XCODEBUILD_SETTINGS_TIMEOUT: 120
           FASTLANE_XCODEBUILD_SETTINGS_RETRIES: 5
+          RELEASE_NOTES: ${{ inputs.RELEASE_NOTES }}
