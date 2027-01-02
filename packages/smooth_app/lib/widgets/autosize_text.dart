@@ -157,6 +157,7 @@ class _AutoSizeTextRenderWidget extends LeafRenderObjectWidget {
     ..maxFontSize = maxFontSize
     ..textAlign = textAlign
     ..textDirection = textDirection
+    ..textScaler = textScaler
     ..maxLines = maxLines
     ..groupFontSize = groupFontSize
     ..onFontSizeCalculated = onFontSizeCalculated;

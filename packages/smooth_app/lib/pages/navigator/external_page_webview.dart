@@ -113,10 +113,15 @@ class _ExternalPageInAWebViewState extends State<ExternalPageInAWebView> {
 
   @override
   Widget build(BuildContext context) {
+    final Widget title = AutoSizeText(
+      _pageTitle ?? widget.pageName ?? AppLocalizations.of(context).loading,
+      minFontSize: 14.0,
+      maxLines: 1,
+    );
     if (_initialUrl == null) {
       return SmoothScaffold(
         appBar: SmoothAppBar(
-          title: Text(widget.pageName ?? AppLocalizations.of(context).loading),
+          title: title,
           leading: const SmoothBackButton(),
         ),
         body: const Center(child: CircularProgressIndicator.adaptive()),
@@ -124,11 +129,7 @@ class _ExternalPageInAWebViewState extends State<ExternalPageInAWebView> {
     } else {
       return SmoothScaffold(
         appBar: SmoothAppBar(
-          title: AutoSizeText(
-            _pageTitle ??
-                widget.pageName ??
-                AppLocalizations.of(context).loading,
-          ),
+          title: title,
           leading: const SmoothBackButton(
             backButtonType: BackButtonType.minimize,
           ),
